@@ -15,7 +15,7 @@ export function GET() {
 
 > ${SITE.description} Every place and route links to a public source. Data under CC BY 4.0, code under the MIT License.
 
-The map currently covers crude oil, natural gas and lithium: ${stats.places} places (oil fields, mines, ports, refineries, storage) and ${stats.routes} routes (pipelines, sea routes, rail corridors); ${stats.sourcedPercent}% of the entries cite a source. It started with Germany's supply and follows the chains back to the countries they come from. Clicking a place on the map highlights its whole supply chain, upstream and downstream.
+The map currently covers crude oil, natural gas, lithium and copper: ${stats.places} places (oil fields, mines, ports, refineries, storage) and ${stats.routes} routes (pipelines, sea routes, rail corridors); ${stats.sourcedPercent}% of the entries cite a source. It started with Germany's supply and follows the chains back to the countries they come from. Clicking a place on the map highlights its whole supply chain, upstream and downstream.
 
 When citing, please credit "${SITE.name}" and link to the page used.
 

@@ -1,7 +1,7 @@
 # Growth-Checkliste: Aufgaben außerhalb des Codes
 
 Stand: 23.11.2026, Rev. 2 (mit den Entscheidungen aus [vision-assessment.md](vision-assessment.md)) · Gehört zu [seo-geo-plan.md](seo-geo-plan.md)
-Für jeden Punkt steht dabei, **womit du heute anfangen kannst**. Fertige Post-Texte liegen in `LAUNCH_KIT.md`, die Datei ist lokal und nicht im Repo.
+Für jeden Punkt steht dabei, **womit du heute anfangen kannst**. Fertige Post-Texte liegen in [`launch-drafts.md`](launch-drafts.md), die Datei ist lokal und nicht im Repo.
 
 ---
 
@@ -52,16 +52,16 @@ Aus der Vision-Bewertung (F1–F3, W8, Abschnitt 7.3). Diese Aufgaben liegen bei
 Reihenfolge: **LinkedIn → (1–2 Tage später) Hacker News → Reddit, ein Subreddit pro Tag.** So kommen Korrekturen aus dem eigenen Netzwerk, bevor die großen Plattformen draufschauen.
 
 - [ ] **LinkedIn** (Deutsch).
-  **Start:** Text aus `LAUNCH_KIT.md` §1. Am besten mit 10–15-Sekunden-Bildschirmvideo: Klick auf Wesseling → die Kette leuchtet auf. Link im Post selbst, nicht im Kommentar.
+  **Start:** Text aus [`launch-drafts.md`](launch-drafts.md) §1. Am besten mit 10–15-Sekunden-Bildschirmvideo: Klick auf Wesseling → die Kette leuchtet auf. Link im Post selbst, nicht im Kommentar.
 - [ ] **Hacker News „Show HN“.**
-  **Start:** `LAUNCH_KIT.md` §2. Di–Do, 15–17 Uhr deutscher Zeit. Den ersten Kommentar sofort selbst schreiben, 2 Stunden lang antworten, nicht um Upvotes bitten.
+  **Start:** [`launch-drafts.md`](launch-drafts.md) §2. Di–Do, 15–17 Uhr deutscher Zeit. Den ersten Kommentar sofort selbst schreiben, 2 Stunden lang antworten, nicht um Upvotes bitten.
 - [ ] **r/dataisbeautiful.**
-  **Start:** Titel mit `[OC]`, **Bild** der Rheinland-Kette (nicht die Startseite), innerhalb 1 h der Pflichtkommentar mit Quelle und Werkzeugen (`LAUNCH_KIT.md` §3).
+  **Start:** Titel mit `[OC]`, **Bild** der Rheinland-Kette (nicht die Startseite), innerhalb 1 h der Pflichtkommentar mit Quelle und Werkzeugen ([`launch-drafts.md`](launch-drafts.md) §3).
 - [ ] **r/MapPorn.**
   **Start:** Link oder Bild mit klarem Titel „… click any port, pipeline or refinery to see its whole supply chain“.
 - [ ] **r/de, r/germany, r/opensource, r/gis:** vorher jeweils die Regeln zur Eigenwerbung lesen.
 - [ ] **Mastodon und Bluesky:** Hashtags `#OpenData #Maps #Energy`.
-  **Start:** Kurztext aus `LAUNCH_KIT.md` §4.
+  **Start:** Kurztext aus [`launch-drafts.md`](launch-drafts.md) §4.
 - [ ] **Newsletter und Blogs, die Einreichungen annehmen:**
   **Start:**
   - *Data Is Plural* (Jeremy Singer-Vine, Datensätze; Hinweis per Formular);

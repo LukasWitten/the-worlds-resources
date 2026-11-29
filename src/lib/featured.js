@@ -6,7 +6,7 @@ export const FEATURED = [
   {
     id: 'refinery-rheinland',
     title: 'Jet fuel for Frankfurt Airport',
-    route: 'Texas, Venezuela and Canada → Wilhelmshaven → Cologne',
+    route: 'Texas, Venezuela and Canada → Rotterdam → Cologne',
     resource: 'Crude oil',
     textClass: 'text-amber-300',
     dotClass: 'bg-amber-400'

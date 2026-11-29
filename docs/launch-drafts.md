@@ -8,8 +8,8 @@ Regeln für alle Texte:
 - Vor dem Posten prüfen, ob die Kette noch so aussieht wie beschrieben (Daten ändern sich).
 
 Was die Aufhänger belegen (Stand 29.11.2026):
-- Die Raffinerie Rheinland von Shell in Köln-Godorf und Wesseling (`refinery-rheinland`) versorgt laut Datensatz unter anderem die Flughäfen Frankfurt und Köln/Bonn mit Kerosin.
-- Ihr Rohöl kommt per Pipeline aus Rotterdam (RRP über Venlo) und aus Wilhelmshaven (NWO). Dorthin kommt es per Tanker über die Nordsee, laut Karte aus den USA, Kanada und Venezuela.
+- Die Shell-Raffinerie in Köln-Godorf (`refinery-rheinland`) liefert Kerosin über die RMR-Produktleitung Richtung Frankfurt. Seit 2025 verarbeitet nur noch Godorf Rohöl, nicht mehr Wesseling.
+- Ihr Rohöl kommt per Pipeline aus Rotterdam (RRP über Venlo). Dorthin kommt es per Tanker über die Nordsee, laut Karte aus den USA, Kanada und Venezuela.
 - Klick auf einen Ort auf der Karte hebt die ganze Kette hervor, flussaufwärts und flussabwärts.
 
 Link für alle Posts: `https://theworldsresources.org/map#map/refinery-rheinland`
@@ -18,11 +18,11 @@ Link für alle Posts: `https://theworldsresources.org/map#map/refinery-rheinland
 
 ## 1. LinkedIn (Deutsch)
 
-Am besten mit einem 10 bis 15 Sekunden langen Bildschirmvideo: Klick auf die Raffinerie Rheinland, die Kette leuchtet auf. Link im Post selbst, nicht im ersten Kommentar.
+Am besten mit einem 10 bis 15 Sekunden langen Bildschirmvideo: Klick auf die Raffinerie in Köln-Godorf, die Kette leuchtet auf. Link im Post selbst, nicht im ersten Kommentar.
 
 > Woher kommt eigentlich das Kerosin für den Frankfurter Flughafen?
 >
-> Ein großer Teil entsteht in der Raffinerie Rheinland bei Köln. Das Rohöl dafür kommt durch Pipelines aus Rotterdam und Wilhelmshaven, und dorthin bringen es Tanker aus den USA, Kanada oder Venezuela.
+> Ein Teil davon entsteht in der Shell-Raffinerie in Köln-Godorf und fließt durch eine Pipeline bis zum Flughafen. Das Rohöl dafür kommt durch eine Pipeline aus Rotterdam, und dorthin bringen es Tanker aus den USA, Kanada oder Venezuela.
 >
 > Solche Ketten sieht man im Alltag nicht. Deshalb habe ich eine offene Karte gebaut: The World's Resources. Klick auf eine Raffinerie, einen Hafen oder eine Pipeline, und die ganze Lieferkette leuchtet auf, vom Ölfeld oder der Mine bis zum Werk.
 >
@@ -48,7 +48,7 @@ Am besten mit einem 10 bis 15 Sekunden langen Bildschirmvideo: Klick auf die Raf
 
 > Hi HN, I built this because I wanted to know where the fuel at a German airport actually comes from, and couldn't find a map that showed the whole chain.
 >
-> The map is a graph of places (oil fields, mines, ports, refineries, storage) and routes (pipelines, sea routes, rail and road corridors). Every route names its start and end node, so clicking any place walks the graph upstream and downstream and highlights the full chain. The link opens the Shell Rhineland refinery near Cologne, which supplies kerosene to Frankfurt and Cologne/Bonn airports; its crude comes by pipeline from Rotterdam and Wilhelmshaven.
+> The map is a graph of places (oil fields, mines, ports, refineries, storage) and routes (pipelines, sea routes, rail and road corridors). Every route names its start and end node, so clicking any place walks the graph upstream and downstream and highlights the full chain. The link opens Shell's Godorf refinery in Cologne, whose kerosene goes by product pipeline towards Frankfurt Airport; its crude comes by pipeline from Rotterdam.
 >
 > It covers crude oil, natural gas, lithium and copper so far, starting from Germany. Every entry links to a public source (operators, regulators, EIA, USGS), and a validator in CI checks the schema, unique ids and that each route really starts and ends at its nodes.
 >
@@ -66,7 +66,7 @@ Am besten mit einem 10 bis 15 Sekunden langen Bildschirmvideo: Klick auf die Raf
 
 > [OC] Where the jet fuel for Frankfurt Airport comes from: one refinery's supply chain, traced on an open map
 
-**Bild:** Screenshot der hervorgehobenen Rheinland-Kette (nicht die Startseite).
+**Bild:** Screenshot der hervorgehobenen Kette nach Köln-Godorf (nicht die Startseite).
 
 **Pflichtkommentar** (innerhalb einer Stunde):
 

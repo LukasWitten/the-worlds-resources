@@ -1,0 +1,9 @@
+---
+import StoryPage from '../../../components/StoryPage.astro';
+import { STORIES } from '../../../lib/stories.js';
+
+export function getStaticPaths() {
+  return STORIES.filter(s => s.files.de).map(s => ({ params: { id: s.id } }));
+}
+---
+<StoryPage id={Astro.params.id} lang="de" />

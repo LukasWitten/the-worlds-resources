@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 
 const LIGHTHOUSE = 'lighthouse@13.6.0';
 const BASE_URL = (process.env.BASE_URL || 'http://localhost:4321').replace(/\/$/, '');
-const PAGES = ['/', '/map', '/methodology', '/sources'];
+const PAGES = ['/', '/map', '/methodology', '/sources', '/stories/lebkuchen'];
 const BUDGET = { accessibility: 0.95, 'best-practices': 0.9, seo: 0.95 };
 const PERFORMANCE_WARN = 0.85;
 

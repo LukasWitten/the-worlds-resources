@@ -255,4 +255,17 @@ body.map-mode main {
   .prose-page address {
     @apply not-italic mb-4;
   }
+  /* Story pages (/stories/<id>): one section per step */
+  .story-step {
+    @apply border-t border-slate-800/80 pt-2 mt-12 scroll-mt-16;
+  }
+  .story-step h2 {
+    @apply mt-6;
+  }
+  .story-legend {
+    @apply !list-none !pl-0 !space-y-0 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300;
+  }
+  .story-dot {
+    @apply inline-block w-2.5 h-2.5 rounded-full mr-1.5 align-middle;
+  }
 }

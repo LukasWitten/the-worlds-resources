@@ -6,6 +6,7 @@ import { SITE, absoluteUrl } from '../lib/site.js';
 import { siteStats, chainMeta } from '../lib/data.js';
 import { FEATURED, chainHref } from '../lib/featured.js';
 import { DATASETS, GOODS_PATH } from '../modules/datasets.js';
+import { STORIES, loadStory, storyPath } from '../lib/stories.js';
 
 export function GET() {
   const stats = siteStats();
@@ -22,6 +23,7 @@ When citing, please credit "${SITE.name}" and link to the page used.
 ## Pages
 
 ${link('Resource map', '/map', 'interactive map; every place has its own link, e.g. /map#map/<place-id>')}
+${link('Stories', '/stories', 'supply chains told step by step, with trade data and sources')}
 ${link('Methodology', '/methodology', 'data model, how supply chains are traced, checks, limitations')}
 ${link('Data sources', '/sources', 'every source cited by a place or route, statistical datasets, citation format')}
 ${link('About', '/about', 'project, principles, contact')}
@@ -29,6 +31,13 @@ ${link('About', '/about', 'project, principles, contact')}
 ## Featured supply chains
 
 ${FEATURED.map(chain => link(chain.title, chainHref(chain.id), `${chain.route} (${chainMeta(chain.id)})`)).join('\n')}
+
+## Stories
+
+${STORIES.map(({ id }) => {
+    const story = loadStory(id, 'en');
+    return link(story.meta.title, storyPath(id), `${story.meta.subtitle} (${story.steps.length} steps, trade data ${story.meta.dataYear}; German: ${storyPath(id, 'de')})`);
+  }).join('\n')}
 
 ## Data
 

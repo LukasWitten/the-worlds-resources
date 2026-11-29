@@ -24,6 +24,7 @@ When citing, please credit "${SITE.name}" and link to the page used.
 
 ${link('Resource map', '/map', 'interactive map; every place has its own link, e.g. /map#map/<place-id>')}
 ${link('Stories', '/stories', 'supply chains told step by step, with trade data and sources')}
+${link('Infrastructure', '/infrastructure', 'index of every place and route; each has a page at /infrastructure/<place-id> with facts, source and its supply chain')}
 ${link('Methodology', '/methodology', 'data model, how supply chains are traced, checks, limitations')}
 ${link('Data sources', '/sources', 'every source cited by a place or route, statistical datasets, citation format')}
 ${link('About', '/about', 'project, principles, contact')}

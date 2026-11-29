@@ -1,0 +1,43 @@
+---
+/** Index of every place and route on the map, grouped by kind. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allInfrastructure, infrastructurePath, countryName, TYPE_GROUPS } from '../../lib/infrastructure.js';
+import { loadData, siteStats } from '../../lib/data.js';
+
+const { goods } = loadData();
+const stats = siteStats();
+const all = allInfrastructure().map(f => f.properties);
+const groups = TYPE_GROUPS
+  .map(([type, heading]) => ({ type, heading, items: all.filter(p => p.type === type) }))
+  .filter(g => g.items.length);
+---
+<BaseLayout
+  title="Infrastructure"
+  description={`All ${stats.places} places and ${stats.routes} routes on the map: oil fields, mines, ports, refineries, pipelines, sea, rail and road routes, each with facts and its supply chain.`}
+  breadcrumbs={[{ name: 'Infrastructure', path: '/infrastructure' }]}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Infrastructure</h1>
+    <p class="lead">Every place and route on the map has its own page: what it is, who operates it, how much it handles, where its resource comes from and where it goes next. {stats.places} places and {stats.routes} routes; {stats.sourcedPercent}% of them cite a public source.</p>
+
+    <nav aria-label="On this page" class="mb-10 rounded-xl border border-slate-800 bg-cardbg/60 p-5 text-sm">
+      <ul class="!list-none !pl-0 flex flex-wrap gap-x-4 gap-y-1 !space-y-0">
+        {groups.map(g => <li><a href={`#${g.type}`}>{g.heading}</a> <span class="text-slate-400">({g.items.length})</span></li>)}
+      </ul>
+    </nav>
+
+    {groups.map(g => (
+      <section aria-labelledby={g.type}>
+        <h2 id={g.type}>{g.heading}</h2>
+        <ul class="!list-none !pl-0 grid sm:grid-cols-2 gap-x-6 !space-y-0 gap-y-1.5 text-sm">
+          {g.items.map(p => (
+            <li>
+              <span class="story-dot" style={`background:${goods.color(p.resource)}`} aria-hidden="true"></span><a href={infrastructurePath(p.id)}>{p.name}</a>
+              <span class="text-slate-400 ml-1.5">{[goods.label(p.resource), p.country && p.country !== 'INT' ? countryName(p.country) : null].filter(Boolean).join(', ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

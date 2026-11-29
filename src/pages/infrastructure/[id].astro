@@ -1,0 +1,129 @@
+---
+/**
+ * One page per place and route on the map (SEO plan B2a): facts, text,
+ * the supply chain as a list and as a static map. Readable without JavaScript.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl } from '../../lib/site.js';
+import { safeHttpUrl } from '../../modules/html.js';
+import { allInfrastructure, infrastructureEntry, infrastructurePath, infrastructureImage, mapHref } from '../../lib/infrastructure.js';
+import { MAP_SIZE } from '../../lib/staticMap.js';
+
+export function getStaticPaths() {
+  return allInfrastructure().map(f => ({ params: { id: f.properties.id } }));
+}
+
+const { id } = Astro.params;
+const e = infrastructureEntry(id);
+const { p } = e;
+const path = infrastructurePath(id);
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const sourceUrl = safeHttpUrl(p.source?.url);
+const where = e.facts.find(([k]) => k === 'Country')?.[1];
+
+// "<name> – The World's Resources" should stay around 60 characters: drop a trailing
+// "(…)" or "– …" part of long names (the full name is the <h1>).
+const title = p.name.length > 40 ? p.name.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+–\s+[^–]+$/, '') : p.name;
+const description = (() => {
+  const text = `${e.typeLabel} for ${e.resourceLabel.toLowerCase()}${where ? ` in ${where}` : ''}. ${p.summary}`;
+  return text.length <= 155 ? text : text.slice(0, 154).replace(/\s+\S*$/, '') + '…';
+})();
+const chainText = e.chainSize > 1
+  ? `${e.steps.length} steps across ${e.countries.length === 1 ? e.countries[0] : `${e.countries.length} countries`}`
+  : '';
+const alt = `Map of ${p.name}${e.chainSize > 1 ? ` and its supply chain (${chainText})` : ''}.`;
+
+const point = allInfrastructure().find(f => f.properties.id === id)?.geometry;
+const jsonLd = point?.type === 'Point' ? [{
+  '@context': 'https://schema.org',
+  '@type': 'Place',
+  name: p.name,
+  description: p.summary,
+  url: absoluteUrl(path),
+  geo: { '@type': 'GeoCoordinates', longitude: point.coordinates[0], latitude: point.coordinates[1] },
+  ...(where ? { address: { '@type': 'PostalAddress', addressCountry: p.country } } : {}),
+  image: absoluteUrl(infrastructureImage(id))
+}] : [];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ name: 'Infrastructure', path: '/infrastructure' }, { name: p.name, path }]}
+  noindex={!e.indexable}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
+      <span class="story-dot" style={`background:${e.resourceColor}`} aria-hidden="true"></span>{e.typeLabel} · {e.resourceLabel}{where && ` · ${where}`}
+    </p>
+    <h1>{p.name}</h1>
+    <p class="lead !mb-6">{p.summary}</p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={infrastructureImage(id)} alt={alt} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">
+      {chainText ? `Supply chain: ${chainText}. ` : ''}Routes are schematic. Map: Natural Earth.
+      <a href={mapHref(id)} class="ml-1 font-semibold">Open on the interactive map →</a>
+    </p>
+
+    <h2 id="facts">Key facts</h2>
+    <dl class="grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-2 mb-6 text-sm">
+      {e.facts.map(([k, v]) => (
+        <Fragment><dt class="text-slate-400">{k}</dt><dd class="text-slate-100 mb-2 sm:mb-0">{v}</dd></Fragment>
+      ))}
+      {e.from && e.to && (
+        <Fragment>
+          <dt class="text-slate-400">From → to</dt>
+          <dd class="text-slate-100"><a href={infrastructurePath(e.from.properties.id)}>{e.from.properties.name}</a> → <a href={infrastructurePath(e.to.properties.id)}>{e.to.properties.name}</a></dd>
+        </Fragment>
+      )}
+    </dl>
+
+    <h2 id="about">About</h2>
+    <p>{p.description}</p>
+
+    {p.aha_moment?.title && (
+      <Fragment>
+        <h2 id="why-it-matters">{p.aha_moment.title}</h2>
+        {p.aha_moment.explanation && <p>{p.aha_moment.explanation}</p>}
+        {p.aha_moment.everyday_impact && <p><strong>In everyday life:</strong> {p.aha_moment.everyday_impact}</p>}
+      </Fragment>
+    )}
+
+    {p.consumer_products?.length > 0 && (
+      <Fragment>
+        <h2 id="products">What it ends up in</h2>
+        <ul>{p.consumer_products.map(item => <li>{item}</li>)}</ul>
+      </Fragment>
+    )}
+
+    {e.chainSize > 1 && (
+      <Fragment>
+        <h2 id="supply-chain">Supply chain</h2>
+        <p>Every step from the source to the destination, as traced on the map ({chainText}). <a href="/methodology#supply-chains">How chains are traced</a>.</p>
+        <ol class="infra-chain">
+          {e.steps.map(step => (
+            <li class:list={[step.current && 'is-current']}>
+              {step.items.map((item, i) => (
+                <Fragment>
+                  {i > 0 && <span class="text-slate-400"> · </span>}
+                  {step.current
+                    ? <strong aria-current="page">{item.name}</strong>
+                    : <a href={item.path}>{item.name}</a>}
+                  <span class="text-xs text-slate-400"> ({item.type})</span>
+                </Fragment>
+              ))}
+            </li>
+          ))}
+        </ol>
+      </Fragment>
+    )}
+
+    <h2 id="source">Source</h2>
+    {sourceUrl
+      ? <p><a href={sourceUrl} {...ext}>{p.source.name}</a>{p.source.year && `, ${p.source.year}`}.</p>
+      : <p>{p.source?.name || 'No source recorded yet.'}</p>}
+    <p class="text-sm text-slate-400">All sources are listed on the <a href="/sources">data sources</a> page. Found a mistake? <a href={`${SITE.github}/issues`} {...ext}>Report it on GitHub</a>. Data under CC BY 4.0.</p>
+  </article>
+</BaseLayout>

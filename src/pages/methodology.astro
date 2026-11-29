@@ -34,7 +34,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       <li><strong>Places</strong> are oil fields, mines and extraction sites, ports and import terminals, refineries and processing plants, storage sites and shipping approaches (points where sea routes join, such as straits and canals).</li>
       <li><strong>Routes</strong> are pipelines, sea routes, rail corridors and road corridors. Every route names the place it starts at and the place it ends at.</li>
     </ul>
-    <p>Each entry records what it is, which resource it carries, its operator, its capacity as stated by the operator or authority, its status (in operation or being expanded) and its stage in the supply chain: extraction, export, transport, import or processing.</p>
+    <p>Each entry records what it is, which resource it carries, its operator, its capacity as stated by the operator or authority, its status (for example in operation or being expanded) and its stage in the supply chain: extraction, export, transport, import or processing.</p>
 
     <h2 id="supply-chains">2. How a supply chain is traced</h2>
     <p>Because every route points to its start and end, all places and routes together form one directed graph. When you open a place, the map walks this graph in both directions:</p>
@@ -45,7 +45,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     <p>Places that only share a supplier are not part of the chain. A second refinery fed by the same port, for example, is a sibling, not a step. The number of steps and countries shown for a chain is counted from this graph.</p>
 
     <h2 id="sources">3. Sources and checks</h2>
-    <p>Every place and route links to a public source with its name, address and year: operator reports and websites, transmission system operators, regulators such as the Bundesnetzagentur, and statistical agencies such as the U.S. Energy Information Administration and the U.S. Geological Survey. The complete list is on the <a href="/sources">data sources</a> page.</p>
+    <p>Every place and route links to a public source with its name, web address and year: operator reports and websites, transmission system operators, regulators such as the Bundesnetzagentur, and statistical agencies such as the U.S. Energy Information Administration and the U.S. Geological Survey. The complete list is on the <a href="/sources">data sources</a> page.</p>
     <p>All data files are checked automatically on every change:</p>
     <ul>
       <li>against a JSON schema (required fields, allowed values),</li>
@@ -67,7 +67,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
     <h2 id="limitations">6. What the map does not show</h2>
     <ul>
-      <li>The map is not complete. It started with Germany's crude oil, natural gas and LNG infrastructure and one lithium chain; more resources and countries follow.</li>
+      <li>The map is not complete. It started with Germany's crude oil, natural gas and LNG infrastructure and now also follows lithium and copper chains abroad, but many resources and countries are still missing.</li>
       <li>Routes show how a resource can travel, not how much of it travels on a given day. Quantities and shares are only shown where a source states them.</li>
       <li>Capacities are given as published by operators or authorities and may refer to different years.</li>
       <li>Ownership, prices and contracts are not part of the data.</li>

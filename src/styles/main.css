@@ -7,7 +7,7 @@
   --bg-card: #131b2e;
   --border-subtle: #1e293b;
 
-  /* Colours of the goods (oil, gas, lithium …) come from public/data/reference/goods.json */
+  /* Colours of the goods (oil, gas, lithium, copper …) come from public/data/reference/goods.json */
 
   /* Ports & Shipping (Cyan / Sky) */
   --accent-port: #38bdf8;
@@ -271,5 +271,15 @@ body.inspector-fullscreen #map-legend {
   body.inspector-open #map-legend,
   body.inspector-open #map-view-chip {
     display: none !important;
+  }
+}
+
+/* Map on phones: the zoom control sits top right (map.js); keep it below the legend pill */
+@media (max-width: 639px) {
+  #leaflet-map .leaflet-top.leaflet-right {
+    top: 3.25rem;
+  }
+  #leaflet-map .leaflet-top.leaflet-right .leaflet-control {
+    margin-right: 1rem; /* same right edge as the legend (right-4) */
   }
 }

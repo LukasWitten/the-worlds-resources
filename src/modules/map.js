@@ -68,8 +68,10 @@ class MapController {
     // Setup Basemap Layer
     this.setupTileLayer();
 
-    // Custom Zoom control at bottom right
-    L.control.zoom({ position: 'bottomright' }).addTo(this.map);
+    // Zoom control: bottom right; on phones top right (below the legend pill, see main.css),
+    // because Safari's floating bottom toolbar on iOS covers the bottom of the page.
+    const phone = window.matchMedia('(max-width: 639px)').matches;
+    L.control.zoom({ position: phone ? 'topright' : 'bottomright' }).addTo(this.map);
 
     // Attribution control bottom left
     this.attributionControl = L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(this.map);

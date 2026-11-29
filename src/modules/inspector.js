@@ -245,6 +245,7 @@ class Inspector {
     this.container.classList.remove('translate-x-full');
     this.container.classList.add('translate-x-0');
     this.isOpen = true;
+    this.syncBodyState();
     this.onFeatureChange?.(feature);
   }
 
@@ -355,12 +356,19 @@ class Inspector {
     }
   }
 
+  /** Body classes so the floating map buttons (main.css) step aside while the drawer covers them. */
+  syncBodyState() {
+    document.body.classList.toggle('inspector-open', this.isOpen);
+    document.body.classList.toggle('inspector-fullscreen', this.isOpen && this.isFullscreen);
+  }
+
   hide() {
     if (!this.container) return;
     this.container.classList.remove('translate-x-0');
     this.container.classList.add('translate-x-full');
     const wasOpen = this.isOpen;
     this.isOpen = false;
+    this.syncBodyState();
     if (wasOpen) this.onFeatureChange?.(null);
   }
 }

@@ -383,6 +383,14 @@ class UIController {
         const open = toggle.getAttribute('aria-expanded') !== 'true';
         toggle.setAttribute('aria-expanded', String(open));
         body.classList.toggle('hidden', !open);
+        // Collapsed it is a small pill (keeps the map free on phones), open it gets its reading width
+        const legend = document.getElementById('map-legend');
+        legend?.classList.toggle('w-60', open);
+        legend?.classList.toggle('w-auto', !open);
+        // On phones the open legend is wide enough to reach the centred "Top menu" tab: move it below
+        legend?.classList.toggle('top-12', open);
+        legend?.classList.toggle('sm:top-4', open);
+        legend?.classList.toggle('top-4', !open);
         const iconEl = document.getElementById('map-legend-icon');
         if (iconEl) iconEl.textContent = open ? '▴' : '▾';
       });

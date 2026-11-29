@@ -27,6 +27,7 @@ class DataService {
         'transit_point',
         'pipeline',
         'rail_corridor',
+        'road_corridor',
         'shipping_route',
         'oil_field'
       ]),

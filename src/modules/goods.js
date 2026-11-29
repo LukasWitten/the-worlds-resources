@@ -58,7 +58,7 @@ class GoodsCatalog {
     return style?.processing_icon || style?.icon || '🏭';
   }
 
-  /** Colour of a route of the given type (pipeline, shipping_route, rail_corridor) carrying this good. */
+  /** Colour of a route of the given type (pipeline, shipping_route, rail_corridor, road_corridor) carrying this good. */
   routeColor(id, routeType) {
     return this.get(id)?.style?.route_colors?.[routeType] || this.color(id);
   }

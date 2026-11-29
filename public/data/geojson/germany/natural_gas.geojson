@@ -5,12 +5,13 @@
     "license": "CC-BY-4.0",
     "resource": "natural_gas",
     "country": "Germany",
-    "version": "1.0.0",
-    "last_updated": "2026-11-17",
+    "version": "1.1.0",
+    "last_updated": "2026-11-24",
     "description": "Natural gas & LNG import terminals, major transmission pipelines, and strategic underground storage facilities in Germany.",
     "primary_sources": [
       "Federal Network Agency (Bundesnetzagentur, BNetzA)",
-      "FNB Gas (Association of German Transmission System Operators)"
+      "FNB Gas (Association of German Transmission System Operators)",
+      "GASCADE, Open Grid Europe (OGE), Gasunie, Gassco, Deutsche ReGas, STORAG ETZEL, AGSI+"
     ]
   },
   "features": [
@@ -534,6 +535,629 @@
           "name": "GASCADE / FNB Gas",
           "year": "2025",
           "url": "https://www.gascade.de"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.5984,
+          54.4784
+        ]
+      },
+      "properties": {
+        "id": "lng-mukran",
+        "name": "LNG Terminal Mukran – Deutsche Ostsee (Rügen)",
+        "resource": "natural_gas",
+        "category": "node",
+        "type": "import_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Deutsche ReGas GmbH & Co. KGaA",
+        "capacity": "up to 13.5 bn m³ / year with two FSRUs (design); operating with one FSRU in early 2026",
+        "summary": "Privately financed Baltic Sea LNG terminal at the Port of Mukran on Rügen, feeding directly into Lubmin.",
+        "description": "Located at the deep-water industrial port of Mukran on the island of Rügen, the Energie-Terminal Deutsche Ostsee uses floating storage and regasification units (FSRUs) to convert liquefied natural gas back into pipeline gas and inject it via the 50 km OAL pipeline into the national grid at Lubmin.",
+        "supply_chain_stage": "import",
+        "consumer_products": [
+          "Heating gas for eastern and southern Germany",
+          "Industrial process gas",
+          "Transit supply for Central and Eastern Europe"
+        ],
+        "aha_moment": {
+          "title": "Baltic LNG stepping into the Lubmin grid",
+          "explanation": "By connecting Mukran directly to Lubmin, Germany can reuse the existing high-capacity EUGAL and NEL pipelines that originally served Baltic subsea imports.",
+          "everyday_impact": "Helps supply heating and industrial gas across eastern Germany and neighbouring Central European countries."
+        },
+        "source": {
+          "name": "LNG Prime – Deutsche ReGas expects to launch full Mukran LNG ops",
+          "url": "https://lngprime.com/lng-terminals/deutsche-regas-expects-to-launch-full-mukran-lng-ops-in-july/114914",
+          "year": 2026
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.865,
+          53.454
+        ]
+      },
+      "properties": {
+        "id": "gas-storage-etzel",
+        "name": "Etzel Salt Cavern Gas Storage (Lower Saxony)",
+        "resource": "natural_gas",
+        "category": "node",
+        "type": "storage_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "STORAG ETZEL GmbH / cavern storage operators",
+        "capacity": "Salt cavern site shared by several storage operators (gas and crude oil)",
+        "summary": "One of Europe's largest underground salt cavern complexes, storing natural gas and crude oil deep inside an East Frisian salt dome.",
+        "description": "About 75 solution-mined caverns sit more than 1,000 metres below ground in the Etzel salt dome near Friedeburg. Because salt caverns can inject and withdraw gas much faster than porous-rock reservoirs, Etzel absorbs rapid winter demand spikes and connects directly to Wilhelmshaven LNG via the WAL pipeline.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Peak winter heating reserve",
+          "Fast-response grid balancing gas"
+        ],
+        "aha_moment": {
+          "title": "75 giant hollowed-out chambers inside a salt dome",
+          "explanation": "Engineers dissolve underground salt layers with water to carve caverns big enough to hold cathedral-sized volumes of compressed gas under high pressure.",
+          "everyday_impact": "When temperatures plunge across Germany, fast-withdrawal caverns like Etzel keep gas pressure steady for heating boilers and power plants."
+        },
+        "source": {
+          "name": "EnBW – Etzel gas storage",
+          "url": "https://www.enbw.com/company/topics/etzel/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.195,
+          53.334
+        ]
+      },
+      "properties": {
+        "id": "gas-hub-emden",
+        "name": "Emden Gas Receiving Terminal (Norpipe / Europipe I)",
+        "resource": "natural_gas",
+        "category": "node",
+        "type": "import_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Gassco AS",
+        "capacity": "34.1 million Sm³ / day (Emden receiving terminal, opened 2016)",
+        "summary": "Historic North Sea gas landing terminal in East Frisia receiving Norwegian offshore gas since 1977 (new terminal since 2016).",
+        "description": "Operated by Norway's Gassco, the Emden receiving terminal takes in natural gas from the Greater Ekofisk Area via the Norpipe subsea pipeline and meters gas from Europipe I before feeding it into the German and Dutch transmission networks (including MIDAL via Bunde).",
+        "supply_chain_stage": "import",
+        "consumer_products": [
+          "Heating gas for western and southern Germany",
+          "Industrial feedstock and process heat",
+          "Gas-fired power generation"
+        ],
+        "aha_moment": {
+          "title": "Almost 50 years of subsea gas from the North Sea",
+          "explanation": "Long before floating LNG terminals arrived, the Norpipe pipeline to Emden formed one of the earliest underwater energy bridges from Norway's North Sea platforms to Germany.",
+          "everyday_impact": "Together with nearby Dornum, Emden brings a major share of Germany's everyday heating gas ashore."
+        },
+        "source": {
+          "name": "Offshore Magazine – New North Sea gas terminal opens at Emden",
+          "url": "https://www.offshore-mag.com/production/article/16770612/new-north-sea-gas-terminal-opens-at-emden",
+          "year": 2016
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.63,
+          53.61
+        ]
+      },
+      "properties": {
+        "id": "gas-hub-hetlingen",
+        "name": "Hetlingen Gas Transmission Hub (Hamburg Region)",
+        "resource": "natural_gas",
+        "category": "node",
+        "type": "processing_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Gasunie Deutschland Transport Services GmbH",
+        "capacity": "High-pressure transmission feed-in hub (connected to ETL 180)",
+        "summary": "Key transmission node west of Hamburg where the ETL 180 pipeline feeds Brunsbüttel LNG into Germany's main gas grid.",
+        "description": "At Hetlingen on the lower Elbe, Gasunie links the 55 km ETL 180 connector from the Brunsbüttel LNG terminal into the existing high-pressure transmission network serving metropolitan Hamburg and northern and eastern Germany.",
+        "supply_chain_stage": "transmission",
+        "consumer_products": [
+          "District heating and household gas in Hamburg",
+          "Grid supply across northern Germany"
+        ],
+        "aha_moment": {
+          "title": "Connecting an Elbe LNG pier to the national grid",
+          "explanation": "An LNG ship can only help the wider country once its regasified gas reaches a major high-pressure junction—Hetlingen provides that bridge for Brunsbüttel.",
+          "everyday_impact": "Distributes regasified LNG from the Elbe mouth into homes, businesses and power plants around Hamburg and beyond."
+        },
+        "source": {
+          "name": "Gasunie Deutschland – ETL 180",
+          "url": "https://www.gasunie.de/en",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.43,
+          49.48
+        ]
+      },
+      "properties": {
+        "id": "gas-hub-ludwigshafen",
+        "name": "Ludwigshafen Industrial Gas Hub (MIDAL South)",
+        "resource": "natural_gas",
+        "category": "node",
+        "type": "processing_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "GASCADE Gastransport GmbH / BASF SE",
+        "capacity": "Southern terminus of the MIDAL gas backbone",
+        "summary": "Major industrial demand hub on the Rhine and southern anchor point of the north-south MIDAL gas pipeline.",
+        "description": "Ludwigshafen hosts the world's largest integrated chemical complex (BASF Verbund site), which uses natural gas both for combined heat-and-power generation and as a chemical raw material for ammonia, methanol and plastics precursors. MIDAL delivers North Sea and storage gas straight from northern Germany to this site.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Ammonia and mineral fertilisers",
+          "Plastics, foams and insulation materials",
+          "Industrial steam and electricity"
+        ],
+        "aha_moment": {
+          "title": "Gas as a raw material, not just a fuel",
+          "explanation": "At Ludwigshafen, natural gas is split chemically to make hydrogen and synthesis gas for thousands of everyday chemical products—not merely burned for heat.",
+          "everyday_impact": "Shows why natural gas supply directly affects medicines, fertilisers, coatings and plastics across Europe."
+        },
+        "source": {
+          "name": "BASF Ludwigshafen / GASCADE",
+          "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            13.5984,
+            54.4784
+          ],
+          [
+            13.68,
+            54.32
+          ],
+          [
+            13.65,
+            54.15
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipeline-oal",
+        "name": "Ostsee-Anbindungsleitung (OAL: Mukran → Lubmin)",
+        "resource": "natural_gas",
+        "category": "edge",
+        "from_node_id": "lng-mukran",
+        "to_node_id": "gas-hub-lubmin",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "DE",
+        "operator": "GASCADE Gastransport GmbH / Fluxys Deutschland",
+        "length_km": 50,
+        "capacity": "approx. 50 km, 48-inch pipeline; sized for the Mukran LNG terminal",
+        "flow_direction": "LNG Terminal Mukran (Rügen) → Lubmin Landing Station",
+        "summary": "50 km subsea and onshore connector linking the Rügen LNG terminal to the Lubmin transmission hub.",
+        "description": "Built in record time and commissioned in 2024, the 50 km Ostsee-Anbindungsleitung runs largely across the Greifswalder Bodden seabed to tie Mukran's floating LNG terminal into the Lubmin junction of the EUGAL and NEL pipelines.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Regasified LNG entering the eastern German grid"
+        ],
+        "aha_moment": {
+          "title": "A 50 km seabed bridge into existing gas motorways",
+          "explanation": "Instead of building hundreds of kilometres of new inland pipes, this short subsea link plugged Rügen's LNG ships straight into the existing Lubmin hub.",
+          "everyday_impact": "Channels seaborne LNG from overseas into the heating and industrial grid of eastern Germany."
+        },
+        "source": {
+          "name": "Offshore Technology – Ostsee Anbindungsleitung pipeline",
+          "url": "https://www.offshore-technology.com/projects/ostsee-anbindungsleitung-pipeline-germany/",
+          "year": 2024
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            13.65,
+            54.15
+          ],
+          [
+            12.3,
+            53.85
+          ],
+          [
+            10.75,
+            53.45
+          ],
+          [
+            9.5,
+            53.05
+          ],
+          [
+            8.48,
+            52.6
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipeline-nel",
+        "name": "NEL Pipeline (Nordeuropäische Erdgasleitung: Lubmin → Rehden)",
+        "resource": "natural_gas",
+        "category": "edge",
+        "from_node_id": "gas-hub-lubmin",
+        "to_node_id": "gas-storage-rehden",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "DE",
+        "operator": "NEL Gastransport GmbH (GASCADE / Gasunie / Fluxys)",
+        "length_km": 440,
+        "capacity": "approx. 20 bn m³ / year",
+        "flow_direction": "Lubmin (Baltic Sea) → Mecklenburg → Hamburg region → Rehden Gas Storage",
+        "summary": "440 km east-west high-pressure pipeline linking the Baltic hub at Lubmin with Germany's largest porous-rock gas storage in Rehden.",
+        "description": "Running 440 km across northern Germany south of Hamburg, the NEL links Baltic Sea entry points in Lubmin directly to the Rehden underground storage hub and the MIDAL north-south backbone.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Northern German grid gas and storage injection"
+        ],
+        "aha_moment": {
+          "title": "Linking Baltic LNG to Lower Saxony's giant underground store",
+          "explanation": "Gas arriving on the Baltic coast can travel 440 km west underground through NEL and be stored 2,000 metres beneath Rehden until winter arrives.",
+          "everyday_impact": "Balances gas supply between eastern and western Germany across seasons."
+        },
+        "source": {
+          "name": "Fluxys – NEL, EUGAL and OAL",
+          "url": "https://www.fluxys.com/about-us/fluxys-deutschland/nel-eugal",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.12,
+            53.64
+          ],
+          [
+            8.0,
+            53.54
+          ],
+          [
+            7.865,
+            53.454
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipeline-wal",
+        "name": "Wilhelmshaven-Anbindungsleitung (WAL: LNG Wilhelmshaven → Etzel)",
+        "resource": "natural_gas",
+        "category": "edge",
+        "from_node_id": "lng-wilhelmshaven",
+        "to_node_id": "gas-storage-etzel",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Open Grid Europe (OGE)",
+        "length_km": 27,
+        "capacity": "approx. 26 km, DN 1000 (1 m diameter), hydrogen-ready",
+        "flow_direction": "FSRU Wilhelmshaven → Etzel Cavern Storage / NETRA",
+        "summary": "27 km high-pressure connector built in 2022 to tie Germany's first floating LNG terminal into Etzel storage and the NETRA pipeline.",
+        "description": "Constructed in less than a year by Open Grid Europe, the 27 km WAL pipeline connects the Wilhelmshaven LNG landing pier directly to the Etzel salt cavern storage complex and the northern German transmission network.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Regasified LNG feed-in"
+        ],
+        "aha_moment": {
+          "title": "27 kilometres of steel pipe laid in under a year",
+          "explanation": "Normally long-distance pipelines take years to permit and build; WAL was fast-tracked in 2022 so Wilhelmshaven's floating terminal could start feeding German heating grids before winter.",
+          "everyday_impact": "Moves LNG from tankers straight into the caverns and main pipelines serving north-western Germany."
+        },
+        "source": {
+          "name": "Open Grid Europe – Wilhelmshaven Pipeline Link (WAL)",
+          "url": "https://oge.net/en/for-everyone/oge-policy-brief/2022/wilhelmshaven-pipeline-link-wal",
+          "year": 2022
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.865,
+            53.454
+          ],
+          [
+            8.2,
+            53.06
+          ],
+          [
+            8.48,
+            52.6
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipeline-etzel-rehden",
+        "name": "Lower Saxony Transmission Corridor (Etzel → Wardenburg → Rehden)",
+        "resource": "natural_gas",
+        "category": "edge",
+        "from_node_id": "gas-storage-etzel",
+        "to_node_id": "gas-storage-rehden",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Open Grid Europe (OGE) / Gasunie / GASCADE",
+        "capacity": "High-pressure Lower Saxony storage interconnection",
+        "flow_direction": "Etzel Cavern Storage → Wardenburg → Rehden Gas Storage",
+        "summary": "Transmission corridor linking the Etzel salt caverns and Wilhelmshaven LNG corridor southward to the Rehden hub.",
+        "description": "High-pressure pipelines running through Wardenburg connect coastal LNG and Norwegian gas arrivals at Etzel with the central Lower Saxony storage and transit hub at Rehden.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Natural gas in national transmission"
+        ],
+        "aha_moment": {
+          "title": "Linking Germany's two biggest gas storage hubs",
+          "explanation": "Connecting Etzel's fast-response salt caverns with Rehden's massive porous-rock reservoir gives the German grid both high peak output and huge seasonal volume.",
+          "everyday_impact": "Stabilises gas supply from the North Sea coast into the interior."
+        },
+        "source": {
+          "name": "Open Grid Europe (OGE) / FNB Gas",
+          "url": "https://www.oge.net",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.195,
+            53.334
+          ],
+          [
+            7.27,
+            53.18
+          ],
+          [
+            7.9,
+            52.88
+          ],
+          [
+            8.48,
+            52.6
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipeline-midal-north",
+        "name": "MIDAL Northern Section (Emden / Bunde → Rehden)",
+        "resource": "natural_gas",
+        "category": "edge",
+        "from_node_id": "gas-hub-emden",
+        "to_node_id": "gas-storage-rehden",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "DE",
+        "operator": "GASCADE Gastransport GmbH",
+        "capacity": "Northern MIDAL section (Emden/Bunde – Rehden)",
+        "flow_direction": "Emden / Bunde (North Sea & Dutch border) → Rehden Gas Storage",
+        "summary": "Northern entry section of the MIDAL pipeline bringing Norwegian and North Sea gas from Emden and Bunde into Rehden.",
+        "description": "Gas arriving from Norway at Emden and across the Dutch border at Bunde enters the northern leg of GASCADE's MIDAL system, feeding directly into the Rehden underground storage hub.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Norwegian and North Sea grid gas"
+        ],
+        "aha_moment": {
+          "title": "North Sea gas heading straight for storage",
+          "explanation": "In summer, gas landed at Emden flows inland to fill underground reservoirs like Rehden so it is ready when winter heating starts.",
+          "everyday_impact": "Forms the northern entry leg of one of Germany's main north-south gas arteries."
+        },
+        "source": {
+          "name": "GASCADE Gastransport GmbH – MIDAL",
+          "url": "https://www.gascade.de/en/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.48,
+            52.6
+          ],
+          [
+            9.1,
+            51.8
+          ],
+          [
+            9.75,
+            50.85
+          ],
+          [
+            9.25,
+            50.2
+          ],
+          [
+            8.43,
+            49.48
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipeline-midal-south",
+        "name": "MIDAL Main Trunk (Rehden → Hesse → Ludwigshafen)",
+        "resource": "natural_gas",
+        "category": "edge",
+        "from_node_id": "gas-storage-rehden",
+        "to_node_id": "gas-hub-ludwigshafen",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "DE",
+        "operator": "GASCADE Gastransport GmbH",
+        "length_km": 702,
+        "capacity": "Main MIDAL section (Rehden – Ludwigshafen)",
+        "flow_direction": "Rehden (Lower Saxony) → Hesse → Ludwigshafen (Rhine-Neckar)",
+        "summary": "Major north-south gas transmission backbone carrying North Sea and stored gas from Rehden down to southern Germany's chemical belt.",
+        "description": "Running from Bunde via Rehden to Ludwigshafen, MIDAL (Mitte-Deutschland-Anbindungsleitung) is one of Germany's central north-south gas arteries, linking northern coastal imports and storage directly with industrial centres in Hesse and the Rhine-Neckar region.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Industrial gas for the Rhine-Neckar chemical cluster",
+          "Household heating gas in central and south-western Germany"
+        ],
+        "aha_moment": {
+          "title": "A 700 km underground spine from the North Sea to the Rhine",
+          "explanation": "MIDAL bridges the gap between northern import coasts and storage facilities and the energy-intensive industrial heartland of south-western Germany.",
+          "everyday_impact": "Delivers both heating gas for central German cities and chemical feedstock to Ludwigshafen."
+        },
+        "source": {
+          "name": "GASCADE Gastransport GmbH – MIDAL",
+          "url": "https://www.gascade.de/en/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.16,
+            53.89
+          ],
+          [
+            9.4,
+            53.76
+          ],
+          [
+            9.63,
+            53.61
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipeline-etl-180",
+        "name": "ETL 180 LNG Connector (Brunsbüttel → Hetlingen)",
+        "resource": "natural_gas",
+        "category": "edge",
+        "from_node_id": "lng-brunsbuettel",
+        "to_node_id": "gas-hub-hetlingen",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Gasunie Deutschland Transport Services GmbH",
+        "length_km": 55,
+        "capacity": "over 100 TWh / year (approx. 10 bn m³ / year)",
+        "flow_direction": "LNG Terminal Brunsbüttel → Hetlingen Gas Hub",
+        "summary": "55 km large-diameter (DN800) pipeline commissioned in 2024 to carry Brunsbüttel LNG into the wider German transmission grid.",
+        "description": "Built by Gasunie Deutschland to connect the Brunsbüttel LNG terminal to the high-pressure grid at Hetlingen, the 55 km ETL 180 pipeline removes local bottlenecks and is designed to be converted to hydrogen transport in the future.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Regasified LNG for Hamburg and northern Germany"
+        ],
+        "aha_moment": {
+          "title": "Built for LNG today, ready for hydrogen tomorrow",
+          "explanation": "Commissioned in March 2024, ETL 180 can move over 100 TWh of energy per year—roughly equivalent to a tenth of Germany's annual gas demand—and is engineered for later hydrogen use.",
+          "everyday_impact": "Carries imported LNG from the mouth of the Elbe toward homes and industry around Hamburg."
+        },
+        "source": {
+          "name": "tube Düsseldorf – ETL 180 energy transport pipeline put into operation",
+          "url": "https://www.tube-tradefair.com/en/Media_News/News/Archive_Industry-News/ETL_180_energy_transport_pipeline_put_into_operation_after_record_construction_time",
+          "year": 2024
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.63,
+            53.61
+          ],
+          [
+            10.15,
+            53.35
+          ],
+          [
+            10.65,
+            53.1
+          ],
+          [
+            11.15,
+            52.85
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipeline-hetlingen-salzwedel",
+        "name": "Northern Grid Connector (Hetlingen → Hamburg Region → Salzwedel)",
+        "resource": "natural_gas",
+        "category": "edge",
+        "from_node_id": "gas-hub-hetlingen",
+        "to_node_id": "gas-hub-salzwedel",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Gasunie Deutschland / Open Grid Europe",
+        "capacity": "Regional high-pressure transmission interconnection",
+        "flow_direction": "Hetlingen (Elbe) → Lower Saxony / Hamburg south → Salzwedel Hub",
+        "summary": "High-pressure transmission corridor linking the Hetlingen LNG entry point southeast into the Salzwedel gas hub.",
+        "description": "Connects regasified LNG arriving via Brunsbüttel and Hetlingen with the major east-west transmission junction at Salzwedel, integrating Elbe LNG imports into eastern and central Germany's gas grid.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Grid gas for northern and eastern Germany"
+        ],
+        "aha_moment": {
+          "title": "Connecting the Elbe estuary to eastern Germany's gas grid",
+          "explanation": "By joining Hetlingen with Salzwedel, gas arriving at Brunsbüttel can back up regions far inland.",
+          "everyday_impact": "Strengthens winter heating security across northern and central Germany."
+        },
+        "source": {
+          "name": "Gasunie Deutschland / FNB Gas",
+          "url": "https://www.gasunie.de/en",
+          "year": 2025
         }
       }
     }

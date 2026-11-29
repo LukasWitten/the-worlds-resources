@@ -1,0 +1,890 @@
+{
+  "type": "FeatureCollection",
+  "name": "global_copper_supply_chain",
+  "metadata": {
+    "license": "CC-BY-4.0",
+    "resource": "copper",
+    "country": "Global / Chile & Zambia to Germany",
+    "version": "1.0.0",
+    "last_updated": "2026-11-24",
+    "description": "Global copper supply chains from mines in Chile and Zambia through export ports and sea lanes to the Aurubis copper smelter in Hamburg and downstream cable and transformer plants in Germany.",
+    "primary_sources": [
+      "U.S. Geological Survey (USGS) Mineral Commodity Summaries: Copper",
+      "BHP (Escondida), First Quantum Minerals (Kansanshi), Aurubis AG",
+      "NKT, Siemens Energy, Port of Hamburg, Tanzania Ports Authority"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -69.0683,
+          -24.2722
+        ]
+      },
+      "properties": {
+        "id": "copper-mine-escondida",
+        "name": "Escondida Copper Mine (Atacama Desert, Chile)",
+        "resource": "copper",
+        "category": "node",
+        "type": "extraction_site",
+        "status": "operational",
+        "country": "CL",
+        "operator": "Minera Escondida (BHP / Rio Tinto / JECO)",
+        "capacity": "approx. 1.2 million tonnes of copper / year",
+        "summary": "The world's largest copper mine, located at around 3,100 metres altitude in northern Chile's Atacama Desert.",
+        "description": "Operated by BHP in a joint venture with Rio Tinto and Japanese partners, Escondida accounts for roughly 5% of global mined copper output. Sulphide ore is crushed and concentrated on site into a copper-rich slurry before being pumped down to the Pacific coast for export.",
+        "supply_chain_stage": "extraction",
+        "consumer_products": [
+          "Power grid cables",
+          "Electric motors and EV wiring harnesses",
+          "Building wiring and plumbing",
+          "Electronics and printed circuit boards"
+        ],
+        "aha_moment": {
+          "title": "One desert pit, 5% of the world's copper",
+          "explanation": "Copper ore contains less than 1% metal, so miners crush hundreds of thousands of tonnes of rock every day just to produce concentrate. Escondida alone supplies about one-twentieth of the entire planet's mined copper.",
+          "everyday_impact": "A typical electric car uses around 60 to 80 kg of copper, and every household's wall wiring and appliances depend on metal from mines like this one."
+        },
+        "source": {
+          "name": "BHP – Escondida operations overview",
+          "url": "https://www.bhp.com/what-we-do/global-locations/chile/escondida",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.4645,
+          -23.7558
+        ]
+      },
+      "properties": {
+        "id": "port-coloso-copper",
+        "name": "Puerto Coloso Copper Terminal (Antofagasta, Chile)",
+        "resource": "copper",
+        "category": "node",
+        "type": "import_hub",
+        "status": "operational",
+        "country": "CL",
+        "operator": "Minera Escondida (BHP)",
+        "capacity": "Dedicated export terminal for Escondida copper concentrate",
+        "summary": "Dedicated Pacific export port where copper concentrate from Escondida is filtered, dried and loaded onto bulk carriers.",
+        "description": "Located just south of Antofagasta, Puerto Coloso is the coastal counterpart to the Escondida mine. Concentrate arrives as a slurry through pipelines from the Andes, is dewatered in filter plants and loaded onto ocean-going bulk vessels bound for smelters in Asia and Europe.",
+        "supply_chain_stage": "export",
+        "consumer_products": [
+          "Copper concentrate for overseas smelters"
+        ],
+        "aha_moment": {
+          "title": "A port built for a single mine",
+          "explanation": "Rather than trucking millions of tonnes of ore down winding Andean roads, Escondida runs its own coastal terminal that receives concentrate by pipeline and pumps desalinated seawater back up to the mine.",
+          "everyday_impact": "Bulk carriers departing this jetty carry the raw copper that European smelters turn into wire for power grids and household electronics."
+        },
+        "source": {
+          "name": "BHP – Escondida operations overview",
+          "url": "https://www.bhp.com/what-we-do/global-locations/chile/escondida",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.4504,
+          -12.1038
+        ]
+      },
+      "properties": {
+        "id": "copper-mine-kansanshi",
+        "name": "Kansanshi Copper Mine (Solwezi, Zambia)",
+        "resource": "copper",
+        "category": "node",
+        "type": "extraction_site",
+        "status": "operational",
+        "country": "ZM",
+        "operator": "First Quantum Minerals / ZCCM-IH",
+        "capacity": "approx. 277,000 tonnes of copper / year after the S3 expansion (commissioned 2025)",
+        "summary": "Zambia's largest copper mining complex, located in the North-Western Province near Solwezi.",
+        "description": "Kansanshi mines oxide, mixed and sulphide copper ores and operates an on-site smelter that turns concentrate into copper anodes and cathodes. Because Zambia is landlocked, refined copper and anodes travel overland by truck and rail to Indian Ocean or Atlantic ports.",
+        "supply_chain_stage": "extraction",
+        "consumer_products": [
+          "Copper anodes and cathodes for electrical equipment",
+          "Power cables and transformers",
+          "Industrial motors"
+        ],
+        "aha_moment": {
+          "title": "Landlocked copper crossing half a continent",
+          "explanation": "Zambia is one of Africa's top copper producers, yet it has no coastline. Every tonne of copper from Solwezi has to cross borders by road or rail for more than 1,500 km before reaching a ship.",
+          "everyday_impact": "Shows how electrical components in Europe rely on long overland African transport corridors as well as ocean shipping."
+        },
+        "source": {
+          "name": "Mining Weekly – FQM commissions S3 expansion project",
+          "url": "https://www.miningweekly.com/article/fqm-commissions-s3-expansion-project-in-which-it-invested-125bn-2025-08-20",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.2938,
+          -6.8351
+        ]
+      },
+      "properties": {
+        "id": "port-dar-es-salaam-copper",
+        "name": "Port of Dar es Salaam (Tanzania)",
+        "resource": "copper",
+        "category": "node",
+        "type": "import_hub",
+        "status": "operational",
+        "country": "TZ",
+        "operator": "Tanzania Ports Authority (TPA)",
+        "capacity": "Major East African export gateway for Zambian copper",
+        "summary": "Key Indian Ocean seaport handling copper exports from landlocked Zambia and the Central African Copperbelt.",
+        "description": "Connected to Zambia by the TAZARA railway and the TANZAM highway, the Port of Dar es Salaam is a principal maritime outlet for Central African copper. Copper cathodes, blister and anodes are loaded here onto vessels heading to Europe, the Middle East and Asia.",
+        "supply_chain_stage": "export",
+        "consumer_products": [
+          "Seaborne copper anodes and cathodes"
+        ],
+        "aha_moment": {
+          "title": "The ocean door for landlocked mines",
+          "explanation": "Although Tanzania produces little copper itself, its main port is indispensable for getting Zambian and Congolese copper onto world markets.",
+          "everyday_impact": "Delays or congestion at this single East African port can ripple through European and Asian metal supply chains."
+        },
+        "source": {
+          "name": "Tanzania Ports Authority",
+          "url": "https://www.ports.go.tz/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.946,
+          53.505
+        ]
+      },
+      "properties": {
+        "id": "port-hamburg-copper",
+        "name": "Port of Hamburg – Copper & Bulk Terminals",
+        "resource": "copper",
+        "category": "node",
+        "type": "import_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Hamburg Port Authority (HPA)",
+        "capacity": "Germany's main maritime entry point for copper concentrates and raw copper",
+        "summary": "Seaport hub where ocean vessels discharge South American copper concentrates and African raw copper for German smelting.",
+        "description": "Bulk carriers arriving from Chile, Peru and Africa enter the Elbe estuary and discharge copper concentrates and raw copper shapes at Hamburg's bulk and multipurpose terminals. From the quays, material moves directly by port rail and barge to the Aurubis smelter on the nearby Elbe island of Peute.",
+        "supply_chain_stage": "import",
+        "consumer_products": [
+          "Imported copper concentrate and raw copper feedstock"
+        ],
+        "aha_moment": {
+          "title": "From ocean bulk carrier straight to the smelter",
+          "explanation": "Hamburg is both Germany's largest seaport and home to Europe's largest copper smelter just a few kilometres upriver, keeping land transport of heavy raw ore concentrate to a minimum.",
+          "everyday_impact": "A large share of the copper used in German power lines, appliances and trains arrives through these Elbe berths."
+        },
+        "source": {
+          "name": "Port of Hamburg (Hafen Hamburg Marketing)",
+          "url": "https://www.hafen-hamburg.de/en/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.0333,
+          53.5216
+        ]
+      },
+      "properties": {
+        "id": "copper-aurubis-hamburg",
+        "name": "Aurubis Copper Smelter & Refinery (Hamburg-Peute)",
+        "resource": "copper",
+        "category": "node",
+        "type": "processing_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Aurubis AG",
+        "capacity": "Aurubis group: approx. 1.1 million tonnes of copper cathodes / year (Europe and USA)",
+        "summary": "Europe's largest integrated copper smelter and refinery, turning imported concentrates and scrap into 99.99% pure copper.",
+        "description": "Located on the Elbe island of Peute in Hamburg-Veddel, Aurubis processes both primary copper concentrates (mainly from South America) and recycled scrap into high-purity copper cathodes, continuous-cast wire rod and special shapes. Sulphuric acid and precious metals such as gold and silver are recovered as by-products.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "High-voltage power cables",
+          "Power grid transformers",
+          "Electric vehicle motors and chargers",
+          "Household electrical wiring and electronics"
+        ],
+        "aha_moment": {
+          "title": "Turning rock and scrap into 99.99% pure wire",
+          "explanation": "Electrical cables require ultra-pure copper because even tiny impurities increase electrical resistance and heat loss. Electrolysis tanks in Hamburg refine rough smelter copper to 99.99% purity.",
+          "everyday_impact": "Much of the copper rod drawn into German power cables, wind turbine windings and household wiring starts its industrial life on this island in Hamburg."
+        },
+        "source": {
+          "name": "hamburg.de – Aurubis",
+          "url": "https://www.hamburg.de/leben-in-hamburg/arbeiten-in-hamburg/unternehmen-hamburg/aurubis-1116244",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.985,
+          51.0057
+        ]
+      },
+      "properties": {
+        "id": "copper-nkt-cologne",
+        "name": "NKT High-Voltage Power Cable Plant (Cologne)",
+        "resource": "copper",
+        "category": "node",
+        "type": "processing_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "NKT GmbH & Co. KG",
+        "capacity": "High-voltage and medium-voltage XLPE power cable systems",
+        "summary": "Major German power cable factory drawing refined copper rod into insulated underground and grid cables.",
+        "description": "At its Cologne manufacturing site, NKT draws refined copper wire rod into fine strands, bundles them into heavy conductors and extrudes cross-linked polyethylene (XLPE) insulation around them. The finished cables connect urban distribution grids, industrial parks and high-voltage transmission corridors across Germany and Europe.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Underground high-voltage transmission cables",
+          "Urban electricity distribution cables",
+          "Grid connections for renewable energy"
+        ],
+        "aha_moment": {
+          "title": "From copper rod to buried power arteries",
+          "explanation": "A single high-voltage underground power cable can weigh tens of kilograms per metre, with a solid or stranded core of high-purity copper carrying electricity beneath city streets.",
+          "everyday_impact": "Carries power from substations and wind farms to city neighbourhoods, EV charging stations and homes."
+        },
+        "source": {
+          "name": "NKT – Power cable solutions",
+          "url": "https://www.nkt.com/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0857,
+          49.4238
+        ]
+      },
+      "properties": {
+        "id": "copper-siemens-nuremberg",
+        "name": "Siemens Energy Transformer Factory (Nuremberg)",
+        "resource": "copper",
+        "category": "node",
+        "type": "processing_hub",
+        "status": "under_expansion",
+        "country": "DE",
+        "operator": "Siemens Energy AG",
+        "capacity": "Large grid and HVDC power transformers (expanding capacity by approx. 50%)",
+        "summary": "Historic German transformer plant building large grid and HVDC power transformers wound with tonnes of copper.",
+        "description": "Operating in Nuremberg since 1912, this factory builds large power transformers and converter transformers needed to step electricity up and down across high-voltage grids. Each unit contains coils wound from miles of insulated high-purity copper conductor.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "High-voltage grid power transformers",
+          "HVDC converter station transformers",
+          "Industrial substation transformers"
+        ],
+        "aha_moment": {
+          "title": "Tonnes of copper inside every grid transformer",
+          "explanation": "Without transformers, long-distance electricity transmission would lose most of its energy as heat. Inside each substation transformer sit massive copper windings converting voltages between 380,000 volts and the 230 volts at your wall socket.",
+          "everyday_impact": "Makes it possible for electricity generated hundreds of kilometres away to arrive safely at household sockets."
+        },
+        "source": {
+          "name": "Siemens Energy – Siemens Energy invests €220 million (Nuremberg)",
+          "url": "https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-invests--220-million.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -69.0683,
+            -24.2722
+          ],
+          [
+            -69.75,
+            -24.02
+          ],
+          [
+            -70.4645,
+            -23.7558
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pipe-escondida-coloso",
+        "name": "Escondida – Puerto Coloso Concentrate Slurry Pipeline",
+        "resource": "copper",
+        "category": "edge",
+        "from_node_id": "copper-mine-escondida",
+        "to_node_id": "port-coloso-copper",
+        "type": "pipeline",
+        "status": "operational",
+        "country": "CL",
+        "operator": "Minera Escondida (BHP)",
+        "capacity": "Concentrate slurry transport from mine concentrators to port",
+        "length_km": 170,
+        "flow_direction": "Escondida Copper Mine (Andes) → Puerto Coloso (Pacific)",
+        "summary": "170 km underground slurry pipeline carrying crushed copper concentrate from 3,100 m in the Andes down to the Pacific port.",
+        "description": "Mixed with water into a thick slurry, copper concentrate flows downhill by gravity and pumping pressure across 170 km of Atacama Desert from the Escondida concentrators to the dewatering plant at Puerto Coloso.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Copper concentrate in transit"
+        ],
+        "aha_moment": {
+          "title": "Pumping powdered rock 3,000 metres downhill",
+          "explanation": "Instead of running endless convoys of heavy trucks down mountain highways, Escondida moves copper concentrate as a liquid slurry through buried pipes straight to the coast.",
+          "everyday_impact": "First transport leg for millions of tonnes of copper heading to global smelters and electrical grids."
+        },
+        "source": {
+          "name": "BHP – Escondida operations overview",
+          "url": "https://www.bhp.com/what-we-do/global-locations/chile/escondida",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -70.4645,
+            -23.7558
+          ],
+          [
+            -75.0,
+            -18.0
+          ],
+          [
+            -82.0,
+            -6.0
+          ],
+          [
+            -81.5,
+            -2.0
+          ],
+          [
+            -80.5,
+            2.0
+          ],
+          [
+            -79.55,
+            8.85
+          ],
+          [
+            -79.75,
+            9.1
+          ],
+          [
+            -79.92,
+            9.38
+          ],
+          [
+            -70.0,
+            15.0
+          ],
+          [
+            -68.1,
+            18.5
+          ],
+          [
+            -66.5,
+            21.5
+          ],
+          [
+            -55.0,
+            32.0
+          ],
+          [
+            -38.0,
+            42.0
+          ],
+          [
+            -20.0,
+            48.0
+          ],
+          [
+            -8.0,
+            48.2
+          ],
+          [
+            -5.5,
+            49.2
+          ],
+          [
+            -1.5,
+            50.1
+          ],
+          [
+            0.3,
+            50.4
+          ],
+          [
+            1.45,
+            51.0
+          ],
+          [
+            2.85,
+            51.5
+          ],
+          [
+            3.9,
+            52.45
+          ],
+          [
+            4.65,
+            53.5
+          ],
+          [
+            6.0,
+            53.92
+          ],
+          [
+            7.5,
+            54.1
+          ],
+          [
+            8.4,
+            54.0
+          ],
+          [
+            8.75,
+            53.9
+          ],
+          [
+            9.15,
+            53.89
+          ],
+          [
+            9.42,
+            53.78
+          ],
+          [
+            9.55,
+            53.62
+          ],
+          [
+            9.8,
+            53.55
+          ],
+          [
+            9.946,
+            53.505
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ship-coloso-hamburg-copper",
+        "name": "Transoceanic Copper Route (Chile → Panama Canal → Hamburg)",
+        "resource": "copper",
+        "category": "edge",
+        "from_node_id": "port-coloso-copper",
+        "to_node_id": "port-hamburg-copper",
+        "type": "shipping_route",
+        "status": "operational",
+        "country": "INT",
+        "operator": "International bulk shipping lines",
+        "capacity": "Bulk carrier shipments of copper concentrate",
+        "flow_direction": "Puerto Coloso (Chile) → Pacific → Panama Canal → North Atlantic → English Channel → Hamburg",
+        "summary": "Deep-sea bulk shipping corridor carrying Chilean copper concentrate across two oceans to northern Europe.",
+        "description": "Bulk carriers depart northern Chile, sail north along the Pacific coast through the Panama Canal, cross the North Atlantic and English Channel, and enter the Elbe estuary to deliver copper concentrate to the Port of Hamburg. Educational representation of the main sea lane.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Copper concentrate in transit"
+        ],
+        "aha_moment": {
+          "title": "Two oceans from Chilean mine to German smelter",
+          "explanation": "Because copper concentrate contains roughly 25% to 30% copper, bulk ships must haul around three to four tonnes of concentrate across the Pacific and Atlantic for every tonne of pure metal smelted in Hamburg.",
+          "everyday_impact": "Links open-pit mining in the Atacama Desert directly to Germany's electrical grid and cable industry."
+        },
+        "source": {
+          "name": "U.S. Geological Survey (USGS) – Copper Statistics and Information",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.4504,
+            -12.1038
+          ],
+          [
+            28.68,
+            -13.97
+          ],
+          [
+            31.2,
+            -11.8
+          ],
+          [
+            33.46,
+            -8.9
+          ],
+          [
+            37.66,
+            -6.82
+          ],
+          [
+            39.2938,
+            -6.8351
+          ]
+        ]
+      },
+      "properties": {
+        "id": "rail-kansanshi-daressalaam",
+        "name": "Zambia – Dar es Salaam Copper Corridor (TAZARA / TANZAM)",
+        "resource": "copper",
+        "category": "edge",
+        "from_node_id": "copper-mine-kansanshi",
+        "to_node_id": "port-dar-es-salaam-copper",
+        "type": "rail_corridor",
+        "status": "operational",
+        "country": "INT",
+        "operator": "TAZARA / regional road & rail freight operators",
+        "capacity": "Overland copper export corridor (rail and road)",
+        "flow_direction": "Kansanshi (Zambia) → Kapiri Mposhi → Mbeya → Port of Dar es Salaam (Tanzania)",
+        "summary": "Overland rail and highway freight corridor linking Zambia's copper mines with the Indian Ocean port of Dar es Salaam.",
+        "description": "Copper anodes and cathodes from Zambia's North-Western Province and Copperbelt move east through Kapiri Mposhi along the TAZARA railway and parallel TANZAM highway across Tanzania to the Port of Dar es Salaam.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Copper anodes and cathodes in transit"
+        ],
+        "aha_moment": {
+          "title": "A railway built to carry copper to the sea",
+          "explanation": "The TAZARA line between Kapiri Mposhi in Zambia and Dar es Salaam in Tanzania was built specifically to give landlocked Zambian copper mines a direct outlet to the Indian Ocean.",
+          "everyday_impact": "Without overland corridors like this, African copper cannot reach European refineries or electrical manufacturers."
+        },
+        "source": {
+          "name": "First Quantum Minerals – Zambian operations & logistics",
+          "url": "https://www.first-quantum.com/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.2938,
+            -6.8351
+          ],
+          [
+            44.0,
+            -3.0
+          ],
+          [
+            51.0,
+            5.0
+          ],
+          [
+            52.0,
+            12.0
+          ],
+          [
+            43.3,
+            12.6
+          ],
+          [
+            38.5,
+            20.0
+          ],
+          [
+            34.4,
+            27.1
+          ],
+          [
+            32.55,
+            29.95
+          ],
+          [
+            32.32,
+            31.27
+          ],
+          [
+            19.0,
+            36.0
+          ],
+          [
+            11.0,
+            37.5
+          ],
+          [
+            -5.5,
+            35.95
+          ],
+          [
+            -9.8,
+            37.0
+          ],
+          [
+            -9.8,
+            43.5
+          ],
+          [
+            -5.5,
+            49.2
+          ],
+          [
+            -1.5,
+            50.1
+          ],
+          [
+            1.45,
+            51.0
+          ],
+          [
+            3.9,
+            52.45
+          ],
+          [
+            6.0,
+            53.92
+          ],
+          [
+            8.4,
+            54.0
+          ],
+          [
+            9.15,
+            53.89
+          ],
+          [
+            9.55,
+            53.62
+          ],
+          [
+            9.946,
+            53.505
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ship-daressalaam-hamburg-copper",
+        "name": "East Africa → Suez → Hamburg Copper Shipping Route",
+        "resource": "copper",
+        "category": "edge",
+        "from_node_id": "port-dar-es-salaam-copper",
+        "to_node_id": "port-hamburg-copper",
+        "type": "shipping_route",
+        "status": "operational",
+        "country": "INT",
+        "operator": "International container and breakbulk shipping lines",
+        "capacity": "Seaborne copper trade corridor",
+        "flow_direction": "Dar es Salaam → Indian Ocean → Red Sea → Suez Canal → Mediterranean → English Channel → Hamburg",
+        "summary": "Maritime trade route connecting East African copper export ports via the Suez Canal and North Sea to Hamburg.",
+        "description": "Vessels carrying Zambian copper loaded at Dar es Salaam sail north through the Indian Ocean, Red Sea and Suez Canal into the Mediterranean, then pass the Strait of Gibraltar and English Channel to reach northern European ports such as Hamburg. Educational approximation of the commercial shipping lane.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Copper anodes and cathodes in transit"
+        ],
+        "aha_moment": {
+          "title": "Passing three global chokepoints on one voyage",
+          "explanation": "Copper shipped from East Africa to northern Europe passes Bab el-Mandeb, the Suez Canal and the Strait of Gibraltar—showing how tightly European industry is tied to global maritime corridors.",
+          "everyday_impact": "Disruptions in the Red Sea force ships around southern Africa, adding weeks to raw material deliveries for European factories."
+        },
+        "source": {
+          "name": "U.S. Geological Survey (USGS) – Copper Statistics and Information",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.946,
+            53.505
+          ],
+          [
+            10.0333,
+            53.5216
+          ]
+        ]
+      },
+      "properties": {
+        "id": "rail-hamburg-port-aurubis",
+        "name": "Port of Hamburg → Aurubis Smelter Transfer",
+        "resource": "copper",
+        "category": "edge",
+        "from_node_id": "port-hamburg-copper",
+        "to_node_id": "copper-aurubis-hamburg",
+        "type": "rail_corridor",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Hamburg Port Railway / harbour barge logistics",
+        "capacity": "Short-haul harbour transfer to smelter quays and sidings",
+        "flow_direction": "Port of Hamburg bulk terminals → Aurubis Hamburg-Peute",
+        "summary": "Short harbour rail and barge link moving imported copper concentrates and raw copper from seaport berths to the Aurubis smelter.",
+        "description": "Within the Port of Hamburg, imported copper concentrates and anodes are moved a few kilometres by port rail sidings and inland barges directly to Aurubis's smelter and refinery complex on the Peute industrial island.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Smelter feedstock in transit"
+        ],
+        "aha_moment": {
+          "title": "The last five kilometres of a 12,000 km trip",
+          "explanation": "After crossing entire oceans from Chile or East Africa, copper concentrate covers its final few kilometres inside Hamburg's port railway and canal network directly to the smelter furnaces.",
+          "everyday_impact": "Tight port-to-plant integration avoids thousands of heavy truck movements through Hamburg's city streets."
+        },
+        "source": {
+          "name": "Port of Hamburg (Hafen Hamburg Marketing)",
+          "url": "https://www.hafen-hamburg.de/en/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.0333,
+            53.5216
+          ],
+          [
+            8.8,
+            53.05
+          ],
+          [
+            7.65,
+            52.0
+          ],
+          [
+            6.985,
+            51.0057
+          ]
+        ]
+      },
+      "properties": {
+        "id": "rail-aurubis-nkt-cologne",
+        "name": "Copper Wire Rod Corridor (Hamburg → Cologne)",
+        "resource": "copper",
+        "category": "edge",
+        "from_node_id": "copper-aurubis-hamburg",
+        "to_node_id": "copper-nkt-cologne",
+        "type": "rail_corridor",
+        "status": "operational",
+        "country": "DE",
+        "operator": "German rail and road freight operators",
+        "capacity": "Continuous-cast copper wire rod coils for cable manufacturing",
+        "flow_direction": "Aurubis Hamburg → Rhine-Ruhr / NKT Cable Plant Cologne",
+        "summary": "Inland freight corridor supplying refined copper wire rod from Hamburg to high-voltage cable manufacturing in Cologne.",
+        "description": "Coils of continuous-cast copper wire rod produced at Aurubis in Hamburg are shipped southwest across northern Germany and the Ruhr area to cable makers along the Rhine such as NKT in Cologne.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Refined copper rod for power cables"
+        ],
+        "aha_moment": {
+          "title": "Heavy coils feeding Germany's grid expansion",
+          "explanation": "Copper leaves the refinery wound into multi-tonne coils of thick rod, ready to be drawn down into flexible power cable strands at factories along the Rhine.",
+          "everyday_impact": "Directly connects Hamburg's copper refinery to the underground power cables laid in German cities and wind-power corridors."
+        },
+        "source": {
+          "name": "Aurubis AG / NKT",
+          "url": "https://www.nkt.com/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.0333,
+            53.5216
+          ],
+          [
+            9.75,
+            52.37
+          ],
+          [
+            9.95,
+            51.3
+          ],
+          [
+            10.35,
+            50.3
+          ],
+          [
+            11.0857,
+            49.4238
+          ]
+        ]
+      },
+      "properties": {
+        "id": "rail-aurubis-siemens-nuremberg",
+        "name": "Refined Copper Corridor (Hamburg → Nuremberg)",
+        "resource": "copper",
+        "category": "edge",
+        "from_node_id": "copper-aurubis-hamburg",
+        "to_node_id": "copper-siemens-nuremberg",
+        "type": "rail_corridor",
+        "status": "operational",
+        "country": "DE",
+        "operator": "German rail and road freight operators",
+        "capacity": "Refined copper cathodes and shapes for electrical engineering",
+        "flow_direction": "Aurubis Hamburg → Central Germany → Siemens Energy Transformer Factory Nuremberg",
+        "summary": "North-south freight corridor delivering refined copper from Hamburg to heavy electrical and transformer manufacturing in Franconia.",
+        "description": "Refined copper shapes and rod from Hamburg travel south along Germany's main north-south freight axis toward industrial electrical engineering centres in Bavaria, including power transformer manufacturing in Nuremberg.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Refined copper for power transformers"
+        ],
+        "aha_moment": {
+          "title": "From Elbe refinery to Bavarian grid substations",
+          "explanation": "High-purity copper refined in northern Germany travels south to become the electromagnetic coils inside giant power transformers.",
+          "everyday_impact": "Supplies the metal heart of the transformers that keep regional power grids stable."
+        },
+        "source": {
+          "name": "Aurubis AG / Siemens Energy",
+          "url": "https://www.siemens-energy.com/",
+          "year": 2025
+        }
+      }
+    }
+  ]
+}

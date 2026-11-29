@@ -4,14 +4,15 @@
   "metadata": {
     "license": "CC-BY-4.0",
     "resource": "lithium",
-    "country": "Global / Chile to Germany",
-    "version": "1.0.0",
-    "last_updated": "2026-11-17",
-    "description": "Intercontinental supply chain of lithium: from brine extraction in the Atacama Desert (Chile) via the Panama Canal to battery cathode manufacturing in Germany.",
+    "country": "Global / Chile, Argentina & Australia to Europe & China",
+    "version": "1.1.0",
+    "last_updated": "2026-11-24",
+    "description": "Intercontinental supply chains of lithium: brine extraction in Chile and Argentina and hard-rock spodumene mining in Western Australia, connected via ports and sea lanes to refining and battery cathode manufacturing in China and Germany.",
     "primary_sources": [
       "USGS (U.S. Geological Survey) Lithium Mineral Commodity Summaries",
       "Federal Institute for Geosciences and Natural Resources (BGR)",
-      "BASF Battery Materials / E-Mobility Reports"
+      "BASF Battery Materials / E-Mobility Reports",
+      "Talison Lithium, Southern Ports, Tianqi Lithium, Rio Tinto"
     ]
   },
   "features": [
@@ -432,6 +433,473 @@
           "name": "Chilean mining & port logistics / open data",
           "year": "2025",
           "url": "https://www.usgs.gov"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.0658,
+          -33.8589
+        ]
+      },
+      "properties": {
+        "id": "lithium-greenbushes",
+        "name": "Greenbushes Lithium Mine (Western Australia)",
+        "resource": "lithium",
+        "category": "node",
+        "type": "extraction_site",
+        "status": "operational",
+        "country": "AU",
+        "operator": "Talison Lithium (Tianqi Lithium / IGO / Albemarle)",
+        "capacity": "approx. 1.8 million tonnes of saleable spodumene concentrate / year (life-of-mine forecast)",
+        "summary": "The world's largest hard-rock lithium mine, producing high-grade spodumene concentrate in south-western Australia.",
+        "description": "Unlike South American salt-flat brines, Australia extracts lithium from hard pegmatite rock containing the mineral spodumene. Operated by Talison Lithium roughly 250 km south of Perth, Greenbushes is the single biggest source of mined lithium feedstock worldwide, supplying conversion refineries in China and Western Australia.",
+        "supply_chain_stage": "extraction",
+        "consumer_products": [
+          "Lithium hydroxide for high-nickel EV batteries",
+          "Lithium carbonate for battery cells",
+          "Glass-ceramic cooktops (technical-grade spodumene)"
+        ],
+        "aha_moment": {
+          "title": "Most of the world's lithium comes from rock, not salt lakes",
+          "explanation": "While Chile's salt flats are famous, Australia is actually the world's largest lithium miner. Greenbushes alone ships well over a million tonnes of crushed spodumene rock concentrate every year.",
+          "everyday_impact": "A large share of global electric vehicle batteries starts out as grey pegmatite rock blasted from this open pit in Western Australia."
+        },
+        "source": {
+          "name": "Albemarle – Greenbushes Technical Report Summary (SEC filing)",
+          "url": "https://www.sec.gov/Archives/edgar/data/915913/000091591325000024/exhibit961greenbushes202.htm",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.6392,
+          -33.3271
+        ]
+      },
+      "properties": {
+        "id": "port-bunbury-lithium",
+        "name": "Port of Bunbury (Western Australia)",
+        "resource": "lithium",
+        "category": "node",
+        "type": "import_hub",
+        "status": "operational",
+        "country": "AU",
+        "operator": "Southern Ports Authority",
+        "capacity": "Primary bulk export gateway for Greenbushes spodumene concentrate",
+        "summary": "Deep-water regional bulk port in Western Australia loading spodumene concentrate for overseas refineries.",
+        "description": "Situated about 90 km north-west of Greenbushes, the Port of Bunbury handles bulk mineral exports from south-western Australia. Spodumene concentrate arrives by road from the mine and is loaded onto bulk carriers heading north to chemical conversion plants in China.",
+        "supply_chain_stage": "export",
+        "consumer_products": [
+          "Spodumene concentrate for lithium refining"
+        ],
+        "aha_moment": {
+          "title": "Australia's export valve for battery raw materials",
+          "explanation": "Spodumene concentrate typically contains only about 6% lithium oxide, meaning ships departing Bunbury haul vast volumes of rock concentrate so Chinese plants can extract pure battery chemicals.",
+          "everyday_impact": "Connects Australian open-pit mining directly to Asia's battery supply chain."
+        },
+        "source": {
+          "name": "Southern Ports – Port of Bunbury",
+          "url": "https://www.southernports.com.au/our-story/our-ports/port-of-bunbury",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.6,
+          31.36
+        ]
+      },
+      "properties": {
+        "id": "port-shanghai-lithium",
+        "name": "Port of Shanghai / Yangtze Estuary (China)",
+        "resource": "lithium",
+        "category": "node",
+        "type": "import_hub",
+        "status": "operational",
+        "country": "CN",
+        "operator": "Shanghai International Port Group (SIPG)",
+        "capacity": "Major East China import gateway for Australian spodumene concentrate",
+        "summary": "Maritime gateway at the mouth of the Yangtze River receiving Australian spodumene shipments for Jiangsu chemical plants.",
+        "description": "Bulk vessels carrying Australian spodumene concentrate enter the Yangtze River estuary at Shanghai and transfer cargo onto inland river vessels and freight corridors serving China's eastern lithium refining cluster in Jiangsu province.",
+        "supply_chain_stage": "import",
+        "consumer_products": [
+          "Imported spodumene feedstock for Chinese refineries"
+        ],
+        "aha_moment": {
+          "title": "Where Australian ore enters China's battery belt",
+          "explanation": "Although China mines far less lithium than Australia, Chinese ports and chemical plants refine the majority of the world's battery-grade lithium compounds.",
+          "everyday_impact": "Most lithium-ion cells in phones, laptops and electric cars pass through Chinese chemical conversion hubs like the Yangtze Delta."
+        },
+        "source": {
+          "name": "U.S. Geological Survey (USGS) – Lithium Statistics and Information",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/lithium-statistics-and-information",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.5515,
+          31.8783
+        ]
+      },
+      "properties": {
+        "id": "processing-zhangjiagang-lithium",
+        "name": "Tianqi Lithium Refining Plant (Zhangjiagang, China)",
+        "resource": "lithium",
+        "category": "node",
+        "type": "processing_hub",
+        "status": "operational",
+        "country": "CN",
+        "operator": "Tianqi Lithium Corporation",
+        "capacity": "approx. 20,000 tonnes of battery-grade lithium carbonate / year",
+        "summary": "Major Chinese chemical conversion refinery turning imported Australian spodumene into battery-grade lithium carbonate.",
+        "description": "Located along the lower Yangtze River in Jiangsu province, Tianqi Lithium's Zhangjiagang plant roasts and chemically processes spodumene concentrate shipped from Greenbushes into high-purity battery-grade lithium carbonate for cathode and cell manufacturers.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Battery-grade lithium carbonate",
+          "EV and consumer electronics battery cells",
+          "Stationary grid storage batteries"
+        ],
+        "aha_moment": {
+          "title": "Mining in Australia, refining on the Yangtze",
+          "explanation": "Turning spodumene rock into battery-grade chemicals takes high-temperature kilns and sulphuric acid leaching. That refining step is heavily concentrated in China.",
+          "everyday_impact": "Illustrates why battery supply chains depend on both Australian mines and Chinese chemical refining capacity."
+        },
+        "source": {
+          "name": "SMM – Overview of Tianqi Lithium's lithium product capacity",
+          "url": "https://news.metal.com/newscontent/102156591-tianqi-lithiums-net-profit-soared-by-over-1000-in-2022-an-overview-of-its-lithium-product-capacity",
+          "year": 2023
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.0658,
+            -33.8589
+          ],
+          [
+            115.85,
+            -33.6
+          ],
+          [
+            115.6392,
+            -33.3271
+          ]
+        ]
+      },
+      "properties": {
+        "id": "route-greenbushes-bunbury",
+        "name": "Greenbushes → Port of Bunbury Spodumene Road Haulage",
+        "resource": "lithium",
+        "category": "edge",
+        "from_node_id": "lithium-greenbushes",
+        "to_node_id": "port-bunbury-lithium",
+        "type": "road_corridor",
+        "status": "operational",
+        "country": "AU",
+        "operator": "Talison Lithium / Western Australian bulk haulage",
+        "capacity": "Road trucks (refurbishing the old rail line was found not economic in 2025)",
+        "length_km": 90,
+        "flow_direction": "Greenbushes Lithium Mine → Port of Bunbury",
+        "summary": "90 km road freight link moving spodumene concentrate from the Greenbushes open-pit mine to the Indian Ocean port.",
+        "description": "Spodumene concentrate is trucked roughly 90 km northwest from the Greenbushes mine site to bulk storage sheds at the Port of Bunbury for ocean shipment.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Spodumene concentrate in transit"
+        ],
+        "aha_moment": {
+          "title": "90 kilometres from forest pit to ocean berth",
+          "explanation": "Greenbushes sits unusually close to a deep-water port compared with many remote mines, keeping inland freight costs low.",
+          "everyday_impact": "Starts the journey of Western Australian lithium toward global battery factories."
+        },
+        "source": {
+          "name": "Albemarle – Greenbushes Technical Report Summary (SEC filing)",
+          "url": "https://www.sec.gov/Archives/edgar/data/915913/000091591326000018/ex961greenbushes2025trs.htm",
+          "year": 2026
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.6392,
+            -33.3271
+          ],
+          [
+            113.0,
+            -31.5
+          ],
+          [
+            111.0,
+            -21.5
+          ],
+          [
+            106.5,
+            -10.5
+          ],
+          [
+            105.0,
+            -6.9
+          ],
+          [
+            105.6,
+            -6.25
+          ],
+          [
+            105.9,
+            -5.85
+          ],
+          [
+            106.5,
+            -4.5
+          ],
+          [
+            107.6,
+            -1.5
+          ],
+          [
+            108.5,
+            3.0
+          ],
+          [
+            112.5,
+            10.5
+          ],
+          [
+            116.5,
+            18.5
+          ],
+          [
+            119.5,
+            24.0
+          ],
+          [
+            122.2,
+            28.5
+          ],
+          [
+            122.2,
+            31.1
+          ],
+          [
+            121.6,
+            31.36
+          ]
+        ]
+      },
+      "properties": {
+        "id": "route-bunbury-shanghai-lithium",
+        "name": "Australia → China Spodumene Shipping Corridor",
+        "resource": "lithium",
+        "category": "edge",
+        "from_node_id": "port-bunbury-lithium",
+        "to_node_id": "port-shanghai-lithium",
+        "type": "shipping_route",
+        "status": "operational",
+        "country": "INT",
+        "operator": "International bulk shipping lines",
+        "capacity": "Major global bulk lithium ore trade lane",
+        "flow_direction": "Port of Bunbury (Australia) → Indian Ocean → Sunda Strait → South China Sea → Yangtze Estuary (China)",
+        "summary": "The world's highest-volume seaborne lithium trade lane, carrying Australian spodumene concentrate north to Chinese refineries.",
+        "description": "Bulk carriers sail north from Western Australia through the Indonesian archipelago and the South and East China Seas to ports along the Yangtze Delta, forming the backbone of the global battery chemicals trade. Educational approximation of the commercial shipping lane.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Spodumene concentrate in transit"
+        ],
+        "aha_moment": {
+          "title": "The busiest lithium sea lane on Earth",
+          "explanation": "More mined lithium travels along this Australia-to-China maritime corridor than along any other route in the world.",
+          "everyday_impact": "Feeds the refineries that supply battery makers for electric cars sold worldwide, including in Europe."
+        },
+        "source": {
+          "name": "U.S. Geological Survey (USGS) – Lithium Statistics and Information",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/lithium-statistics-and-information",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.6,
+            31.36
+          ],
+          [
+            121.4,
+            31.55
+          ],
+          [
+            121.25,
+            31.69
+          ],
+          [
+            121.05,
+            31.85
+          ],
+          [
+            120.8,
+            31.97
+          ],
+          [
+            120.6,
+            32.02
+          ],
+          [
+            120.5515,
+            31.8783
+          ]
+        ]
+      },
+      "properties": {
+        "id": "route-shanghai-zhangjiagang-lithium",
+        "name": "Yangtze River Lithium Transfer (Shanghai → Zhangjiagang)",
+        "resource": "lithium",
+        "category": "edge",
+        "from_node_id": "port-shanghai-lithium",
+        "to_node_id": "processing-zhangjiagang-lithium",
+        "type": "shipping_route",
+        "status": "operational",
+        "country": "CN",
+        "operator": "Yangtze river barge & regional freight logistics",
+        "capacity": "River vessels up the lower Yangtze",
+        "flow_direction": "Yangtze Estuary (Shanghai) → Zhangjiagang (Jiangsu)",
+        "summary": "River route moving imported spodumene concentrate from ocean terminals to the Zhangjiagang lithium plant.",
+        "description": "After arriving at the Yangtze estuary, spodumene concentrate moves roughly 100 km upriver to the industrial zone at Zhangjiagang for chemical conversion into battery-grade lithium carbonate.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Spodumene concentrate in transit"
+        ],
+        "aha_moment": {
+          "title": "Upriver from deep-sea ship to chemical kiln",
+          "explanation": "Locating lithium conversion plants along the navigable lower Yangtze lets Chinese refiners receive overseas ore directly by water.",
+          "everyday_impact": "Bridges the ocean voyage from Australia to the factories producing battery chemicals."
+        },
+        "source": {
+          "name": "Tianqi Lithium",
+          "url": "https://www.tianqilithium.com/",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.6658,
+          -23.4747
+        ]
+      },
+      "properties": {
+        "id": "lithium-salar-olaroz",
+        "name": "Salar de Olaroz (Jujuy, Argentina)",
+        "resource": "lithium",
+        "category": "node",
+        "type": "extraction_site",
+        "status": "operational",
+        "country": "AR",
+        "operator": "Rio Tinto Lithium (Sales de Jujuy, JV with Toyota Tsusho)",
+        "capacity": "approx. 40,000–42,500 tonnes of LCE / year (Stages 1 & 2 nameplate)",
+        "summary": "High-altitude Argentine lithium brine operation in the Andes at roughly 3,900 metres elevation.",
+        "description": "Located in Jujuy province in north-western Argentina's part of the 'Lithium Triangle', Salar de Olaroz pumps lithium-rich brine into solar evaporation ponds and processes it on site into lithium carbonate. Since March 2025 the majority stake has been part of Rio Tinto Lithium following the acquisition of Arcadium Lithium.",
+        "supply_chain_stage": "extraction",
+        "consumer_products": [
+          "Lithium carbonate for EV batteries",
+          "Industrial lithium chemicals"
+        ],
+        "aha_moment": {
+          "title": "Lithium harvesting at 3,900 metres in the Andes",
+          "explanation": "Argentina is one of the fastest-growing lithium producers in the world. At Olaroz, thin mountain air and intense sun evaporate brine across vast shallow ponds before processing.",
+          "everyday_impact": "Adds a second South American pillar alongside Chile supplying lithium carbonate for global electric-vehicle batteries."
+        },
+        "source": {
+          "name": "Rio Tinto – Lithium supporting information (SEC filing)",
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000002/ex05d04lithiumsupportinf.htm",
+          "year": 2026
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -66.6658,
+            -23.4747
+          ],
+          [
+            -67.1,
+            -23.23
+          ],
+          [
+            -68.2,
+            -22.92
+          ],
+          [
+            -69.4,
+            -23.3
+          ],
+          [
+            -70.4,
+            -23.65
+          ]
+        ]
+      },
+      "properties": {
+        "id": "route-olaroz-antofagasta",
+        "name": "Salar de Olaroz → Antofagasta Trans-Andean Corridor (Paso de Jama)",
+        "resource": "lithium",
+        "category": "edge",
+        "from_node_id": "lithium-salar-olaroz",
+        "to_node_id": "port-antofagasta",
+        "type": "road_corridor",
+        "status": "operational",
+        "country": "INT",
+        "operator": "Regional trans-Andean freight logistics",
+        "capacity": "Cross-border road transport of bagged lithium carbonate over the Paso de Jama",
+        "flow_direction": "Salar de Olaroz (Argentina) → Paso de Jama → Port of Antofagasta (Chile)",
+        "summary": "Trans-Andean overland corridor carrying Argentine lithium carbonate across the Chilean border to the Pacific port of Antofagasta.",
+        "description": "Because north-western Argentina's salt flats sit much closer to Chile's Pacific coast than to Buenos Aires, producers in Jujuy frequently ship lithium carbonate west across the Paso de Jama mountain pass (above 4,200 m) to Chilean deep-water ports such as Antofagasta.",
+        "supply_chain_stage": "transport",
+        "consumer_products": [
+          "Lithium carbonate in transit"
+        ],
+        "aha_moment": {
+          "title": "Crossing a 4,200 m border pass to reach the ocean",
+          "explanation": "From Jujuy, the Pacific coast in Chile is less than half the distance to Argentina's own Atlantic ports—so Argentine lithium crosses the Andes into Chile before boarding a ship.",
+          "everyday_impact": "Links Argentine salt flats into the same Pacific shipping gateway that supplies European and Asian battery factories."
+        },
+        "source": {
+          "name": "Rio Tinto / USGS Mineral Commodity Summaries: Lithium",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/lithium-statistics-and-information",
+          "year": 2025
         }
       }
     }

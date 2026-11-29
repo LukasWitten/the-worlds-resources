@@ -11,7 +11,7 @@ This guide explains how to add or edit **visible nodes**, **invisible waypoints*
 |--------|------------|----------------|
 | **Visible node** | Port, refinery, field, storage, plant, hub | Yes – marker + Inspector |
 | **Invisible waypoint** | Bend / sketch point for a route only | No – only shapes the line |
-| **Route (edge)** | Pipeline, shipping lane, rail corridor | Yes – colored line |
+| **Route (edge)** | Pipeline, shipping lane, rail or road corridor | Yes – colored line |
 | **Oil field polygon** | Stylized reserve “lake” | Yes – in Oil Fields view |
 
 **Rule:** Every route must start and end on a **visible node** and name both nodes by id
@@ -29,15 +29,22 @@ public/data/
       crude_oil.geojson
       natural_gas.geojson
     global/           # intercontinental layers
+      copper.geojson
       lithium.geojson
       oil_fields.geojson
       oil_export_corridors.geojson
+  reference/
+    goods.json        # goods catalogue (valid `resource` values)
+    countries.json    # valid ISO alpha-2 `country` codes (generated)
+    sources.json      # external statistical datasets
   schemas/
     resource-feature.schema.json
-  templates/          # copy-paste examples
+  templates/          # copy-paste examples (visible_node, route_with_waypoints, project)
 ```
 
 `public/data/` is the **only** place where data lives. It is served unchanged under `/data/` on the website, so there is nothing to copy or keep in sync.
+
+> **Adding a new `.geojson` file?** `scripts/validate-data.js` automatically finds every `.geojson` file in `public/data/geojson/`, **but the map and Astro build only load files listed in [`src/modules/datasets.js`](../src/modules/datasets.js)**. Register any new file there so it shows up on `/map`, the homepage and `/sources`.
 
 Schema reference: `public/data/schemas/resource-feature.schema.json`  
 Copy-paste templates: `public/data/templates/`
@@ -46,7 +53,7 @@ Copy-paste templates: `public/data/templates/`
 
 ## 3. Visible node template
 
-Use **Point** geometry. Coordinates are `[longitude, latitude]` (GeoJSON order).
+Use **Point** geometry. Coordinates are `[longitude, latitude]` (GeoJSON order) rounded to **at most 4 decimal places** (about 10 m precision). `country` must be an ISO alpha-2 code from `public/data/reference/countries.json` (e.g. `"DE"`, `"CL"`, `"ZM"`) or `"INT"` for international waters / cross-border corridors.
 
 ```json
 {
@@ -99,9 +106,9 @@ Use **Point** geometry. Coordinates are `[longitude, latitude]` (GeoJSON order).
 
 `resource` must be the id of a good in the goods catalogue
 [`public/data/reference/goods.json`](../public/data/reference/goods.json).
-Goods with places on the map today: `crude_oil` · `natural_gas` · `lithium`.
+Goods with places on the map today: `crude_oil` · `natural_gas` · `lithium` · `copper`.
 The catalogue also lists goods that so far only appear in the trade data:
-`copper` · `iron_ore` · `coal` · `nickel` and the food and spice goods `cocoa` ·
+`iron_ore` · `coal` · `nickel` and the food and spice goods `cocoa` ·
 `honey` · `almonds` · `hazelnuts` · `cinnamon` · `cloves` · `nutmeg` · `cardamom` ·
 `ginger`. They can be used for new places right away.
 
@@ -193,6 +200,7 @@ Keep bends minimal (usually 1–3) so routes stay readable.
 | `pipeline` | Amber (oil) / emerald (gas) |
 | `shipping_route` | Teal or purple (lithium) |
 | `rail_corridor` | Yellow |
+| `road_corridor` | Blue (truck transport) |
 
 **`from_node_id` / `to_node_id` are required.** They must be the ids of existing visible nodes (`from_node_id` may also be an oil field). The first coordinate must lie on the `from_node_id` node (within ~0.08°) or inside that oil field, the last coordinate on the `to_node_id` node. The map uses these ids to color each node's border by its connected routes, so nearby nodes (e.g. two terminals in the same port) can no longer be confused.
 
@@ -201,32 +209,34 @@ Keep bends minimal (usually 1–3) so routes stay readable.
 ## 6. Quality checklist before you submit
 
 - [ ] `id` is unique and matches the pattern  
-- [ ] `resource`, `category`, `type` use allowed values  
-- [ ] Visible nodes have: `name`, `summary`, `source` (with `url` whenever possible)  
+- [ ] `resource`, `category`, `type` and `country` use allowed values  
+- [ ] Visible nodes have: `name`, `summary`, `description`, `aha_moment` and `source` (with a working public `url`, no paywall, not Wikipedia as sole source)  
 - [ ] Routes have a clear `flow_direction` (A → B)  
 - [ ] Route has `from_node_id` / `to_node_id`, and its first / last coordinate sits on those nodes  
-- [ ] Coordinates are `[lon, lat]` (not lat, lon)  
+- [ ] Coordinates are `[lon, lat]` (not lat, lon) with at most 4 decimal places  
+- [ ] If you created a new `.geojson` file, it is registered in `src/modules/datasets.js`  
 - [ ] Texts are in **English** (project UI language)  
-- [ ] Sources are named (link if possible)  
 - [ ] File is valid JSON (trailing commas break the map)  
-- [ ] `npm run validate:data` passes  
+- [ ] `npm run validate:data && npm run build && npm run check:seo` passes  
 
-Local check (also runs automatically on every pull request):
+Local check (requires Node.js 22.23+; also runs automatically on every pull request):
 
 ```bash
 npm install
 npm run validate:data
+npm run build
+npm run check:seo
 ```
 
-It checks the schema (allowed values, `[lon, lat]` ranges, required fields), unique ids across all files and that every route's `from_node_id` / `to_node_id` exist and match its first / last coordinate. Missing source URLs are reported as warnings.
+`validate:data` checks the schema (allowed values, `[lon, lat]` ranges, required fields), valid `resource` and `country` codes, unique ids across all files and that every route's `from_node_id` / `to_node_id` exist and match its first / last coordinate. Missing source URLs are reported as warnings. `build` and `check:seo` confirm the Astro pages, `/sources` and `/llms.txt` still build cleanly.
 
 ---
 
 ## 7. How to propose a change
 
 1. Fork / branch the repository  
-2. Add or edit the GeoJSON following this guide  
-3. Test locally: `npm install`, then `npm run dev` → open the map → verify markers and lines  
+2. Add or edit the GeoJSON following this guide (and add any new file to `src/modules/datasets.js`)  
+3. Test locally: `npm install`, run `npm run validate:data && npm run build && npm run check:seo`, then `npm run dev` → open `http://localhost:4321/map` → verify markers, routes and supply chains  
 4. Open a Pull Request with:
    - what you added (resource + region)
    - data sources used

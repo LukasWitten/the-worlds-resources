@@ -16,7 +16,7 @@ New here? Issues labelled [`good first issue`](https://github.com/LukasWitten/th
 
 ## Getting started
 
-Requires Node.js 20 or newer.
+Requires Node.js 22.23 or newer.
 
 ```bash
 git clone https://github.com/<your-username>/the-worlds-resources.git   # your fork
@@ -25,60 +25,66 @@ npm install
 npm run dev
 ```
 
-Open the address shown in the terminal (usually `http://localhost:4321`). Changes to code and data are picked up automatically.
+Open the address shown in the terminal (usually `http://localhost:4321`, map at `http://localhost:4321/map`). Changes to code and data are picked up automatically.
 
 ## Data contributions
 
 All data lives in `public/data/geojson/` as GeoJSON. **[docs/CONTRIBUTING_DATA.md](docs/CONTRIBUTING_DATA.md)** explains the format in detail; the short version:
 
 - **Nodes** (ports, refineries, mines, storage …) are `Point` features with a unique `id`.
-- **Routes** (pipelines, shipping lanes, rail corridors) are `LineString` features. They must name their start and end node with `from_node_id` / `to_node_id`, and their first and last coordinate must sit on those nodes. This is what connects places into supply chains.
-- Coordinates are **`[longitude, latitude]`**.
+- **Routes** (pipelines, shipping lanes, rail and road corridors) are `LineString` features. They must name their start and end node with `from_node_id` / `to_node_id`, and their first and last coordinate must sit on those nodes. This is what connects places into supply chains.
+- Coordinates are **`[longitude, latitude]`**, rounded to at most 4 decimal places.
+- `country` must be an ISO alpha-2 code from `public/data/reference/countries.json`, or `"INT"` for international waters/cross-border routes.
 - Texts are in **English**.
-- Every feature needs a **source** – an official report, operator website or public dataset, with a link whenever possible. Please don't add numbers or locations you cannot back up.
+- Every feature needs a **source** – an official report, operator website or public dataset, with an accessible `https://` link whenever possible. Please don't add numbers or locations you cannot back up.
 - Copy-paste templates are in `public/data/templates/`.
+- If you add a **new `.geojson` file** (rather than editing an existing one), register it in `src/modules/datasets.js` so the map and static build load it.
 
 Before you open the pull request:
 
 ```bash
 npm run validate:data
+npm run build
+npm run check:seo
 ```
 
-The validator checks the schema, unique ids and that every route really starts and ends at its nodes. It also runs automatically on every pull request. Then open the map (`npm run dev`), click your new feature and check that its supply chain looks right.
+The validator checks the schema, unique ids, country and resource codes, and that every route really starts and ends at its nodes. All checks also run automatically on every pull request. Then open the map (`npm run dev`), click your new feature and check that its supply chain looks right.
 
 By contributing data you agree that it is published under [CC BY 4.0](public/data/LICENSE.md). Only add data you are allowed to share under that license – for example, don't copy coordinates in bulk from OpenStreetMap (ODbL) or from proprietary maps.
 
 ## Code contributions
 
-The stack is deliberately simple: vanilla JavaScript (ES modules), Vite, Leaflet and Tailwind CSS. No framework.
+The stack is deliberately simple: **Astro** (static site generator, bundling with Vite) for the pages, **Vanilla JavaScript** (ES modules) for the interactive map, **Leaflet** and **Tailwind CSS**. No client-side UI framework.
 
 A few rules that keep the site fast and safe:
 
-- **No third-party CDNs.** Install libraries via npm so Vite bundles them. The Content-Security-Policy in `vercel.json` blocks external scripts.
+- **No third-party CDNs.** Install libraries via npm so Astro/Vite bundles them. The Content-Security-Policy in `vercel.json` blocks external scripts.
 - **Escape data before it goes into HTML.** Use `escapeHtml()` and `safeHttpUrl()` from `src/modules/html.js` for every value that comes from the GeoJSON.
 - **No inline `<script>` or `onclick` attributes** – they are blocked by the CSP as well. Attach event listeners in the modules.
 - **Map content that changes over time comes from a time value.** A route that grows, a story step that appears or a flow animation must be computed from a time `t`, not driven by CSS animations or timers. Otherwise image and video exports would differ from the live map. Hover effects and pure decoration are fine.
 - **Keep OpenStreetMap data separate.** Data derived from OpenStreetMap (ODbL) goes only into its own files with its own license note, never into the CC BY datasets.
-- **Keep the build passing:** `npm run build`, and `npm run preview` to test with the production headers.
+- **Keep the build and checks passing:** `npm run validate:data`, `npm run build`, `npm run check:seo`, and `npm run preview` to test with the production security headers.
 
 Where things live:
 
 | File | Responsibility |
 |------|----------------|
-| `src/pages/` | The pages of the site (Astro); the map is `map.astro` |
+| `src/pages/` | The pages of the site (Astro); English pages at root, German legal pages in `src/pages/de/`; the map is `src/pages/map.astro` |
 | `src/app.js` | Map page: startup and URL state (`/map#map/<feature-id>`) |
+| `src/modules/datasets.js` | Central list of GeoJSON datasets loaded by the map and Astro build |
 | `src/modules/dataService.js` | Loading and filtering datasets |
 | `src/modules/supplyChain.js` | Graph of nodes and routes, upstream/downstream chains |
 | `src/modules/map.js` | Leaflet map, markers, routes, chain highlight |
 | `src/modules/inspector.js` | Detail drawer and supply-chain timeline |
 | `src/modules/ui.js` | Map page UI: sidebar, search, filters, dialogs |
 | `scripts/validate-data.js` | Data validator (local and CI) |
+| `scripts/check-seo.js` | Static HTML, link, sitemap and `llms.txt` checks (local and CI) |
 
 ## Pull requests
 
 1. Fork the repository and create a branch (`git checkout -b add-leuna-supply`).
 2. Make your change; keep a pull request focused on one topic.
-3. Run `npm run validate:data` and `npm run build`.
+3. Run `npm run validate:data`, `npm run build` and `npm run check:seo`.
 4. Open the pull request and describe what you changed and why. For data, list your sources; a screenshot of the map helps.
 
 CI checks every pull request, and Vercel creates a preview deployment you can click through.

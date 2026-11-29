@@ -46,7 +46,7 @@
             "processing_icon": { "type": "string", "minLength": 1 },
             "route_colors": {
               "type": "object",
-              "propertyNames": { "enum": ["pipeline", "shipping_route", "rail_corridor"] },
+              "propertyNames": { "enum": ["pipeline", "shipping_route", "rail_corridor", "road_corridor"] },
               "additionalProperties": { "$ref": "#/definitions/color" }
             }
           }

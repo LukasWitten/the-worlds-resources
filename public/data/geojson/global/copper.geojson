@@ -110,7 +110,7 @@
         "status": "operational",
         "country": "ZM",
         "operator": "First Quantum Minerals / ZCCM-IH",
-        "capacity": "approx. 250,000 tonnes of copper / year (with S3 expansion)",
+        "capacity": "approx. 277,000 tonnes of copper / year after the S3 expansion (commissioned 2025)",
         "summary": "Zambia's largest copper mining complex, located in the North-Western Province near Solwezi.",
         "description": "Kansanshi mines oxide, mixed and sulphide copper ores and operates an on-site smelter that turns concentrate into copper anodes and cathodes. Because Zambia is landlocked, refined copper and anodes travel overland by truck and rail to Indian Ocean or Atlantic ports.",
         "supply_chain_stage": "extraction",
@@ -125,8 +125,8 @@
           "everyday_impact": "Shows how electrical components in Europe rely on long overland African transport corridors as well as ocean shipping."
         },
         "source": {
-          "name": "First Quantum Minerals – Kansanshi operations",
-          "url": "https://www.first-quantum.com/",
+          "name": "Mining Weekly – FQM commissions S3 expansion project",
+          "url": "https://www.miningweekly.com/article/fqm-commissions-s3-expansion-project-in-which-it-invested-125bn-2025-08-20",
           "year": 2025
         }
       }
@@ -223,7 +223,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Aurubis AG",
-        "capacity": "approx. 450,000 tonnes of copper cathodes / year",
+        "capacity": "Aurubis group: approx. 1.1 million tonnes of copper cathodes / year (Europe and USA)",
         "summary": "Europe's largest integrated copper smelter and refinery, turning imported concentrates and scrap into 99.99% pure copper.",
         "description": "Located on the Elbe island of Peute in Hamburg-Veddel, Aurubis processes both primary copper concentrates (mainly from South America) and recycled scrap into high-purity copper cathodes, continuous-cast wire rod and special shapes. Sulphuric acid and precious metals such as gold and silver are recovered as by-products.",
         "supply_chain_stage": "processing",
@@ -239,8 +239,8 @@
           "everyday_impact": "Much of the copper rod drawn into German power cables, wind turbine windings and household wiring starts its industrial life on this island in Hamburg."
         },
         "source": {
-          "name": "Aurubis AG – Hamburg site",
-          "url": "https://www.aurubis.com/",
+          "name": "hamburg.de – Aurubis",
+          "url": "https://www.hamburg.de/leben-in-hamburg/arbeiten-in-hamburg/unternehmen-hamburg/aurubis-1116244",
           "year": 2025
         }
       }
@@ -317,8 +317,8 @@
           "everyday_impact": "Makes it possible for electricity generated hundreds of kilometres away to arrive safely at household sockets."
         },
         "source": {
-          "name": "Siemens Energy – Power transformers",
-          "url": "https://www.siemens-energy.com/",
+          "name": "Siemens Energy – Siemens Energy invests €220 million (Nuremberg)",
+          "url": "https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-invests--220-million.html",
           "year": 2025
         }
       }

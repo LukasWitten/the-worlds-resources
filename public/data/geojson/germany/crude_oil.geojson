@@ -997,7 +997,7 @@
         "status": "operational",
         "country": "NL",
         "operator": "Port of Rotterdam Authority / tank terminal operators",
-        "capacity": "approx. 95–100 million tonnes of crude oil / year (port-wide throughput)",
+        "capacity": "97.8 million tonnes of crude oil handled in 2024 (port-wide throughput)",
         "summary": "Europe's largest crude oil import port and the primary western pipeline gateway to refineries in North Rhine-Westphalia.",
         "description": "Supertankers from the Atlantic Basin, North Sea and Middle East discharge crude oil at Rotterdam's deep-water Europoort and Maasvlakte terminals. Around half of the crude landed here is refined in the Netherlands and Belgium, while large volumes are pumped east into Germany through the Rotterdam-Rhine Pipeline (RRP).",
         "supply_chain_stage": "import",
@@ -1012,8 +1012,8 @@
           "everyday_impact": "Fuel pumped at filling stations across North Rhine-Westphalia often arrived on tankers in Rotterdam rather than a German port."
         },
         "source": {
-          "name": "Port of Rotterdam Authority – Liquid bulk & crude oil statistics",
-          "url": "https://www.portofrotterdam.com/en",
+          "name": "Port of Rotterdam Authority – Throughput 2024",
+          "url": "https://www.portofrotterdam.com/sites/default/files/2025-02/Throughput_Port%20of%20Rotterdam_2024.pdf",
           "year": 2025
         }
       }
@@ -1036,7 +1036,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Mittelplate Consortium (Wintershall Dea)",
-        "capacity": "Germany's largest domestic crude oil field (more than half of German oil production)",
+        "capacity": "approx. 1.1 million tonnes of crude oil in 2018, about 55% of German production",
         "summary": "Germany's largest active oil deposit, produced from an artificial drilling island on the edge of the Wadden Sea.",
         "description": "In production since 1987, Mittelplate lies roughly 7 km off the Schleswig-Holstein coast. Directional wells reach reservoirs 2,000 to 3,000 metres beneath the tidal flats, and crude oil is pumped ashore through a buried pipeline to the Brunsbüttel tank farm for processing at Raffinerie Heide.",
         "supply_chain_stage": "extraction",
@@ -1051,9 +1051,9 @@
           "everyday_impact": "Shows why domestic production covers only a small fraction of German demand while still feeding northern Germany's local refining chain."
         },
         "source": {
-          "name": "Mittelplate – Drilling and production island",
-          "url": "https://www.mittelplate.de/",
-          "year": 2025
+          "name": "Wintershall Dea – Factsheet Mittelplate",
+          "url": "https://wintershalldea.com/sites/default/files/media/files/191125_Factsheet_Mittelplate_EN.pdf",
+          "year": 2019
         }
       }
     },
@@ -1089,8 +1089,8 @@
           "everyday_impact": "Supplies the raw material behind fuels, heating oil and aviation kerosene across Schleswig-Holstein and Hamburg."
         },
         "source": {
-          "name": "Raffinerie Heide GmbH – Logistics & Brunsbüttel terminal",
-          "url": "https://www.heiderefinery.com/",
+          "name": "Raffinerie Heide – Brunsbüttel tank farm and pipeline",
+          "url": "https://www.heiderefinery.com/en?p=1394",
           "year": 2025
         }
       }
@@ -1113,9 +1113,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "Raffinerie Heide GmbH",
-        "capacity": "approx. 4.5 million tonnes / year",
+        "capacity": "more than 4 million tonnes of crude oil / year",
         "summary": "Germany's northernmost crude oil refinery, supplying Schleswig-Holstein, Hamburg Airport and the regional chemical industry.",
-        "description": "Processing around 4.5 million tonnes of crude oil per year, Raffinerie Heide is fed via a 32 km pipeline from Brunsbüttel using both Mittelplate and imported North Sea crudes. It produces motor fuels, heating oil, aviation kerosene and petrochemical feedstocks.",
+        "description": "Processing more than 4 million tonnes of crude oil per year, Raffinerie Heide is fed via a 32 km pipeline from Brunsbüttel using both Mittelplate and imported North Sea crudes. It produces motor fuels, heating oil, aviation kerosene and petrochemical feedstocks.",
         "supply_chain_stage": "processing",
         "consumer_products": [
           "Gasoline and diesel for northern Germany",
@@ -1129,8 +1129,8 @@
           "everyday_impact": "Turns crude from the Wadden Sea and North Sea into petrol, diesel and aviation fuel for northern Germany."
         },
         "source": {
-          "name": "Raffinerie Heide GmbH – Company profile",
-          "url": "https://www.heiderefinery.com/",
+          "name": "Raffinerie Heide – Company profile",
+          "url": "https://www.heiderefinery.com/en?p=1394",
           "year": 2025
         }
       }
@@ -1153,9 +1153,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "OMV Deutschland GmbH",
-        "capacity": "approx. 3.4–3.8 million tonnes / year",
+        "capacity": "approx. 3.8 million tonnes of crude oil / year",
         "summary": "Petrochemical-focused refinery in the Bavarian Chemical Triangle, producing plastics feedstocks and jet fuel for Munich Airport.",
-        "description": "Supplied with crude oil via a 61 km branch from the Transalpine Pipeline (TAL) at Steinhöring, OMV Burghausen specialises in petrochemical base materials such as ethylene, propylene and butadiene alongside middle distillates and jet fuel piped directly to Munich Airport.",
+        "description": "Supplied with crude oil via a branch pipeline from the Transalpine Pipeline (TAL) at Steinhöring, OMV Burghausen specialises in petrochemical base materials such as ethylene, propylene and butadiene alongside middle distillates and jet fuel piped directly to Munich Airport.",
         "supply_chain_stage": "processing",
         "consumer_products": [
           "Jet fuel for Munich Airport (MUC)",
@@ -1169,8 +1169,8 @@
           "everyday_impact": "Underpins Bavarian chemical manufacturing and sends jet fuel straight to flights departing Munich."
         },
         "source": {
-          "name": "OMV Deutschland GmbH – Burghausen refinery",
-          "url": "https://www.omv.de/",
+          "name": "OMV Deutschland – Umwelterklärung 2025 (Burghausen)",
+          "url": "https://www.omv.de/downloads/2026/01/4c9cb253-cc18-4e9c-9e39-551bd49ed1d7/Umwelterklaerung_20250509.pdf",
           "year": 2025
         }
       }
@@ -1268,7 +1268,7 @@
         "country": "INT",
         "operator": "N.V. Rotterdam-Rijn Pijpleiding Maatschappij (RRP)",
         "length_km": 280,
-        "capacity": "approx. 25 million tonnes / year (RRP crude system total)",
+        "capacity": "approx. 320,000 barrels / day (RRP crude line, 2014)",
         "flow_direction": "Rotterdam Europoort → Venlo → Cologne/Wesseling (Shell Rheinland)",
         "summary": "Cross-border crude oil pipeline linking Rotterdam Europoort via Venlo to the Shell Rheinland refining complex.",
         "description": "Running 177 km as a 36-inch trunk line from Rotterdam Europoort to the tank terminal in Venlo and then 103 km south as a 24-inch branch to Cologne-Godorf and Wesseling, the RRP is the main western crude artery for the Rhineland.",
@@ -1278,13 +1278,13 @@
         ],
         "aha_moment": {
           "title": "Cross-border crude flowing silently from Rotterdam to Cologne",
-          "explanation": "Since 1960, this buried steel pipeline has carried tens of millions of tonnes of crude oil per year from Dutch docks straight to Rhineland refineries without a single river barge.",
+          "explanation": "Since 1960, this buried steel pipeline has carried crude oil from Dutch docks straight to Rhineland refineries without a single river barge.",
           "everyday_impact": "Secures jet fuel for Frankfurt and Cologne/Bonn airports as well as fuels across North Rhine-Westphalia."
         },
         "source": {
-          "name": "N.V. Rotterdam-Rijn Pijpleiding Maatschappij (RRP)",
-          "url": "https://rrp.nl/",
-          "year": 2025
+          "name": "Reuters – Netherlands-Germany crude oil pipeline shut down after spill (2014)",
+          "url": "https://uk.finance.yahoo.com/news/netherlands-germany-crude-oil-pipeline-134215536.html",
+          "year": 2014
         }
       }
     },
@@ -1326,7 +1326,7 @@
         "status": "operational",
         "country": "INT",
         "operator": "N.V. Rotterdam-Rijn Pijpleiding Maatschappij (RRP)",
-        "capacity": "approx. 25 million tonnes / year (RRP crude system total)",
+        "capacity": "approx. 320,000 barrels / day (RRP crude line, 2014)",
         "flow_direction": "Rotterdam Europoort → Venlo → Wesel → BP Gelsenkirchen",
         "summary": "Northern branch of the Rotterdam-Rhine Pipeline supplying crude oil from Rotterdam via Venlo to BP Gelsenkirchen.",
         "description": "At the Venlo intermediate tank terminal near the Dutch-German border, the RRP splits northward toward Wesel and the Ruhr area to deliver seaborne crude oil directly to the BP Gelsenkirchen refinery complex.",
@@ -1340,9 +1340,9 @@
           "everyday_impact": "Feeds the steam crackers and fuel units in the Ruhr area that supply plastics precursors and motor fuels."
         },
         "source": {
-          "name": "N.V. Rotterdam-Rijn Pijpleiding Maatschappij (RRP)",
-          "url": "https://rrp.nl/",
-          "year": 2025
+          "name": "Reuters – Netherlands-Germany crude oil pipeline shut down after spill (2014)",
+          "url": "https://uk.finance.yahoo.com/news/netherlands-germany-crude-oil-pipeline-134215536.html",
+          "year": 2014
         }
       }
     },
@@ -1380,7 +1380,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Nord-West Oelleitung GmbH (NWO)",
-        "capacity": "approx. 16.3 million tonnes / year (NWO system total)",
+        "capacity": "almost 3.8 million tonnes of crude oil / year delivered to bp Lingen",
         "flow_direction": "Wilhelmshaven Oil Hub → BP Refinery Lingen (Emsland)",
         "summary": "Northern supply leg of the North-West Oil Pipeline delivering crude oil from Wilhelmshaven directly to BP Lingen.",
         "description": "The Nord-West Oelleitung (NWO) transports crude oil unloaded at Wilhelmshaven southward through Lower Saxony, feeding the BP refinery in Lingen (Emsland) before continuing toward Gelsenkirchen and the Rhineland.",
@@ -1394,8 +1394,8 @@
           "everyday_impact": "Supplies the fuels and co-processed sustainable aviation fuel produced in Lingen."
         },
         "source": {
-          "name": "Nord-West Oelleitung GmbH (NWO)",
-          "url": "https://nwowhv.de/",
+          "name": "bp Deutschland – Das Rohöl und sein Weg in die Raffinerie",
+          "url": "https://www.bp.com/de_de/germany/home/was-wir-tun/raffineriegeschaeft/verfahren-in-raffinerien/das-rohoel-und-sein-weg-in-die-raffinerie.html",
           "year": 2025
         }
       }
@@ -1453,9 +1453,9 @@
           "everyday_impact": "Connects Baltic Sea imports arriving via Rostock and Schwedt all the way to filling stations and chemical plants in central Germany."
         },
         "source": {
-          "name": "Mineralölverbundleitung GmbH Schwedt (MVL)",
-          "url": "https://www.mvl-schwedt.de/",
-          "year": 2025
+          "name": "CHEManager – Neue Leitwarte steuert 750 km langes Pipeline-Netz (MVL)",
+          "url": "https://chemanager-online.com/de/themen/neue-leitwarte-steuert-und-ueberwacht-750-km-langes-pipeline-netz",
+          "year": 2019
         }
       }
     },
@@ -1503,9 +1503,9 @@
           "everyday_impact": "Delivers Germany's largest domestic oil stream straight to the Brunsbüttel–Heide refining loop."
         },
         "source": {
-          "name": "Mittelplate – Pipeline transport",
-          "url": "https://www.mittelplate.de/",
-          "year": 2025
+          "name": "Wintershall Dea – Factsheet Mittelplate",
+          "url": "https://wintershalldea.com/sites/default/files/media/files/191125_Factsheet_Mittelplate_EN.pdf",
+          "year": 2019
         }
       }
     },
@@ -1540,7 +1540,7 @@
         "country": "DE",
         "operator": "Raffinerie Heide GmbH",
         "length_km": 32,
-        "capacity": "Up to approx. 4.5 million tonnes / year",
+        "capacity": "Supplies the whole crude intake of Raffinerie Heide (more than 4 million tonnes / year)",
         "flow_direction": "Brunsbüttel Tank Farm → Raffinerie Heide (Hemmingstedt)",
         "summary": "32 km crude oil pipeline linking the Brunsbüttel port and tank farm with Raffinerie Heide in Hemmingstedt.",
         "description": "A multi-pipeline corridor runs 32 km north from Brunsbüttel to Hemmingstedt, bringing crude oil up to Raffinerie Heide and returning finished fuels and petrochemical products back to Brunsbüttel for shipping via the Elbe and Kiel Canal.",
@@ -1554,8 +1554,8 @@
           "everyday_impact": "Keeps northern Schleswig-Holstein and Hamburg Airport supplied with fuels."
         },
         "source": {
-          "name": "Raffinerie Heide GmbH",
-          "url": "https://www.heiderefinery.com/",
+          "name": "Raffinerie Heide – Brunsbüttel tank farm and pipeline",
+          "url": "https://www.heiderefinery.com/en?p=1394",
           "year": 2025
         }
       }
@@ -1610,22 +1610,22 @@
         "status": "operational",
         "country": "INT",
         "operator": "TAL Group / OMV Deutschland GmbH",
-        "capacity": "Supplies OMV Burghausen (61 km branch from Steinhöring)",
+        "capacity": "Supplies OMV Burghausen (approx. 3.8 million tonnes of crude oil / year)",
         "flow_direction": "Trieste (Adriatic) → Alps → Steinhöring → OMV Burghausen (Bavaria)",
-        "summary": "Transalpine crude supply corridor branching east at Steinhöring via a 61 km OMV pipeline to the Burghausen refinery.",
-        "description": "Crude oil unloaded in Trieste crosses the Alps via the Transalpine Pipeline (TAL) to the intermediate tank farm in Steinhöring east of Munich, where a 61 km OMV branch pipeline diverts feedstock east into the Bavarian Chemical Triangle at Burghausen.",
+        "summary": "Transalpine crude supply corridor branching east at Steinhöring via an OMV pipeline to the Burghausen refinery.",
+        "description": "Crude oil unloaded in Trieste crosses the Alps via the Transalpine Pipeline (TAL) to the intermediate tank farm in Steinhöring east of Munich, where an OMV branch pipeline diverts feedstock east into the Bavarian Chemical Triangle at Burghausen.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for Bavarian petrochemicals and Munich Airport jet fuel"
         ],
         "aha_moment": {
           "title": "Adriatic crude feeding Bavaria's Chemical Triangle",
-          "explanation": "East of Munich, a dedicated 61 km spur taps off the main Alpine pipeline to keep Burghausen's petrochemical crackers and jet-fuel units supplied.",
+          "explanation": "East of Munich, a dedicated spur taps off the main Alpine pipeline to keep Burghausen's petrochemical crackers and jet-fuel units supplied.",
           "everyday_impact": "Links Mediterranean tankers to plastics manufacturing and aviation fuel in southeastern Bavaria."
         },
         "source": {
-          "name": "OMV Deutschland GmbH / TAL Group",
-          "url": "https://www.tal-oil.com/",
+          "name": "OMV Deutschland – Tanklager Steinhöring (TAL transfer and pump station)",
+          "url": "https://www.omv.de/downloads/2025/11/6fab6ded-b08e-2c53-ec3b-cead952f23a8/Informationen_Tanklager_Steinhoering_A5_20251120_rgb.pdf",
           "year": 2025
         }
       }

@@ -33,9 +33,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "Nord-West Oelleitung GmbH (NWO) / JadeWeserPort",
-        "capacity": "approx. 20 million tonnes of crude oil per year",
+        "capacity": "15.4 million tonnes of oil handled in 2025 (2024: 18.4 million tonnes)",
         "summary": "Germany’s central crude oil import hub – the only deep-water port for VLCCs, where seaborne crude converges and is redistributed by pipeline.",
-        "description": "Wilhelmshaven is the single most important crude oil gateway into Germany. Around 80% of all seaborne crude imports enter here. Tankers arriving via the North Sea approach discharge at the oil pier; from this hub the Nord-West Oelleitung (NWO) and the Norddeutsche Oelleitung (NDO) redistribute the oil to refineries in western and northern Germany. Multiple inbound flows therefore meet at one node and then branch out again – a classic supply-chain hub.",
+        "description": "Wilhelmshaven is the single most important crude oil gateway into Germany. In 2024 about 22% of Germany's oil supply came through this terminal. Tankers arriving via the North Sea approach discharge at the oil pier; from this hub the Nord-West Oelleitung (NWO) and the Norddeutsche Oelleitung (NDO) redistribute the oil to refineries in western and northern Germany. Multiple inbound flows therefore meet at one node and then branch out again – a classic supply-chain hub.",
         "supply_chain_stage": "import",
         "consumer_products": [
           "Gasoline & diesel for northern and western Germany",
@@ -48,9 +48,9 @@
           "everyday_impact": "A large share of the fuel used in Lower Saxony, North Rhine-Westphalia and Hamburg has passed through this hub before reaching a refinery and finally a filling station."
         },
         "source": {
-          "name": "NWO / en2x annual report",
-          "url": "https://www.nwo-ol.de/",
-          "year": 2025
+          "name": "NWO – Daten und Fakten",
+          "url": "https://nwowhv.de/datenundfakten/",
+          "year": 2026
         }
       }
     },
@@ -289,9 +289,9 @@
           "everyday_impact": "Enables worldwide cargo and passenger traffic from Frankfurt am Main."
         },
         "source": {
-          "name": "Shell Deutschland & BNetzA",
-          "url": "https://www.shell.de/ueber-uns/standorte-und-anlagen/energy-and-chemicals-park-rheinland.html",
-          "year": 2025
+          "name": "Shell Deutschland – Energy and Chemicals Park Rheinland",
+          "url": "https://www.shell.de/ueber-uns/standorte/rheinland.html",
+          "year": 2026
         }
       }
     },
@@ -515,9 +515,9 @@
           "everyday_impact": "Replaces thousands of truck journeys or rail tank cars every day."
         },
         "source": {
-          "name": "BNetzA infrastructure data & NWO",
-          "url": "https://www.nwo-ol.de/",
-          "year": 2025
+          "name": "NWO – Daten und Fakten",
+          "url": "https://nwowhv.de/datenundfakten/",
+          "year": 2026
         }
       }
     },
@@ -972,9 +972,9 @@
           "everyday_impact": "Much of the fuel used in northern and western Germany has passed the Strait of Dover on its way to the Wilhelmshaven oil pier."
         },
         "source": {
-          "name": "NWO / JadeWeserPort / shipping data",
-          "year": "2025",
-          "url": "https://www.nwo-gmbh.de"
+          "name": "NWO – Tanker jetty Wilhelmshaven",
+          "url": "https://nwowhv.de/tankerloeschbruecke/",
+          "year": 2026
         },
         "flow_direction": "Atlantic trades → English Channel → Strait of Dover → Wilhelmshaven Oil Hub"
       }
@@ -1089,9 +1089,9 @@
           "everyday_impact": "Supplies the raw material behind fuels, heating oil and aviation kerosene across Schleswig-Holstein and Hamburg."
         },
         "source": {
-          "name": "Raffinerie Heide – Brunsbüttel tank farm and pipeline",
-          "url": "https://www.heiderefinery.com/en?p=1394",
-          "year": 2025
+          "name": "Heide Refinery – Our business (Brunsbüttel tank farm and pipelines)",
+          "url": "https://www.heiderefinery.com/our-business/",
+          "year": 2026
         }
       }
     },
@@ -1129,9 +1129,9 @@
           "everyday_impact": "Turns crude from the Wadden Sea and North Sea into petrol, diesel and aviation fuel for northern Germany."
         },
         "source": {
-          "name": "Raffinerie Heide – Company profile",
-          "url": "https://www.heiderefinery.com/en?p=1394",
-          "year": 2025
+          "name": "Heide Refinery – Who we are",
+          "url": "https://www.heiderefinery.com/who-we-are/",
+          "year": 2026
         }
       }
     },
@@ -1554,9 +1554,9 @@
           "everyday_impact": "Keeps northern Schleswig-Holstein and Hamburg Airport supplied with fuels."
         },
         "source": {
-          "name": "Raffinerie Heide – Brunsbüttel tank farm and pipeline",
-          "url": "https://www.heiderefinery.com/en?p=1394",
-          "year": 2025
+          "name": "Heide Refinery – Our business (Brunsbüttel tank farm and pipelines)",
+          "url": "https://www.heiderefinery.com/our-business/",
+          "year": 2026
         }
       }
     },

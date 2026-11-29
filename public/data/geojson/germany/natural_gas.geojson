@@ -556,7 +556,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Deutsche ReGas GmbH & Co. KGaA",
-        "capacity": "up to 13.5 bn m³ / year with two FSRUs (design); operating with one FSRU in early 2026",
+        "capacity": "up to 13.5 bn m³ / year planned with a second FSRU; operating with one FSRU (Neptune) in early 2026",
         "summary": "Privately financed Baltic Sea LNG terminal at the Port of Mukran on Rügen, feeding directly into Lubmin.",
         "description": "Located at the deep-water industrial port of Mukran on the island of Rügen, the Energie-Terminal Deutsche Ostsee uses floating storage and regasification units (FSRUs) to convert liquefied natural gas back into pipeline gas and inject it via the 50 km OAL pipeline into the national grid at Lubmin.",
         "supply_chain_stage": "import",
@@ -571,8 +571,8 @@
           "everyday_impact": "Helps supply heating and industrial gas across eastern Germany and neighbouring Central European countries."
         },
         "source": {
-          "name": "LNG Prime – Deutsche ReGas expects to launch full Mukran LNG ops",
-          "url": "https://lngprime.com/lng-terminals/deutsche-regas-expects-to-launch-full-mukran-lng-ops-in-july/114914",
+          "name": "GIIGNL – Deutsche ReGas offers additional Mukran regas capacity",
+          "url": "https://www.giignl.org/news/deutsche-regas-offers-additional-mukran-regas-capacity",
           "year": 2026
         }
       }
@@ -762,7 +762,7 @@
         "country": "DE",
         "operator": "GASCADE Gastransport GmbH / Fluxys Deutschland",
         "length_km": 50,
-        "capacity": "approx. 50 km, 48-inch pipeline; sized for the Mukran LNG terminal",
+        "capacity": "approx. 50 km, completed in January 2024 to connect the Mukran LNG terminal",
         "flow_direction": "LNG Terminal Mukran (Rügen) → Lubmin Landing Station",
         "summary": "50 km subsea and onshore connector linking the Rügen LNG terminal to the Lubmin transmission hub.",
         "description": "Built in record time and commissioned in 2024, the 50 km Ostsee-Anbindungsleitung runs largely across the Greifswalder Bodden seabed to tie Mukran's floating LNG terminal into the Lubmin junction of the EUGAL and NEL pipelines.",
@@ -872,7 +872,7 @@
         "country": "DE",
         "operator": "Open Grid Europe (OGE)",
         "length_km": 27,
-        "capacity": "approx. 26 km, DN 1000 (1 m diameter), hydrogen-ready",
+        "capacity": "approx. 26 km, hydrogen-ready; 5 bn m³ / year, planned 10 bn m³ / year after a 2 km extension",
         "flow_direction": "FSRU Wilhelmshaven → Etzel Cavern Storage / NETRA",
         "summary": "27 km high-pressure connector built in 2022 to tie Germany's first floating LNG terminal into Etzel storage and the NETRA pipeline.",
         "description": "Constructed in less than a year by Open Grid Europe, the 27 km WAL pipeline connects the Wilhelmshaven LNG landing pier directly to the Etzel salt cavern storage complex and the northern German transmission network.",
@@ -886,8 +886,8 @@
           "everyday_impact": "Moves LNG from tankers straight into the caverns and main pipelines serving north-western Germany."
         },
         "source": {
-          "name": "Open Grid Europe – Wilhelmshaven Pipeline Link (WAL)",
-          "url": "https://oge.net/en/for-everyone/oge-policy-brief/2022/wilhelmshaven-pipeline-link-wal",
+          "name": "Open Grid Europe – Wilhelmshaven pipeline link (WAL)",
+          "url": "https://oge.net/en/press-public-information/oge-policy-impulse/2022/wilhelmshaven-pipeline-link-wal",
           "year": 2022
         }
       }

@@ -8,7 +8,7 @@ import { goods } from './goods.js';
 import { escapeHtml } from './html.js';
 import { mapState } from './mapState.js';
 import { supplyChain } from './supplyChain.js';
-import { RAIL_COLOR } from './colors.js';
+import { RAIL_COLOR, ROAD_COLOR } from './colors.js';
 
 /** Raw goods with places or routes on the map, in catalogue order (filters, resource view, legend). */
 export function mappedGoods() {
@@ -350,7 +350,7 @@ class UIController {
     const row = (symbol, label) => `<li class="flex items-center gap-2">${symbol}<span>${e(label)}</span></li>`;
     const icon = (emoji) => `<span class="w-5 text-center shrink-0" aria-hidden="true">${e(emoji)}</span>`;
 
-    // Pipelines in the colour of the resource, sea routes may have their own colour, rail is one colour
+    // Pipelines in the colour of the resource, sea routes may have their own colour, rail and road have one colour each
     const raw = mappedGoods();
     const routes = raw.map(id => row(line(goods.color(id)), `${goods.label(id)}`));
     const shippingColors = new Map();
@@ -360,6 +360,7 @@ class UIController {
     }
     for (const [color, labels] of shippingColors) routes.push(row(line(color), `Sea route (${labels.join(', ')})`));
     routes.push(row(line(RAIL_COLOR), 'Rail corridor'));
+    routes.push(row(line(ROAD_COLOR), 'Road corridor'));
 
     const places = [
       row(icon('⛏️'), 'Extraction site'),

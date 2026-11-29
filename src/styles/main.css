@@ -61,6 +61,11 @@ body {
   --route-speed: 18s;
 }
 
+.road-glow {
+  stroke-dasharray: 2, 6;
+  --route-speed: 20s;
+}
+
 /* Pulse animation for node markers */
 @keyframes neonPulse {
   0% {

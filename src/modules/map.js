@@ -381,7 +381,8 @@ class MapController {
     const style = {
       pipeline: { className: 'pipeline-glow', weight: 4 },
       shipping_route: { className: 'shipping-glow', weight: 3 },
-      rail_corridor: { className: 'rail-glow', weight: 3.5 }
+      rail_corridor: { className: 'rail-glow', weight: 3.5 },
+      road_corridor: { className: 'road-glow', weight: 3 }
     }[p.type] || { className: 'pipeline-glow', weight: 4 };
 
     const polyline = L.polyline(latLngs, {

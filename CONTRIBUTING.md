@@ -32,7 +32,7 @@ Open the address shown in the terminal (usually `http://localhost:4321`, map at 
 All data lives in `public/data/geojson/` as GeoJSON. **[docs/CONTRIBUTING_DATA.md](docs/CONTRIBUTING_DATA.md)** explains the format in detail; the short version:
 
 - **Nodes** (ports, refineries, mines, storage …) are `Point` features with a unique `id`.
-- **Routes** (pipelines, shipping lanes, rail corridors) are `LineString` features. They must name their start and end node with `from_node_id` / `to_node_id`, and their first and last coordinate must sit on those nodes. This is what connects places into supply chains.
+- **Routes** (pipelines, shipping lanes, rail and road corridors) are `LineString` features. They must name their start and end node with `from_node_id` / `to_node_id`, and their first and last coordinate must sit on those nodes. This is what connects places into supply chains.
 - Coordinates are **`[longitude, latitude]`**, rounded to at most 4 decimal places.
 - `country` must be an ISO alpha-2 code from `public/data/reference/countries.json`, or `"INT"` for international waters/cross-border routes.
 - Texts are in **English**.

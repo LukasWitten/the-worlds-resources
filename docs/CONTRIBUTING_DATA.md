@@ -11,7 +11,7 @@ This guide explains how to add or edit **visible nodes**, **invisible waypoints*
 |--------|------------|----------------|
 | **Visible node** | Port, refinery, field, storage, plant, hub | Yes – marker + Inspector |
 | **Invisible waypoint** | Bend / sketch point for a route only | No – only shapes the line |
-| **Route (edge)** | Pipeline, shipping lane, rail corridor | Yes – colored line |
+| **Route (edge)** | Pipeline, shipping lane, rail or road corridor | Yes – colored line |
 | **Oil field polygon** | Stylized reserve “lake” | Yes – in Oil Fields view |
 
 **Rule:** Every route must start and end on a **visible node** and name both nodes by id
@@ -200,6 +200,7 @@ Keep bends minimal (usually 1–3) so routes stay readable.
 | `pipeline` | Amber (oil) / emerald (gas) |
 | `shipping_route` | Teal or purple (lithium) |
 | `rail_corridor` | Yellow |
+| `road_corridor` | Blue (truck transport) |
 
 **`from_node_id` / `to_node_id` are required.** They must be the ids of existing visible nodes (`from_node_id` may also be an oil field). The first coordinate must lie on the `from_node_id` node (within ~0.08°) or inside that oil field, the last coordinate on the `to_node_id` node. The map uses these ids to color each node's border by its connected routes, so nearby nodes (e.g. two terminals in the same port) can no longer be confused.
 

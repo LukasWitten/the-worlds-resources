@@ -17,12 +17,13 @@ const TYPE_ICONS = {
   storage_hub: '🏬',
   transit_point: '🧭',
   rail_corridor: '🚂',
+  road_corridor: '🚚',
   shipping_route: '🚢'
 };
 
-const ROUTE_TYPES = new Set(['pipeline', 'rail_corridor', 'shipping_route']);
+const ROUTE_TYPES = new Set(['pipeline', 'rail_corridor', 'road_corridor', 'shipping_route']);
 
-/** Icon for a node; for routes a short line in the route's map color (plus 🚢/🚂). */
+/** Icon for a node; for routes a short line in the route's map color (plus 🚢/🚂/🚚). */
 function chainIcon(feature) {
   const p = feature.properties || {};
   if (!ROUTE_TYPES.has(p.type)) return typeIcon(p);
@@ -95,6 +96,7 @@ class Inspector {
       transit_point: '<span class="px-2.5 py-1 text-xs rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">🧭 Shipping Approach</span>',
       pipeline: '<span class="px-2.5 py-1 text-xs rounded-full bg-indigo-950 text-indigo-400 border border-indigo-800">⚡ Pipeline Corridor</span>',
       rail_corridor: '<span class="px-2.5 py-1 text-xs rounded-full bg-yellow-950 text-yellow-400 border border-yellow-800">🚂 Rail Freight Corridor</span>',
+      road_corridor: '<span class="px-2.5 py-1 text-xs rounded-full bg-blue-950 text-blue-400 border border-blue-800">🚚 Road Freight Corridor</span>',
       shipping_route: '<span class="px-2.5 py-1 text-xs rounded-full bg-teal-950 text-teal-400 border border-teal-800">🚢 Ocean Shipping Route</span>'
     }[p.type] || '<span class="px-2.5 py-1 text-xs rounded-full bg-slate-800 text-slate-300">Infrastructure</span>';
 

@@ -276,6 +276,12 @@ body.map-mode main {
     content: '';
     @apply absolute -left-[5px] top-[0.85rem] w-2 h-2 rounded-full bg-slate-500;
   }
+  .chain-steps li {
+    @apply py-3;
+  }
+  .chain-steps li::before {
+    @apply top-[1.15rem];
+  }
   .infra-chain li.is-current::before {
     @apply bg-amber-400 ring-4 ring-amber-400/25;
   }

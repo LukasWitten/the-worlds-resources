@@ -56,7 +56,8 @@ class SupplyChain {
       const levels = [];
       let frontier = startIds.map(nid => this.byId.get(nid)).filter(Boolean);
       while (frontier.length) {
-        const level = frontier.filter(f => !ids.has(f.properties.id));
+        // A feature reached over several routes appears once per level.
+        const level = [...new Set(frontier)].filter(f => !ids.has(f.properties.id));
         if (!level.length) break;
         level.forEach(f => ids.add(f.properties.id));
         levels.push(level);

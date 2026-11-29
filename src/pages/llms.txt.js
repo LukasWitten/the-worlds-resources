@@ -4,7 +4,7 @@
  */
 import { SITE, absoluteUrl } from '../lib/site.js';
 import { siteStats, chainMeta } from '../lib/data.js';
-import { FEATURED, chainHref } from '../lib/featured.js';
+import { SUPPLY_CHAINS, chainHref, supplyChainPath } from '../lib/featured.js';
 import { DATASETS, GOODS_PATH } from '../modules/datasets.js';
 import { STORIES, loadStory, storyPath } from '../lib/stories.js';
 
@@ -24,14 +24,17 @@ When citing, please credit "${SITE.name}" and link to the page used.
 
 ${link('Resource map', '/map', 'interactive map; every place has its own link, e.g. /map#map/<place-id>')}
 ${link('Stories', '/stories', 'supply chains told step by step, with trade data and sources')}
+${link('Supply chains', '/supply-chains', 'curated chains from the oil field or mine to the plant, step by step')}
 ${link('Infrastructure', '/infrastructure', 'index of every place and route; each has a page at /infrastructure/<place-id> with facts, source and its supply chain')}
 ${link('Methodology', '/methodology', 'data model, how supply chains are traced, checks, limitations')}
 ${link('Data sources', '/sources', 'every source cited by a place or route, statistical datasets, citation format')}
 ${link('About', '/about', 'project, principles, contact')}
 
-## Featured supply chains
+## Supply chains
 
-${FEATURED.map(chain => link(chain.title, chainHref(chain.id), `${chain.route} (${chainMeta(chain.id)})`)).join('\n')}
+Each page lists every step with facts and sources; the map link opens the same chain on the interactive map.
+
+${SUPPLY_CHAINS.map(chain => link(chain.title, supplyChainPath(chain.slug), `${chain.route} (${chainMeta(chain.id)}; map: ${absoluteUrl(chainHref(chain.id))})`)).join('\n')}
 
 ## Stories
 

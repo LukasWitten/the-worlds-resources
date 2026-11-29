@@ -6,7 +6,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, absoluteUrl } from '../../lib/site.js';
 import { safeHttpUrl } from '../../modules/html.js';
-import { allInfrastructure, infrastructureEntry, infrastructurePath, infrastructureImage, mapHref } from '../../lib/infrastructure.js';
+import { allInfrastructure, curatedChainsWith, infrastructureEntry, infrastructurePath, infrastructureImage, mapHref } from '../../lib/infrastructure.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 
 export function getStaticPaths() {
@@ -19,6 +19,7 @@ const { p } = e;
 const path = infrastructurePath(id);
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const sourceUrl = safeHttpUrl(p.source?.url);
+const partOf = curatedChainsWith(id);
 const where = e.facts.find(([k]) => k === 'Country')?.[1];
 
 // "<name> – The World's Resources" should stay around 60 characters: drop a trailing
@@ -102,6 +103,7 @@ const jsonLd = point?.type === 'Point' ? [{
       <Fragment>
         <h2 id="supply-chain">Supply chain</h2>
         <p>Every step from the source to the destination, as traced on the map ({chainText}). <a href="/methodology#supply-chains">How chains are traced</a>.</p>
+        {partOf.length > 0 && <p>Part of {partOf.length === 1 ? 'the curated chain' : 'the curated chains'} {partOf.map((c, i) => <Fragment>{i > 0 && ', '}<a href={c.path}>{c.title}</a></Fragment>)}.</p>}
         <ol class="infra-chain">
           {e.steps.map(step => (
             <li class:list={[step.current && 'is-current']}>

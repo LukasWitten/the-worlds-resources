@@ -85,7 +85,7 @@ const pathOf = (coords, project) => coords.map((p, i) => {
  * SVG of the supply chain of one feature. alt text is returned alongside, so
  * the page can describe what the image shows.
  */
-export function chainMap(id, size = MAP_SIZE) {
+export function chainMap(id, { size = MAP_SIZE, extraLabels = [] } = {}) {
   const { supplyChain, goods } = loadData();
   const chain = supplyChain.getChain(id);
   if (!chain) return null;
@@ -113,16 +113,24 @@ export function chainMap(id, size = MAP_SIZE) {
     }
   }
 
-  // Ring and label for the feature itself (its point, the middle of its route or its area).
-  const pts = positions(selected.geometry).map(project);
-  const [lx, ly] = selected.geometry.type === 'LineString'
-    ? pts[Math.floor(pts.length / 2)]
-    : [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
-  const name = selected.properties.name.replace(/\s*\(.*\)$/, '');
-  const size16 = 22;
-  const right = lx < size.w * 0.62;
-  const label = `<circle cx="${r1(lx)}" cy="${r1(ly)}" r="16" fill="none" stroke="${C.accent}" stroke-width="2.5"/>`
-    + `<text x="${r1(right ? lx + 24 : lx - 24)}" y="${r1(ly + size16 * 0.35)}" font-size="${size16}" font-weight="700" fill="${C.text}" text-anchor="${right ? 'start' : 'end'}" stroke="${C.bg}" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${esc(name)}</text>`;
+  // Ring and label for the feature itself; `extraLabels` names further features
+  // (e.g. the mines a curated chain starts at), drawn smaller and without a ring.
+  const labelFor = (f, strong) => {
+    const pts = positions(f.geometry).map(project);
+    const [lx, ly] = f.geometry.type === 'LineString'
+      ? pts[Math.floor(pts.length / 2)]
+      : [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+    const name = f.properties.name.replace(/\s*\(.*\)$/, '');
+    const fontSize = strong ? 22 : 17;
+    const gap = strong ? 24 : 12;
+    // Text to the right of the point unless it would run off the image (width estimated).
+    const width = name.length * fontSize * 0.56;
+    const right = lx + gap + width <= size.w - 12 || lx < size.w * 0.3;
+    return (strong ? `<circle cx="${r1(lx)}" cy="${r1(ly)}" r="16" fill="none" stroke="${C.accent}" stroke-width="2.5"/>` : '')
+      + `<text x="${r1(right ? lx + gap : lx - gap)}" y="${r1(ly + fontSize * 0.35)}" font-size="${fontSize}" font-weight="${strong ? 700 : 500}" fill="${strong ? C.text : '#cbd5e1'}" text-anchor="${right ? 'start' : 'end'}" stroke="${C.bg}" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${esc(name)}</text>`;
+  };
+  const extra = extraLabels.map(x => features.find(f => f.properties.id === x)).filter(f => f && f !== selected);
+  const label = [...extra.map(f => labelFor(f, false)), labelFor(selected, true)].join('');
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size.w}" height="${size.h}" viewBox="0 0 ${size.w} ${size.h}" font-family="${FONT}">
 <rect width="100%" height="100%" fill="${C.bg}"/>

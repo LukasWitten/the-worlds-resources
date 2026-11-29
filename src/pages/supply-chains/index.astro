@@ -1,0 +1,34 @@
+---
+/** Index of the curated supply chains. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SUPPLY_CHAINS, supplyChainPath } from '../../lib/featured.js';
+import { supplyChainEntry } from '../../lib/infrastructure.js';
+import { MAP_SIZE } from '../../lib/staticMap.js';
+
+const chains = SUPPLY_CHAINS.map(c => supplyChainEntry(c.slug));
+---
+<BaseLayout
+  title="Supply chains"
+  description="Follow crude oil, lithium and copper step by step from the oil field or mine to the refinery or factory, with every place, route and source."
+  breadcrumbs={[{ name: 'Supply chains', path: '/supply-chains' }]}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Supply chains</h1>
+    <p class="lead">How does a resource get from the ground to the place where it becomes something you use? Each chain follows one path through the map, step by step, with the operator, capacity and source of every place and route.</p>
+    <ul class="!list-none !pl-0 !space-y-0 grid gap-6 sm:grid-cols-2">
+      {chains.map(c => (
+        <li class="rounded-xl border border-slate-800 bg-cardbg/60 overflow-hidden">
+          <a href={supplyChainPath(c.slug)} class="block !no-underline group">
+            <img src={`/images/supply-chains/${c.slug}.svg`} alt="" width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" loading="lazy" decoding="async">
+            <span class="block p-4">
+              <span class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-1"><span class="story-dot !mr-0" style={`background:${c.resourceColor}`} aria-hidden="true"></span>{c.resourceLabel} · {c.steps.length} steps · {c.countries.length} countries</span>
+              <span class="block text-lg font-semibold text-white group-hover:text-indigo-300">{c.title}</span>
+              <span class="block text-sm text-slate-400 mt-1">{c.route}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10">Every place and route on the map also has its own page: see the <a href="/infrastructure">infrastructure index</a>. How chains are traced is explained in the <a href="/methodology#supply-chains">methodology</a>.</p>
+  </div>
+</BaseLayout>

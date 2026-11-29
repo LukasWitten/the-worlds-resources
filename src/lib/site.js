@@ -14,11 +14,12 @@ export const SITE = {
   ogImageAlt: 'Dark world map with tanker routes from Texas, Venezuela and Canada to Germany, next to the headline: Where does your fuel come from?'
 };
 
-/** Main navigation (header) – also used for the footer and llms.txt. */
+/** Main navigation (header; footerOnly items only in the footer) – also used for the footer. */
 export const NAV = [
   { href: '/map', label: 'Resource Map' },
+  { href: '/supply-chains', label: 'Supply Chains' },
   { href: '/stories', label: 'Stories' },
-  { href: '/infrastructure', label: 'Infrastructure' },
+  { href: '/infrastructure', label: 'Infrastructure', footerOnly: true },
   { href: '/methodology', label: 'Methodology' },
   { href: '/sources', label: 'Data Sources' },
   { href: '/about', label: 'About' }

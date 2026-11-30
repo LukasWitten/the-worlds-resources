@@ -16,7 +16,8 @@ export const SITE = {
 
 /** Main navigation (header; footerOnly items only in the footer) – also used for the footer. */
 export const NAV = [
-  { href: '/map', label: 'Resource Map' },
+  { href: '/map', label: 'Map' },
+  { href: '/resources', label: 'Resources' },
   { href: '/supply-chains', label: 'Supply Chains' },
   { href: '/stories', label: 'Stories' },
   { href: '/infrastructure', label: 'Infrastructure', footerOnly: true },

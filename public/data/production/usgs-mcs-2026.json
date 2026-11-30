@@ -1,0 +1,548 @@
+{
+ "meta": {
+  "description": "World mine production and reserves by country, transcribed from the tables 'World Mine (and Refinery) Production and Reserves' in USGS Mineral Commodity Summaries 2026. Footnote markers removed; every table adds up to its 'World total (rounded)' (checked by validate-data.js). 'ZZ' = other countries. null = not reported; W (withheld) is recorded as null with a note.",
+  "provenance": {
+   "sourceId": "usgs-mcs-2026",
+   "kind": "observed"
+  },
+  "years": [
+   2024,
+   2025
+  ],
+  "estimated": "2025 values are USGS estimates (published February 2026).",
+  "transcribed": "2026-11-30"
+ },
+ "goods": {
+  "copper": {
+   "page": 73,
+   "basis": "copper content",
+   "unit": "kt",
+   "reservesUnit": "kt",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "refinery2024",
+    "refinery2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     1050,
+     1000,
+     921,
+     850,
+     47000
+    ],
+    [
+     "AU",
+     765,
+     730,
+     434,
+     460,
+     100000
+    ],
+    [
+     "CA",
+     515,
+     500,
+     324,
+     320,
+     7000
+    ],
+    [
+     "CL",
+     5510,
+     5300,
+     1940,
+     1700,
+     180000
+    ],
+    [
+     "CN",
+     1840,
+     1800,
+     12400,
+     14000,
+     41000
+    ],
+    [
+     "CD",
+     2990,
+     3200,
+     2560,
+     2800,
+     80000
+    ],
+    [
+     "DE",
+     0,
+     0,
+     597,
+     610,
+     null
+    ],
+    [
+     "IN",
+     27,
+     23,
+     545,
+     620,
+     2200
+    ],
+    [
+     "ID",
+     1010,
+     710,
+     349,
+     400,
+     21000
+    ],
+    [
+     "JP",
+     0,
+     0,
+     1570,
+     1400,
+     null
+    ],
+    [
+     "KZ",
+     724,
+     710,
+     498,
+     500,
+     20000
+    ],
+    [
+     "KR",
+     0,
+     0,
+     604,
+     610,
+     null
+    ],
+    [
+     "MX",
+     717,
+     690,
+     489,
+     480,
+     53000
+    ],
+    [
+     "PE",
+     2740,
+     2700,
+     385,
+     340,
+     85000
+    ],
+    [
+     "PL",
+     400,
+     410,
+     589,
+     560,
+     33000
+    ],
+    [
+     "RU",
+     1020,
+     1300,
+     896,
+     950,
+     80000
+    ],
+    [
+     "ZM",
+     823,
+     940,
+     189,
+     270,
+     21000
+    ],
+    [
+     "ZZ",
+     2850,
+     3000,
+     2310,
+     2100,
+     210000
+    ]
+   ],
+   "world": {
+    "mine2024": 23000,
+    "mine2025": 23000,
+    "refinery2024": 27600,
+    "refinery2025": 29000,
+    "reserves": 980000
+   },
+   "notes": [
+    "Australia: reserves compliant with the Joint Ore Reserves Committee (JORC) code or equivalent were 27 million tons."
+   ]
+  },
+  "iron_ore": {
+   "page": 109,
+   "basis": "usable ore",
+   "unit": "kt",
+   "reservesUnit": "Mt",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "ironContent2024",
+    "ironContent2025",
+    "reserves",
+    "reservesIronContent"
+   ],
+   "rows": [
+    [
+     "US",
+     45100,
+     38000,
+     28600,
+     24000,
+     3600,
+     2700
+    ],
+    [
+     "AU",
+     982000,
+     980000,
+     607000,
+     600000,
+     59000,
+     27000
+    ],
+    [
+     "BR",
+     428000,
+     420000,
+     268000,
+     260000,
+     34000,
+     15000
+    ],
+    [
+     "CA",
+     70000,
+     69000,
+     42000,
+     41000,
+     6000,
+     2300
+    ],
+    [
+     "CL",
+     18000,
+     19000,
+     11000,
+     12000,
+     3000,
+     740
+    ],
+    [
+     "CN",
+     293000,
+     290000,
+     183000,
+     180000,
+     17000,
+     3000
+    ],
+    [
+     "IN",
+     282000,
+     310000,
+     175000,
+     190000,
+     5500,
+     3400
+    ],
+    [
+     "IR",
+     90000,
+     93000,
+     59000,
+     61000,
+     4200,
+     1500
+    ],
+    [
+     "KZ",
+     37000,
+     35000,
+     11100,
+     11000,
+     3800,
+     1500
+    ],
+    [
+     "MR",
+     14300,
+     15000,
+     8940,
+     9300,
+     10000,
+     4400
+    ],
+    [
+     "MX",
+     7800,
+     7700,
+     4900,
+     4800,
+     940,
+     520
+    ],
+    [
+     "PE",
+     19800,
+     21000,
+     13300,
+     14000,
+     1800,
+     1000
+    ],
+    [
+     "RU",
+     91000,
+     86000,
+     53000,
+     50000,
+     35000,
+     14000
+    ],
+    [
+     "ZA",
+     64000,
+     66000,
+     41000,
+     42000,
+     1200,
+     680
+    ],
+    [
+     "SE",
+     25000,
+     26000,
+     18000,
+     18000,
+     1300,
+     600
+    ],
+    [
+     "TR",
+     17000,
+     18000,
+     11000,
+     11000,
+     150,
+     99
+    ],
+    [
+     "UA",
+     54700,
+     52000,
+     34000,
+     32000,
+     6500,
+     2300
+    ],
+    [
+     "ZZ",
+     60700,
+     64000,
+     34700,
+     36000,
+     11000,
+     6000
+    ]
+   ],
+   "world": {
+    "mine2024": 2600000,
+    "mine2025": 2600000,
+    "ironContent2024": 1600000,
+    "ironContent2025": 1600000,
+    "reserves": 200000,
+    "reservesIronContent": 87000
+   },
+   "notes": [
+    "Reserves are crude ore in million tons. 2024 values for Chile, Iran, Russia, South Africa, Sweden and Turkey are USGS estimates."
+   ]
+  },
+  "lithium": {
+   "page": 119,
+   "basis": "lithium content",
+   "unit": "t",
+   "reservesUnit": "t",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     null,
+     null,
+     4400000
+    ],
+    [
+     "AR",
+     13800,
+     23000,
+     4400000
+    ],
+    [
+     "AU",
+     82700,
+     92000,
+     8400000
+    ],
+    [
+     "BR",
+     10200,
+     12000,
+     540000
+    ],
+    [
+     "CA",
+     4820,
+     5600,
+     1600000
+    ],
+    [
+     "CL",
+     48900,
+     56000,
+     9200000
+    ],
+    [
+     "CN",
+     41400,
+     62000,
+     4600000
+    ],
+    [
+     "ML",
+     770,
+     9400,
+     370000
+    ],
+    [
+     "PT",
+     380,
+     380,
+     60000
+    ],
+    [
+     "ZW",
+     20000,
+     28000,
+     500000
+    ],
+    [
+     "ZZ",
+     null,
+     null,
+     2400000
+    ]
+   ],
+   "world": {
+    "mine2024": 222000,
+    "mine2025": 290000,
+    "reserves": 37000000
+   },
+   "notes": [
+    "United States: production withheld by USGS to avoid disclosing company proprietary data (W); world totals exclude it.",
+    "All mine production figures are USGS estimates."
+   ]
+  },
+  "nickel": {
+   "page": 133,
+   "basis": "nickel content",
+   "unit": "t",
+   "reservesUnit": "t",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     7490,
+     10000,
+     340000
+    ],
+    [
+     "AU",
+     98000,
+     45000,
+     25000000
+    ],
+    [
+     "BR",
+     67500,
+     70000,
+     16000000
+    ],
+    [
+     "CA",
+     125000,
+     140000,
+     2200000
+    ],
+    [
+     "CN",
+     115000,
+     120000,
+     4400000
+    ],
+    [
+     "ID",
+     2310000,
+     2600000,
+     62000000
+    ],
+    [
+     "NC",
+     116000,
+     140000,
+     7100000
+    ],
+    [
+     "PH",
+     354000,
+     270000,
+     4800000
+    ],
+    [
+     "RU",
+     205000,
+     200000,
+     8300000
+    ],
+    [
+     "ZZ",
+     308000,
+     290000,
+     9100000
+    ]
+   ],
+   "world": {
+    "mine2024": 3710000,
+    "mine2025": 3900000,
+    "reserves": 140000000
+   },
+   "notes": [
+    "Reserves for other countries and the world are given as 'more than' (>9.1 and >140 million tons)."
+   ]
+  }
+ }
+}

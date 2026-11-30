@@ -8,6 +8,7 @@ import { SITE, absoluteUrl } from '../../lib/site.js';
 import { safeHttpUrl } from '../../modules/html.js';
 import { allInfrastructure, curatedChainsWith, infrastructureEntry, infrastructurePath, infrastructureImage, mapHref } from '../../lib/infrastructure.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
+import { resourceForGood, resourcePath } from '../../lib/resources.js';
 
 export function getStaticPaths() {
   return allInfrastructure().map(f => ({ params: { id: f.properties.id } }));
@@ -20,6 +21,7 @@ const path = infrastructurePath(id);
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const sourceUrl = safeHttpUrl(p.source?.url);
 const partOf = curatedChainsWith(id);
+const resource = resourceForGood(p.resource);
 const where = e.facts.find(([k]) => k === 'Country')?.[1];
 
 // "<name> – The World's Resources" should stay around 60 characters: drop a trailing
@@ -55,7 +57,7 @@ const jsonLd = point?.type === 'Point' ? [{
 >
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
     <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
-      <span class="story-dot" style={`background:${e.resourceColor}`} aria-hidden="true"></span>{e.typeLabel} · {e.resourceLabel}{where && ` · ${where}`}
+      <span class="story-dot" style={`background:${e.resourceColor}`} aria-hidden="true"></span>{e.typeLabel} · {resource ? <a href={resourcePath(resource.slug)} class="!text-slate-300 hover:!text-white">{e.resourceLabel}</a> : e.resourceLabel}{where && ` · ${where}`}
     </p>
     <h1>{p.name}</h1>
     <p class="lead !mb-6">{p.summary}</p>

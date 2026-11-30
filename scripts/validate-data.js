@@ -13,6 +13,9 @@
  *    known goods, countries (or "ZZ" = rest of the world) and sources, and add
  *    up: flows of a good = its world total, flows of an exporter = the value in
  *    its country profile, world.json = the top goods in the country profiles
+ *  - production files (public/data/production/*.json) name only known goods,
+ *    countries and sources, and every column adds up to its "World total
+ *    (rounded)" within 3 % (catches transcription and footnote mistakes)
  *  - project files (*.twr.json: stories, examples) match project-1.schema.json
  *    and are consistent: routes start and end at known places, waypoints are
  *    waypoint nodes, goods exist in the catalogue or the project, claims and
@@ -262,6 +265,35 @@ function checkFeature(file, feature, index) {
     fail(file, `${label(feature, index)} ${msg}`);
   }
   return false;
+}
+
+// Production data -------------------------------------------------------------
+const PRODUCTION_DIR = path.join(DATA_ROOT, 'production');
+const PRODUCTION_TOLERANCE = 0.03;
+for (const file of fs.existsSync(PRODUCTION_DIR) ? listFiles(PRODUCTION_DIR, ['.json']) : []) {
+  const data = readJson(file);
+  if (!data) continue;
+  const sourceId = data.meta?.provenance?.sourceId;
+  if (!sourceIds.has(sourceId)) fail(file, `meta.provenance.sourceId "${sourceId}" is not in ${SOURCES_PATH}`);
+  for (const [good, table] of Object.entries(data.goods || {})) {
+    if (!goodIds.has(good)) fail(file, `unknown good "${good}"`);
+    const cols = table.columns || [];
+    if (cols[0] !== 'country') fail(file, `${good}: first column must be "country"`);
+    for (const row of table.rows || []) {
+      if (row.length !== cols.length) fail(file, `${good}: row ${row[0]} has ${row.length} values, expected ${cols.length}`);
+      if (!knownCountry(row[0])) fail(file, `${good}: unknown country "${row[0]}"`);
+      row.slice(1).forEach((v, i) => { if (v !== null && !(Number.isFinite(v) && v >= 0)) fail(file, `${good}: ${row[0]} ${cols[i + 1]} is not a number ≥ 0`); });
+    }
+    for (const [col, total] of Object.entries(table.world || {})) {
+      const i = cols.indexOf(col);
+      if (i < 1) { fail(file, `${good}: world total for unknown column "${col}"`); continue; }
+      const sum = table.rows.reduce((s, row) => s + (row[i] || 0), 0);
+      if (Math.abs(sum - total) > total * PRODUCTION_TOLERANCE) {
+        fail(file, `${good}: ${col} adds up to ${sum}, but the world total is ${total} (more than ${PRODUCTION_TOLERANCE * 100} % apart)`);
+      }
+    }
+  }
+  console.log(`[checked] ${file} (${Object.keys(data.goods || {}).length} goods)`);
 }
 
 // 1. Datasets --------------------------------------------------------------

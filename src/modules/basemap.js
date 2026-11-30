@@ -53,15 +53,6 @@ class Basemap {
     return ['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'];
   }
 
-  /** Leaflet-style template ({s} subdomains) for the homepage map, which still uses Leaflet. */
-  leafletTemplate() {
-    if (this.currentProvider === 'carto') {
-      const key = this.cartoApiKey || DEFAULT_CARTO_API_KEY;
-      return { url: `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png${key ? `?key=${encodeURIComponent(key)}` : ''}`, options: { maxZoom: 19, subdomains: 'abcd' } };
-    }
-    return { url: this.tiles()[0], options: { maxZoom: 16 } };
-  }
-
   maxZoom() {
     return this.currentProvider === 'carto' ? 19 : 16;
   }

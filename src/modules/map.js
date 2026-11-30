@@ -11,21 +11,16 @@
  *    when the export view brings hundreds of markers.
  *  - Supply-chain highlight: feature-state on the layers, CSS classes on the markers.
  *
- * Zoom levels are one lower than in Leaflet (MapLibre uses 512 px tiles).
+ * Zoom levels are one lower than in the former Leaflet map (MapLibre uses 512 px tiles).
  */
 
-import maplibregl from 'maplibre-gl/dist/maplibre-gl-csp.js';
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-csp-worker.js?url';
-import 'maplibre-gl/dist/maplibre-gl.css';
+import maplibregl from './maplibre.js';
 import { inspector } from './inspector.js';
 import { escapeHtml } from './html.js';
 import { getEdgeColor, routeColorOrder } from './colors.js';
 import { goods, withAlpha } from './goods.js';
 import { basemap } from './basemap.js';
 import { ROUTE_STYLES, ROUTE_TYPES, shiftedDash, dashPhase, featureBounds } from './mapStyle.js';
-
-// The CSP allows workers only from our own origin: load MapLibre's worker as a file
-maplibregl.setWorkerUrl(workerUrl);
 
 export { DEFAULT_CARTO_API_KEY } from './basemap.js';
 

@@ -1,23 +1,32 @@
 /**
- * Homepage hero: a live, non-interactive map that shows the real data and
- * highlights one featured supply chain at a time.
+ * Homepage hero: a live, non-interactive MapLibre map that shows the real data
+ * and highlights one featured supply chain at a time (A2a step 5).
+ *
+ * All features are drawn faintly; the featured chain is drawn on top through
+ * layer filters. The routes' dashes flow from the time (W7, src/modules/mapStyle.js).
+ * Zoom levels are one lower than in the former Leaflet map (512 px tiles).
  */
 
-import L from 'leaflet';
+import maplibregl from './maplibre.js';
 import { basemap } from './basemap.js';
 import { dataService } from './dataService.js';
 import { supplyChain } from './supplyChain.js';
 import { getEdgeColor } from './colors.js';
 import { escapeHtml } from './html.js';
 import { goods } from './goods.js';
+import { featureBounds, shiftedDash, DASH_STEPS } from './mapStyle.js';
 import { HERO_CHAINS as FEATURED_CHAINS } from '../lib/featured.js';
 
 const CYCLE_MS = 8000;
+const SOURCE = 'hero';
+/** Hero dashes in line widths (the old "6 8" px at about 3.5 px) and their slow flow. */
+const HERO_DASH = [1.7, 2.3];
+const HERO_SPEED = 0.7; // line widths per second
+const NONE = ['in', ['get', 'id'], ['literal', []]];
 
 class HeroMap {
   constructor() {
     this.map = null;
-    this.layers = new Map(); // id → { layer, kind }
     this.index = 0;
     this.timer = null;
     this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -27,35 +36,31 @@ class HeroMap {
     this.el = document.getElementById(containerId);
     if (!this.el || this.map) return;
 
-    this.map = L.map(this.el, {
-      zoomControl: false,
-      attributionControl: false,
-      dragging: false,
-      scrollWheelZoom: false,
-      touchZoom: false,
-      doubleClickZoom: false,
-      boxZoom: false,
-      keyboard: false,
-      zoomSnap: 0.25
-    });
-
     // Start on the first chain right away (its bounds are computed at build time), so the
-    // tiles loaded now are the ones still shown after the data arrives (faster LCP)
+    // tiles loaded now are the ones still shown after the data arrives
     const start = this.startBounds();
-    if (start && this.hasSize()) this.map.fitBounds(start, this.fitOptions());
-    else this.map.setView([40, 0], 3);
+    this.map = new maplibregl.Map({
+      container: this.el,
+      style: {
+        version: 8,
+        sources: { basemap: { type: 'raster', tiles: basemap.tiles(), tileSize: 256, maxzoom: basemap.maxZoom() } },
+        layers: [
+          { id: 'background', type: 'background', paint: { 'background-color': '#0b0f19' } },
+          { id: 'basemap', type: 'raster', source: 'basemap' }
+        ]
+      },
+      ...(start && this.hasSize() ? { bounds: start, fitBoundsOptions: { padding: this.padding(), maxZoom: 5 } } : { center: [0, 40], zoom: 2 }),
+      interactive: false,
+      attributionControl: false
+    });
+    this.map.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution: basemap.attributionHtml() }), 'top-right');
+    this.ready = new Promise(resolve => this.map.once('load', resolve)).then(() => this.addLayers());
 
-    const tiles = basemap.leafletTemplate();
-    L.tileLayer(tiles.url, tiles.options).addTo(this.map);
-    L.control.attribution({ position: 'topright', prefix: false })
-      .addAttribution(basemap.attributionHtml())
-      .addTo(this.map);
-
-    // The home section can be hidden at start (deep link to #map): refit once it gets a size
+    // The home section can be hidden at start: refit once it gets a size
     if ('ResizeObserver' in window) {
       new ResizeObserver(() => {
         if (!this.hasSize()) return;
-        this.map.invalidateSize(false);
+        this.map.resize();
         this.focus(false);
       }).observe(this.el);
     }
@@ -68,38 +73,40 @@ class HeroMap {
     });
   }
 
+  addLayers() {
+    const map = this.map;
+    map.addSource(SOURCE, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    const isArea = ['==', ['geometry-type'], 'Polygon'];
+    const isLine = ['==', ['geometry-type'], 'LineString'];
+    const isPoint = ['==', ['geometry-type'], 'Point'];
+    // Everything, faint
+    map.addLayer({ id: 'areas', type: 'fill', source: SOURCE, filter: isArea, paint: { 'fill-color': '#f59e0b', 'fill-opacity': 0.05 } });
+    map.addLayer({ id: 'areas-line', type: 'line', source: SOURCE, filter: isArea, paint: { 'line-color': '#f59e0b', 'line-width': 1, 'line-opacity': 0.15 } });
+    map.addLayer({ id: 'lines', type: 'line', source: SOURCE, filter: isLine, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', '_color'], 'line-width': 1.5, 'line-opacity': 0.12 } });
+    map.addLayer({ id: 'nodes', type: 'circle', source: SOURCE, filter: isPoint, paint: { 'circle-radius': 3, 'circle-color': '#0b0f19', 'circle-stroke-color': ['get', '_color'], 'circle-stroke-width': 2, 'circle-opacity': 0.2, 'circle-stroke-opacity': 0.2 } });
+    // The featured chain on top (filters set in show())
+    map.addLayer({ id: 'chain-areas', type: 'fill', source: SOURCE, filter: NONE, paint: { 'fill-color': '#f59e0b', 'fill-opacity': 0.35 } });
+    map.addLayer({ id: 'chain-areas-line', type: 'line', source: SOURCE, filter: NONE, paint: { 'line-color': '#f59e0b', 'line-width': 1, 'line-opacity': 0.9 } });
+    map.addLayer({ id: 'chain-lines', type: 'line', source: SOURCE, filter: NONE, layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': ['get', '_color'], 'line-width': 3.5, 'line-dasharray': HERO_DASH } });
+    map.addLayer({ id: 'chain-nodes', type: 'circle', source: SOURCE, filter: NONE, paint: { 'circle-radius': 5.5, 'circle-color': '#0b0f19', 'circle-stroke-color': ['get', '_color'], 'circle-stroke-width': 2 } });
+    this.startFlow();
+  }
+
   /** Draw all datasets once they are loaded. */
   render() {
     if (!this.map) return;
-    for (const f of dataService.getAllFeatures()) {
+    const features = dataService.getAllFeatures().filter(f => f.geometry).flatMap(f => {
       const p = f.properties || {};
-      const type = f.geometry?.type;
-      let layer;
-      let kind;
-      if (type === 'Polygon') {
-        kind = 'area';
-        layer = L.geoJSON(f, { style: { color: '#f59e0b', weight: 1, fillColor: '#f59e0b' } });
-      } else if (type?.includes('LineString')) {
-        kind = 'line';
-        layer = L.geoJSON(f, {
-          style: { color: getEdgeColor(f), lineCap: 'round', lineJoin: 'round', className: 'hero-route' }
-        });
-      } else if (type === 'Point') {
-        kind = 'node';
-        const [lon, lat] = f.geometry.coordinates;
-        layer = L.circleMarker([lat, lon], {
-          radius: 4,
-          color: goods.color(p.resource),
-          weight: 2,
-          fillColor: '#0b0f19'
-        });
-      } else {
-        continue;
-      }
-      layer.addTo(this.map);
-      this.layers.set(p.id, { layer, kind });
-    }
-    this.show(0, false);
+      const type = f.geometry.type;
+      const color = type === 'Point' ? goods.color(p.resource) : type.includes('LineString') ? getEdgeColor(f) : '#f59e0b';
+      const props = { id: p.id, _color: color };
+      if (type === 'MultiLineString') return f.geometry.coordinates.map(line => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: line }, properties: props }));
+      return [{ type: 'Feature', geometry: f.geometry, properties: props }];
+    });
+    this.ready.then(() => {
+      this.map.getSource(SOURCE).setData({ type: 'FeatureCollection', features });
+      this.show(this.index, false);
+    });
     this.restartCycle();
   }
 
@@ -110,13 +117,14 @@ class HeroMap {
     this.index = index;
     this.chain = chain;
 
-    for (const [id, { layer, kind }] of this.layers) {
-      const on = chain.ids.has(id);
-      if (kind === 'line') layer.setStyle({ opacity: on ? 1 : 0.12, weight: on ? 3.5 : 1.5 });
-      else if (kind === 'area') layer.setStyle({ opacity: on ? 0.9 : 0.15, fillOpacity: on ? 0.35 : 0.05 });
-      else layer.setStyle({ opacity: on ? 1 : 0.2, fillOpacity: on ? 1 : 0.2, radius: on ? 5.5 : 3 });
-      if (on && layer.bringToFront) layer.bringToFront();
-    }
+    this.ready?.then(() => {
+      const inChain = ['in', ['get', 'id'], ['literal', [...chain.ids]]];
+      const geometry = (t) => ['all', ['==', ['geometry-type'], t], inChain];
+      this.map.setFilter('chain-areas', geometry('Polygon'));
+      this.map.setFilter('chain-areas-line', geometry('Polygon'));
+      this.map.setFilter('chain-lines', geometry('LineString'));
+      this.map.setFilter('chain-nodes', geometry('Point'));
+    });
 
     this.updateCaption(featured, chain);
     this.focus(animate);
@@ -124,32 +132,45 @@ class HeroMap {
 
   focus(animate = true) {
     if (!this.chain || !this.hasSize()) return;
-    const bounds = L.geoJSON({ type: 'FeatureCollection', features: supplyChain.features(this.chain) }).getBounds();
-    if (!bounds.isValid()) return;
-    const options = this.fitOptions();
-    if (animate && !this.reducedMotion) this.map.flyToBounds(bounds, { ...options, duration: 1.8 });
-    else this.map.fitBounds(bounds, options);
+    const bounds = featureBounds(supplyChain.features(this.chain));
+    if (!bounds) return;
+    const options = { padding: this.padding(), maxZoom: 5 };
+    if (animate && !this.reducedMotion) this.map.fitBounds(bounds, { ...options, duration: 1800 });
+    else this.map.fitBounds(bounds, { ...options, animate: false });
   }
 
   /** Padding that keeps the chain clear of the headline (wide screens) and the caption. */
-  fitOptions() {
+  padding() {
     const width = this.el.clientWidth;
     const wide = width >= 1024;
-    return {
-      paddingTopLeft: [wide ? Math.round(width * 0.42) : 24, wide ? 48 : 24],
-      paddingBottomRight: [wide ? 96 : 24, wide ? 110 : 56],
-      maxZoom: 6
-    };
+    return { left: wide ? Math.round(width * 0.42) : 24, top: wide ? 48 : 24, right: wide ? 96 : 24, bottom: wide ? 110 : 56 };
   }
 
-  /** Bounds of the first chain from the data-bounds attribute ([[south, west], [north, east]]). */
+  /** Bounds of the first chain from the data-bounds attribute ([[south, west], [north, east]]) as [[w, s], [e, n]]. */
   startBounds() {
     try {
       const b = JSON.parse(this.el.dataset.bounds || 'null');
-      return b ? L.latLngBounds(b) : null;
+      return b ? [[b[0][1], b[0][0]], [b[1][1], b[1][0]]] : null;
     } catch {
       return null;
     }
+  }
+
+  /** Flowing dashes of the highlighted chain, from the time (W7). */
+  startFlow() {
+    if (this.reducedMotion) return;
+    const length = HERO_DASH[0] + HERO_DASH[1];
+    let lastStep = -1;
+    const tick = (now) => {
+      const raw = (length - ((HERO_SPEED * now) / 1000) % length) % length;
+      const step = Math.floor((raw / length) * DASH_STEPS) % DASH_STEPS;
+      if (step !== lastStep && this.el.offsetParent) {
+        lastStep = step;
+        this.map.setPaintProperty('chain-lines', 'line-dasharray', shiftedDash(HERO_DASH, (step / DASH_STEPS) * length));
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 
   updateCaption(featured, chain) {

@@ -28,7 +28,10 @@ const heroBounds = (() => {
 
   <!-- Hero: live map with one highlighted supply chain -->
   <div class="relative border-b border-slate-800/80 lg:h-[min(80vh,720px)] lg:min-h-[560px]">
-    <div id="hero-map" data-bounds={heroBounds && JSON.stringify(heroBounds)} class="relative z-0 h-[22rem] sm:h-[26rem] lg:absolute lg:inset-0 lg:h-auto bg-darkbg" role="region" aria-label="Map preview: one supply chain at a time"></div>
+    <!-- The wrapper carries the layout; MapLibre sets its own position on the map element -->
+    <div class="relative z-0 h-[22rem] sm:h-[26rem] lg:absolute lg:inset-0 lg:h-auto bg-darkbg">
+      <div id="hero-map" data-bounds={heroBounds && JSON.stringify(heroBounds)} class="w-full h-full" role="region" aria-label="Map preview: one supply chain at a time"></div>
+    </div>
     <div class="pointer-events-none hidden lg:block absolute inset-0 z-[401] bg-gradient-to-r from-darkbg via-darkbg/85 to-transparent"></div>
     <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[401] h-24 bg-gradient-to-t from-darkbg to-transparent"></div>
 

@@ -79,7 +79,7 @@ Which goods are included comes from the HS codes in `public/data/reference/goods
 ## How it works
 
 - **Astro** (static site generator, using **Vite** under the hood) builds the HTML pages (English in `src/pages/`, German legal/privacy pages in `src/pages/de/`), sitemap and `/llms.txt` directly from the data. Interactive map views use **Vanilla JavaScript** (ES modules) without a client-side UI framework.
-- **Leaflet** for the map, **Tailwind CSS** for styling. Everything is bundled – no scripts or styles from third-party CDNs.
+- **MapLibre GL** for the maps (WebGL; basemap tiles from CARTO), **Tailwind CSS** for styling. Everything is bundled – no scripts or styles from third-party CDNs.
 - **Data as GeoJSON** in `public/data/geojson/`, registered in `src/modules/datasets.js`, served as static files and validated against JSON schemas in `public/data/schemas/`.
 - **Trade data as pre-computed JSON** (`public/data/trade/<year>/`), split by good and by country so a view loads only the few KB it needs.
 - **Routes reference their start and end node** (`from_node_id` / `to_node_id`), so all datasets together form a graph. The supply-chain view walks that graph.
@@ -119,7 +119,7 @@ Which goods are included comes from the HS codes in `public/data/reference/goods
 │   │   ├── mapState.js              # Central map state (view, resource, country, open feature) ↔ URL
 │   │   ├── goods.js                 # Goods catalogue (labels, colours, icons)
 │   │   ├── supplyChain.js           # Graph of nodes and routes, upstream/downstream chains, corridors
-│   │   ├── map.js                   # Leaflet map, markers, routes, chain highlight
+│   │   ├── map.js                   # MapLibre map, markers, routes, chain highlight
 │   │   ├── heroMap.js               # Non-interactive live preview map on the homepage
 │   │   ├── inspector.js             # Detail drawer, aha moment, supply-chain timeline
 │   │   ├── ui.js                    # Map page UI: sidebar, search, filters, legend, dialogs

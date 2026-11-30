@@ -7,9 +7,11 @@ import { STORIES, storyPath } from './src/lib/stories.js';
 import { noindexInfrastructurePaths } from './src/lib/infrastructure.js';
 
 // Reuse the production security headers from vercel.json for `astro preview`, so the Content-Security-Policy is tested locally before deploying.
+// Only the site-wide rule: the preview server cannot match paths, and rules for single paths
+// (e.g. X-Robots-Tag: noindex on /downloads/) must not reach every page.
 const vercel = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf-8'));
 const securityHeaders = Object.fromEntries(
-  vercel.headers.flatMap(rule => rule.headers).map(h => [h.key, h.value])
+  vercel.headers.filter(rule => rule.source === '/(.*)').flatMap(rule => rule.headers).map(h => [h.key, h.value])
 );
 
 // Date of the latest data update, for the sitemap of the pages built from the data

@@ -139,14 +139,17 @@ function sideTotals(pairs) {
   const byTo = new Map();
   let world = 0;
   let worldQty = 0;
+  let anyQty = false;
   for (const [key, f] of pairs) {
     const [from, to] = key.split('|');
     byFrom.set(from, (byFrom.get(from) || 0) + f.v);
     byTo.set(to, (byTo.get(to) || 0) + f.v);
     world += f.v;
     worldQty += f.q;
+    anyQty ||= !f.qMissing;
   }
-  return { byFrom, byTo, world, worldQty };
+  // Goods without any recorded quantity (electricity) get null, not 0.
+  return { byFrom, byTo, world, worldQty: anyQty ? worldQty : null };
 }
 
 const totals = new Map(); // year → good → sideTotals
@@ -265,9 +268,9 @@ for (const good of goodIds) {
   const t = totals.get(year).get(good);
   const exporters = [...t.byFrom.keys()].filter(c => c !== REST_OF_WORLD).length;
   const importers = [...t.byTo.keys()].filter(c => c !== REST_OF_WORLD).length;
-  goodsMeta[good] = { worldUsd: usd(t.world), worldQty: tonnes(t.worldQty), exporters, importers, rows: rows.length };
+  goodsMeta[good] = { worldUsd: usd(t.world), worldQty: t.worldQty === null ? null : tonnes(t.worldQty), exporters, importers, rows: rows.length };
   writeJson(path.join(outDir, 'by-good', `${good}.json`), {
-    meta: { good, year, provenance, minFlowUsd: MIN_FLOW_USD, worldUsd: usd(t.world), worldQty: tonnes(t.worldQty) },
+    meta: { good, year, provenance, minFlowUsd: MIN_FLOW_USD, worldUsd: usd(t.world), worldQty: t.worldQty === null ? null : tonnes(t.worldQty) },
     columns: ['from', 'to', 'valueUsd', 'qty'],
     rows
   });

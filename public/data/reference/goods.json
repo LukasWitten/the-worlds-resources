@@ -76,11 +76,11 @@
         "rev": "HS17",
         "codes": ["2716"],
         "precision": "exact",
-        "note": "Electrical energy (2716), traded in MWh. The map shows the German transmission grid (wind farms, converter stations, high-voltage direct-current lines), not cross-border trade."
+        "note": "Electrical energy (2716). Trade values only: BACI records no quantities for electricity. The map shows the German transmission grid (wind farms, converter stations, high-voltage direct-current lines); the trade data covers cross-border flows between grids."
       },
       "unit": "MWh",
       "style": {
-        "color": "#a3e635",
+        "color": "#22d3ee",
         "icon": "⚡",
         "processing_icon": "🔌"
       }

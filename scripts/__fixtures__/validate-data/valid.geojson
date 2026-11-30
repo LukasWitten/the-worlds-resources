@@ -1,0 +1,93 @@
+{
+  "type": "FeatureCollection",
+  "name": "validator_fixture",
+  "metadata": {
+    "note": "Two nodes and one route between them: passes."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.1,
+          53.5
+        ]
+      },
+      "properties": {
+        "id": "test-port",
+        "name": "Test test-port",
+        "resource": "crude_oil",
+        "category": "node",
+        "type": "import_hub",
+        "country": "DE",
+        "summary": "Test node.",
+        "source": {
+          "name": "Test source",
+          "url": "https://example.org/source",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.0,
+          52.0
+        ]
+      },
+      "properties": {
+        "id": "test-refinery",
+        "name": "Test test-refinery",
+        "resource": "crude_oil",
+        "category": "node",
+        "type": "processing_hub",
+        "country": "DE",
+        "summary": "Test node.",
+        "source": {
+          "name": "Test source",
+          "url": "https://example.org/source",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.1,
+            53.5
+          ],
+          [
+            8.6,
+            52.8
+          ],
+          [
+            9.0,
+            52.0
+          ]
+        ]
+      },
+      "properties": {
+        "id": "test-pipeline",
+        "name": "Test test-pipeline",
+        "resource": "crude_oil",
+        "category": "edge",
+        "type": "pipeline",
+        "country": "DE",
+        "from_node_id": "test-port",
+        "to_node_id": "test-refinery",
+        "summary": "Test route.",
+        "source": {
+          "name": "Test source",
+          "url": "https://example.org/source",
+          "year": 2025
+        }
+      }
+    }
+  ]
+}

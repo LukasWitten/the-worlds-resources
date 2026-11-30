@@ -33,9 +33,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "Nord-West Oelleitung GmbH (NWO) / JadeWeserPort",
-        "capacity": "approx. 20 million tonnes of crude oil per year",
+        "capacity": "15.4 million tonnes of oil handled in 2025 (2024: 18.4 million tonnes)",
         "summary": "Germany’s central crude oil import hub – the only deep-water port for VLCCs, where seaborne crude converges and is redistributed by pipeline.",
-        "description": "Wilhelmshaven is the single most important crude oil gateway into Germany. Around 80% of all seaborne crude imports enter here. Tankers arriving via the North Sea approach discharge at the oil pier; from this hub the Nord-West Oelleitung (NWO) and the Norddeutsche Oelleitung (NDO) redistribute the oil to refineries in western and northern Germany. Multiple inbound flows therefore meet at one node and then branch out again – a classic supply-chain hub.",
+        "description": "Wilhelmshaven is the single most important crude oil gateway into Germany. In 2024 about 22% of Germany's oil supply came through this terminal. Tankers arriving via the North Sea approach discharge at the oil pier; from this hub the Nord-West Oelleitung (NWO) and the Norddeutsche Oelleitung (NDO) redistribute the oil to refineries in western and northern Germany. Multiple inbound flows therefore meet at one node and then branch out again – a classic supply-chain hub.",
         "supply_chain_stage": "import",
         "consumer_products": [
           "Gasoline & diesel for northern and western Germany",
@@ -44,13 +44,13 @@
         ],
         "aha_moment": {
           "title": "Where the oil streams meet",
-          "explanation": "Seaborne crude from the North Sea and global trades arrives at Wilhelmshaven. From this single pier the oil is split into major pipeline corridors: NWO toward the Rhine (Shell Rheinland and beyond) and NDO toward Hamburg. One import point feeds several refining regions.",
+          "explanation": "Seaborne crude from the North Sea and global trades arrives at Wilhelmshaven. From this single pier the oil is split into major pipeline corridors: NWO toward Lingen and the Ruhr area, and NDO toward Hamburg. One import point feeds several refining regions.",
           "everyday_impact": "A large share of the fuel used in Lower Saxony, North Rhine-Westphalia and Hamburg has passed through this hub before reaching a refinery and finally a filling station."
         },
         "source": {
-          "name": "NWO / en2x annual report",
-          "url": "https://www.nwo-ol.de/",
-          "year": 2025
+          "name": "NWO – Daten und Fakten",
+          "url": "https://nwowhv.de/datenundfakten/",
+          "year": 2026
         }
       }
     },
@@ -260,22 +260,22 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          6.995,
-          50.845
+          6.9762,
+          50.854
         ]
       },
       "properties": {
         "id": "refinery-rheinland",
-        "name": "Shell Energy and Chemicals Park Rheinland (Cologne/Wesseling)",
+        "name": "Shell Rheinland – Godorf refinery (Cologne)",
         "resource": "crude_oil",
         "category": "node",
         "type": "processing_hub",
         "status": "operational",
         "country": "DE",
         "operator": "Shell Deutschland GmbH",
-        "capacity": "approx. 17 million tonnes / year (incl. chemical complex)",
-        "summary": "Germany’s largest integrated refinery and chemicals complex.",
-        "description": "The Wesseling and Godorf sites are connected directly by pipeline to Rotterdam and Wilhelmshaven. Among others, they supply Frankfurt and Cologne/Bonn airports with kerosene.",
+        "capacity": "approx. 9.8 million tonnes of crude oil / year (Godorf; Wesseling stopped crude processing in 2025)",
+        "summary": "Crude oil refinery of Shell's Energy and Chemicals Park Rheinland in the south of Cologne, since 2025 the only part of the park that still processes crude.",
+        "description": "Shell's Energy and Chemicals Park Rheinland has two sites, Godorf and Wesseling. Since Shell shut the crude distillation in Wesseling in 2025, crude oil is refined only in Godorf. It arrives by pipeline from Rotterdam (RRP). Products such as kerosene leave through the RMR product pipeline, which runs from Godorf towards Frankfurt and Ludwigshafen.",
         "supply_chain_stage": "processing",
         "consumer_products": [
           "Kerosene for Frankfurt (FRA) & Cologne/Bonn airports",
@@ -285,13 +285,13 @@
         ],
         "aha_moment": {
           "title": "Fuel for Europe’s biggest aviation hub",
-          "explanation": "Frankfurt Airport uses enormous amounts of kerosene. Much of it is produced in Wesseling and travels through underground pipelines, without truck traffic, straight to the aircraft stands.",
+          "explanation": "Frankfurt Airport uses enormous amounts of kerosene. Part of it is refined in Cologne-Godorf and travels through an underground product pipeline, without truck traffic, all the way to the airport.",
           "everyday_impact": "Enables worldwide cargo and passenger traffic from Frankfurt am Main."
         },
         "source": {
-          "name": "Shell Deutschland & BNetzA",
-          "url": "https://www.shell.de/ueber-uns/standorte-und-anlagen/energy-and-chemicals-park-rheinland.html",
-          "year": 2025
+          "name": "process.vogel.de (dpa) – Shell will in Wesseling Öle herstellen",
+          "url": "https://www.process.vogel.de/grossinvestition-geplant-shell-will-in-wesseling-oele-herstellen-a-636e71c0904c63f921c1b93155457e25/",
+          "year": 2024
         }
       }
     },
@@ -483,10 +483,6 @@
           [
             7.045,
             51.595
-          ],
-          [
-            6.995,
-            50.845
           ]
         ]
       },
@@ -496,15 +492,15 @@
         "resource": "crude_oil",
         "category": "edge",
         "from_node_id": "wilhelmshaven-port",
-        "to_node_id": "refinery-rheinland",
+        "to_node_id": "refinery-gelsenkirchen",
         "type": "pipeline",
         "status": "operational",
         "operator": "Nord-West Oelleitung GmbH",
         "length_km": 391,
         "capacity": "approx. 16.3 million tonnes / year",
-        "flow_direction": "Wilhelmshaven Oil Hub → Shell Rheinland (Cologne/Wesseling) and western Germany",
-        "summary": "Main outbound pipeline from the Wilhelmshaven oil hub to the Rhine refinery cluster.",
-        "description": "The Nord-West Oelleitung is the primary artery leaving the Wilhelmshaven hub. It carries crude that has just been unloaded from tankers southward to the large refining and chemical complex in the Rhine area (Shell Energy and Chemicals Park Rheinland).",
+        "flow_direction": "Wilhelmshaven Oil Hub → Gelsenkirchen (Ruhr area)",
+        "summary": "Main outbound pipeline from the Wilhelmshaven oil hub to the refineries in the Ruhr area.",
+        "description": "The Nord-West Oelleitung is the primary artery leaving the Wilhelmshaven hub. It carries crude that has just been unloaded from tankers southward to the BP refineries in Gelsenkirchen (Scholven and Horst), with a branch to Lingen. Its last section from Hünxe to Wesseling is temporarily shut, because Shell no longer processes crude in Wesseling.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for refineries in the west"
@@ -515,9 +511,9 @@
           "everyday_impact": "Replaces thousands of truck journeys or rail tank cars every day."
         },
         "source": {
-          "name": "BNetzA infrastructure data & NWO",
-          "url": "https://www.nwo-ol.de/",
-          "year": 2025
+          "name": "NWO – Daten und Fakten",
+          "url": "https://nwowhv.de/datenundfakten/",
+          "year": 2026
         }
       }
     },
@@ -972,9 +968,9 @@
           "everyday_impact": "Much of the fuel used in northern and western Germany has passed the Strait of Dover on its way to the Wilhelmshaven oil pier."
         },
         "source": {
-          "name": "NWO / JadeWeserPort / shipping data",
-          "year": "2025",
-          "url": "https://www.nwo-gmbh.de"
+          "name": "NWO – Tanker jetty Wilhelmshaven",
+          "url": "https://nwowhv.de/tankerloeschbruecke/",
+          "year": 2026
         },
         "flow_direction": "Atlantic trades → English Channel → Strait of Dover → Wilhelmshaven Oil Hub"
       }
@@ -1089,9 +1085,9 @@
           "everyday_impact": "Supplies the raw material behind fuels, heating oil and aviation kerosene across Schleswig-Holstein and Hamburg."
         },
         "source": {
-          "name": "Raffinerie Heide – Brunsbüttel tank farm and pipeline",
-          "url": "https://www.heiderefinery.com/en?p=1394",
-          "year": 2025
+          "name": "Heide Refinery – Our business (Brunsbüttel tank farm and pipelines)",
+          "url": "https://www.heiderefinery.com/our-business/",
+          "year": 2026
         }
       }
     },
@@ -1129,9 +1125,9 @@
           "everyday_impact": "Turns crude from the Wadden Sea and North Sea into petrol, diesel and aviation fuel for northern Germany."
         },
         "source": {
-          "name": "Raffinerie Heide – Company profile",
-          "url": "https://www.heiderefinery.com/en?p=1394",
-          "year": 2025
+          "name": "Heide Refinery – Who we are",
+          "url": "https://www.heiderefinery.com/who-we-are/",
+          "year": 2026
         }
       }
     },
@@ -1251,14 +1247,14 @@
             51.1
           ],
           [
-            6.995,
-            50.845
+            6.9762,
+            50.854
           ]
         ]
       },
       "properties": {
         "id": "pipeline-rrp-rheinland",
-        "name": "Rotterdam-Rhine Pipeline (RRP) – Cologne/Wesseling Branch",
+        "name": "Rotterdam-Rhine Pipeline (RRP) – Cologne Branch",
         "resource": "crude_oil",
         "category": "edge",
         "from_node_id": "rotterdam-port",
@@ -1269,9 +1265,9 @@
         "operator": "N.V. Rotterdam-Rijn Pijpleiding Maatschappij (RRP)",
         "length_km": 280,
         "capacity": "approx. 320,000 barrels / day (RRP crude line, 2014)",
-        "flow_direction": "Rotterdam Europoort → Venlo → Cologne/Wesseling (Shell Rheinland)",
-        "summary": "Cross-border crude oil pipeline linking Rotterdam Europoort via Venlo to the Shell Rheinland refining complex.",
-        "description": "Running 177 km as a 36-inch trunk line from Rotterdam Europoort to the tank terminal in Venlo and then 103 km south as a 24-inch branch to Cologne-Godorf and Wesseling, the RRP is the main western crude artery for the Rhineland.",
+        "flow_direction": "Rotterdam Europoort → Venlo → Cologne-Godorf (Shell Rheinland)",
+        "summary": "Cross-border crude oil pipeline linking Rotterdam Europoort via Venlo to the Shell refinery in Cologne-Godorf.",
+        "description": "Running 177 km as a 36-inch trunk line from Rotterdam Europoort to the tank terminal in Venlo and then south as a 24-inch branch towards Cologne, the RRP is the main western crude artery for the Rhineland. Since Wesseling stopped processing crude in 2025, the crude goes to the Godorf refinery.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for Rhineland refining and petrochemicals"
@@ -1383,7 +1379,7 @@
         "capacity": "almost 3.8 million tonnes of crude oil / year delivered to bp Lingen",
         "flow_direction": "Wilhelmshaven Oil Hub → BP Refinery Lingen (Emsland)",
         "summary": "Northern supply leg of the North-West Oil Pipeline delivering crude oil from Wilhelmshaven directly to BP Lingen.",
-        "description": "The Nord-West Oelleitung (NWO) transports crude oil unloaded at Wilhelmshaven southward through Lower Saxony, feeding the BP refinery in Lingen (Emsland) before continuing toward Gelsenkirchen and the Rhineland.",
+        "description": "The Nord-West Oelleitung (NWO) transports crude oil unloaded at Wilhelmshaven southward through Lower Saxony, feeding the BP refinery in Lingen (Emsland) before continuing toward Gelsenkirchen.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for Emsland refining"
@@ -1554,9 +1550,9 @@
           "everyday_impact": "Keeps northern Schleswig-Holstein and Hamburg Airport supplied with fuels."
         },
         "source": {
-          "name": "Raffinerie Heide – Brunsbüttel tank farm and pipeline",
-          "url": "https://www.heiderefinery.com/en?p=1394",
-          "year": 2025
+          "name": "Heide Refinery – Our business (Brunsbüttel tank farm and pipelines)",
+          "url": "https://www.heiderefinery.com/our-business/",
+          "year": 2026
         }
       }
     },

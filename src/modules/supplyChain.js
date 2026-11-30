@@ -56,10 +56,14 @@ class SupplyChain {
       const levels = [];
       let frontier = startIds.map(nid => this.byId.get(nid)).filter(Boolean);
       while (frontier.length) {
-        // A feature reached over several routes appears once per level.
-        const level = [...new Set(frontier)].filter(f => !ids.has(f.properties.id));
+        // Keep each feature once: two paths can reach the same place in the same step
+        const level = [];
+        for (const f of frontier) {
+          if (ids.has(f.properties.id)) continue;
+          ids.add(f.properties.id);
+          level.push(f);
+        }
         if (!level.length) break;
-        level.forEach(f => ids.add(f.properties.id));
         levels.push(level);
         frontier = level.flatMap(step);
       }

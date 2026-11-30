@@ -110,7 +110,7 @@
         "status": "operational",
         "country": "ZM",
         "operator": "First Quantum Minerals / ZCCM-IH",
-        "capacity": "approx. 277,000 tonnes of copper / year after the S3 expansion (commissioned 2025)",
+        "capacity": "175,000–205,000 tonnes of copper guided for 2026 (S3 expansion commissioned in 2025)",
         "summary": "Zambia's largest copper mining complex, located in the North-Western Province near Solwezi.",
         "description": "Kansanshi mines oxide, mixed and sulphide copper ores and operates an on-site smelter that turns concentrate into copper anodes and cathodes. Because Zambia is landlocked, refined copper and anodes travel overland by truck and rail to Indian Ocean or Atlantic ports.",
         "supply_chain_stage": "extraction",
@@ -125,9 +125,9 @@
           "everyday_impact": "Shows how electrical components in Europe rely on long overland African transport corridors as well as ocean shipping."
         },
         "source": {
-          "name": "Mining Weekly – FQM commissions S3 expansion project",
-          "url": "https://www.miningweekly.com/article/fqm-commissions-s3-expansion-project-in-which-it-invested-125bn-2025-08-20",
-          "year": 2025
+          "name": "First Quantum Minerals – Second quarter 2026 results",
+          "url": "https://www.first-quantum.com/news/first-quantum-minerals-reports-second-quarter-2026-results/",
+          "year": 2026
         }
       }
     },

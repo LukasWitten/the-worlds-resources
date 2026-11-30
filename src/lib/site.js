@@ -7,7 +7,7 @@ import { STORIES, storyAlternates } from './stories.js';
 export const SITE = {
   name: "The World's Resources",
   url: 'https://www.theworldsresources.org',
-  description: 'An open, interactive map of global supply chains: follow oil, gas and lithium from the oil field or mine to the products you use every day.',
+  description: 'An open, interactive map of global supply chains: follow oil, gas, lithium and copper from the oil field or mine to the products you use every day.',
   github: 'https://github.com/LukasWitten/the-worlds-resources',
   email: 'contact@theworldsresources.org',
   ogImage: '/og-image.jpg?v=2',

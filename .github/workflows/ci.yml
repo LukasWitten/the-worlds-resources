@@ -32,6 +32,9 @@ jobs:
       - name: Validate GeoJSON datasets
         run: npm run validate:data
 
+      - name: Validator tests
+        run: npm test
+
       - name: Build site
         run: npm run build
 

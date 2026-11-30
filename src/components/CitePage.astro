@@ -1,9 +1,10 @@
 ---
 /**
- * "Cite this page": text and BibTeX (src/lib/cite.js). Readable without
+ * "Cite this page": text and BibTeX (src/lib/cite.js), then the share links. Readable without
  * JavaScript; the copy buttons are wired in src/scripts/site.js.
  */
 import { citation } from '../lib/cite.js';
+import ShareLinks from './ShareLinks.astro';
 
 const { title, path, data, dataLabel } = Astro.props;
 const c = citation({ title, path, data, dataLabel });
@@ -24,3 +25,5 @@ const id = 'cite';
     </div>
   </details>
 </div>
+
+<ShareLinks title={title} path={path} />

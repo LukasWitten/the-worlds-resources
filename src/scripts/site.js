@@ -34,3 +34,28 @@ document.querySelectorAll('[data-copy]').forEach(button => {
     setTimeout(() => { button.textContent = 'Copy'; }, 2000);
   });
 });
+
+// "Copy link" buttons with the text in an attribute
+document.querySelectorAll('[data-copy-text]').forEach(button => {
+  if (!navigator.clipboard) return;
+  button.closest('[data-copy-item]')?.classList.remove('hidden');
+  const label = button.textContent;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyText);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Select and copy';
+    }
+    setTimeout(() => { button.textContent = label; }, 2000);
+  });
+});
+
+// "Share…": the device's own share sheet (phones, some browsers)
+document.querySelectorAll('[data-web-share]').forEach(button => {
+  if (!navigator.share) return;
+  button.closest('[data-web-share-item]')?.classList.remove('hidden');
+  button.addEventListener('click', () => {
+    navigator.share({ title: button.dataset.shareTitle, url: button.dataset.shareUrl }).catch(() => {});
+  });
+});

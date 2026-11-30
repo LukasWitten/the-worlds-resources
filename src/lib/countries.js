@@ -25,6 +25,10 @@ const TABLE_MIN = 1e6;
 
 /** Slugs that differ from the name in countries.json (shorter, as people search). */
 const SLUG_OVERRIDES = { KR: 'south-korea', RU: 'russia', SZ: 'eswatini', BN: 'brunei', LA: 'laos', KP: 'north-korea' };
+/** Short names for page titles, where the full name makes the title too long. */
+const SHORT_NAMES = { CD: 'DR Congo', CG: 'Congo', AE: 'UAE', KR: 'South Korea', KP: 'North Korea', RU: 'Russia', GB: 'UK', US: 'USA', LA: 'Laos' };
+export const shortName = (code) => SHORT_NAMES[code] || countryName(code);
+
 /** Names that take "the" in running text. */
 const WITH_ARTICLE = new Set(['US', 'GB', 'NL', 'AE', 'CD', 'CG', 'DO', 'PH', 'CZ', 'RU', 'KR', 'BS', 'GM', 'CF', 'KM', 'MV', 'SB', 'MH', 'VA', 'KY', 'VG', 'TC', 'FO']);
 

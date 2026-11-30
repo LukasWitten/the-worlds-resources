@@ -27,6 +27,7 @@ ${link('Resource map', '/map', 'interactive map; every place has its own link, e
 ${link('Stories', '/stories', 'supply chains told step by step, with trade data and sources')}
 ${link('Resources', '/resources', 'production (USGS), exports and buyers (CEPII BACI) by country: ' + RESOURCES.map(r => absoluteUrl(resourcePath(r.slug))).join(', '))}
 ${link('Countries', '/countries', 'resource imports and exports of each country with value, share and partner countries (CEPII BACI); pages at /countries/<name>, e.g. /countries/germany')}
+${link('Trade routes', '/routes', 'the largest resource trade routes between countries (≥ $1 billion and ≥ 10% of one side) and the corridors traced on the map; pages at /routes/<origin>-<destination>-<resource>')}
 ${link('Supply chains', '/supply-chains', 'curated chains from the oil field or mine to the plant, step by step')}
 ${link('Infrastructure', '/infrastructure', 'index of every place and route; each has a page at /infrastructure/<place-id> with facts, source and its supply chain')}
 ${link('Methodology', '/methodology', 'data model, how supply chains are traced, checks, limitations')}

@@ -10,13 +10,7 @@ import { supplyChain } from './supplyChain.js';
 import { getEdgeColor } from './colors.js';
 import { escapeHtml } from './html.js';
 import { goods } from './goods.js';
-
-/** Chains shown on the homepage, by the id of the feature they end at. */
-export const FEATURED_CHAINS = [
-  { id: 'refinery-rheinland', title: 'Jet fuel for Frankfurt Airport' },
-  { id: 'processing-schwarzheide', title: 'Battery materials for electric cars' },
-  { id: 'refinery-bayernoil', title: 'Diesel and petrol for Bavaria' }
-];
+import { HERO_CHAINS as FEATURED_CHAINS } from '../lib/featured.js';
 
 const CYCLE_MS = 8000;
 
@@ -43,7 +37,13 @@ class HeroMap {
       boxZoom: false,
       keyboard: false,
       zoomSnap: 0.25
-    }).setView([40, 0], 3);
+    });
+
+    // Start on the first chain right away (its bounds are computed at build time), so the
+    // tiles loaded now are the ones still shown after the data arrives (faster LCP)
+    const start = this.startBounds();
+    if (start && this.hasSize()) this.map.fitBounds(start, this.fitOptions());
+    else this.map.setView([40, 0], 3);
 
     mapController.createTileLayer().addTo(this.map);
     L.control.attribution({ position: 'topright', prefix: false })
@@ -125,16 +125,30 @@ class HeroMap {
     if (!this.chain || !this.hasSize()) return;
     const bounds = L.geoJSON({ type: 'FeatureCollection', features: supplyChain.features(this.chain) }).getBounds();
     if (!bounds.isValid()) return;
+    const options = this.fitOptions();
+    if (animate && !this.reducedMotion) this.map.flyToBounds(bounds, { ...options, duration: 1.8 });
+    else this.map.fitBounds(bounds, options);
+  }
+
+  /** Padding that keeps the chain clear of the headline (wide screens) and the caption. */
+  fitOptions() {
     const width = this.el.clientWidth;
-    // On wide screens the headline covers the left part of the map
     const wide = width >= 1024;
-    const options = {
+    return {
       paddingTopLeft: [wide ? Math.round(width * 0.42) : 24, wide ? 48 : 24],
       paddingBottomRight: [wide ? 96 : 24, wide ? 110 : 56],
       maxZoom: 6
     };
-    if (animate && !this.reducedMotion) this.map.flyToBounds(bounds, { ...options, duration: 1.8 });
-    else this.map.fitBounds(bounds, options);
+  }
+
+  /** Bounds of the first chain from the data-bounds attribute ([[south, west], [north, east]]). */
+  startBounds() {
+    try {
+      const b = JSON.parse(this.el.dataset.bounds || 'null');
+      return b ? L.latLngBounds(b) : null;
+    } catch {
+      return null;
+    }
   }
 
   updateCaption(featured, chain) {

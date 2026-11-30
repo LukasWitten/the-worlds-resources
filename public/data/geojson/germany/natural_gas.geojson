@@ -6,7 +6,7 @@
     "resource": "natural_gas",
     "country": "Germany",
     "version": "1.1.0",
-    "last_updated": "2026-11-24",
+    "last_updated": "2026-11-30",
     "description": "Natural gas & LNG import terminals, major transmission pipelines, and strategic underground storage facilities in Germany.",
     "primary_sources": [
       "Federal Network Agency (Bundesnetzagentur, BNetzA)",
@@ -26,14 +26,14 @@
       },
       "properties": {
         "id": "lng-wilhelmshaven",
-        "name": "FSRU Wilhelmshaven (LNG terminal Höegh Esperanza)",
+        "name": "LNG terminal Wilhelmshaven 1 (FSRU Höegh Esperanza)",
         "resource": "natural_gas",
         "category": "node",
         "type": "import_hub",
         "status": "operational",
         "country": "DE",
-        "operator": "Uniper / German federal government",
-        "capacity": "approx. 5–7.5 bn m³ of gas / year",
+        "operator": "Deutsche Energy Terminal (DET), operated by Uniper",
+        "capacity": "up to 4.8 bn m³ of gas / year into the grid (2026); the neighbouring Wilhelmshaven 2 terminal (FSRU Excelsior) adds up to 4.3 bn m³",
         "summary": "Germany’s first floating import terminal for liquefied natural gas (LNG).",
         "description": "Built in just 10 months in 2022. Turns cryogenic liquefied gas (−162 °C) from tankers back into its gaseous state and feeds it directly into the transmission grid.",
         "supply_chain_stage": "import",
@@ -48,9 +48,9 @@
           "everyday_impact": "Keeps showers hot and radiators working on cold winter days in the north and west."
         },
         "source": {
-          "name": "Federal Network Agency gas monitoring",
-          "url": "https://www.bundesnetzagentur.de",
-          "year": 2025
+          "name": "Deutsche Energy Terminal – Terminals",
+          "url": "https://energy-terminal.de/en/terminals",
+          "year": 2026
         }
       }
     },
@@ -72,7 +72,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Deutsche Energy Terminal (DET)",
-        "capacity": "approx. 4–5 bn m³ of gas / year",
+        "capacity": "up to 4.0 bn m³ of gas / year into the grid (FSRU Höegh Gannet, 2026)",
         "summary": "Key LNG terminal at the mouth of the Elbe for industry and northern Germany.",
         "description": "Floating terminal where the Elbe and the Kiel Canal meet. Directly supplies the energy-intensive basic materials industry in the ChemCoast Park Brunsbüttel and the area around Hamburg.",
         "supply_chain_stage": "import",
@@ -87,9 +87,9 @@
           "everyday_impact": "Through the fertiliser market, Brunsbüttel’s chemical plants help secure the food supply of all of Central Europe."
         },
         "source": {
-          "name": "DET & FNB Gas",
-          "url": "https://www.energy-terminal.de",
-          "year": 2025
+          "name": "Deutsche Energy Terminal – Terminals",
+          "url": "https://energy-terminal.de/en/terminals",
+          "year": 2026
         }
       }
     },
@@ -111,9 +111,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "Gassco AS (Norway) / Open Grid Europe",
-        "capacity": "approx. 18 bn m³ of gas / year",
+        "capacity": "Landing point of Europipe I (from Draupner) and Europipe II (from Kårstø)",
         "summary": "Main entry point for Norwegian pipeline gas into Germany.",
-        "description": "This is where the huge Europipe subsea pipeline from the Norwegian offshore gas fields Troll and Ekofisk comes ashore. Norway is now Germany’s most important gas supplier.",
+        "description": "This is where two subsea pipelines from the Norwegian gas network come ashore: Europipe I from the Draupner riser platform and Europipe II from the Kårstø processing plant north of Stavanger. Norway is now Germany’s most important gas supplier.",
         "supply_chain_stage": "import",
         "consumer_products": [
           "Grid gas for southern and western Germany",
@@ -125,9 +125,9 @@
           "everyday_impact": "The most reliable pillar of Germany’s modern energy supply."
         },
         "source": {
-          "name": "Gassco AS transport reports",
-          "url": "https://www.gassco.no",
-          "year": 2025
+          "name": "Gassco – Europipe II",
+          "url": "https://gassco.eu/en/rorledningsnettverk/europipe-ii/",
+          "year": 2026
         }
       }
     },
@@ -163,9 +163,9 @@
           "everyday_impact": "Prevents supply shortages during extreme cold spells."
         },
         "source": {
-          "name": "Aggregated Gas Storage Inventory (AGSI+)",
-          "url": "https://agsi.gie.eu",
-          "year": 2025
+          "name": "SEFE Storage – Rehden storage facility",
+          "url": "https://sefe-storage.de/en/storage-locations/rehden-storage-facility",
+          "year": 2026
         }
       }
     },

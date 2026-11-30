@@ -6,7 +6,7 @@
     "resource": "crude_oil",
     "country": "Germany",
     "version": "1.1.0",
-    "last_updated": "2026-11-24",
+    "last_updated": "2026-11-30",
     "description": "Crude oil import ports, domestic extraction, processing refineries, and key supply pipelines for Germany.",
     "primary_sources": [
       "Federal Network Agency (Bundesnetzagentur, BNetzA)",
@@ -69,10 +69,10 @@
         "resource": "crude_oil",
         "category": "node",
         "type": "import_hub",
-        "status": "under_expansion",
+        "status": "operational",
         "country": "DE",
         "operator": "Rostock Port GmbH",
-        "capacity": "approx. 3.5–9 million tonnes / year (being expanded)",
+        "capacity": "Feeds the Rostock–Schwedt pipeline (up to 7 million tonnes of crude oil / year)",
         "summary": "Strategic Baltic Sea import port supplying eastern Germany.",
         "description": "Since deliveries through Russia’s Druzhba pipeline stopped, the port of Rostock has become the vital supply artery for the PCK refinery in Schwedt. Tankers from Norway, North America and West Africa discharge here.",
         "supply_chain_stage": "import",
@@ -87,9 +87,9 @@
           "everyday_impact": "Secures the fuel supply for emergency services, buses and cars in Berlin and Brandenburg."
         },
         "source": {
-          "name": "German Federal Ministry for Economic Affairs and Climate Action (BMWK)",
-          "url": "https://www.bmwk.de",
-          "year": 2025
+          "name": "Deutscher Bundestag – hib 638/2026: PCK Schwedt and the Rostock–Schwedt pipeline",
+          "url": "https://www.bundestag.de/1204982",
+          "year": 2026
         }
       }
     },
@@ -137,8 +137,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          14.34,
-          53.09
+          14.2372,
+          53.0953
         ]
       },
       "properties": {
@@ -167,9 +167,9 @@
           "everyday_impact": "Your holiday flight to Mallorca or your drive around the Berlin ring road is powered from here."
         },
         "source": {
-          "name": "PCK Raffinerie GmbH company profile",
-          "url": "https://www.pck.de/",
-          "year": 2025
+          "name": "Deutscher Bundestag – hib 638/2026: PCK Schwedt and the Rostock–Schwedt pipeline",
+          "url": "https://www.bundestag.de/1204982",
+          "year": 2026
         }
       }
     },
@@ -178,8 +178,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.015,
-          51.315
+          12.0014,
+          51.2892
         ]
       },
       "properties": {
@@ -306,14 +306,14 @@
       },
       "properties": {
         "id": "refinery-gelsenkirchen",
-        "name": "BP Refinery Gelsenkirchen (Horst & Scholven)",
+        "name": "Gelsenkirchen Refinery (Horst & Scholven)",
         "resource": "crude_oil",
         "category": "node",
         "type": "processing_hub",
         "status": "operational",
         "country": "DE",
-        "operator": "Ruhr Oel GmbH / BP Europa SE",
-        "capacity": "approx. 12.8 million tonnes / year",
+        "operator": "Ruhr Oel GmbH (Klesch Group since August 2026, previously bp)",
+        "capacity": "approx. 12 million tonnes of crude oil / year (265,000 barrels / day)",
         "summary": "Petrochemical powerhouse in the heart of the Ruhr area.",
         "description": "Closely integrated into the north-west European pipeline network. Besides fuels, it produces feedstocks for the entire chemical industry of the Ruhr area.",
         "supply_chain_stage": "processing",
@@ -325,13 +325,13 @@
         ],
         "aha_moment": {
           "title": "From crude oil to smartphone casing",
-          "explanation": "Naphtha delivered from Wilhelmshaven is cracked into ethylene here – the basis for polyethylene, used in modern smartphone displays, cable insulation and medical products.",
+          "explanation": "Crude oil from Wilhelmshaven and Rotterdam is turned into naphtha here and cracked into ethylene – the basis for polyethylene, used in modern smartphone displays, cable insulation and medical products.",
           "everyday_impact": "Without this petrochemistry there would be no modern screens, lightweight cars or sterile packaging."
         },
         "source": {
-          "name": "BP Europa SE",
-          "url": "https://www.bp.com/de_de/germany/home.html",
-          "year": 2025
+          "name": "Oilprice.com – BP completes sale of Gelsenkirchen refinery to Klesch Group",
+          "url": "https://oilprice.com/Company-News/BP-Completes-Sale-of-Gelsenkirchen-Refinery-to-Klesch-Group.amp.html",
+          "year": 2026
         }
       }
     },
@@ -393,7 +393,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "BP Europa SE",
-        "capacity": "approx. 4.7 million tonnes / year",
+        "capacity": "approx. 5 million tonnes of crude oil / year",
         "summary": "Specialised refinery and pioneer in green hydrogen and co-processing.",
         "description": "Supplied via the NWO pipeline from Wilhelmshaven. Lingen is taking a pioneering role today by increasingly combining fossil crude oil with biogenic residues and green hydrogen to make sustainable aviation fuel (SAF).",
         "supply_chain_stage": "processing",
@@ -409,9 +409,9 @@
           "everyday_impact": "Shows how the transition from fossil infrastructure to renewable e-fuels is actually taking place."
         },
         "source": {
-          "name": "BP Refinery Lingen profile",
-          "url": "https://www.bp.com",
-          "year": 2025
+          "name": "bp Raffinerie Lingen – Was wir tun",
+          "url": "https://www.bp.com/de_de/germany/home/wo-wir-sind/raffinerie-lingen/ueber-uns/was-wir-tun.html",
+          "year": 2026
         }
       }
     },
@@ -433,7 +433,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Holborn Europa Raffinerie GmbH",
-        "capacity": "approx. 5.2 million tonnes / year",
+        "capacity": "approx. 5 million tonnes of crude oil / year",
         "summary": "Supplier for the Hamburg metropolitan region and Schleswig-Holstein.",
         "description": "Receives crude oil via the NDO pipeline from Wilhelmshaven. Supplies the Port of Hamburg, the maritime economy and local public transport.",
         "supply_chain_stage": "processing",
@@ -449,9 +449,9 @@
           "everyday_impact": "Keeps the movement of goods in northern Germany going."
         },
         "source": {
-          "name": "Holborn Europa Raffinerie",
-          "url": "https://www.holborn.de/",
-          "year": 2025
+          "name": "Oil & Gas Journal – Holborn taps Topsoe technology for German renewable fuels complex",
+          "url": "https://www.ogj.com/refining-processing/article/55133818/holborn-taps-topsoe-technology-for-german-renewable-fuels-complex",
+          "year": 2024
         }
       }
     },
@@ -500,7 +500,7 @@
         "capacity": "approx. 16.3 million tonnes / year",
         "flow_direction": "Wilhelmshaven Oil Hub → Gelsenkirchen (Ruhr area)",
         "summary": "Main outbound pipeline from the Wilhelmshaven oil hub to the refineries in the Ruhr area.",
-        "description": "The Nord-West Oelleitung is the primary artery leaving the Wilhelmshaven hub. It carries crude that has just been unloaded from tankers southward to the BP refineries in Gelsenkirchen (Scholven and Horst), with a branch to Lingen. Its last section from Hünxe to Wesseling is temporarily shut, because Shell no longer processes crude in Wesseling.",
+        "description": "The Nord-West Oelleitung is the primary artery leaving the Wilhelmshaven hub. It carries crude that has just been unloaded from tankers southward to the refineries in Gelsenkirchen (Scholven and Horst), with a branch to Lingen. Its last section from Hünxe to Wesseling is temporarily shut, because Shell no longer processes crude in Wesseling.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for refineries in the west"
@@ -597,8 +597,8 @@
             53.25
           ],
           [
-            14.34,
-            53.09
+            14.2372,
+            53.0953
           ]
         ]
       },
@@ -610,13 +610,13 @@
         "from_node_id": "rostock-port",
         "to_node_id": "refinery-schwedt",
         "type": "pipeline",
-        "status": "under_expansion",
+        "status": "operational",
         "operator": "PCK Raffinerie GmbH / German federal government",
         "length_km": 203,
-        "capacity": "approx. 6–9 million tonnes / year (being upgraded)",
+        "capacity": "up to 7 million tonnes / year, depending on the crude grade",
         "flow_direction": "Port of Rostock → PCK Schwedt",
         "summary": "Strategic supply line from the Baltic coast to the Uckermark region.",
-        "description": "Has replaced deliveries through the Druzhba pipeline since 2023. The German federal government is funding a technical upgrade with drag-reducing agents to increase capacity.",
+        "description": "Has replaced deliveries through the Druzhba pipeline since 2023. A federally funded upgrade to about 9 million tonnes a year was planned, but has not been carried out.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for Berlin-Brandenburg"
@@ -627,9 +627,9 @@
           "everyday_impact": "Keeps Berlin’s public transport and emergency services on the road."
         },
         "source": {
-          "name": "BMWK press release on the PCK upgrade",
-          "url": "https://www.bmwk.de",
-          "year": 2025
+          "name": "Deutscher Bundestag – hib 638/2026: PCK Schwedt and the Rostock–Schwedt pipeline",
+          "url": "https://www.bundestag.de/1204982",
+          "year": 2026
         }
       }
     },
@@ -1323,9 +1323,9 @@
         "country": "INT",
         "operator": "N.V. Rotterdam-Rijn Pijpleiding Maatschappij (RRP)",
         "capacity": "approx. 320,000 barrels / day (RRP crude line, 2014)",
-        "flow_direction": "Rotterdam Europoort → Venlo → Wesel → BP Gelsenkirchen",
-        "summary": "Northern branch of the Rotterdam-Rhine Pipeline supplying crude oil from Rotterdam via Venlo to BP Gelsenkirchen.",
-        "description": "At the Venlo intermediate tank terminal near the Dutch-German border, the RRP splits northward toward Wesel and the Ruhr area to deliver seaborne crude oil directly to the BP Gelsenkirchen refinery complex.",
+        "flow_direction": "Rotterdam Europoort → Venlo → Wesel → Gelsenkirchen",
+        "summary": "Northern branch of the Rotterdam-Rhine Pipeline supplying crude oil from Rotterdam via Venlo to the Gelsenkirchen refinery.",
+        "description": "At the Venlo intermediate tank terminal near the Dutch-German border, the RRP splits northward toward Wesel and the Ruhr area to deliver seaborne crude oil directly to the Gelsenkirchen refinery complex.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for Ruhr area fuels and petrochemicals"
@@ -1402,8 +1402,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            14.34,
-            53.09
+            14.2372,
+            53.0953
           ],
           [
             13.7,
@@ -1418,8 +1418,8 @@
             51.7
           ],
           [
-            12.015,
-            51.315
+            12.0014,
+            51.2892
           ]
         ]
       },

@@ -91,10 +91,12 @@ function normalizeMapState(state) {
   if (next.country && (next.view === 'oil_fields' || !dataService.getCountries().includes(next.country))) {
     next.country = null;
   }
-  // Reserved for the export, import and product views
+  // Reserved for the export, import and product views, and for story playback (stage C1)
   next.direction = null;
   next.depth = null;
   next.year = null;
+  next.story = null;
+  next.step = null;
   if (next.feature && !dataService.getFeatureById(next.feature)) next.feature = null;
   return next;
 }

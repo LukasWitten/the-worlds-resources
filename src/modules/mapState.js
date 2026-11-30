@@ -9,8 +9,10 @@
  *   depth      1..3                                              (reserved for later views)
  *   year       e.g. 2024                                         (reserved for later views)
  *   feature    id of the place or route open in the inspector
+ *   story      id of a curated story (reserved: playback comes with stage C1)
+ *   step       step number of that story, from 1                  (reserved, with story)
  *
- * URL: /map#map[/<feature-id>][?view=good&good=lithium&country=CL]
+ * URL: /map#map[/<feature-id>][?view=good&good=lithium&country=CL][&story=lebkuchen&step=3]
  * Old links (/#map, /#map/<feature-id>) are sent to /map by public/legacy-hash.js.
  */
 
@@ -21,12 +23,14 @@ export const DEFAULT_STATE = Object.freeze({
   direction: null,
   depth: null,
   year: null,
-  feature: null
+  feature: null,
+  story: null,
+  step: null
 });
 
 /** Query parameters in the order they appear in the URL. */
-const PARAMS = ['view', 'good', 'country', 'direction', 'depth', 'year'];
-const NUMERIC = new Set(['depth', 'year']);
+const PARAMS = ['view', 'good', 'country', 'direction', 'depth', 'year', 'story', 'step'];
+const NUMERIC = new Set(['depth', 'year', 'step']);
 
 /** Parse "#map/<id>?a=b" → state, or null if the hash is not a map URL. */
 export function parseMapHash(hash) {

@@ -61,7 +61,7 @@ A few rules that keep the site fast and safe:
 - **No third-party CDNs.** Install libraries via npm so Astro/Vite bundles them. The Content-Security-Policy in `vercel.json` blocks external scripts.
 - **Escape data before it goes into HTML.** Use `escapeHtml()` and `safeHttpUrl()` from `src/modules/html.js` for every value that comes from the GeoJSON.
 - **No inline `<script>` or `onclick` attributes** – they are blocked by the CSP as well. Attach event listeners in the modules.
-- **Map content that changes over time comes from a time value.** A route that grows, a story step that appears or a flow animation must be computed from a time `t`, not driven by CSS animations or timers. Otherwise image and video exports would differ from the live map. Hover effects and pure decoration are fine.
+- **Map content that changes over time comes from a time value.** A route that grows, a story step that appears or a flow animation must be computed from a time `t`, not driven by CSS animations or timers. Otherwise image and video exports would differ from the live map. For stories this is `frameAt(story, t)` in `src/modules/story.js`, a pure function with tests; new animations follow the same pattern. Hover effects and pure decoration are fine.
 - **Keep OpenStreetMap data separate.** Data derived from OpenStreetMap (ODbL) goes only into its own files with its own license note, never into the CC BY datasets.
 - **Keep the build and checks passing:** `npm run validate:data`, `npm run build`, `npm run check:seo`, and `npm run preview` to test with the production security headers.
 
@@ -74,6 +74,9 @@ Where things live:
 | `src/modules/datasets.js` | Central list of GeoJSON datasets loaded by the map and Astro build |
 | `src/modules/dataService.js` | Loading and filtering datasets |
 | `src/modules/supplyChain.js` | Graph of nodes and routes, upstream/downstream chains |
+| `src/modules/mapState.js` | Map state in the URL (`#map/<id>?view=…&story=…&step=…`) |
+| `src/modules/pages.js` | Map state → static page (`pageFor`), used by the map and the build |
+| `src/modules/story.js` | Story timeline: `frameAt(story, t)` for playback and exports |
 | `src/modules/map.js` | Leaflet map, markers, routes, chain highlight |
 | `src/modules/inspector.js` | Detail drawer and supply-chain timeline |
 | `src/modules/ui.js` | Map page UI: sidebar, search, filters, dialogs |

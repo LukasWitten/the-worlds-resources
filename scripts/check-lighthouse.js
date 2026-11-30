@@ -6,7 +6,10 @@
  *   npm run check:lighthouse                # or: BASE_URL=https://… npm run check:lighthouse
  *
  * Accessibility, best practices and SEO must reach the budget. Performance is
- * reported but only warns: on shared CI machines it varies too much to fail a build.
+ * reported but only warns: on shared CI machines it varies too much to fail a build,
+ * and `astro preview` serves files uncompressed, so pages with large scripts (the
+ * map: about 1 MB of JavaScript, 250 KB gzipped on Vercel) score far lower than live.
+ * For real numbers run it against the live site: BASE_URL=https://www.theworldsresources.org
  * Needs Chrome or Chromium (present on GitHub's ubuntu runners).
  */
 

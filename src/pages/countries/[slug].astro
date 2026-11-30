@@ -14,6 +14,8 @@ import { countryName } from '../../lib/infrastructure.js';
 import { loadData } from '../../lib/data.js';
 import { countriesWithPages, countryEntry, countryPath, inText, share, money, concentration, lowerLabel as lower, shortName } from '../../lib/countries.js';
 import CitePage from '../../components/CitePage.astro';
+import Downloads from '../../components/Downloads.astro';
+import { countryDownload } from '../../lib/downloads.js';
 
 export function getStaticPaths() {
   return countriesWithPages().map(c => ({ params: { slug: c.slug }, props: { code: c.code } }));
@@ -65,6 +67,8 @@ const jsonLd = [{
 }];
 // Human-written context (src/content/editorial/countries/<slug>.md), only once reviewed
 const editorial = await editorialFor('countries', c.slug);
+// Tables of this page as CSV and JSON (/downloads/countries/…)
+const download = countryDownload(code);
 ---
 <BaseLayout
   title={title}
@@ -158,6 +162,8 @@ const editorial = await editorialFor('countries', c.slug);
       <li>Which trade codes each resource covers is listed on its resource page and in the <a href="/methodology">methodology</a>.</li>
     </ul>
     <p class="text-sm text-slate-400">Source: CEPII BACI, version 202601, trade year {c.year} (<a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" target="_blank" rel="noopener noreferrer">cepii.fr</a>, Etalab 2.0). Data on this page: CC BY 4.0. <a href="/countries">All countries</a></p>
+
+    <Downloads kind="countries" slug={c.slug} download={download} />
 
     <CitePage title={title} path={path} data={`CEPII BACI ${c.year}`} />
   </article>

@@ -19,6 +19,7 @@
           "name": { "type": "string", "minLength": 1 },
           "publisher": { "type": "string" },
           "version": { "type": "string", "minLength": 1 },
+          "updated": { "type": "string", "format": "date", "description": "Date the source last updated this version (named in every download, Etalab 2.0)" },
           "coverage": { "type": "string" },
           "license": { "type": "string", "minLength": 1 },
           "license_url": { "type": "string", "format": "uri" },

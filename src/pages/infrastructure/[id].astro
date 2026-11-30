@@ -9,6 +9,7 @@ import { safeHttpUrl } from '../../modules/html.js';
 import { allInfrastructure, curatedChainsWith, infrastructureEntry, infrastructurePath, infrastructureImage, mapHref } from '../../lib/infrastructure.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { resourceForGood, resourcePath } from '../../lib/resources.js';
+import { countryLink } from '../../lib/countries.js';
 
 export function getStaticPaths() {
   return allInfrastructure().map(f => ({ params: { id: f.properties.id } }));
@@ -22,6 +23,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const sourceUrl = safeHttpUrl(p.source?.url);
 const partOf = curatedChainsWith(id);
 const resource = resourceForGood(p.resource);
+const countryHref = countryLink(p.country);
 const where = e.facts.find(([k]) => k === 'Country')?.[1];
 
 // "<name> – The World's Resources" should stay around 60 characters: drop a trailing
@@ -73,7 +75,7 @@ const jsonLd = point?.type === 'Point' ? [{
     <h2 id="facts">Key facts</h2>
     <dl class="grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-2 mb-6 text-sm">
       {e.facts.map(([k, v]) => (
-        <Fragment><dt class="text-slate-400">{k}</dt><dd class="text-slate-100 mb-2 sm:mb-0">{v}</dd></Fragment>
+        <Fragment><dt class="text-slate-400">{k}</dt><dd class="text-slate-100 mb-2 sm:mb-0">{k === 'Country' && countryHref ? <a href={countryHref}>{v}</a> : v}</dd></Fragment>
       ))}
       {e.from && e.to && (
         <Fragment>

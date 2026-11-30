@@ -252,6 +252,11 @@ body.map-mode main {
   .prose-page td {
     @apply border-b border-slate-800 py-2 pr-4 align-top;
   }
+  /* Tables with several number columns: less padding on phones */
+  .prose-page .compact-table th,
+  .prose-page .compact-table td {
+    @apply pr-2 sm:pr-4;
+  }
   .prose-page address {
     @apply not-italic mb-4;
   }

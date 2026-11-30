@@ -143,65 +143,95 @@ ${label}
   return { svg, steps: supplyChain.steps(chain), countries: supplyChain.countries(chain) };
 }
 
+let anchorCache;
+const countryAnchors = () => (anchorCache ??= JSON.parse(readFileSync(join(process.cwd(), 'public/data/reference/countries.json'), 'utf-8')).countries);
+
 /**
- * World map of one good's trade: the largest flows between countries (CEPII BACI)
- * as arcs from exporter to importer, width by value, over the curated
- * infrastructure of that good. Country positions are the label points of
- * public/data/reference/countries.json.
+ * World map with trade flows as arcs between countries (label points of
+ * public/data/reference/countries.json), width by value. flows: [{ from, to, value, color }].
+ * `infra` draws curated features underneath; `focus` (an ISO code) gets a ring.
+ * Flows more than 160° of longitude apart are drawn across the Pacific (e.g. Chile → China);
+ * up to that they stay on the map (Brazil → China ships really go round the Cape).
  */
-export function flowMap(good, { year = 2024, top = 30, size = MAP_SIZE } = {}) {
-  const { dataService, goods } = loadData();
-  const anchors = JSON.parse(readFileSync(join(process.cwd(), 'public/data/reference/countries.json'), 'utf-8')).countries;
-  const data = JSON.parse(readFileSync(join(process.cwd(), `public/data/trade/${year}/by-good/${good}.json`), 'utf-8'));
-  const color = goods.get(good)?.style?.color || '#94a3b8';
+function arcsMap(flows, { infra = [], focus = null, size = MAP_SIZE } = {}) {
+  const anchors = countryAnchors();
   // The whole world from edge to edge, so arcs across the date line can wrap around.
   const frame = [{ geometry: { type: 'MultiPoint', coordinates: [[-180, -55], [180, 75]] } }];
   const project = fit(frame, size, 0);
   const worldWidth = project([180, 0])[0] - project([-180, 0])[0];
-  const home = new Set();
+  const home = new Set(focus ? [focus] : []);
 
-  // Curated places and routes of this good, faint, for orientation.
-  const infra = [];
-  for (const f of dataService.getAllFeatures().filter(x => x.properties.resource === good)) {
+  const under = [];
+  for (const f of infra) {
     const { type, coordinates } = f.geometry;
-    if (type === 'LineString') infra.push(`<path d="${pathOf(coordinates, project)}" fill="none" stroke="${getEdgeColor(f)}" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>`);
-    else if (type === 'Point') { const [x, y] = project(coordinates); infra.push(`<circle cx="${r1(x)}" cy="${r1(y)}" r="2.5" fill="${color}" fill-opacity="0.6"/>`); }
+    const color = loadData().goods.color(f.properties.resource);
+    if (type === 'LineString') under.push(`<path d="${pathOf(coordinates, project)}" fill="none" stroke="${getEdgeColor(f)}" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>`);
+    else if (type === 'Point') { const [x, y] = project(coordinates); under.push(`<circle cx="${r1(x)}" cy="${r1(y)}" r="2.5" fill="${color}" fill-opacity="0.6"/>`); }
   }
 
-  const rows = data.rows.filter(([from, to]) => from !== 'ZZ' && to !== 'ZZ' && anchors[from]?.anchor && anchors[to]?.anchor).slice(0, top);
-  const max = rows[0]?.[2] || 1;
+  const usable = flows.filter(f => f.from !== f.to && anchors[f.from]?.anchor && anchors[f.to]?.anchor);
+  const max = Math.max(1, ...usable.map(f => f.value));
   const arcs = [], dots = new Map();
-  // Flows more than 160° of longitude apart are drawn across the Pacific (e.g. Chile → China);
-  // up to that they stay on the map (Brazil → China ships really go round the Cape).
   const WRAP = 160;
-  for (const [from, to, value] of [...rows].reverse()) {
+  for (const { from, to, value, color } of [...usable].sort((a, b) => a.value - b.value)) {
     const a = anchors[from].anchor, b = anchors[to].anchor;
     const d = b[0] - a[0];
     const shift = d > WRAP ? -360 : d < -WRAP ? 360 : 0;
     const [x1, y1] = project(a), [x2, y2] = project([b[0] + shift, b[1]]);
     // Bend each arc a little to one side of its direction.
-    const mxp = (x1 + x2) / 2, myp = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
-    const bend = 0.18;
-    const cx = mxp - dy * bend, cy = myp + dx * bend;
+    const dx = x2 - x1, dy = y2 - y1;
+    const cx = (x1 + x2) / 2 - dy * 0.18, cy = (y1 + y2) / 2 + dx * 0.18;
     const w = 1.2 + 9 * Math.sqrt(value / max);
     const arc = (offset) => `<path d="M${r1(x1 + offset)} ${r1(y1)}Q${r1(cx + offset)} ${r1(cy)} ${r1(x2 + offset)} ${r1(y2)}" fill="none" stroke="${color}" stroke-width="${r1(w)}" stroke-opacity="0.7" stroke-linecap="round"/>`;
     arcs.push(arc(0));
     // The part that leaves one edge comes back in at the other.
     if (shift) arcs.push(arc(shift > 0 ? -worldWidth : worldWidth));
-    home.add(from);
-    dots.set(from, { x: x1, y: y1, exporter: true });
-    if (!dots.has(to) || !dots.get(to).exporter) { const [bx, by] = project(b); dots.set(to, { x: bx, y: by, exporter: dots.get(to)?.exporter || false }); }
+    if (!focus) home.add(from);
+    dots.set(from, { at: project(a), exporter: true, color });
+    if (!dots.get(to)?.exporter) dots.set(to, { at: project(b), exporter: false, color });
   }
-  const points = [...dots.values()].map(d => d.exporter
-    ? `<circle cx="${r1(d.x)}" cy="${r1(d.y)}" r="4.5" fill="${color}" stroke="${C.bg}" stroke-width="1.5"/>`
-    : `<circle cx="${r1(d.x)}" cy="${r1(d.y)}" r="3.5" fill="${C.bg}" stroke="${color}" stroke-width="1.5"/>`);
+  const points = [...dots.entries()].map(([code, { at: [x, y], exporter, color }]) => code === focus
+    ? `<circle cx="${r1(x)}" cy="${r1(y)}" r="7" fill="${C.accent}" stroke="${C.bg}" stroke-width="2"/><circle cx="${r1(x)}" cy="${r1(y)}" r="14" fill="none" stroke="${C.accent}" stroke-width="2"/>`
+    : exporter
+      ? `<circle cx="${r1(x)}" cy="${r1(y)}" r="4.5" fill="${color}" stroke="${C.bg}" stroke-width="1.5"/>`
+      : `<circle cx="${r1(x)}" cy="${r1(y)}" r="3.5" fill="${C.bg}" stroke="${color}" stroke-width="1.5"/>`);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size.w}" height="${size.h}" viewBox="0 0 ${size.w} ${size.h}" font-family="${FONT}">
 <rect width="100%" height="100%" fill="${C.bg}"/>
 ${countriesSvg(project, size, home)}
-<g>${infra.join('')}</g>
+<g>${under.join('')}</g>
 <g>${arcs.join('')}</g>
 <g>${points.join('')}</g>
 </svg>
 `;
+}
+
+/** World map of one good's trade: its 30 largest flows (CEPII BACI) over its curated infrastructure. */
+export function flowMap(good, { year = 2024, top = 30 } = {}) {
+  const { dataService, goods } = loadData();
+  const data = JSON.parse(readFileSync(join(process.cwd(), `public/data/trade/${year}/by-good/${good}.json`), 'utf-8'));
+  const color = goods.color(good);
+  const anchors = countryAnchors();
+  const flows = data.rows
+    .filter(([from, to]) => from !== 'ZZ' && to !== 'ZZ' && anchors[from]?.anchor && anchors[to]?.anchor)
+    .slice(0, top)
+    .map(([from, to, value]) => ({ from, to, value, color }));
+  return arcsMap(flows, { infra: dataService.getAllFeatures().filter(f => f.properties.resource === good) });
+}
+
+/**
+ * World map of one country's resource trade: for each good, its largest suppliers
+ * (arcs into the country) and buyers (arcs out of it), coloured by good.
+ */
+export function countryFlowMap(code, profile, { perGood = 4, top = 40 } = {}) {
+  const { goods } = loadData();
+  const flows = [];
+  for (const [list, inbound] of [[profile.imports || [], true], [profile.exports || [], false]]) {
+    for (const r of list) {
+      for (const [partner, value] of r.partners.filter(([c]) => c !== 'ZZ').slice(0, perGood)) {
+        flows.push(inbound ? { from: partner, to: code, value, color: goods.color(r.good) } : { from: code, to: partner, value, color: goods.color(r.good) });
+      }
+    }
+  }
+  return arcsMap(flows.sort((a, b) => b.value - a.value).slice(0, top), { focus: code });
 }

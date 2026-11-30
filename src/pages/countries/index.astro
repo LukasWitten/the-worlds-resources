@@ -1,0 +1,41 @@
+---
+/** Index of all countries with a page, by region. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readPublicJson } from '../../lib/data.js';
+import { countriesWithPages, countryPath, TRADE_YEAR, lowerLabel } from '../../lib/countries.js';
+import { countryName } from '../../lib/infrastructure.js';
+import { loadData } from '../../lib/data.js';
+
+const { goods } = loadData();
+const meta = readPublicJson('/data/reference/countries.json').countries;
+const all = countriesWithPages();
+const top = (list) => [...(list || [])].sort((a, b) => b.valueUsd - a.valueUsd)[0];
+const regions = [...new Set(all.map(c => meta[c.code]?.region || 'Other'))].sort();
+---
+<BaseLayout
+  title="Countries"
+  description={`Resource imports and exports of ${all.length} countries: crude oil, gas, metals and more, by value, share and partner country (CEPII BACI ${TRADE_YEAR}).`}
+  breadcrumbs={[{ name: 'Countries', path: '/countries' }]}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Countries</h1>
+    <p class="lead">Which raw materials does a country buy abroad, and which does it sell? {all.length} countries have a page with their resource imports and exports in {TRADE_YEAR}: value, share of the country's trade, share of world trade and the main partner countries.</p>
+    <p class="text-sm text-slate-400">A country is listed when at least one resource reaches $100 million and either 2% of its total goods trade or 5% of world trade in that resource. Source: CEPII BACI {TRADE_YEAR}.</p>
+    {regions.map(region => (
+      <section aria-labelledby={`region-${region}`}>
+        <h2 id={`region-${region}`}>{region}</h2>
+        <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+          {all.filter(c => (meta[c.code]?.region || 'Other') === region).map(c => {
+            const imp = top(c.profile.imports), exp = top(c.profile.exports);
+            return (
+              <li>
+                <a href={countryPath(c.code)}>{countryName(c.code)}</a>
+                <span class="text-slate-400 ml-1.5">{[exp && exp.valueUsd >= 1e8 && `exports ${lowerLabel(goods.label(exp.good))}`, imp && imp.valueUsd >= 1e8 && `imports ${lowerLabel(goods.label(imp.good))}`].filter(Boolean).join(' · ')}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

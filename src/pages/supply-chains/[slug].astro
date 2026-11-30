@@ -9,6 +9,8 @@ import { SUPPLY_CHAINS, supplyChainPath, chainHref } from '../../lib/featured.js
 import { supplyChainEntry, infrastructurePath } from '../../lib/infrastructure.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { resourceForGood, resourcePath } from '../../lib/resources.js';
+import { countryLink } from '../../lib/countries.js';
+import { countryName } from '../../lib/infrastructure.js';
 
 export function getStaticPaths() {
   return SUPPLY_CHAINS.map(c => ({ params: { slug: c.slug } }));
@@ -70,7 +72,7 @@ const jsonLd = [{
     </p>
 
     <h2 id="overview">Overview</h2>
-    <p>The chain has <strong>{c.steps.length} steps</strong> across <strong>{plural(c.countries.length, 'country', 'countries')}</strong>: {list(c.countries)}. It starts at {list(c.starts.map(p => short(p.name)))} and leads to <a href={infrastructurePath(c.end.id)}>{c.end.name}</a>{c.beyond.length > 0 && <Fragment>, and from there on to {c.beyond.map((p, i) => <Fragment>{i > 0 && ', '}<a href={infrastructurePath(p.id)}>{short(p.name)}</a></Fragment>)}</Fragment>}.</p>
+    <p>The chain has <strong>{c.steps.length} steps</strong> across <strong>{plural(c.countries.length, 'country', 'countries')}</strong>: {c.countryCodes.map((code, i) => <Fragment>{i === 0 ? '' : i === c.countryCodes.length - 1 ? ' and ' : ', '}{countryLink(code) ? <a href={countryLink(code)}>{countryName(code)}</a> : countryName(code)}</Fragment>)}. It starts at {list(c.starts.map(p => short(p.name)))} and leads to <a href={infrastructurePath(c.end.id)}>{c.end.name}</a>{c.beyond.length > 0 && <Fragment>, and from there on to {c.beyond.map((p, i) => <Fragment>{i > 0 && ', '}<a href={infrastructurePath(p.id)}>{short(p.name)}</a></Fragment>)}</Fragment>}.</p>
     {transport.length > 0 && <p>On the way, the {c.resourceLabel.toLowerCase()} travels along {list(transport)}, through {plural(c.counts.places, 'place', 'places')} in all.</p>}
     <p class="text-sm text-slate-400">The chain is traced through the map's network of places and routes, each with a public source. It shows how the resource can reach its destination, not the exact share of each supplier. <a href="/methodology#supply-chains">How chains are traced</a>.</p>
 

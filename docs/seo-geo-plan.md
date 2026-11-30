@@ -566,7 +566,7 @@ Voraussetzung erfüllt (EP Phase 0 gemergt). Läuft parallel zu A2a (MapLibre). 
   ✅ **Erledigt 29.11.2026:** `/stories/lebkuchen` und `/de/geschichten/lebkuchen`, dazu die Übersichten `/stories` und `/de/geschichten`. Die Kartenbilder kommen aus `npm run render:story -- --project … --web` und liegen in `public/images/stories/`.
 
 **2b: mit Handelsdaten (ca. 5–7 PT; Daten liegen seit EP Phase 1 vor, die interaktiven Kartenzustände für Export/Import kommen mit A2/A3):**
-- `/countries/*` (mit Schwelle);
+- `/countries/*` (mit Schwelle); ✅ **Erledigt 30.11.2026:** 124 Länder über der Kandidatenschwelle (≥ 100 Mio. USD und N ≥ 2 % oder G ≥ 5 %, Export oder Import), dazu `/countries`. ISO-Kürzel leiten per 301 weiter (E3), erzeugt mit `npm run data:redirects` in `vercel.json`; `check:seo` prüft, dass beides zusammenpasst. Redaktionelle Einordnung fehlt noch (E14).
 - `/routes/*`;
 - Ressourcen um BACI-Tabellen und weitere Güter erweitern (E6);
 - Vorlagensystem;

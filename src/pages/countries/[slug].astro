@@ -1,0 +1,133 @@
+---
+/**
+ * Country page (SEO plan 5.1): a country's resource imports and exports by value,
+ * share and partner, from CEPII BACI. Template sentences appear only when the
+ * figures carry them; every figure names year and source.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl } from '../../lib/site.js';
+import { MAP_SIZE } from '../../lib/staticMap.js';
+import { countriesWithPages, countryEntry, countryPath, inText, share, money, concentration, lowerLabel as lower } from '../../lib/countries.js';
+
+export function getStaticPaths() {
+  return countriesWithPages().map(c => ({ params: { slug: c.slug }, props: { code: c.code } }));
+}
+
+const { code } = Astro.props;
+const c = countryEntry(code);
+const path = countryPath(code);
+const BACI = `CEPII BACI ${c.year}`;
+const The = inText(code, true);
+const the = inText(code);
+// Possessive: "Germany's", "the United States'"
+const poss = (name) => (name.endsWith('s') ? `${name}'` : `${name}'s`);
+const TheS = poss(The);
+const theS = poss(the);
+
+const [i1, i2, i3] = c.imports;
+const [e1, e2, e3] = c.exports;
+const named = (rows) => rows.filter(Boolean).map(r => lower(r.label));
+const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+const leaders = c.exports.filter(r => r.value >= 1e8 && (r.G >= 0.15 || r.rank === 1));
+const concentrated = c.imports.filter(r => r.value >= 1e8 && r.hhi >= 0.25 && r.partners[0]);
+
+// "<name>: … – The World's Resources" stays within about 70 characters.
+const shortName = c.name.length > 23 ? c.name.replace('Democratic Republic of the', 'DR') : c.name;
+const title = shortName.length > 9 ? `${shortName}: resource trade (${c.year})` : `${shortName}: resource imports and exports (${c.year})`;
+const description = `Which raw materials ${the} imports and exports: ${list(named([i1, e1]).filter((v, i, a) => a.indexOf(v) === i))} and more, by value, share and partner country (${BACI}).`;
+
+const tables = [
+  { id: 'imports', heading: 'Imports', rows: c.imports, partner: 'Main suppliers', total: c.totals.importUsd, totalLabel: 'imports' },
+  { id: 'exports', heading: 'Exports', rows: c.exports, partner: 'Main buyers', total: c.totals.exportUsd, totalLabel: 'exports' }
+];
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${c.name}: resource imports and exports by value, ${c.year}`,
+  description: `Imports and exports of raw materials for ${the} by good and partner country, derived from CEPII BACI.`,
+  url: absoluteUrl(path),
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE.url}/#organization` },
+  temporalCoverage: String(c.year),
+  spatialCoverage: { '@type': 'Country', name: c.name },
+  isBasedOn: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37',
+  variableMeasured: ['Import value (USD)', 'Export value (USD)', 'Share of total goods trade', 'Share of world trade', 'Supplier concentration (HHI)']
+}];
+---
+<BaseLayout
+  title={title}
+  description={description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…'}
+  breadcrumbs={[{ name: 'Countries', path: '/countries' }, { name: c.name, path }]}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">Country · trade data {c.year}</p>
+    <h1>{c.name}: resource imports and exports</h1>
+
+    <ul class="lead !text-base !mb-6">
+      {i1 && <li>{TheS} largest resource import by value was <strong>{lower(i1.label)}</strong> ({money(i1.value)}, {share(i1.N)} of all goods imports){i2 && `, followed by ${list(named([i2, i3]))}`}.</li>}
+      {concentrated[0] && <li>Supply is concentrated: {concentrated[0].partners[0].name} provided {share(concentrated[0].partners[0].share)} of {theS} {lower(concentrated[0].label)} imports.</li>}
+      {e1 && <li>Its largest resource export was <strong>{lower(e1.label)}</strong> ({money(e1.value)}, {share(e1.N)} of all goods exports){e2 && `, followed by ${list(named([e2, e3]))}`}.</li>}
+      {leaders.map(r => <li>{The} is {r.rank === 1 ? 'the world’s largest exporter' : 'one of the world’s leading exporters'} of {lower(r.label)}, with {share(r.G)} of world exports.</li>)}
+    </ul>
+    <p class="text-xs text-slate-400 -mt-3 mb-6">Source: {BACI}. Shares of all goods use {theS} total trade across all products.</p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={`/images/countries/${c.slug}.svg`} alt={`World map of ${theS} largest resource suppliers and buyers in ${c.year}.`} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">{TheS} largest suppliers and buyers for each resource in {c.year}; line width by value, colour by resource. Source: {BACI}; map: Natural Earth.</p>
+
+    {tables.map(t => t.rows.length > 0 && (
+      <Fragment>
+        <h2 id={t.id}>{t.heading}</h2>
+        <p>Resource {t.totalLabel} of at least $1 million in {c.year}. {t.heading} of all goods: {money(t.total)}.</p>
+        <div class="overflow-x-auto">
+          <table class="compact-table">
+            <thead><tr><th scope="col">Resource</th><th scope="col" class="!text-right">Value</th><th scope="col" class="!text-right"><span class="sm:hidden">Share</span><span class="hidden sm:inline">Share of all {t.totalLabel}</span></th><th scope="col" class="!text-right"><span class="sm:hidden">World</span><span class="hidden sm:inline">World share</span></th><th scope="col" class="hidden sm:table-cell">{t.partner}</th></tr></thead>
+            <tbody>
+              {t.rows.map(r => (
+                <tr>
+                  <td><span class="whitespace-nowrap"><span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>{r.path ? <a href={r.path} class="inline-block leading-6">{r.label}</a> : r.label}</span>
+                    {r.partners.length > 0 && <span class="sm:hidden block text-xs mt-1">{r.partners.map((p, i) => <Fragment>{i > 0 && ', '}{p.path ? <a href={p.path}>{p.name}</a> : p.name}{' '}<span class="tabular-nums text-slate-400">{share(p.share)}</span></Fragment>)}</span>}
+                  </td>
+                  <td class="text-right tabular-nums whitespace-nowrap">{money(r.value)}</td>
+                  <td class="text-right tabular-nums">{share(r.N)}</td>
+                  <td class="text-right tabular-nums">{share(r.G)}</td>
+                  <td class="text-sm hidden sm:table-cell">{r.partners.map((p, i) => <Fragment>{i > 0 && ', '}{p.path ? <a href={p.path}>{p.name}</a> : p.name}{' '}<span class="tabular-nums text-slate-400">{share(p.share)}</span></Fragment>)}
+                    {t.id === 'imports' && r.partners.length > 0 && <span class="block text-xs text-slate-400">Concentration: {concentration(r.hhi)}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Fragment>
+    ))}
+
+    {c.chains.length > 0 && (
+      <Fragment>
+        <h2 id="supply-chains">Supply chains through {the}</h2>
+        <ul>{c.chains.map(ch => <li><a href={ch.path}>{ch.title}</a> <span class="text-slate-400">({ch.route})</span></li>)}</ul>
+      </Fragment>
+    )}
+
+    {c.infrastructure.length > 0 && (
+      <Fragment>
+        <h2 id="infrastructure">Infrastructure in {the} on the map</h2>
+        <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+          {c.infrastructure.map(i => <li><a href={i.path}>{i.name}</a> <span class="text-slate-400">{i.type}, {i.good}</span></li>)}
+        </ul>
+      </Fragment>
+    )}
+
+    <h2 id="method">About these figures</h2>
+    <ul class="text-sm">
+      <li><strong>Values</strong> are in US dollars for {c.year}, from CEPII BACI (version 202601), which reconciles what exporters and importers report. Re-exports count for the country the goods were shipped from.</li>
+      <li><strong>Share of all imports/exports</strong> compares the resource with {theS} total goods trade across all products; <strong>world share</strong> with world trade in that resource.</li>
+      <li><strong>Concentration</strong> is the Herfindahl–Hirschman index of the suppliers' shares: high from 0.25, moderate from 0.15.</li>
+      <li>Which trade codes each resource covers is listed on its resource page and in the <a href="/methodology">methodology</a>.</li>
+    </ul>
+    <p class="text-sm text-slate-400">Source: CEPII BACI, version 202601, trade year {c.year} (<a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" target="_blank" rel="noopener noreferrer">cepii.fr</a>, Etalab 2.0). Data on this page: CC BY 4.0. <a href="/countries">All countries</a></p>
+  </article>
+</BaseLayout>

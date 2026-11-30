@@ -174,6 +174,7 @@ export function supplyChainEntry(slug) {
     beyond: chain.downstream.length ? chain.downstream.at(-1).map(f => f.properties) : [],
     steps,
     countries: countryCodes.map(countryName),
+    countryCodes,
     counts: {
       places: all.filter(f => !isRoute(f.properties)).length,
       routes: all.filter(f => isRoute(f.properties)).length,

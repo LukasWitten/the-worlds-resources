@@ -1,6 +1,6 @@
 # SEO und GEO: Audit und Plan
 
-Stand: 23.11.2026, Rev. 2 · Status: **Teil A (Audit und Plan), alle Entscheidungen getroffen.** Umsetzung (Teil B) noch nicht begonnen.
+Stand: 23.11.2026, Rev. 2 · Status: **Teil A (Audit und Plan), alle Entscheidungen getroffen.** Umsetzung (Teil B): Phase 1 und 2 bis auf die redaktionellen Texte erledigt, Phase 3 begonnen (Stand 30.11.2026, Details in Abschnitt 10).
 Rev. 2 übernimmt die Entscheidungen aus [vision-assessment.md](vision-assessment.md) (Abschnitt 3 und 10, Branch `claude/vision-assessment`): Story-Seiten, Bild-Export in den Präsentationsmodus, MapLibre vor der Export-Ansicht, eigener Basemap für Exporte, gemeinsame Roadmap mit Stufen B1–B4. Siehe Abschnitt 12.
 Geprüft: Live-Seite `www.theworldsresources.org` (`main` c344b00), Lighthouse 12 (mobil und Desktop), ausgeliefertes HTML per `curl`, Crawler-Zugriff mit 8 User-Agents. Grundlage ist außerdem [map-extension-analysis.md](map-extension-analysis.md), kurz **EP**. Phase 0 und 1 sind auf `main` (PR #17, #19): Güterkatalog, Kartenzustand, Quellenregister, Länder-Stammdaten, BACI-Handelsdaten 2024.
 

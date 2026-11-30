@@ -28,10 +28,10 @@
       "items": { "$ref": "#/definitions/position" }
     },
     "nodeType": {
-      "enum": ["import_hub", "extraction_site", "processing_hub", "storage_hub", "transit_point"]
+      "enum": ["import_hub", "extraction_site", "power_plant", "processing_hub", "storage_hub", "transit_point"]
     },
     "edgeType": {
-      "enum": ["pipeline", "shipping_route", "rail_corridor", "road_corridor"]
+      "enum": ["pipeline", "shipping_route", "rail_corridor", "road_corridor", "power_line"]
     }
   },
   "properties": {
@@ -107,6 +107,8 @@
             "shipping_route",
             "rail_corridor",
             "road_corridor",
+            "power_line",
+            "power_plant",
             "oil_field"
           ]
         },

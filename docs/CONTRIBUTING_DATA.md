@@ -96,8 +96,9 @@ Use **Point** geometry. Coordinates are `[longitude, latitude]` (GeoJSON order) 
 | `type` | Use for |
 |--------|---------|
 | `extraction_site` | Mine, field well cluster, salar, basin label point |
+| `power_plant` | Wind farm or other power station |
 | `import_hub` | Import port, LNG terminal, landing station |
-| `processing_hub` | Refinery, plant, compressor, upgrader |
+| `processing_hub` | Refinery, plant, compressor, upgrader, converter station |
 | `storage_hub` | Storage cavern / tank farm |
 | `transit_point` | Point where shipping routes converge or pass through: sea approach, strait, canal (no extraction or handling there) |
 | `oil_field` | Reserved for polygon “lakes” (see oil_fields layer) |
@@ -106,7 +107,7 @@ Use **Point** geometry. Coordinates are `[longitude, latitude]` (GeoJSON order) 
 
 `resource` must be the id of a good in the goods catalogue
 [`public/data/reference/goods.json`](../public/data/reference/goods.json).
-Goods with places on the map today: `crude_oil` · `natural_gas` · `lithium` · `copper`.
+Goods with places on the map today: `crude_oil` · `natural_gas` · `lithium` · `copper` · `electricity`.
 The catalogue also lists goods that so far only appear in the trade data:
 `iron_ore` · `coal` · `nickel` and the food and spice goods `cocoa` ·
 `honey` · `almonds` · `hazelnuts` · `cinnamon` · `cloves` · `nutmeg` · `cardamom` ·
@@ -201,6 +202,7 @@ Keep bends minimal (usually 1–3) so routes stay readable.
 | `shipping_route` | Teal or purple (lithium) |
 | `rail_corridor` | Yellow |
 | `road_corridor` | Blue (truck transport) |
+| `power_line` | Colour of the good, long dashes (high-voltage lines and cables) |
 
 **`from_node_id` / `to_node_id` are required.** They must be the ids of existing visible nodes (`from_node_id` may also be an oil field). The first coordinate must lie on the `from_node_id` node (within ~0.08°) or inside that oil field, the last coordinate on the `to_node_id` node. The map uses these ids to color each node's border by its connected routes, so nearby nodes (e.g. two terminals in the same port) can no longer be confused.
 

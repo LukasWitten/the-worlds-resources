@@ -1,0 +1,695 @@
+{
+  "type": "FeatureCollection",
+  "name": "germany_electricity_grid",
+  "metadata": {
+    "license": "CC-BY-4.0",
+    "resource": "electricity",
+    "country": "Germany",
+    "version": "1.0.0",
+    "last_updated": "2026-11-30",
+    "description": "Offshore wind farms, grid connections, converter stations and the new north–south direct-current lines (SuedLink, SuedOstLink) in Germany.",
+    "primary_sources": [
+      "Federal Network Agency (Bundesnetzagentur, BNetzA)",
+      "TenneT, TransnetBW, 50Hertz",
+      "Vattenfall, Stadtwerke München"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.2353,
+          55.1225
+        ]
+      },
+      "properties": {
+        "id": "wind-dantysk-sandbank",
+        "resource": "electricity",
+        "category": "node",
+        "name": "Offshore wind farms DanTysk and Sandbank (North Sea)",
+        "type": "power_plant",
+        "status": "operational",
+        "country": "DE",
+        "operator": "Vattenfall (51%) / Stadtwerke München (49%)",
+        "capacity": "152 wind turbines (DanTysk 80, Sandbank 72), each farm 288 MW",
+        "summary": "Two neighbouring offshore wind farms about 70–90 km west of Sylt.",
+        "description": "DanTysk has run since 2015 and Sandbank since 2017. Both belong to Vattenfall and the Munich utility Stadtwerke München. Their power reaches the mainland through the SylWin1 grid connection.",
+        "supply_chain_stage": "extraction",
+        "consumer_products": [
+          "Electricity for households",
+          "Power for electric trains and trams",
+          "Charging power for electric cars"
+        ],
+        "aha_moment": {
+          "title": "Munich's wind blows off Sylt",
+          "explanation": "Stadtwerke München owns 49% of both wind farms, about 800 km from Munich. Getting that power south at scale is exactly the job of the new SuedLink cables.",
+          "everyday_impact": "Part of the green electricity Munich's utility sells is generated in the North Sea."
+        },
+        "source": {
+          "name": "Stadtwerke München – Wind power",
+          "url": "https://www.swm.de/unternehmen/windkraft",
+          "year": 2026
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.2353,
+            55.1225
+          ],
+          [
+            8.3,
+            54.55
+          ],
+          [
+            8.85,
+            54.12
+          ],
+          [
+            9.225,
+            53.905
+          ]
+        ]
+      },
+      "properties": {
+        "id": "powerline-sylwin1",
+        "resource": "electricity",
+        "category": "edge",
+        "type": "power_line",
+        "name": "SylWin1 offshore grid connection",
+        "from_node_id": "wind-dantysk-sandbank",
+        "to_node_id": "converter-buettel",
+        "status": "operational",
+        "operator": "TenneT",
+        "capacity": "864 MW (DanTysk, Butendiek and Sandbank, 288 MW each)",
+        "flow_direction": "Converter platform west of Sylt → Büttel (Schleswig-Holstein)",
+        "summary": "High-voltage direct-current cable from three North Sea wind farms to the mainland.",
+        "description": "On a platform in the North Sea, the alternating current of the wind farms is turned into direct current, which loses less power over long distances. The subsea and land cable carries it to the converter station in Büttel. Route shown simplified.",
+        "supply_chain_stage": "transmission",
+        "consumer_products": [
+          "Electricity for more than one million households"
+        ],
+        "aha_moment": {
+          "title": "A power cable as long as a motorway trip",
+          "explanation": "Wind power from the open sea travels about 200 km through a cable on the seabed and underground before it reaches the German grid.",
+          "everyday_impact": "According to TenneT, the connection carries enough electricity for more than one million German households."
+        },
+        "source": {
+          "name": "NS Energy – TenneT commissions 864MW SylWin1 offshore grid project",
+          "url": "https://www.nsenergybusiness.com/news/newstennet-commissions-864mw-sylwin1-offshore-grid-project-in-north-sea-270415-4562712/",
+          "year": 2015
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.225,
+          53.905
+        ]
+      },
+      "properties": {
+        "id": "converter-buettel",
+        "resource": "electricity",
+        "category": "node",
+        "name": "Büttel converter station (Schleswig-Holstein)",
+        "type": "processing_hub",
+        "status": "operational",
+        "country": "DE",
+        "operator": "TenneT",
+        "capacity": "Landing point of SylWin1 (864 MW)",
+        "summary": "Where North Sea wind power joins the German grid.",
+        "description": "In Büttel on the lower Elbe, TenneT converts the direct current from the SylWin1 connection back into alternating current and feeds it into the 380 kV grid. Location approximate.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Grid electricity for northern Germany"
+        ],
+        "aha_moment": {
+          "title": "From direct current back to alternating current",
+          "explanation": "Long cables use direct current, but sockets and motors run on alternating current. Converter stations like Büttel switch between the two.",
+          "everyday_impact": "Every kilowatt hour from DanTysk passes through here before it reaches a socket."
+        },
+        "source": {
+          "name": "Vattenfall – DanTysk offshore wind farm",
+          "url": "https://powerplants.vattenfall.com/dantysk/",
+          "year": 2026
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.225,
+            53.905
+          ],
+          [
+            9.195,
+            53.888
+          ]
+        ]
+      },
+      "properties": {
+        "id": "powerline-buettel-brunsbuettel",
+        "resource": "electricity",
+        "category": "edge",
+        "type": "power_line",
+        "name": "Regional grid link Büttel – Brunsbüttel",
+        "from_node_id": "converter-buettel",
+        "to_node_id": "suedlink-converter-brunsbuettel",
+        "status": "planned",
+        "operator": "TenneT / TransnetBW",
+        "capacity": "Short link in the 380 kV grid of the Wilster marsh",
+        "flow_direction": "Büttel → Brunsbüttel",
+        "summary": "Shows how North Sea wind power reaches the start of SuedLink a few kilometres away.",
+        "description": "Brunsbüttel, the starting point of SuedLink, lies a few kilometres from the Büttel converter. This short link is a simplified model of the regional grid, not a single documented line.",
+        "supply_chain_stage": "transmission",
+        "consumer_products": [
+          "Wind power for southern Germany"
+        ],
+        "aha_moment": {
+          "title": "Where the north–south highway begins",
+          "explanation": "Offshore wind power lands on the lower Elbe – exactly where SuedLink starts.",
+          "everyday_impact": "From 2028, power landed here can be sent directly to Baden-Württemberg and Bavaria."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – SuedLink fully approved (press release, 10 Oct 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251010_SL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.225,
+            53.905
+          ],
+          [
+            9.39,
+            53.925
+          ]
+        ]
+      },
+      "properties": {
+        "id": "powerline-buettel-wilster",
+        "resource": "electricity",
+        "category": "edge",
+        "type": "power_line",
+        "name": "Regional grid link Büttel – Wilster",
+        "from_node_id": "converter-buettel",
+        "to_node_id": "suedlink-converter-wilster",
+        "status": "planned",
+        "operator": "TenneT",
+        "capacity": "Short link in the 380 kV grid of the Wilster marsh",
+        "flow_direction": "Büttel → Wilster",
+        "summary": "Shows how North Sea wind power reaches the second SuedLink starting point.",
+        "description": "Wilster, the start of the second SuedLink line, lies a few kilometres from the Büttel converter. This short link is a simplified model of the regional grid, not a single documented line.",
+        "supply_chain_stage": "transmission",
+        "consumer_products": [
+          "Wind power for southern Germany"
+        ],
+        "aha_moment": {
+          "title": "Two cables, one start region",
+          "explanation": "Both SuedLink lines start in the Wilster marsh, the region where North Sea wind power comes ashore.",
+          "everyday_impact": "Northern wind power gets two separate routes to the south."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – SuedLink fully approved (press release, 10 Oct 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251010_SL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.195,
+          53.888
+        ]
+      },
+      "properties": {
+        "id": "suedlink-converter-brunsbuettel",
+        "resource": "electricity",
+        "category": "node",
+        "name": "SuedLink converter Brunsbüttel",
+        "type": "processing_hub",
+        "status": "planned",
+        "country": "DE",
+        "operator": "TransnetBW",
+        "capacity": "2 GW, 525 kV (start of SuedLink line 3)",
+        "summary": "Northern end of the SuedLink line to Baden-Württemberg.",
+        "description": "Here alternating current from the northern grid will be converted into direct current for the underground SuedLink cable to Großgartach/Leingarten. Location approximate.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Wind power for southern Germany"
+        ],
+        "aha_moment": {
+          "title": "The start of Germany's largest direct-current project",
+          "explanation": "According to the Bundesnetzagentur, SuedLink is the largest direct-current project currently being built.",
+          "everyday_impact": "Power for Baden-Württemberg will start its journey here from 2028."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – SuedLink fully approved (press release, 10 Oct 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251010_SL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.39,
+          53.925
+        ]
+      },
+      "properties": {
+        "id": "suedlink-converter-wilster",
+        "resource": "electricity",
+        "category": "node",
+        "name": "SuedLink converter Wilster",
+        "type": "processing_hub",
+        "status": "planned",
+        "country": "DE",
+        "operator": "TenneT",
+        "capacity": "2 GW, 525 kV (start of SuedLink line 4)",
+        "summary": "Northern end of the SuedLink line to Bavaria.",
+        "description": "Starting point of the SuedLink line to Bergrheinfeld in Lower Franconia. Location approximate.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Wind power for Bavaria"
+        ],
+        "aha_moment": {
+          "title": "Bavaria's cable starts in Holstein",
+          "explanation": "The SuedLink line for Bavaria begins in the marshland of Schleswig-Holstein, close to where North Sea wind power lands.",
+          "everyday_impact": "From 2028, it can bring northern wind power to Bavaria."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – SuedLink fully approved (press release, 10 Oct 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251010_SL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.195,
+            53.888
+          ],
+          [
+            9.405,
+            53.835
+          ],
+          [
+            9.33,
+            53.77
+          ],
+          [
+            9.5,
+            53.3
+          ],
+          [
+            9.7,
+            52.75
+          ],
+          [
+            9.8,
+            52.25
+          ],
+          [
+            9.85,
+            51.6
+          ],
+          [
+            9.85,
+            51.0
+          ],
+          [
+            9.9,
+            50.4
+          ],
+          [
+            9.6,
+            49.7
+          ],
+          [
+            9.3,
+            49.35
+          ],
+          [
+            9.1525,
+            49.1441
+          ]
+        ]
+      },
+      "properties": {
+        "id": "powerline-suedlink-dc3",
+        "resource": "electricity",
+        "category": "edge",
+        "type": "power_line",
+        "name": "SuedLink line 3 (Brunsbüttel – Großgartach/Leingarten)",
+        "from_node_id": "suedlink-converter-brunsbuettel",
+        "to_node_id": "suedlink-converter-leingarten",
+        "status": "planned",
+        "operator": "TransnetBW / TenneT",
+        "capacity": "2 GW, 525 kV direct current; grid connection planned by 2028",
+        "flow_direction": "Brunsbüttel (Schleswig-Holstein) → Großgartach/Leingarten (Baden-Württemberg)",
+        "summary": "Underground direct-current cable carrying northern wind power to Baden-Württemberg.",
+        "description": "SuedLink consists of two direct-current lines of about 2 GW each, laid entirely as underground cables and running parallel for most of the way. Near Glückstadt, the cables cross under the Elbe in a 5.5 km tunnel. Route shown simplified.",
+        "supply_chain_stage": "transmission",
+        "consumer_products": [
+          "Electricity for industry and households in Baden-Württemberg"
+        ],
+        "aha_moment": {
+          "title": "Through a salt mine",
+          "explanation": "Between Bad Friedrichshall and Leingarten, the cable runs for 16 kilometres inside the mine of Südwestdeutsche Salzwerke.",
+          "everyday_impact": "Wind power from the North Sea will reach Baden-Württemberg partly through an underground salt mine."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – SuedLink fully approved (press release, 10 Oct 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251010_SL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.39,
+            53.925
+          ],
+          [
+            9.405,
+            53.835
+          ],
+          [
+            9.33,
+            53.77
+          ],
+          [
+            9.5,
+            53.3
+          ],
+          [
+            9.7,
+            52.75
+          ],
+          [
+            9.8,
+            52.25
+          ],
+          [
+            9.85,
+            51.6
+          ],
+          [
+            9.85,
+            51.0
+          ],
+          [
+            9.9,
+            50.4
+          ],
+          [
+            10.17,
+            49.995
+          ]
+        ]
+      },
+      "properties": {
+        "id": "powerline-suedlink-dc4",
+        "resource": "electricity",
+        "category": "edge",
+        "type": "power_line",
+        "name": "SuedLink line 4 (Wilster – Bergrheinfeld/West)",
+        "from_node_id": "suedlink-converter-wilster",
+        "to_node_id": "suedlink-converter-bergrheinfeld",
+        "status": "planned",
+        "operator": "TenneT",
+        "capacity": "2 GW, 525 kV direct current; grid connection planned by 2028",
+        "flow_direction": "Wilster (Schleswig-Holstein) → Bergrheinfeld/West (Bavaria)",
+        "summary": "Underground direct-current cable carrying northern wind power to Bavaria.",
+        "description": "The second SuedLink line runs parallel to line 3 for most of the route and ends at Bergrheinfeld in Lower Franconia. Route shown simplified.",
+        "supply_chain_stage": "transmission",
+        "consumer_products": [
+          "Electricity for industry and households in Bavaria"
+        ],
+        "aha_moment": {
+          "title": "Cables instead of pylons",
+          "explanation": "Both SuedLink lines are buried as underground cables over their whole length instead of hanging from pylons.",
+          "everyday_impact": "The new north–south power highway will hardly be visible in the landscape."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – SuedLink fully approved (press release, 10 Oct 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251010_SL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.1525,
+          49.1441
+        ]
+      },
+      "properties": {
+        "id": "suedlink-converter-leingarten",
+        "resource": "electricity",
+        "category": "node",
+        "name": "SuedLink converter Großgartach/Leingarten",
+        "type": "processing_hub",
+        "status": "planned",
+        "country": "DE",
+        "operator": "TransnetBW",
+        "capacity": "2 GW (end of SuedLink line 3)",
+        "summary": "Southern end of SuedLink in Baden-Württemberg.",
+        "description": "Here the direct current from the north will be converted back into alternating current and fed into the grid of Baden-Württemberg, near Heilbronn.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Electricity for Baden-Württemberg"
+        ],
+        "aha_moment": {
+          "title": "Wind from the coast for the south-west",
+          "explanation": "Electricity generated hundreds of kilometres away at the coast enters the regional grid here.",
+          "everyday_impact": "Factories and households around Heilbronn and Stuttgart will draw on northern wind power."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – SuedLink fully approved (press release, 10 Oct 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251010_SL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.17,
+          49.995
+        ]
+      },
+      "properties": {
+        "id": "suedlink-converter-bergrheinfeld",
+        "resource": "electricity",
+        "category": "node",
+        "name": "SuedLink converter Bergrheinfeld/West",
+        "type": "processing_hub",
+        "status": "planned",
+        "country": "DE",
+        "operator": "TenneT",
+        "capacity": "2 GW (end of SuedLink line 4)",
+        "summary": "Southern end of SuedLink in Bavaria.",
+        "description": "End point of the SuedLink line from Wilster in Lower Franconia, near Schweinfurt. Location approximate.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Electricity for Bavaria"
+        ],
+        "aha_moment": {
+          "title": "North Sea wind in Franconia",
+          "explanation": "The second SuedLink line ends in Lower Franconia and feeds the Bavarian grid.",
+          "everyday_impact": "Households and industry in Bavaria will draw on wind power from the north."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – SuedLink fully approved (press release, 10 Oct 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251010_SL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.6411,
+          52.2657
+        ]
+      },
+      "properties": {
+        "id": "suedostlink-converter-wolmirstedt",
+        "resource": "electricity",
+        "category": "node",
+        "name": "SuedOstLink converter Wolmirstedt",
+        "type": "processing_hub",
+        "status": "planned",
+        "country": "DE",
+        "operator": "50Hertz",
+        "capacity": "2 GW, 525 kV (start of SuedOstLink)",
+        "summary": "Northern end of SuedOstLink in Saxony-Anhalt.",
+        "description": "SuedOstLink carries electricity from north-eastern Germany, where much wind power is generated, to Bavaria. It starts at the Wolmirstedt substation near Magdeburg.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Wind power for Bavaria"
+        ],
+        "aha_moment": {
+          "title": "Power for 2 million people",
+          "explanation": "According to the Bundesnetzagentur, the 2 GW of SuedOstLink correspond to the electricity demand of about 2 million people.",
+          "everyday_impact": "From 2027, wind power from the north-east can flow directly to Bavaria."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – Last section of SuedOstLink approved (press release, 25 Jul 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250725_SOL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.6411,
+            52.2657
+          ],
+          [
+            11.85,
+            51.75
+          ],
+          [
+            12.0,
+            51.2
+          ],
+          [
+            11.95,
+            50.7
+          ],
+          [
+            12.05,
+            50.25
+          ],
+          [
+            12.18,
+            49.49
+          ],
+          [
+            12.27,
+            49.19
+          ],
+          [
+            12.2,
+            48.85
+          ],
+          [
+            12.2955,
+            48.6052
+          ]
+        ]
+      },
+      "properties": {
+        "id": "powerline-suedostlink",
+        "resource": "electricity",
+        "category": "edge",
+        "type": "power_line",
+        "name": "SuedOstLink (Wolmirstedt – Isar)",
+        "from_node_id": "suedostlink-converter-wolmirstedt",
+        "to_node_id": "suedostlink-converter-isar",
+        "status": "planned",
+        "operator": "50Hertz / TenneT",
+        "capacity": "2 GW, 525 kV direct current, about 543 km; commissioning planned for 2027",
+        "flow_direction": "Wolmirstedt (Saxony-Anhalt) → Isar substation (Bavaria)",
+        "summary": "Underground direct-current cable from north-eastern Germany to Bavaria.",
+        "description": "All sections were approved by July 2025 and construction is under way. A second line (project 5a) is to run in parallel from 2030. Route shown simplified.",
+        "supply_chain_stage": "transmission",
+        "consumer_products": [
+          "Electricity for industry and households in Bavaria"
+        ],
+        "aha_moment": {
+          "title": "543 km under the ground",
+          "explanation": "The whole route from Saxony-Anhalt to Lower Bavaria is laid as an underground cable.",
+          "everyday_impact": "Bavaria gets a direct line to the wind farms of the north-east."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – Last section of SuedOstLink approved (press release, 25 Jul 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250725_SOL.html",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.2955,
+          48.6052
+        ]
+      },
+      "properties": {
+        "id": "suedostlink-converter-isar",
+        "resource": "electricity",
+        "category": "node",
+        "name": "SuedOstLink converter Isar (Lower Bavaria)",
+        "type": "processing_hub",
+        "status": "planned",
+        "country": "DE",
+        "operator": "TenneT",
+        "capacity": "2 GW (end of SuedOstLink)",
+        "summary": "Southern end of SuedOstLink at the Isar substation near Landshut.",
+        "description": "Here the direct current from Saxony-Anhalt will be converted back into alternating current and fed into the Bavarian grid. Location approximate.",
+        "supply_chain_stage": "processing",
+        "consumer_products": [
+          "Electricity for Bavaria"
+        ],
+        "aha_moment": {
+          "title": "Northern wind at the Isar",
+          "explanation": "The cable ends at the Isar substation near Landshut, about 540 km from its start in Saxony-Anhalt.",
+          "everyday_impact": "Households and industry in Lower Bavaria will draw on wind power from the north-east."
+        },
+        "source": {
+          "name": "Bundesnetzagentur – Last section of SuedOstLink approved (press release, 25 Jul 2025)",
+          "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250725_SOL.html",
+          "year": 2025
+        }
+      }
+    }
+  ]
+}

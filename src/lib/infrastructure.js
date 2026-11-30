@@ -20,6 +20,7 @@ const MIN_WORDS = 40;
 export const TYPE_LABELS = {
   oil_field: 'Oil field',
   extraction_site: 'Extraction site',
+  power_plant: 'Power plant',
   import_hub: 'Port and import hub',
   processing_hub: 'Processing plant',
   storage_hub: 'Storage site',
@@ -27,13 +28,15 @@ export const TYPE_LABELS = {
   pipeline: 'Pipeline',
   shipping_route: 'Sea route',
   rail_corridor: 'Rail corridor',
-  road_corridor: 'Road corridor'
+  road_corridor: 'Road corridor',
+  power_line: 'Power line'
 };
 
 /** Plural headings for the index page, in this order. */
 export const TYPE_GROUPS = [
   ['oil_field', 'Oil fields'],
   ['extraction_site', 'Mines and extraction sites'],
+  ['power_plant', 'Power plants'],
   ['import_hub', 'Ports and import hubs'],
   ['processing_hub', 'Refineries and processing plants'],
   ['storage_hub', 'Storage sites'],
@@ -41,10 +44,11 @@ export const TYPE_GROUPS = [
   ['pipeline', 'Pipelines'],
   ['shipping_route', 'Sea routes'],
   ['rail_corridor', 'Rail corridors'],
-  ['road_corridor', 'Road corridors']
+  ['road_corridor', 'Road corridors'],
+  ['power_line', 'Power lines']
 ];
 
-const STATUS_LABELS = { operational: 'In operation', under_expansion: 'Being expanded' };
+const STATUS_LABELS = { operational: 'In operation', under_expansion: 'Being expanded', planned: 'Planned / under construction' };
 export const STAGE_LABELS = {
   extraction: 'Extraction', export: 'Export', transport: 'Transport', import: 'Import',
   processing: 'Processing', transmission: 'Transmission'

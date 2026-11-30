@@ -27,3 +27,4 @@ This file travels with the repository, so these rules apply on every machine.
 - `.claude/launch.json` starts `dev` (port 4321) and `preview` (port 4330).
 - Raw data for the pipelines is not in git (`data-raw/`, about 800 MB). The README section "Rebuilding the data" lists every file and where to download it. The generated data in `public/data/` is committed, so the site builds without it.
 - Local only, never committed: `docs/private/` (press list), `.indexnow/`.
+- **Keep the clone outside iCloud Drive** (e.g. `~/Projects`, not `~/Documents` with iCloud sync). iCloud creates copies like `index 2.astro`, `main 2` inside `.git` and `[slug] 2.astro`; Astro then builds them as extra pages and git reports `bad object refs/heads/main 2`. If such files appear: compare them with git (`git hash-object <file>` against `git rev-list --all --objects`), move the pure copies away, and rebuild with `rm -rf dist && npm run build`.

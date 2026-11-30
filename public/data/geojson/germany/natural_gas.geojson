@@ -287,8 +287,8 @@
             51.75
           ],
           [
-            13.65,
-            50.75
+            13.4614,
+            50.6049
           ]
         ]
       },
@@ -399,7 +399,7 @@
         "type": "processing_hub",
         "status": "operational",
         "country": "DE",
-        "operator": "GASCADE Gastransport / Open Grid Europe",
+        "operator": "Open Grid Europe",
         "capacity": "Important distribution hub for northern Germany",
         "summary": "Eastern end and transfer point of the NETRA gas transmission pipeline.",
         "description": "At the Salzwedel station, natural gas from the NETRA is handed over to the onward German transmission network. The hub links northern German landing points with centres of consumption and storage facilities.",
@@ -411,13 +411,13 @@
         ],
         "aha_moment": {
           "title": "From North Sea gas into the grid",
-          "explanation": "Gas landing in Dornum or Wilhelmshaven flows through the NETRA to Salzwedel and is distributed from here across the whole German grid.",
+          "explanation": "Gas landing in Dornum flows through the NETRA to Salzwedel and is distributed from here across the whole German grid.",
           "everyday_impact": "Part of the natural gas that reaches homes and power plants in northern Germany passes through this hub."
         },
         "source": {
-          "name": "FNB Gas / GASCADE",
-          "year": "2025",
-          "url": "https://www.fnb-gas.de"
+          "name": "Wikipedia – Netra (Norddeutsche Erdgas Transversale)",
+          "url": "https://en.wikipedia.org/wiki/Netra",
+          "year": 2026
         }
       }
     },
@@ -426,13 +426,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          13.65,
-          50.75
+          13.4614,
+          50.6049
         ]
       },
       "properties": {
         "id": "gas-hub-eugal-south",
-        "name": "EUGAL southern transfer point (German-Czech border)",
+        "name": "EUGAL southern end at Deutschneudorf (German-Czech border)",
         "resource": "natural_gas",
         "category": "node",
         "type": "processing_hub",
@@ -441,7 +441,7 @@
         "operator": "GASCADE Gastransport",
         "capacity": "High-pressure transfer towards Czechia / southern Germany",
         "summary": "Southern end and transfer point of the EUGAL pipeline.",
-        "description": "The EUGAL carries natural gas south from the Baltic coast. At this hub, gas is handed over towards the Czech grid and southern German centres of consumption.",
+        "description": "The EUGAL carries natural gas south from the Baltic coast. At Deutschneudorf on the Czech border it connects to the Czech Net4Gas network.",
         "supply_chain_stage": "transmission",
         "consumer_products": [
           "Household gas",
@@ -454,9 +454,9 @@
           "everyday_impact": "Gas from this route can end up in German homes as well as in neighbouring countries."
         },
         "source": {
-          "name": "GASCADE / FNB Gas",
-          "year": "2025",
-          "url": "https://www.gascade.de"
+          "name": "Fluxys – NEL, EUGAL and OAL",
+          "url": "https://www.fluxys.com/about-us/fluxys-deutschland/nel-eugal",
+          "year": 2026
         }
       }
     },
@@ -493,9 +493,9 @@
           "everyday_impact": "Many gas deliveries in southern and western Germany and to neighbouring countries use this route."
         },
         "source": {
-          "name": "FNB Gas / GRTgaz",
-          "year": "2025",
-          "url": "https://www.fnb-gas.de"
+          "name": "Wikipedia – MEGAL pipeline",
+          "url": "https://en.wikipedia.org/wiki/MEGAL_pipeline",
+          "year": 2026
         }
       }
     },
@@ -519,7 +519,7 @@
         "operator": "GASCADE Gastransport",
         "capacity": "Baltic Sea landing point",
         "summary": "Northern starting point of the EUGAL on the Baltic coast.",
-        "description": "Near Lubmin / Greifswald, natural gas from Baltic Sea connections is brought ashore and fed into the EUGAL. The site is one of the central import and distribution hubs in the north-east.",
+        "description": "At Lubmin near Greifswald, the EUGAL and NEL pipelines begin. They were built for gas from the Baltic Sea; today the OAL pipeline brings regasified LNG from the Mukran terminal here.",
         "supply_chain_stage": "import",
         "consumer_products": [
           "Household gas",
@@ -532,9 +532,9 @@
           "everyday_impact": "Part of the gas that reaches eastern and southern Germany starts its journey here."
         },
         "source": {
-          "name": "GASCADE / FNB Gas",
-          "year": "2025",
-          "url": "https://www.gascade.de"
+          "name": "Fluxys – NEL, EUGAL and OAL",
+          "url": "https://www.fluxys.com/about-us/fluxys-deutschland/nel-eugal",
+          "year": 2026
         }
       }
     },
@@ -686,9 +686,9 @@
           "everyday_impact": "Distributes regasified LNG from the Elbe mouth into homes, businesses and power plants around Hamburg and beyond."
         },
         "source": {
-          "name": "Gasunie Deutschland – ETL 180",
-          "url": "https://www.gasunie.de/en",
-          "year": 2025
+          "name": "tube – ETL 180 energy transport pipeline put into operation",
+          "url": "https://www.tube-tradefair.com/en/Media_News/News/Archive_Industry-News/ETL_180_energy_transport_pipeline_put_into_operation_after_record_construction_time",
+          "year": 2024
         }
       }
     },
@@ -913,19 +913,19 @@
       },
       "properties": {
         "id": "pipeline-etzel-rehden",
-        "name": "Lower Saxony Transmission Corridor (Etzel → Wardenburg → Rehden)",
+        "name": "Etzel–Wardenburg–Drohne pipeline (EWD)",
         "resource": "natural_gas",
         "category": "edge",
         "from_node_id": "gas-storage-etzel",
         "to_node_id": "gas-storage-rehden",
         "type": "pipeline",
-        "status": "operational",
+        "status": "under_expansion",
         "country": "DE",
         "operator": "Open Grid Europe (OGE) / Gasunie / GASCADE",
-        "capacity": "High-pressure Lower Saxony storage interconnection",
+        "capacity": "60 km Etzel–Wardenburg section completed in 2025; Wardenburg–Drohne section under construction",
         "flow_direction": "Etzel Cavern Storage → Wardenburg → Rehden Gas Storage",
         "summary": "Transmission corridor linking the Etzel salt caverns and Wilhelmshaven LNG corridor southward to the Rehden hub.",
-        "description": "High-pressure pipelines running through Wardenburg connect coastal LNG and Norwegian gas arrivals at Etzel with the central Lower Saxony storage and transit hub at Rehden.",
+        "description": "Open Grid Europe is building a new hydrogen-ready pipeline from the Etzel caverns via the NETRA compressor station in Wardenburg to Drohne, close to the Rehden storage hub. The first 60 km section to Wardenburg was completed in 2025.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Natural gas in national transmission"
@@ -936,8 +936,8 @@
           "everyday_impact": "Stabilises gas supply from the North Sea coast into the interior."
         },
         "source": {
-          "name": "Open Grid Europe (OGE) / FNB Gas",
-          "url": "https://www.oge.net",
+          "name": "Open Grid Europe – Golden weld heralds completion (EWA)",
+          "url": "https://oge.net/en/press-releases/2025/golden-weld-heralds-completion",
           "year": 2025
         }
       }
@@ -990,9 +990,9 @@
           "everyday_impact": "Forms the northern entry leg of one of Germany's main north-south gas arteries."
         },
         "source": {
-          "name": "GASCADE Gastransport GmbH – MIDAL",
-          "url": "https://www.gascade.de/en/",
-          "year": 2025
+          "name": "Wikipedia – MIDAL",
+          "url": "https://en.wikipedia.org/wiki/MIDAL",
+          "year": 2026
         }
       }
     },
@@ -1035,7 +1035,7 @@
         "country": "DE",
         "operator": "GASCADE Gastransport GmbH",
         "length_km": 702,
-        "capacity": "Main MIDAL section (Rehden – Ludwigshafen)",
+        "capacity": "approx. 12.8 bn m³ / year (whole MIDAL)",
         "flow_direction": "Rehden (Lower Saxony) → Hesse → Ludwigshafen (Rhine-Neckar)",
         "summary": "Major north-south gas transmission backbone carrying North Sea and stored gas from Rehden down to southern Germany's chemical belt.",
         "description": "Running from Bunde via Rehden to Ludwigshafen, MIDAL (Mitte-Deutschland-Anbindungsleitung) is one of Germany's central north-south gas arteries, linking northern coastal imports and storage directly with industrial centres in Hesse and the Rhine-Neckar region.",
@@ -1050,9 +1050,9 @@
           "everyday_impact": "Delivers both heating gas for central German cities and chemical feedstock to Ludwigshafen."
         },
         "source": {
-          "name": "GASCADE Gastransport GmbH – MIDAL",
-          "url": "https://www.gascade.de/en/",
-          "year": 2025
+          "name": "Wikipedia – MIDAL",
+          "url": "https://en.wikipedia.org/wiki/MIDAL",
+          "year": 2026
         }
       }
     },
@@ -1104,60 +1104,6 @@
           "name": "tube Düsseldorf – ETL 180 energy transport pipeline put into operation",
           "url": "https://www.tube-tradefair.com/en/Media_News/News/Archive_Industry-News/ETL_180_energy_transport_pipeline_put_into_operation_after_record_construction_time",
           "year": 2024
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            9.63,
-            53.61
-          ],
-          [
-            10.15,
-            53.35
-          ],
-          [
-            10.65,
-            53.1
-          ],
-          [
-            11.15,
-            52.85
-          ]
-        ]
-      },
-      "properties": {
-        "id": "pipeline-hetlingen-salzwedel",
-        "name": "Northern Grid Connector (Hetlingen → Hamburg Region → Salzwedel)",
-        "resource": "natural_gas",
-        "category": "edge",
-        "from_node_id": "gas-hub-hetlingen",
-        "to_node_id": "gas-hub-salzwedel",
-        "type": "pipeline",
-        "status": "operational",
-        "country": "DE",
-        "operator": "Gasunie Deutschland / Open Grid Europe",
-        "capacity": "Regional high-pressure transmission interconnection",
-        "flow_direction": "Hetlingen (Elbe) → Lower Saxony / Hamburg south → Salzwedel Hub",
-        "summary": "High-pressure transmission corridor linking the Hetlingen LNG entry point southeast into the Salzwedel gas hub.",
-        "description": "Connects regasified LNG arriving via Brunsbüttel and Hetlingen with the major east-west transmission junction at Salzwedel, integrating Elbe LNG imports into eastern and central Germany's gas grid.",
-        "supply_chain_stage": "transport",
-        "consumer_products": [
-          "Grid gas for northern and eastern Germany"
-        ],
-        "aha_moment": {
-          "title": "Connecting the Elbe estuary to eastern Germany's gas grid",
-          "explanation": "By joining Hetlingen with Salzwedel, gas arriving at Brunsbüttel can back up regions far inland.",
-          "everyday_impact": "Strengthens winter heating security across northern and central Germany."
-        },
-        "source": {
-          "name": "Gasunie Deutschland / FNB Gas",
-          "url": "https://www.gasunie.de/en",
-          "year": 2025
         }
       }
     }

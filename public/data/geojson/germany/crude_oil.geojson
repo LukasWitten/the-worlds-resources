@@ -813,13 +813,13 @@
         ],
         "aha_moment": {
           "title": "In the wake of supertankers",
-          "explanation": "Ships with up to 250,000 tonnes deadweight and 20 metres draught can only berth here. Nowhere else on Germany’s coast is the sea deep enough.",
+          "explanation": "Ships with up to 260,000 tonnes deadweight and 20 metres draught can only berth here. Nowhere else on Germany’s coast is the sea deep enough.",
           "everyday_impact": "Connects Germany to the world’s oil markets."
         },
         "source": {
-          "name": "German Federal Waterways and Shipping Administration (WSV)",
-          "url": "https://www.wsv.de/",
-          "year": 2025
+          "name": "NWO – Tanker jetty Wilhelmshaven",
+          "url": "https://nwowhv.de/tankerloeschbruecke/",
+          "year": 2026
         }
       }
     },
@@ -876,20 +876,20 @@
         "capacity": "Permanent shipping corridor",
         "flow_direction": "Suez Canal / Mediterranean → Adriatic → Trieste",
         "summary": "Mediterranean shipping corridor for crude oil imports to Central Europe.",
-        "description": "Carries crude oil from the Middle East, Central Asia (via the Bosporus / Caspian Sea) and North Africa through the Ionian Sea and the Adriatic to Trieste.",
+        "description": "Carries crude oil from loading ports around the Mediterranean and beyond through the Ionian Sea and the Adriatic to the SIOT marine terminal in Trieste.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil imports for southern Germany & the Alpine region"
         ],
         "aha_moment": {
           "title": "The Silk Road of liquid gold",
-          "explanation": "Through this sea route, crude oil from the major producing regions of the Middle East flows directly to Trieste and ends up as gasoline in car tanks in Munich or Stuttgart.",
+          "explanation": "In 2024, 423 tankers unloaded 40.3 million tonnes of crude oil in Trieste. Pumped over the Alps, it ends up as gasoline in car tanks in Munich or Stuttgart.",
           "everyday_impact": "Connects German drivers with global trade routes spanning thousands of nautical miles."
         },
         "source": {
-          "name": "SIOT / Port of Trieste traffic report",
-          "url": "https://www.porto.trieste.it/",
-          "year": 2025
+          "name": "TAL Group – Key facts",
+          "url": "https://www.tal-oil.com/en/tal-group/keyfacts",
+          "year": 2026
         }
       }
     },
@@ -927,9 +927,9 @@
           "everyday_impact": "A significant share of diesel and gasoline used in southern Germany has travelled this Mediterranean–Adriatic–TAL route."
         },
         "source": {
-          "name": "SIOT / TAL / Open shipping data",
-          "year": "2025",
-          "url": "https://www.tal-oil.com"
+          "name": "U.S. EIA – World Oil Transit Chokepoints",
+          "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+          "year": 2025
         }
       }
     },
@@ -1219,9 +1219,9 @@
           "everyday_impact": "Feeds the Rotterdam-Rhine Pipeline that keeps refineries in Cologne and Gelsenkirchen running."
         },
         "source": {
-          "name": "Port of Rotterdam Authority",
-          "url": "https://www.portofrotterdam.com/en",
-          "year": 2025
+          "name": "Wikipedia – Eurogeul",
+          "url": "https://en.wikipedia.org/wiki/Eurogeul",
+          "year": 2026
         }
       }
     },

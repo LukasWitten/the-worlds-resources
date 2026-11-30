@@ -20,6 +20,7 @@
         "resource": "crude_oil",
         "category": "node",
         "type": "import_hub",
+        "confidence": "plausible",
         "country": "DE",
         "summary": "Test node.",
         "source": {
@@ -44,6 +45,7 @@
         "resource": "crude_oil",
         "category": "node",
         "type": "processing_hub",
+        "confidence": "plausible",
         "country": "DE",
         "summary": "Test node.",
         "source": {
@@ -78,6 +80,8 @@
         "resource": "crude_oil",
         "category": "edge",
         "type": "pipeline",
+        "mode": "pipeline",
+        "confidence": "plausible",
         "country": "DE",
         "from_node_id": "test-unknown-node",
         "to_node_id": "test-refinery",

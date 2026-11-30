@@ -90,3 +90,9 @@ test('a resource outside the goods catalogue fails', () => {
   assert.equal(code, 1);
   assert.match(output, /resource "unobtainium" is not a good/);
 });
+
+test('a route whose mode does not match its type fails', () => {
+  const { code, output } = runValidator('mode-mismatch');
+  assert.equal(code, 1);
+  assert.match(output, /mode "sea" does not match type "pipeline"/);
+});

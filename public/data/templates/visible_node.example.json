@@ -10,6 +10,7 @@
     "resource": "crude_oil",
     "category": "node",
     "type": "import_hub",
+    "confidence": "plausible",
     "status": "operational",
     "country": "DE",
     "operator": "Operator name",

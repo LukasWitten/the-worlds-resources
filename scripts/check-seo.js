@@ -202,7 +202,8 @@ if (!existsSync(pageIndexFile)) {
   const states = [
     ...Object.keys(index.countries || {}).map(country => ({ country })),
     ...Object.keys(index.resources || {}).map(good => ({ view: 'good', good })),
-    ...(index.infrastructure || []).map(feature => ({ feature }))
+    ...(index.infrastructure || []).map(feature => ({ feature })),
+    ...(index.stories || []).map(story => ({ story }))
   ];
   for (const state of states) {
     const page = pageFor(state, index);

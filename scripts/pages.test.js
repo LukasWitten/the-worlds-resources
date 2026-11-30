@@ -7,7 +7,8 @@ const index = {
   countries: { CL: 'chile', DE: 'germany' },
   resources: { lithium: 'lithium', crude_oil: 'crude-oil' },
   routes: { 'lithium|CL|CN': 'chile-china-lithium' },
-  infrastructure: ['refinery-rheinland', 'a/b']
+  infrastructure: ['refinery-rheinland', 'a/b'],
+  stories: ['lebkuchen']
 };
 const state = (patch) => ({ ...DEFAULT_STATE, ...patch });
 
@@ -45,4 +46,10 @@ test('routePageFor finds a route by origin, destination and good', () => {
   assert.equal(routePageFor('CL', 'CN', 'lithium', index), '/routes/chile-china-lithium');
   assert.equal(routePageFor('CN', 'CL', 'lithium', index), null);
   assert.equal(routePageFor('CL', 'CN', 'lithium', null), null);
+});
+
+test('a story links to its page, a step to its section', () => {
+  assert.deepEqual(pageFor(state({ story: 'lebkuchen' }), index), { type: 'story', path: '/stories/lebkuchen' });
+  assert.equal(pageFor(state({ story: 'lebkuchen', step: 3, feature: 'refinery-rheinland' }), index).path, '/stories/lebkuchen#step-3');
+  assert.equal(pageFor(state({ story: 'unknown' }), index), null);
 });

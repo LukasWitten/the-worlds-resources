@@ -68,6 +68,7 @@ Use **Point** geometry. Coordinates are `[longitude, latitude]` (GeoJSON order) 
     "resource": "crude_oil",
     "category": "node",
     "type": "import_hub",
+    "confidence": "documented",
     "status": "operational",
     "country": "DE",
     "operator": "Nord-West Oelleitung GmbH (NWO)",
@@ -90,6 +91,16 @@ Use **Point** geometry. Coordinates are `[longitude, latitude]` (GeoJSON order) 
   }
 }
 ```
+
+### Reliability (`confidence`, required)
+
+| `confidence` | Means |
+|---|---|
+| `documented` | A primary source (operator, authority) or two independent reliable sources state exactly this |
+| `plausible` | One reliable source, or clear indirect evidence |
+| `estimated` | Own derivation or assumption; explain it in `description` |
+
+The existing entries were all set to `plausible` when the field was introduced (30.11.2026); raise them to `documented` where the source is primary. Further sources can go into an optional `sources` list (`name`, `url`, `year`, `accessed` as YYYY-MM-DD, `quote`); the single `source` stays required.
 
 ### Allowed `type` values (nodes)
 
@@ -170,6 +181,8 @@ Keep bends minimal (usually 1–3) so routes stay readable.
     "from_node_id": "wilhelmshaven-port",
     "to_node_id": "refinery-rheinland",
     "type": "pipeline",
+    "mode": "pipeline",
+    "confidence": "plausible",
     "status": "operational",
     "country": "DE",
     "operator": "NWO",
@@ -203,6 +216,8 @@ Keep bends minimal (usually 1–3) so routes stay readable.
 | `rail_corridor` | Yellow |
 | `road_corridor` | Blue (truck transport) |
 | `power_line` | Colour of the good, long dashes (high-voltage lines and cables) |
+
+**`mode` is required on routes** and must match the `type`: `pipeline` → `pipeline`, `shipping_route` → `sea`, `rail_corridor` → `rail`, `road_corridor` → `road`, `power_line` → `grid`. (`inland_waterway` and `air` are reserved for later route types.)
 
 **`from_node_id` / `to_node_id` are required.** They must be the ids of existing visible nodes (`from_node_id` may also be an oil field). The first coordinate must lie on the `from_node_id` node (within ~0.08°) or inside that oil field, the last coordinate on the `to_node_id` node. The map uses these ids to color each node's border by its connected routes, so nearby nodes (e.g. two terminals in the same port) can no longer be confused.
 

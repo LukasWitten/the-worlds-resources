@@ -19,6 +19,7 @@
         "resource": "crude_oil",
         "category": "node",
         "type": "import_hub",
+        "confidence": "plausible",
         "country": "DE",
         "summary": "Test node.",
         "source": {
@@ -43,6 +44,7 @@
         "resource": "crude_oil",
         "category": "node",
         "type": "processing_hub",
+        "confidence": "plausible",
         "country": "DE",
         "summary": "Test node.",
         "source": {

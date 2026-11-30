@@ -14,6 +14,7 @@
  *     resources:      { lithium: 'lithium', … }          good id → slug
  *     routes:         { 'lithium|CL|CN': 'chile-china-lithium', … }   good|from|to → slug
  *     infrastructure: ['refinery-rheinland', …]          feature ids
+ *     stories:        ['lebkuchen', …]                    curated story ids (English pages)
  *   }
  */
 
@@ -23,13 +24,15 @@ export const countryPagePath = (slug) => `/countries/${slug}`;
 export const resourcePagePath = (slug) => `/resources/${slug}`;
 export const routePagePath = (slug) => `/routes/${slug}`;
 export const infrastructurePagePath = (id) => `/infrastructure/${encodeURIComponent(id)}`;
+export const storyPagePath = (id, step) => `/stories/${id}${step ? `#step-${step}` : ''}`;
 
 const DIRECTION_ANCHORS = { export: '#exports', import: '#imports' };
 
 /**
  * The page for a map state, or null if there is none.
- * Returns { type, path } with type 'infrastructure' | 'country' | 'resource'.
+ * Returns { type, path } with type 'story' | 'infrastructure' | 'country' | 'resource'.
  *
+ *   story (+ step)                  → /stories/<id>[#step-<n>]
  *   feature                         → /infrastructure/<id>
  *   country (+ good, + direction)   → /countries/<slug>[#exports|#imports]
  *   view 'good' + good              → /resources/<slug>
@@ -40,6 +43,12 @@ const DIRECTION_ANCHORS = { export: '#exports', import: '#imports' };
  */
 export function pageFor(state, index) {
   if (!state || !index) return null;
+
+  if (state.story) {
+    return (index.stories || []).includes(state.story)
+      ? { type: 'story', path: storyPagePath(state.story, state.step) }
+      : null;
+  }
 
   if (state.feature) {
     return (index.infrastructure || []).includes(state.feature)

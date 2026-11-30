@@ -74,7 +74,7 @@
         "operator": "Empresa Portuaria Antofagasta (EPA)",
         "capacity": "Central Pacific export hub for Chilean minerals",
         "summary": "Pacific port close to Chile’s lithium carbonate plants and copper mines.",
-        "description": "Near Antofagasta, the plants at Salar del Carmen and La Negra turn concentrated brine from the Salar de Atacama into white lithium carbonate powder. Ports on this coast load it into containers for Europe and Asia.",
+        "description": "Near Antofagasta, chemical plants such as Albemarle’s La Negra turn concentrated brine from the Salar de Atacama into white lithium carbonate powder. Ports on this coast load it into containers for Europe and Asia.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Global seaborne raw materials trade"
@@ -85,8 +85,8 @@
           "everyday_impact": "Links the driest desert on Earth with Germany’s high-tech factories."
         },
         "source": {
-          "name": "Wikipedia – Salar de Atacama",
-          "url": "https://en.wikipedia.org/wiki/Salar_de_Atacama",
+          "name": "Albemarle Chile – Lithium processing at La Negra",
+          "url": "https://www.albemarle.com/cl/en/what-we-offer/reliable-supply/la-negra",
           "year": 2026
         }
       }
@@ -122,8 +122,8 @@
           "everyday_impact": "Without the Port of Hamburg, production of German electric vehicles would come to a halt."
         },
         "source": {
-          "name": "Wikipedia – Container Terminal Altenwerder",
-          "url": "https://en.wikipedia.org/wiki/Container_Terminal_Altenwerder",
+          "name": "HHLA – CTA Hamburg: the Container Terminal Altenwerder",
+          "url": "https://hhla.de/en/the-power-of-networks/automation/cta-hamburg-the-container-terminal-altenwerder",
           "year": 2026
         }
       }
@@ -413,10 +413,10 @@
         "status": "operational",
         "country": "CL",
         "operator": "Mining operators / Chilean logistics (e.g. SQM, Albemarle supply chains)",
-        "capacity": "Lithium chloride concentrate (about 6% lithium) by truck",
+        "capacity": "Concentrated brine (about 6% lithium) in tanker trucks",
         "length_km": 220,
         "summary": "Land transport corridor from the Salar de Atacama brine operations to the Pacific export port of Antofagasta.",
-        "description": "The salt flat itself only produces a concentrated lithium chloride brine. Trucks carry it about 200 km west to the Salar del Carmen and La Negra plants near Antofagasta, where it is turned into lithium carbonate and lithium hydroxide for export.",
+        "description": "The salt flat itself only produces a concentrated brine. Tanker trucks carry it about 200 km west to chemical plants near Antofagasta, such as Albemarle’s La Negra plant, where it is turned into lithium carbonate for export.",
         "flow_direction": "Salar de Atacama → Port of Antofagasta → Ocean vessels",
         "supply_chain_stage": "transport",
         "consumer_products": [
@@ -426,12 +426,12 @@
         ],
         "aha_moment": {
           "title": "From desert brine to the Pacific",
-          "explanation": "After 12 to 18 months in evaporation ponds, the brine still has to cross the desert to the coast, where the white powder is made. Only then does the long sea journey to Europe begin.",
+          "explanation": "The sun concentrates the brine from about 0.2% to 6% lithium. Even then it still has to cross the desert to the coast, where the white powder is made. Only then does the long sea journey to Europe begin.",
           "everyday_impact": "Every lithium shipment that later arrives in Hamburg has first travelled this short but essential desert corridor."
         },
         "source": {
-          "name": "Wikipedia – Salar de Atacama",
-          "url": "https://en.wikipedia.org/wiki/Salar_de_Atacama",
+          "name": "Albemarle Chile – Salar de Atacama",
+          "url": "https://www.albemarle.com/cl/en/what-we-offer/reliable-supply/salar-de-atacama",
           "year": 2026
         }
       }

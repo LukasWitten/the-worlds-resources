@@ -81,6 +81,11 @@
       "permanent": true
     },
     {
+      "source": "/countries/ba",
+      "destination": "/countries/bosnia-and-herzegovina",
+      "permanent": true
+    },
+    {
       "source": "/countries/bw",
       "destination": "/countries/botswana",
       "permanent": true
@@ -351,6 +356,11 @@
       "permanent": true
     },
     {
+      "source": "/countries/mo",
+      "destination": "/countries/macao",
+      "permanent": true
+    },
+    {
       "source": "/countries/mg",
       "destination": "/countries/madagascar",
       "permanent": true
@@ -468,6 +478,11 @@
     {
       "source": "/countries/pg",
       "destination": "/countries/papua-new-guinea",
+      "permanent": true
+    },
+    {
+      "source": "/countries/py",
+      "destination": "/countries/paraguay",
       "permanent": true
     },
     {

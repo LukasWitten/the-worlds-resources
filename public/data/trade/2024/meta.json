@@ -51,6 +51,13 @@
       "importers": 191,
       "rows": 1027
     },
+    "electricity": {
+      "worldUsd": 62732863157,
+      "worldQty": null,
+      "exporters": 96,
+      "importers": 114,
+      "rows": 375
+    },
     "iron_ore": {
       "worldUsd": 162276819446,
       "worldQty": 1705660050,

@@ -116,6 +116,7 @@ export function routeEntry(slug) {
   return {
     ...route,
     label: goods.label(good),
+    hs: goods.get(good)?.hs || null,
     color: goods.color(good),
     resourcePath: resource ? resourcePath(resource.slug) : null,
     fromName: countryName(from),

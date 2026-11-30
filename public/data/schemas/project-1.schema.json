@@ -177,7 +177,7 @@
             "type": "array",
             "items": { "oneOf": [{ "$ref": "#/definitions/id" }, { "$ref": "#/definitions/coord" }] }
           },
-          "mode": { "enum": ["sea", "pipeline", "rail", "road", "inland_waterway", "air", "mixed"] },
+          "mode": { "enum": ["sea", "pipeline", "rail", "road", "inland_waterway", "air", "grid", "mixed"] },
           "goods": { "type": "array", "items": { "$ref": "#/definitions/goodId" }, "minItems": 1, "uniqueItems": true },
           "qty": {
             "type": "object",

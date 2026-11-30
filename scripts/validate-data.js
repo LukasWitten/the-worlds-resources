@@ -260,6 +260,13 @@ function checkFeature(file, feature, index) {
   if (country && country !== 'INT' && countryCodes.size && !countryCodes.has(country)) {
     fail(file, `${label(feature, index)} /properties/country "${country}" is not in ${COUNTRIES_PATH}`);
   }
+  // Means of transport and display type must agree (W5); 'mode' only on routes
+  const MODE_FOR_TYPE = { pipeline: 'pipeline', shipping_route: 'sea', rail_corridor: 'rail', road_corridor: 'road', power_line: 'grid' };
+  const { type, mode } = feature?.properties || {};
+  if (mode && MODE_FOR_TYPE[type] && MODE_FOR_TYPE[type] !== mode) {
+    fail(file, `${label(feature, index)} mode "${mode}" does not match type "${type}" (expected "${MODE_FOR_TYPE[type]}")`);
+  }
+  if (mode && !MODE_FOR_TYPE[type]) fail(file, `${label(feature, index)} has a mode but is not a route`);
   if (validateFeature(feature)) return true;
   for (const msg of formatAjvErrors(validateFeature.errors)) {
     fail(file, `${label(feature, index)} ${msg}`);

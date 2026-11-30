@@ -73,8 +73,8 @@
         "country": "CL",
         "operator": "Empresa Portuaria Antofagasta (EPA)",
         "capacity": "Central Pacific export hub for Chilean minerals",
-        "summary": "The world’s gateway for lithium and copper exports overseas.",
-        "description": "This is where the dried and refined white lithium carbonate powder is loaded into containers and onto cargo ships for transport to Europe and Asia.",
+        "summary": "Pacific port close to Chile’s lithium carbonate plants and copper mines.",
+        "description": "Near Antofagasta, the plants at Salar del Carmen and La Negra turn concentrated brine from the Salar de Atacama into white lithium carbonate powder. Ports on this coast load it into containers for Europe and Asia.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Global seaborne raw materials trade"
@@ -85,9 +85,9 @@
           "everyday_impact": "Links the driest desert on Earth with Germany’s high-tech factories."
         },
         "source": {
-          "name": "Port of Antofagasta annual report",
-          "url": "https://www.anfport.cl",
-          "year": 2025
+          "name": "Wikipedia – Salar de Atacama",
+          "url": "https://en.wikipedia.org/wiki/Salar_de_Atacama",
+          "year": 2026
         }
       }
     },
@@ -118,13 +118,13 @@
         ],
         "aha_moment": {
           "title": "From ocean giant to rail",
-          "explanation": "State-of-the-art automated cranes lift the containers from ship to freight train within minutes, ensuring a seamless supply chain for electric mobility.",
+          "explanation": "At Altenwerder, driverless vehicles carry containers from the ship cranes to the yard, and the terminal’s own rail station loads them onto freight trains.",
           "everyday_impact": "Without the Port of Hamburg, production of German electric vehicles would come to a halt."
         },
         "source": {
-          "name": "HHLA sustainability report",
-          "url": "https://hhla.de",
-          "year": 2025
+          "name": "Wikipedia – Container Terminal Altenwerder",
+          "url": "https://en.wikipedia.org/wiki/Container_Terminal_Altenwerder",
+          "year": 2026
         }
       }
     },
@@ -307,9 +307,9 @@
         "to_node_id": "port-hamburg-lithium",
         "type": "shipping_route",
         "status": "operational",
-        "operator": "International container shipping lines (Hapag-Lloyd, Maersk)",
+        "operator": "International container lines, e.g. Hapag-Lloyd’s weekly SWX service",
         "length_km": 12850,
-        "capacity": "Regular overseas liner service",
+        "capacity": "Weekly liner services between North Europe and the west coast of South America",
         "flow_direction": "Antofagasta (Chile) → Pacific → Panama Canal → Caribbean → North Atlantic → English Channel → Hamburg",
         "summary": "Intercontinental deep-sea transport artery for the global energy transition.",
         "description": "Covers almost 13,000 kilometres: from the Pacific through the locks of the Panama Canal into the Caribbean, across the North Atlantic and through the North Sea straight into the Elbe estuary to Hamburg.",
@@ -323,9 +323,9 @@
           "everyday_impact": "Illustrates the enormous global division of labour – and dependence – behind modern future technologies."
         },
         "source": {
-          "name": "World Shipping Council / BGR raw materials report",
-          "url": "https://www.bgr.bund.de",
-          "year": 2025
+          "name": "Hapag-Lloyd – North Europe – South America West Coast Service (SWX)",
+          "url": "https://www.hapag-lloyd.com/en/services-information/news/2021/09/updates-for-our-north-europe---south-america-west-coast-service-.html",
+          "year": 2021
         }
       }
     },
@@ -377,12 +377,12 @@
         ],
         "aha_moment": {
           "title": "Low-emission transport right to the factory gate",
-          "explanation": "A single freight train replaces up to 52 trucks on the A24 and A13 motorways and brings the raw material directly to the chemical reactor.",
+          "explanation": "According to DB Cargo, a single freight train replaces around 52 trucks – and brings the raw material straight to the plant’s rail siding.",
           "everyday_impact": "Secures just-in-time production without traffic jams on the roads."
         },
         "source": {
-          "name": "DB Cargo network overview",
-          "url": "https://www.dbcargo.com",
+          "name": "DB Cargo – Sustainable logistics becomes a competitive factor (DVZ ZERO 2025)",
+          "url": "https://www.dbcargo.com/rail-de-en/logistics-news/dvz-zero-2025-db-cargo-sustainable-logistics-13692428",
           "year": 2025
         }
       }
@@ -413,10 +413,10 @@
         "status": "operational",
         "country": "CL",
         "operator": "Mining operators / Chilean logistics (e.g. SQM, Albemarle supply chains)",
-        "capacity": "Concentrated lithium products to export port",
+        "capacity": "Lithium chloride concentrate (about 6% lithium) by truck",
         "length_km": 220,
         "summary": "Land transport corridor from the Salar de Atacama brine operations to the Pacific export port of Antofagasta.",
-        "description": "Lithium carbonate and related products produced at the Salar de Atacama are moved by road and rail roughly 200–250 km west to the port of Antofagasta. From there they are loaded onto ships for the intercontinental route to Europe.",
+        "description": "The salt flat itself only produces a concentrated lithium chloride brine. Trucks carry it about 200 km west to the Salar del Carmen and La Negra plants near Antofagasta, where it is turned into lithium carbonate and lithium hydroxide for export.",
         "flow_direction": "Salar de Atacama → Port of Antofagasta → Ocean vessels",
         "supply_chain_stage": "transport",
         "consumer_products": [
@@ -426,13 +426,13 @@
         ],
         "aha_moment": {
           "title": "From desert brine to the Pacific",
-          "explanation": "After lithium is extracted from the salt flats, it still has to cross the desert to the coast. Only then does the long sea journey to Europe begin.",
+          "explanation": "After 12 to 18 months in evaporation ponds, the brine still has to cross the desert to the coast, where the white powder is made. Only then does the long sea journey to Europe begin.",
           "everyday_impact": "Every lithium shipment that later arrives in Hamburg has first travelled this short but essential desert corridor."
         },
         "source": {
-          "name": "Chilean mining & port logistics / open data",
-          "year": "2025",
-          "url": "https://www.usgs.gov"
+          "name": "Wikipedia – Salar de Atacama",
+          "url": "https://en.wikipedia.org/wiki/Salar_de_Atacama",
+          "year": 2026
         }
       }
     },
@@ -801,9 +801,9 @@
           "everyday_impact": "Bridges the ocean voyage from Australia to the factories producing battery chemicals."
         },
         "source": {
-          "name": "Tianqi Lithium",
-          "url": "https://www.tianqilithium.com/",
-          "year": 2025
+          "name": "Wikipedia – Zhangjiagang",
+          "url": "https://en.wikipedia.org/wiki/Zhangjiagang",
+          "year": 2026
         }
       }
     },

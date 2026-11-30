@@ -44,8 +44,29 @@ Geprüft wurden alle Features, die bei den Korrekturen in PR #23 und #28 nicht a
 | `refinery-bayernoil` | „Flughafen München wird direkt aus Bayernoil und Burghausen versorgt“ | Nicht belegt. Laut [Bundeswehr](https://www.bundeswehr.de/de/organisation/luftwaffe/aktuelles/einmal-volltanken-bitte-was-unsere-jets-wo-tanken-5060220) wird München unter anderem über die NATO-Pipeline CEPS versorgt; das Kerosin kommt außerdem per Bahn. | Neuer Aha-Moment: Das gesamte Rohöl (rund 10 Mt) hat vorher über die TAL die Alpen überquert. Das Produkt heißt jetzt „Kerosin“ ohne „für MUC“. |
 | `processing-schwarzheide` | „liefert an ACC und CATL“ | ACC kommt in keiner Quelle vor. Mit CATL hat BASF nur einen weltweiten Rahmenvertrag ohne Werksangabe. Den Liefervertrag für Schwarzheide hat BASF 2025 mit einem ungenannten Kunden verlängert ([BASF 2025](https://www.basf.com/global/en/media/news-releases/2025/09/p-25-159)). | „geht an Batteriezellhersteller in Europa“. Die Zusammenfassung lautet jetzt nicht mehr „modernste Europas“. |
 
+## Startseiten-Quellen ersetzt (vierte Runde)
+
+Alle 26 Features, die nur eine Startseite als Quelle hatten, verweisen jetzt auf eine konkrete Seite. Beim Prüfen der Texte haben sich diese Fehler gezeigt:
+
+| Feature-ID | Problem | Neu |
+|---|---|---|
+| `route-atacama-antofagasta`, `port-antofagasta` | Am Salar wird kein Lithiumcarbonat hergestellt. Dort entsteht nur ein Lithiumchlorid-Konzentrat mit rund 6 % Lithium, das per Lkw zu den Werken Salar del Carmen und La Negra bei Antofagasta fährt. „Das Tor der Welt für Lithium und Kupfer“ war übertrieben. | Ablauf korrigiert ([Wikipedia – Salar de Atacama](https://en.wikipedia.org/wiki/Salar_de_Atacama)) |
+| `pipeline-hetlingen-salzwedel` | Eine Gasleitung von Hetlingen nach Salzwedel ist nirgends belegt. Die ETL 180 endet laut Gasunie an den bestehenden Leitungen bei Hetlingen. | **Feature gelöscht** |
+| `pipeline-etzel-rehden` | War als bestehende Leitung beschrieben. Tatsächlich baut OGE die Leitung Etzel–Wardenburg–Drohne erst: Der 60-km-Abschnitt bis Wardenburg ist seit 2025 fertig, der Rest noch im Bau. | Umbenannt, Status `under_expansion` ([OGE 2025](https://oge.net/en/press-releases/2025/golden-weld-heralds-completion)) |
+| `gas-hub-eugal-south` | Lag rund 20 km neben Deutschneudorf, dem tatsächlichen Übergabepunkt | [13.4614, 50.6049]; die EUGAL-Linie endet jetzt dort ([Fluxys](https://www.fluxys.com/about-us/fluxys-deutschland/nel-eugal)) |
+| `gas-hub-lubmin` | Der Text beschrieb Gas aus der Ostsee als laufenden Betrieb | Heute kommt das Gas über die OAL vom LNG-Terminal Mukran |
+| `shipping-north-sea` | 250.000 t Tragfähigkeit | 260.000 t laut NWO |
+| `shipping-mediterranean` | Unbelegte Herkunft „Zentralasien über Bosporus und Kaspisches Meer“ | Allgemein formuliert; neuer Aha-Moment: 423 Tanker brachten 2024 40,3 Mt nach Triest |
+| `port-hamburg-copper` | „Europas größte Kupferhütte“ war nicht belegt | „Größte Hütte von Aurubis, rund 400.000 t Kupfer pro Jahr“ |
+| `rail-aurubis-*` | Gießwalzdraht aus Hamburg war nicht belegt; die Lieferbeziehungen sind modelliert | „Raffiniertes Kupfer“; Hinweis im Text, dass die Route einen typischen Lieferweg zeigt und kein belegter Liefervertrag ist |
+| `rail-kansanshi-daressalaam` | Der Text erweckte den Eindruck, das Kupfer fahre per Bahn | Ergänzt: Die TAZARA ist kaum ausgelastet, viel Kupfer fährt per Lkw |
+| `gas-hub-salzwedel` | „Gas aus Wilhelmshaven über die NETRA“ war nicht belegt; Betreiber GASCADE stimmte nicht | Nur Dornum; Betreiber OGE |
+| `route-rail-hamburg-schwarzheide`, `port-hamburg-lithium` | Kleinere Übertreibungen („bis zu 52 Lkw auf A24/A13“, „Kräne heben in Minuten vom Schiff auf den Zug“) | DB-Cargo-Angabe „rund 52 Lkw“; Ablauf in Altenwerder richtig beschrieben |
+
+Der Link-Checker meldet fünf Seiten von bp, Hapag-Lloyd und Aurubis als nicht erreichbar. Die Seiten blockieren nur automatische Abrufe, im Browser oder per curl sind sie erreichbar.
+
 ## Weiterhin offen
 
-- **Quellen nur als Startseite:** Das betrifft nur noch beschreibende Features ohne Zahlen: Schifffahrtskorridore (`shipping-*`, `crude-origin-mediterranean`), Gasknoten und -verbindungen (`gas-hub-salzwedel`, `gas-hub-eugal-south`, `gas-hub-megal-west`, `gas-hub-lubmin`, `gas-hub-hetlingen`, `pipeline-etzel-rehden`, `pipeline-midal-*`, `pipeline-hetlingen-salzwedel`), die Kupfer-Logistik (`port-*-copper`, `copper-nkt-cologne`, `rail-*`) und die Lithium-Logistik (`port-antofagasta`, `port-hamburg-lithium`, `route-*`). Keines davon enthält eine Zahl, die geprüft werden müsste.
+Keine Startseiten-Quellen mehr. Einige Quellen sind Wikipedia-Artikel (NETRA, MEGAL, MIDAL, MiRO, Eurogeul, TAZARA, Salar de Atacama, Zhangjiagang, Altenwerder). Wo es Betreiberseiten mit denselben Angaben gibt, wären diese besser.
 
 Ölfelder und Exportkorridore (`oil_fields`, `oil_export_corridors`) sind nur auf ihre Lage geprüft. Als Quellen dienen Länderanalysen der EIA, die keine eigenen Kapazitätsangaben enthalten.

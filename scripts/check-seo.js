@@ -163,6 +163,12 @@ for (const where of countryPages) {
   if (!isoRedirects.has(where)) error('vercel.json', `no ISO-code redirect to ${where} (run npm run data:redirects)`);
 }
 
+// 2c. Header rules (vercel.json): noindex only for single paths, never site-wide
+for (const rule of JSON.parse(readFileSync('vercel.json', 'utf-8')).headers || []) {
+  const robots = rule.headers.find(h => h.key.toLowerCase() === 'x-robots-tag');
+  if (robots && /noindex/i.test(robots.value) && rule.source === '/(.*)') error('vercel.json', 'X-Robots-Tag: noindex on every page');
+}
+
 // 3. robots.txt and llms.txt -------------------------------------------------
 const robots = existsSync(path.join(DIST, 'robots.txt')) ? readFileSync(path.join(DIST, 'robots.txt'), 'utf-8') : '';
 if (!robots) error('robots.txt', 'missing');

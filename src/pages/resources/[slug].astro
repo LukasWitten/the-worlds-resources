@@ -15,6 +15,8 @@ import { countryLink, money, inText } from '../../lib/countries.js';
 import { allRoutes } from '../../lib/routes.js';
 import { countryName } from '../../lib/infrastructure.js';
 import CitePage from '../../components/CitePage.astro';
+import Downloads from '../../components/Downloads.astro';
+import { resourceDownload } from '../../lib/downloads.js';
 
 export function getStaticPaths() {
   return RESOURCES.map(r => ({ params: { slug: r.slug } }));
@@ -70,6 +72,8 @@ const jsonLd = [{
 }];
 // Human-written context (src/content/editorial/resources/<slug>.md), only once reviewed
 const editorial = await editorialFor('resources', slug);
+// Tables of this page as CSV and JSON (/downloads/resources/…)
+const download = resourceDownload(slug);
 ---
 <BaseLayout
   title={title}
@@ -194,6 +198,8 @@ const editorial = await editorialFor('resources', slug);
       <li>CEPII BACI, version 202601, trade year {trade.year}: <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" {...ext}>cepii.fr</a> (Etalab 2.0).</li>
     </ol>
     <p class="text-sm text-slate-400">Other resources: {RESOURCES.filter(o => o.slug !== slug).map((o, i) => <Fragment>{i > 0 && ' · '}<a href={resourcePath(o.slug)}>{o.name.charAt(0).toUpperCase() + o.name.slice(1)}</a></Fragment>)}</p>
+
+    <Downloads kind="resources" slug={slug} download={download} />
 
     <CitePage title={title} path={path} data={prod ? `${PROD}, production ${prod.year}; ${BACI}` : BACI} />
   </article>

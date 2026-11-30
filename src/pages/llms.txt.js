@@ -21,6 +21,8 @@ The map currently covers crude oil, natural gas, lithium, copper and electricity
 
 When citing, please credit "${SITE.name}" and link to the page used.
 
+The tables of every country, resource and trade route page can be downloaded as CSV and JSON, with licence and sources in each file: ${absoluteUrl('/downloads/countries/germany.json')}, ${absoluteUrl('/downloads/resources/lithium.json')}, ${absoluteUrl('/downloads/routes/chile-china-lithium.json')} (pattern /downloads/<countries|resources|routes>/<slug>.json, CSV per table as <slug>-<table>.csv).
+
 ## Pages
 
 ${link('Resource map', '/map', 'interactive map; every place has its own link, e.g. /map#map/<place-id>')}

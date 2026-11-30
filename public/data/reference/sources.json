@@ -9,6 +9,7 @@
       "name": "CEPII BACI – International Trade Database at the Product-Level",
       "publisher": "CEPII",
       "version": "202601",
+      "updated": "2026-01-30",
       "coverage": "HS 2017 nomenclature, years 2017–2024, about 200 countries",
       "license": "Etalab-2.0",
       "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
@@ -39,7 +40,8 @@
     "eia-international": {
       "name": "U.S. EIA International Energy Statistics",
       "publisher": "U.S. Energy Information Administration",
-      "version": "bulk file INTL.zip, updated 2026-11-19",
+      "version": "bulk file INTL.zip",
+      "updated": "2026-11-19",
       "coverage": "Annual production of crude oil (incl. lease condensate), dry natural gas and coal by country, 2023–2024",
       "license": "Public-Domain",
       "license_url": "https://www.eia.gov/about/copyrights_reuse.php",

@@ -1,0 +1,55 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { arcLine, arcWidth } from '../src/modules/mapStyle.js';
+import { exportStory, arcId, countryId } from '../src/modules/tradeStory.js';
+import { frameAt, timeline } from '../src/modules/story.js';
+
+test('an arc starts and ends at its countries and bends', () => {
+  const line = arcLine([0, 0], [10, 0]);
+  assert.deepEqual(line[0], [0, 0]);
+  assert.deepEqual(line.at(-1), [10, 0]);
+  assert.ok(line[16][1] > 0.5, 'bends off the straight line');
+});
+
+test('an arc stays on the flat map unless asked to wrap across the date line', () => {
+  const flat = arcLine([170, 0], [-170, 0]);
+  assert.equal(flat.at(-1)[0], -170);
+  assert.ok(flat.every(([x]) => x >= -180 && x <= 180));
+  const wrapped = arcLine([170, 0], [-170, 0], { wrap: true });
+  assert.equal(wrapped.at(-1)[0], 190);
+  assert.ok(wrapped.every(([x]) => x >= 170 && x <= 190));
+});
+
+test('arc width grows with the share', () => {
+  assert.ok(arcWidth(0.5) > arcWidth(0.05));
+  assert.equal(arcWidth(0), 1.5);
+});
+
+const profile = {
+  meta: { country: 'CL', year: 2024 },
+  totals: { exportUsd: 101e9 },
+  top: { export: ['copper', 'lithium'] },
+  exports: [
+    { good: 'copper', N: 0.497, G: 0.228, rank: 1, partners: [['CN', 26e9, 0.53], ['US', 5.8e9, 0.12], ['ZZ', 2e9, 0.05], ['JP', 5.4e9, 0.11]] },
+    { good: 'lithium', N: 0.06, G: 0.47, rank: 1, partners: [['CN', 4e9, 0.7], ['KR', 1e9, 0.2]] }
+  ]
+};
+const anchors = { CL: [-71, -35], CN: [104, 35], US: [-98, 39], JP: [138, 36], KR: [127, 36] };
+const names = { CL: 'Chile', CN: 'China', US: 'United States', JP: 'Japan', KR: 'South Korea' };
+const ctx = { anchor: c => anchors[c], name: c => names[c], label: g => ({ copper: 'Copper', lithium: 'Lithium' })[g] };
+
+test('the export story walks country → goods → buyers and skips the rest of the world', () => {
+  const story = exportStory(profile, ctx);
+  assert.deepEqual(story.steps.map(s => s.id), ['country', 'good-copper', 'buyer-copper-CN', 'buyer-copper-US', 'buyer-copper-JP', 'good-lithium', 'buyer-lithium-CN', 'buyer-lithium-KR']);
+  assert.match(story.steps[1].text, /49\.7% of Chile's exports and 22\.8% of world exports, the largest exporter/);
+  assert.deepEqual(story.steps[2].reveal, [countryId('CN'), arcId('copper', 'CL', 'CN')]);
+});
+
+test('the story plays with frameAt: arcs revealed earlier stay visible', () => {
+  const story = exportStory(profile, ctx);
+  const { starts } = timeline(story);
+  const frame = frameAt(story, starts[4] + 3000);
+  assert.equal(frame.visible.get(arcId('copper', 'CL', 'CN')), 1);
+  assert.equal(frame.visible.get(arcId('copper', 'CL', 'JP')), 1);
+  assert.ok(frame.camera.bounds);
+});

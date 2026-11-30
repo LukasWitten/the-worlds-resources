@@ -26,6 +26,7 @@ export { DEFAULT_CARTO_API_KEY } from './basemap.js';
 
 const GERMANY = { center: [10.4515, 51.1657], zoom: 5 };
 const SOURCE = 'features';
+const TRADE = 'trade';
 const DIM = ['boolean', ['feature-state', 'dim'], false];
 const IN_CHAIN = ['boolean', ['feature-state', 'inChain'], false];
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +54,7 @@ class MapController {
       style: this.style(),
       center: GERMANY.center,
       zoom: GERMANY.zoom,
-      minZoom: 1,
+      minZoom: 0,
       maxZoom: basemap.maxZoom() - 1,
       attributionControl: false,
       dragRotate: false,
@@ -174,10 +175,72 @@ class MapController {
       id: 'routes-hit', type: 'line', source: SOURCE, filter: isLine,
       paint: { 'line-color': '#000', 'line-width': 14, 'line-opacity': 0 }
     });
+
+    // Export/import view (tradeView.js): arcs between countries and one marker per country
+    map.addSource(TRADE, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    const isArc = ['==', ['get', 'kind'], 'arc'];
+    const isCountry = ['==', ['get', 'kind'], 'country'];
+    map.addLayer({
+      id: 'trade-arcs-glow', type: 'line', source: TRADE, filter: isArc,
+      layout: { 'line-cap': 'round' },
+      paint: { 'line-color': ['get', '_color'], 'line-width': ['+', ['get', '_width'], 5], 'line-blur': 4, 'line-opacity': 0.3 }
+    });
+    map.addLayer({
+      id: 'trade-arcs', type: 'line', source: TRADE, filter: isArc,
+      layout: { 'line-cap': 'round' },
+      paint: { 'line-color': ['get', '_color'], 'line-width': ['get', '_width'], 'line-opacity': 0.85 }
+    });
+    map.addLayer({
+      id: 'trade-arcs-hit', type: 'line', source: TRADE, filter: isArc,
+      paint: { 'line-color': '#000', 'line-width': ['+', ['get', '_width'], 10], 'line-opacity': 0 }
+    });
+    map.addLayer({
+      id: 'trade-countries', type: 'circle', source: TRADE, filter: isCountry,
+      paint: {
+        'circle-radius': ['get', '_radius'],
+        'circle-color': ['get', '_color'],
+        'circle-stroke-color': ['get', '_ring'],
+        'circle-stroke-width': ['get', '_ringWidth'],
+        'circle-opacity': ['case', ['get', '_dim'], 0.3, 1],
+        'circle-stroke-opacity': ['case', ['get', '_dim'], 0.3, 1]
+      }
+    });
+  }
+
+  /** Show the export/import view's countries and arcs (a FeatureCollection), or hide them (null). */
+  setTrade(collection) {
+    this.ready.then(() => {
+      this.map.getSource(TRADE).setData(collection || { type: 'FeatureCollection', features: [] });
+    });
+    this.popup?.remove();
+  }
+
+  /** Fit a list of [lon, lat] points into view (export view: a country and its partners). */
+  fitPoints(points, rightInset = this.rightInset?.() || 0) {
+    if (!this.hasSize() || !points?.length) return;
+    const bounds = featureBounds([{ geometry: { type: 'MultiPoint', coordinates: points } }]);
+    if (bounds) this.map.fitBounds(bounds, { padding: this.padding(rightInset), maxZoom: 4, duration: 1200 });
   }
 
   bindLayerEvents() {
     const map = this.map;
+    // Export/import view: tooltips from the features' own HTML, a click on a country selects it
+    for (const layer of ['trade-countries', 'trade-arcs-hit']) {
+      map.on('mousemove', layer, (e) => {
+        const f = e.features?.[0];
+        if (!f) return;
+        map.getCanvas().style.cursor = 'pointer';
+        this.popup.setLngLat(e.lngLat).setHTML(f.properties._tip).addTo(map);
+      });
+      map.on('mouseleave', layer, () => {
+        map.getCanvas().style.cursor = '';
+        this.popup.remove();
+      });
+    }
+    map.on('click', 'trade-countries', (e) => {
+      const code = e.features?.[0]?.properties.code;
+      if (code) this.onCountryClick?.(code);
+    });
     for (const layer of ['routes-hit', 'oil-fields-fill']) {
       map.on('mousemove', layer, (e) => {
         const f = e.features?.[0];
@@ -199,7 +262,7 @@ class MapController {
   /** Route or oil field under a screen point (used to tell map clicks from feature clicks). */
   hitFeature(point) {
     if (!this.map?.getLayer('routes-hit')) return null;
-    return this.map.queryRenderedFeatures(point, { layers: ['routes-hit', 'oil-fields-fill'] })[0] || null;
+    return this.map.queryRenderedFeatures(point, { layers: ['routes-hit', 'oil-fields-fill', 'trade-countries', 'trade-arcs-hit'] })[0] || null;
   }
 
   featureById(id) {
@@ -413,6 +476,10 @@ class MapController {
 
   focusGermany() {
     this.map?.flyTo({ ...GERMANY, duration: 1500 });
+  }
+
+  focusWorld() {
+    this.map?.flyTo({ center: [15, 25], zoom: 1, duration: 1400 });
   }
 
   focusGlobalRoute() {

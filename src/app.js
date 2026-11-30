@@ -12,6 +12,7 @@ import { mapState } from './modules/mapState.js';
 import { supplyChain } from './modules/supplyChain.js';
 import { DATASETS, GOODS_PATH } from './modules/datasets.js';
 import { loadPageIndex } from './modules/pages.js';
+import { tradeView } from './modules/tradeView.js';
 
 async function bootstrap() {
   console.log('[App] Initializing "The World\'s Resources" WebApp...');
@@ -26,13 +27,21 @@ async function bootstrap() {
 
   // 3. Load the goods catalogue and all datasets (absolute paths from the site root)
   //    and the list of static pages, so sidebar and inspector can link to them (null if it fails)
+  //    plus the small trade files of the export view (meta, top goods per country)
   const [pageIndex] = await Promise.all([
     loadPageIndex(),
     goods.load(GOODS_PATH),
-    ...DATASETS.map(({ id, path }) => dataService.loadDataset(id, path))
+    ...DATASETS.map(({ id, path }) => dataService.loadDataset(id, path)),
+    tradeView.load().catch(err => console.warn('[App] Trade data not available:', err))
   ]);
   uiController.pageIndex = pageIndex;
   inspector.pageIndex = pageIndex;
+  tradeView.pageIndex = pageIndex;
+  tradeView.map = mapController;
+  tradeView.inspector = inspector;
+  tradeView.setState = (patch) => mapState.set(patch);
+  mapController.onCountryClick = (code) => mapState.set({ country: code, good: null });
+  mapController.rightInset = inspectorInset;
 
   // 4. Initial Render
   mapState.normalize = normalizeMapState;
@@ -72,7 +81,7 @@ async function bootstrap() {
   console.log('[App] All datasets loaded and rendered successfully.');
 }
 
-const MAP_VIEWS = ['overview', 'oil_fields', 'good'];
+const MAP_VIEWS = ['overview', 'oil_fields', 'good', 'trade'];
 
 /**
  * Take over the map state from the URL; onMapStateChange() then updates map,
@@ -86,13 +95,24 @@ function route(hash) {
 function normalizeMapState(state) {
   const next = { ...state };
   if (!MAP_VIEWS.includes(next.view)) next.view = 'overview';
+  if (next.view === 'trade' && !tradeView.meta) next.view = 'overview';
   if (next.view === 'good' && !mappedGoods().includes(next.good)) next.view = 'overview';
-  if (next.view !== 'good') next.good = null;
-  if (next.country && (next.view === 'oil_fields' || !dataService.getCountries().includes(next.country))) {
-    next.country = null;
+
+  if (next.view === 'trade') {
+    // Export view (A2); the import view (A3) will allow 'import' as well
+    next.direction = 'export';
+    if (!tradeView.hasGood(next.good)) next.good = null;
+    if (!tradeView.isCountry(next.country)) next.country = null;
+    if (!next.country) next.good = null;
+    next.feature = null;
+  } else {
+    if (next.view !== 'good') next.good = null;
+    if (next.country && (next.view === 'oil_fields' || !dataService.getCountries().includes(next.country))) {
+      next.country = null;
+    }
+    next.direction = null;
   }
-  // Reserved for the export, import and product views, and for story playback (stage C1)
-  next.direction = null;
+  // Reserved for the product view and for story playback (stage C1)
   next.depth = null;
   next.year = null;
   next.story = null;
@@ -103,7 +123,10 @@ function normalizeMapState(state) {
 
 /** Single place where a change of the map state reaches map, sidebar and inspector. */
 function onMapStateChange(state, changed) {
-  const filterChanged = changed.some(key => key === 'view' || key === 'good' || key === 'country');
+  const filterChanged = changed.some(key => key === 'view' || key === 'good' || key === 'country' || key === 'direction');
+
+  // Export view: markers, arcs and country panel come from tradeView; it also clears them when left
+  if (filterChanged) tradeView.render(state);
 
   if (filterChanged) {
     uiController.syncMapControls(state);
@@ -127,7 +150,8 @@ function onMapStateChange(state, changed) {
     }
   }
 
-  if (filterChanged && !state.feature) focusView(state);
+  if (filterChanged && !state.feature && state.view !== 'trade') focusView(state);
+  if (filterChanged && state.view === 'trade' && !state.country && changed.includes('view')) mapController.focusWorld();
 }
 
 /** Wait until the map has its final size after a section switch, then fly to the open feature. */

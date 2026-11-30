@@ -9,15 +9,27 @@ import { loadData, readPublicJson } from './data.js';
 import { countryName, infrastructurePath, TYPE_LABELS } from './infrastructure.js';
 import { SUPPLY_CHAINS, supplyChainPath } from './featured.js';
 
-/** Goods with a resource page, in this order. `name` is used in running text. */
+/** Goods with a resource page, in this order. `name` is used in running text, `short` in the page title if `name` is too long; `plural` for names such as rare earths. */
 export const RESOURCES = [
   { good: 'crude_oil', slug: 'crude-oil', name: 'crude oil' },
   { good: 'natural_gas', slug: 'natural-gas', name: 'natural gas' },
   { good: 'coal', slug: 'coal', name: 'coal' },
+  { good: 'uranium', slug: 'uranium', name: 'uranium' },
   { good: 'lithium', slug: 'lithium', name: 'lithium' },
-  { good: 'copper', slug: 'copper', name: 'copper' },
+  { good: 'cobalt', slug: 'cobalt', name: 'cobalt' },
   { good: 'nickel', slug: 'nickel', name: 'nickel' },
-  { good: 'iron_ore', slug: 'iron-ore', name: 'iron ore' }
+  { good: 'graphite', slug: 'graphite', name: 'graphite' },
+  { good: 'manganese', slug: 'manganese-ore', name: 'manganese ore', short: 'Manganese' },
+  { good: 'rare_earths', slug: 'rare-earths', name: 'rare earths', plural: true },
+  { good: 'silicon', slug: 'silicon', name: 'silicon' },
+  { good: 'copper', slug: 'copper', name: 'copper' },
+  { good: 'iron_ore', slug: 'iron-ore', name: 'iron ore' },
+  { good: 'bauxite', slug: 'bauxite', name: 'bauxite' },
+  { good: 'aluminium', slug: 'aluminium', name: 'aluminium' },
+  { good: 'zinc', slug: 'zinc', name: 'zinc' },
+  { good: 'tin', slug: 'tin', name: 'tin' },
+  { good: 'gold', slug: 'gold', name: 'gold' },
+  { good: 'platinum', slug: 'platinum', name: 'platinum' }
 ];
 
 export const resourcePath = (slug) => `/resources/${slug}`;
@@ -41,7 +53,8 @@ function productionOf(good) {
   if (!table) return null;
   const rows = asObjects(table);
   const year = Math.max(...file.meta.years);
-  const col = `mine${year}`;
+  const stage = table.stage || 'mine';
+  const col = `${stage}${year}`;
   const world = table.world[col];
   const countries = rows.filter(r => r.country !== 'ZZ' && r[col] > 0)
     .sort((a, b) => b[col] - a[col])
@@ -49,6 +62,8 @@ function productionOf(good) {
   const other = rows.find(r => r.country === 'ZZ');
   return {
     year,
+    stage,
+    hasReserves: table.columns.includes('reserves'),
     estimated: true,
     unit: table.unit,
     reservesUnit: table.reservesUnit,
@@ -132,8 +147,9 @@ export function usd(value) {
 
 /** Production quantity in its table unit (t or kt) as readable tonnes. */
 export function tonnes(qty, unit) {
-  const t = unit === 'kt' ? qty * 1e3 : unit === 'Mt' ? qty * 1e6 : qty;
+  const t = unit === 'kt' ? qty * 1e3 : unit === 'Mt' ? qty * 1e6 : unit === 'kg' ? qty / 1e3 : qty;
   if (t >= 1e9) return `${(t / 1e9).toFixed(1).replace(/\.0$/, '')} billion t`;
   if (t >= 1e6) return `${(t / 1e6).toFixed(t >= 1e7 ? 0 : 1).replace(/\.0$/, '')} million t`;
+  if (t < 10 && !Number.isInteger(t)) return `${t.toFixed(1)} t`;
   return `${Math.round(t).toLocaleString('en-US')} t`;
 }

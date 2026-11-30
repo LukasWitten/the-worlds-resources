@@ -8,7 +8,7 @@ const entries = RESOURCES.map(r => resourceEntry(r.slug));
 ---
 <BaseLayout
   title="Resources"
-  description="Crude oil, natural gas, coal, lithium, copper, nickel and iron ore: who mines them, who exports and buys them, and the routes in between."
+  description="Oil, gas, coal, uranium and 15 metals and minerals from lithium to gold: who produces them, who exports and buys them, and the routes in between."
   breadcrumbs={[{ name: 'Resources', path: '/resources' }]}
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
@@ -30,6 +30,6 @@ const entries = RESOURCES.map(r => resourceEntry(r.slug));
         </li>
       ))}
     </ul>
-    <p class="mt-10">Production figures are mine production from the USGS Mineral Commodity Summaries 2026 (2025 estimates); crude oil, natural gas and coal are not covered by USGS, so their pages show trade only. Trade values are from CEPII BACI for 2024. See the <a href="/sources">data sources</a>.</p>
+    <p class="mt-10">Production figures are from the USGS Mineral Commodity Summaries 2026 (2025 estimates): mine production, and smelter production for aluminium and silicon metal. Crude oil, natural gas, coal and uranium are not covered by USGS, so their pages show trade only. Trade values are from CEPII BACI for 2024. See the <a href="/sources">data sources</a>.</p>
   </div>
 </BaseLayout>

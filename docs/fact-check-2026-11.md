@@ -84,8 +84,8 @@ Der Link-Checker meldet fünf Seiten von bp, Hapag-Lloyd und Aurubis als nicht e
 | `pipeline-midal-north`, `pipeline-midal-south` | GASCADE führt die MIDAL ohne Kennzahlen auf |
 | `shipping-dover-rotterdam` | Weder Port of Rotterdam noch Rijkswaterstaat nennen online die Maße des Eurogeul |
 | `rail-kansanshi-daressalaam` | Die TAZARA-Seite nennt 1.860 km und die Geschichte der Bahn, aber nichts zu Kupfer und heutiger Auslastung |
-| `route-shanghai-zhangjiagang-lithium` | Die Seite von Tianqi ist nicht auffindbar; SQM und die SEC blockieren automatische Abrufe |
+| `route-shanghai-zhangjiagang-lithium` | Tianqi hat keine auffindbare Seite zum Werk Zhangjiagang; Wikipedia belegt nur die Lage am Jangtse |
 
 ## Weiterhin offen
 
-Die fünf Wikipedia-Quellen oben. Die Ölfelder und Exportkorridore (`oil_fields`, `oil_export_corridors`) sind nur auf ihre Lage geprüft. Als Quellen dienen Länderanalysen der EIA, die keine eigenen Kapazitätsangaben enthalten.
+Die sechs Wikipedia-Quellen oben. Die Ölfelder und Exportkorridore (`oil_fields`, `oil_export_corridors`) sind nur auf ihre Lage geprüft. Als Quellen dienen Länderanalysen der EIA, die keine eigenen Kapazitätsangaben enthalten.

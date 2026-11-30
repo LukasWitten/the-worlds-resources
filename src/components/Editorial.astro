@@ -1,0 +1,26 @@
+---
+/**
+ * "Background" section of a country or resource page: the editorial text from
+ * src/content/editorial (src/lib/editorial.js), with author, review and sources.
+ */
+import { render } from 'astro:content';
+import { isReviewed } from '../lib/editorial.js';
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { author, reviewed_by, reviewed_at, sources } = entry.data;
+const reviewed = isReviewed(entry);
+const date = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<h2 id="background">Background</h2>
+{!reviewed && (
+  <p class="rounded-lg border border-amber-700 bg-amber-950/60 px-3 py-2 text-sm text-amber-200">
+    Draft, not reviewed: this section is only shown by the dev server. Add <code>reviewed_by</code> and <code>reviewed_at</code> to publish it.
+  </p>
+)}
+<Content />
+<p class="text-sm text-slate-400">
+  Written by {author}{reviewed && <Fragment>, reviewed by {reviewed_by} on <time datetime={reviewed_at.toISOString().slice(0, 10)}>{date(reviewed_at)}</time></Fragment>}.
+  Sources: {sources.map((s, i) => <Fragment>{i > 0 && '; '}<a href={s.url} {...ext}>{s.title}</a></Fragment>)}.
+</p>

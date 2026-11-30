@@ -187,7 +187,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Open Grid Europe (OGE)",
-        "capacity": "Eastern starting point of the MEGAL pipeline (approx. 22 bn m³ / year)",
+        "capacity": "Bidirectional German-Czech border point of the MEGAL pipeline",
         "summary": "Central continental gas crossing point on the German-Czech border.",
         "description": "Historically an entry point for Russian gas, now converted to reverse flow: gas can be moved flexibly between Germany, Czechia, Austria and south-eastern Europe.",
         "supply_chain_stage": "transport",
@@ -197,12 +197,12 @@
         ],
         "aha_moment": {
           "title": "Compressing and pumping over hundreds of kilometres",
-          "explanation": "Gas loses pressure through friction as it flows. Huge turbines in Waidhaus recompress it to about 80 bar so that it keeps flowing all the way to Munich or Stuttgart.",
+          "explanation": "Gas loses pressure through friction as it flows. Huge turbines in Waidhaus recompress it to up to 84 bar so that it keeps flowing all the way to Munich or Stuttgart.",
           "everyday_impact": "Keeps Bavaria’s glass and ceramics industry and car factories running."
         },
         "source": {
-          "name": "Wikipedia – MEGAL pipeline",
-          "url": "https://en.wikipedia.org/wiki/MEGAL_pipeline",
+          "name": "NaTran Deutschland – Infrastructure: the MEGAL pipeline system",
+          "url": "https://www.natran-deutschland.de/infrastruktur/",
           "year": 2026
         }
       }
@@ -359,9 +359,9 @@
         "to_node_id": "gas-hub-megal-west",
         "type": "pipeline",
         "status": "operational",
-        "operator": "Open Grid Europe / GRTgaz",
-        "length_km": 450,
-        "capacity": "approx. 22 bn m³ / year",
+        "operator": "MEGAL (Open Grid Europe / NaTran Deutschland, formerly GRTgaz Deutschland)",
+        "length_km": 460,
+        "capacity": "1,161 km pipeline system; 320 TWh of gas withdrawn in 2025",
         "flow_direction": "Waidhaus (Bavaria) → Nuremberg → Karlsruhe → Saarland / France",
         "summary": "The great southern German gas transversal across Bavaria and Baden-Württemberg.",
         "description": "Connects southern Germany with the western European transmission networks and secures the energy supply of southern Germany’s automotive, engineering and chemical clusters.",
@@ -376,8 +376,8 @@
           "everyday_impact": "Keeps hundreds of thousands of industrial jobs in southern Germany productive."
         },
         "source": {
-          "name": "Wikipedia – MEGAL pipeline",
-          "url": "https://en.wikipedia.org/wiki/MEGAL_pipeline",
+          "name": "NaTran Deutschland – Infrastructure: the MEGAL pipeline system",
+          "url": "https://www.natran-deutschland.de/infrastruktur/",
           "year": 2026
         }
       }
@@ -415,8 +415,8 @@
           "everyday_impact": "Part of the natural gas that reaches homes and power plants in northern Germany passes through this hub."
         },
         "source": {
-          "name": "Wikipedia – Netra (Norddeutsche Erdgas Transversale)",
-          "url": "https://en.wikipedia.org/wiki/Netra",
+          "name": "Open Grid Europe – Affiliated companies (NETRA)",
+          "url": "https://oge.net/en/we/company/affiliated-companies",
           "year": 2026
         }
       }
@@ -477,7 +477,7 @@
         "type": "processing_hub",
         "status": "operational",
         "country": "DE",
-        "operator": "GRTgaz Deutschland / Open Grid Europe",
+        "operator": "NaTran Deutschland (formerly GRTgaz Deutschland) / Open Grid Europe",
         "capacity": "Important west-east connection",
         "summary": "Western end and transfer point of the MEGAL pipeline.",
         "description": "The MEGAL (Central European Gas Pipeline) is one of the central east-west axes of the German transmission network. At this hub, gas is handed over towards France and the south-west.",
@@ -493,8 +493,8 @@
           "everyday_impact": "Many gas deliveries in southern and western Germany and to neighbouring countries use this route."
         },
         "source": {
-          "name": "Wikipedia – MEGAL pipeline",
-          "url": "https://en.wikipedia.org/wiki/MEGAL_pipeline",
+          "name": "NaTran Deutschland – Infrastructure: the MEGAL pipeline system",
+          "url": "https://www.natran-deutschland.de/infrastruktur/",
           "year": 2026
         }
       }

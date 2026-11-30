@@ -65,8 +65,27 @@ Alle 26 Features, die nur eine Startseite als Quelle hatten, verweisen jetzt auf
 
 Der Link-Checker meldet fünf Seiten von bp, Hapag-Lloyd und Aurubis als nicht erreichbar. Die Seiten blockieren nur automatische Abrufe, im Browser oder per curl sind sie erreichbar.
 
+## Wikipedia durch Betreiberseiten ersetzt (fünfte Runde)
+
+| Feature-ID | Neue Quelle | Änderung |
+|---|---|---|
+| `refinery-miro` | [MiRO – Unternehmen](https://www.miro-ka.de/unternehmen) | Bestätigt: 15 Mt; jeder dritte Liter Benzin und jeder achte Liter Diesel |
+| `pipeline-megal`, `gas-hub-waidhaus`, `gas-hub-megal-west` | [NaTran Deutschland – Infrastruktur](https://www.natran-deutschland.de/infrastruktur/) | Die 22 Mrd. m³ nennt der Betreiber nicht. Stattdessen: 1.161 km Leitungssystem, 320 TWh entnommen 2025, MEGAL Nord 460 km, in Waidhaus bis 84 bar. GRTgaz Deutschland heißt jetzt NaTran Deutschland. |
+| `gas-hub-salzwedel` | [OGE – Beteiligungen (NETRA)](https://oge.net/en/we/company/affiliated-companies) | Bestätigt: Dornum–Salzwedel, norwegisches Gas, Eigentümer OGE und Gasunie |
+| `port-hamburg-lithium` | [HHLA – CTA](https://hhla.de/en/the-power-of-networks/automation/cta-hamburg-the-container-terminal-altenwerder) | Bestätigt: fahrerlose Transporter, Umschlag von Straße und Schiene aufs Schiff |
+| `route-atacama-antofagasta` | [Albemarle – Salar de Atacama](https://www.albemarle.com/cl/en/what-we-offer/reliable-supply/salar-de-atacama) | Laut Albemarle wird die Sole von 0,2 % auf 6 % Lithium eingedampft und per Tanklastwagen nach La Negra gebracht. Die Angabe „12–18 Monate“ ist gestrichen. |
+| `port-antofagasta` | [Albemarle – La Negra](https://www.albemarle.com/cl/en/what-we-offer/reliable-supply/la-negra) | La Negra liegt 27 km südöstlich von Antofagasta |
+
+**Bleiben bei Wikipedia**, weil die Betreiber die Angaben nicht online stellen oder ihre Seite Abrufe blockiert:
+
+| Feature-ID | Grund |
+|---|---|
+| `pipeline-netra` | OGE bestätigt den Verlauf, nennt aber weder 21,4 Mrd. m³ noch 408 km |
+| `pipeline-midal-north`, `pipeline-midal-south` | GASCADE führt die MIDAL ohne Kennzahlen auf |
+| `shipping-dover-rotterdam` | Weder Port of Rotterdam noch Rijkswaterstaat nennen online die Maße des Eurogeul |
+| `rail-kansanshi-daressalaam` | Die TAZARA-Seite nennt 1.860 km und die Geschichte der Bahn, aber nichts zu Kupfer und heutiger Auslastung |
+| `route-shanghai-zhangjiagang-lithium` | Die Seite von Tianqi ist nicht auffindbar; SQM und die SEC blockieren automatische Abrufe |
+
 ## Weiterhin offen
 
-Keine Startseiten-Quellen mehr. Einige Quellen sind Wikipedia-Artikel (NETRA, MEGAL, MIDAL, MiRO, Eurogeul, TAZARA, Salar de Atacama, Zhangjiagang, Altenwerder). Wo es Betreiberseiten mit denselben Angaben gibt, wären diese besser.
-
-Ölfelder und Exportkorridore (`oil_fields`, `oil_export_corridors`) sind nur auf ihre Lage geprüft. Als Quellen dienen Länderanalysen der EIA, die keine eigenen Kapazitätsangaben enthalten.
+Die fünf Wikipedia-Quellen oben. Die Ölfelder und Exportkorridore (`oil_fields`, `oil_export_corridors`) sind nur auf ihre Lage geprüft. Als Quellen dienen Länderanalysen der EIA, die keine eigenen Kapazitätsangaben enthalten.

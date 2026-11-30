@@ -8,6 +8,7 @@ import { absoluteUrl } from '../../lib/site.js';
 import { SUPPLY_CHAINS, supplyChainPath, chainHref } from '../../lib/featured.js';
 import { supplyChainEntry, infrastructurePath } from '../../lib/infrastructure.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
+import { resourceForGood, resourcePath } from '../../lib/resources.js';
 
 export function getStaticPaths() {
   return SUPPLY_CHAINS.map(c => ({ params: { slug: c.slug } }));
@@ -17,6 +18,7 @@ const { slug } = Astro.params;
 const c = supplyChainEntry(slug);
 const path = supplyChainPath(slug);
 const image = `/images/supply-chains/${slug}.svg`;
+const resource = resourceForGood(c.end.resource);
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
@@ -54,7 +56,7 @@ const jsonLd = [{
 >
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
     <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
-      <span class="story-dot" style={`background:${c.resourceColor}`} aria-hidden="true"></span>Supply chain · {c.resourceLabel}
+      <span class="story-dot" style={`background:${c.resourceColor}`} aria-hidden="true"></span>Supply chain · {resource ? <a href={resourcePath(resource.slug)} class="!text-slate-300 hover:!text-white">{c.resourceLabel}</a> : c.resourceLabel}
     </p>
     <h1>{c.title}</h1>
     <p class="lead !mb-6">{c.question}</p>
@@ -95,6 +97,8 @@ const jsonLd = [{
         <ul>{c.end.consumer_products.map(p => <li>{p}</li>)}</ul>
       </Fragment>
     )}
+
+    {resource && <p>Who mines, exports and buys {resource.name} worldwide: <a href={resourcePath(resource.slug)}>{resource.name.charAt(0).toUpperCase() + resource.name.slice(1)}</a>.</p>}
 
     <h2 id="sources">Sources</h2>
     <p>Every step on this page cites one of these sources. All data under CC BY 4.0.</p>

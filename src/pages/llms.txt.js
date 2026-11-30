@@ -7,6 +7,7 @@ import { siteStats, chainMeta } from '../lib/data.js';
 import { SUPPLY_CHAINS, chainHref, supplyChainPath } from '../lib/featured.js';
 import { DATASETS, GOODS_PATH } from '../modules/datasets.js';
 import { STORIES, loadStory, storyPath } from '../lib/stories.js';
+import { RESOURCES, resourcePath } from '../lib/resources.js';
 
 export function GET() {
   const stats = siteStats();
@@ -24,6 +25,7 @@ When citing, please credit "${SITE.name}" and link to the page used.
 
 ${link('Resource map', '/map', 'interactive map; every place has its own link, e.g. /map#map/<place-id>')}
 ${link('Stories', '/stories', 'supply chains told step by step, with trade data and sources')}
+${link('Resources', '/resources', 'production (USGS), exports and buyers (CEPII BACI) by country: ' + RESOURCES.map(r => absoluteUrl(resourcePath(r.slug))).join(', '))}
 ${link('Supply chains', '/supply-chains', 'curated chains from the oil field or mine to the plant, step by step')}
 ${link('Infrastructure', '/infrastructure', 'index of every place and route; each has a page at /infrastructure/<place-id> with facts, source and its supply chain')}
 ${link('Methodology', '/methodology', 'data model, how supply chains are traced, checks, limitations')}

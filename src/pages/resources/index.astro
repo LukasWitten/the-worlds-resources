@@ -1,0 +1,35 @@
+---
+/** Index of the resources with their own page. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MAP_SIZE } from '../../lib/staticMap.js';
+import { RESOURCES, resourceEntry, resourcePath, pct, usd } from '../../lib/resources.js';
+
+const entries = RESOURCES.map(r => resourceEntry(r.slug));
+---
+<BaseLayout
+  title="Resources"
+  description="Crude oil, natural gas, coal, lithium, copper, nickel and iron ore: who mines them, who exports and buys them, and the routes in between."
+  breadcrumbs={[{ name: 'Resources', path: '/resources' }]}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Resources</h1>
+    <p class="lead">Who produces the raw materials the world runs on, who sells them and who buys them? Each page combines production figures from the U.S. Geological Survey, trade between countries from CEPII BACI and the infrastructure curated on the map.</p>
+    <ul class="!list-none !pl-0 !space-y-0 grid gap-6 sm:grid-cols-2">
+      {entries.map(r => (
+        <li class="rounded-xl border border-slate-800 bg-cardbg/60 overflow-hidden">
+          <a href={resourcePath(r.slug)} class="block !no-underline group">
+            <img src={`/images/resources/${r.slug}.svg`} alt="" width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" loading="lazy" decoding="async">
+            <span class="block p-4">
+              <span class="flex items-center text-lg font-semibold text-white group-hover:text-indigo-300"><span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>{r.Name}</span>
+              <span class="block text-sm text-slate-400 mt-1">
+                {r.production?.countries[0] && `Top producer: ${r.production.countries[0].name} (${pct(r.production.countries[0].share)}). `}
+                Top exporter: {r.trade.exporters[0].name} ({pct(r.trade.exporters[0].share)}). World exports {r.trade.year}: {usd(r.trade.world)}.
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10">Production figures are mine production from the USGS Mineral Commodity Summaries 2026 (2025 estimates); crude oil, natural gas and coal are not covered by USGS, so their pages show trade only. Trade values are from CEPII BACI for 2024. See the <a href="/sources">data sources</a>.</p>
+  </div>
+</BaseLayout>

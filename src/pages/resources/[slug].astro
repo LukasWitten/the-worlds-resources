@@ -1,0 +1,168 @@
+---
+/**
+ * Resource page (SEO plan 5.2): where a resource is mined (USGS), who exports
+ * and buys it (CEPII BACI), the curated infrastructure and supply chains.
+ * Template sentences only state what the figures carry; each names year and source.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { absoluteUrl } from '../../lib/site.js';
+import { MAP_SIZE } from '../../lib/staticMap.js';
+import { TYPE_GROUPS } from '../../lib/infrastructure.js';
+import { RESOURCES, resourceEntry, resourcePath, pct, usd, tonnes } from '../../lib/resources.js';
+
+export function getStaticPaths() {
+  return RESOURCES.map(r => ({ params: { slug: r.slug } }));
+}
+
+const { slug } = Astro.params;
+const r = resourceEntry(slug);
+const { production: prod, trade } = r;
+const path = resourcePath(slug);
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const USGS = `USGS Mineral Commodity Summaries 2026`;
+const BACI = `CEPII BACI ${trade.year}`;
+
+const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+const [p1, p2, p3] = prod?.countries || [];
+const [e1, e2] = trade.exporters;
+const [i1] = trade.importers;
+const top3Export = trade.exporters.slice(0, 3).reduce((s, e) => s + e.share, 0);
+
+const title = `${r.Name} supply chain: where it comes from`;
+const description = prod
+  ? `${r.Name}: top producing countries (USGS ${prod.year}), largest exporters and buyers (CEPII BACI ${trade.year}), routes and infrastructure, with sources.`
+  : `${r.Name}: largest exporters and buyers (CEPII BACI ${trade.year}), the routes in between and the infrastructure on the map, with sources.`;
+
+const groups = TYPE_GROUPS
+  .map(([type, heading]) => ({ heading, items: r.infrastructure.filter(i => i.typeKey === type) }))
+  .filter(g => g.items.length);
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${r.Name}: production and trade by country`,
+  description,
+  url: absoluteUrl(path),
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@type': 'Organization', name: "The World's Resources" },
+  isBasedOn: [
+    ...(prod ? ['https://doi.org/10.3133/mcs2026'] : []),
+    'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37'
+  ],
+  temporalCoverage: prod ? `${trade.year}/${prod.year}` : String(trade.year),
+  spatialCoverage: 'World'
+}];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ name: 'Resources', path: '/resources' }, { name: r.Name, path }]}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
+      <span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>Resource
+    </p>
+    <h1>Where does {r.name} come from?</h1>
+
+    <p class="lead !mb-6">
+      {prod && p1 && <Fragment>{p1.name} produced {pct(p1.share)} of the world's mined {r.name} in {prod.year}{p2 && <Fragment>, followed by {p2.name} ({pct(p2.share)}){p3 && <Fragment> and {p3.name} ({pct(p3.share)})</Fragment>}</Fragment>} ({USGS}, estimate). </Fragment>}
+      {e1 && <Fragment>{prod ? 'Measured by exports' : 'Measured by trade'}, the largest supplier in {trade.year} was {e1.name}, with {pct(e1.share)} of world exports{e2 && <Fragment>, ahead of {e2.name} ({pct(e2.share)})</Fragment>} ({BACI}). </Fragment>}
+      {i1 && <Fragment>The largest buyer was {i1.name} ({pct(i1.share)}).</Fragment>}
+    </p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={`/images/resources/${slug}.svg`} alt={`World map of the largest ${r.name} trade flows in ${trade.year}, from ${list(trade.exporters.slice(0, 3).map(e => e.name))} to their buyers.`} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">The 30 largest trade flows of {r.name} between countries in {trade.year}; line width by value. Filled dots are exporters, rings are buyers. Faint lines are the routes curated on the map. Sources: {BACI}; map: Natural Earth.</p>
+
+    {prod && (
+      <Fragment>
+        <h2 id="production">Production</h2>
+        <p>
+          World mine production was about <strong>{tonnes(prod.world, prod.unit)}</strong> ({prod.basis}) in {prod.year}.
+          {p1 && p2 && p3 && ` The three largest producers mined ${pct(p1.share + p2.share + p3.share)} of it.`}
+          {prod.worldReserves && ` Known reserves are about ${tonnes(prod.worldReserves, prod.reservesUnit)}.`}
+        </p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">Mine production {prod.year}</th><th scope="col" class="!text-right">Share</th><th scope="col" class="!text-right">Reserves</th></tr></thead>
+            <tbody>
+              {prod.countries.map(c => (
+                <tr><td>{c.name}</td><td class="text-right tabular-nums whitespace-nowrap">{tonnes(c.qty, prod.unit)}</td><td class="text-right tabular-nums">{pct(c.share)}</td><td class="text-right tabular-nums whitespace-nowrap">{c.reserves ? tonnes(c.reserves, prod.reservesUnit) : '–'}</td></tr>
+              ))}
+              {prod.other && <tr><td class="text-slate-400">Other countries</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.qty ? tonnes(prod.other.qty, prod.unit) : '–'}</td><td class="text-right tabular-nums">{prod.other.qty ? pct(prod.other.qty / prod.world) : ''}</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.reserves ? tonnes(prod.other.reserves, prod.reservesUnit) : '–'}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400">{prod.year} values are estimates. {prod.notes.join(' ')} Source: {USGS}, p. {prod.page} (<a href="https://doi.org/10.3133/mcs2026" {...ext}>doi.org/10.3133/mcs2026</a>).</p>
+      </Fragment>
+    )}
+
+    <h2 id="exports">Largest exporters</h2>
+    <p>
+      In {trade.year}, {trade.exporterCount} countries exported {r.name} worth <strong>{usd(trade.world)}</strong>.
+      {top3Export >= 0.5 && ` The three largest exporters alone supplied ${pct(top3Export)}.`}
+      {prod && p1 && e1 && p1.code !== e1.code && ` The largest producer (${p1.name}) is not the largest exporter${r.hs.precision === 'partial' ? '; part of the trade happens in forms the trade codes do not cover (see below)' : ''}.`}
+    </p>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">Exports {trade.year}</th><th scope="col" class="!text-right">World share</th><th scope="col">Main buyer</th></tr></thead>
+        <tbody>
+          {trade.exporters.map(e => (
+            <tr><td>{e.name}</td><td class="text-right tabular-nums whitespace-nowrap">{usd(e.value)}</td><td class="text-right tabular-nums">{pct(e.share)}</td><td>{e.buyer ? `${e.buyer} (${pct(e.buyerShare)})` : '–'}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="buyers">Largest buyers</h2>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">Imports {trade.year}</th><th scope="col" class="!text-right">World share</th></tr></thead>
+        <tbody>
+          {trade.importers.map(i => (
+            <tr><td>{i.name}</td><td class="text-right tabular-nums whitespace-nowrap">{usd(i.value)}</td><td class="text-right tabular-nums">{pct(i.share)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-400">Values in US dollars by the country the goods were shipped from; re-exports count for the shipping country. Import totals include flows of at least ${Math.round(trade.minFlowUsd / 1e6)} million. Source: {BACI} (HS {r.hs.rev.replace('HS', '20')} codes {r.hs.codes.join(', ')}).</p>
+
+    {r.chains.length > 0 && (
+      <Fragment>
+        <h2 id="supply-chains">Supply chains</h2>
+        <ul>{r.chains.map(c => <li><a href={c.path}>{c.title}</a> <span class="text-slate-400">({c.route})</span></li>)}</ul>
+      </Fragment>
+    )}
+
+    {r.infrastructure.length > 0 && (
+      <Fragment>
+        <h2 id="infrastructure">Infrastructure on the map</h2>
+        <p>{r.infrastructure.length} places and routes for {r.name}, each with its own page and source. <a href={`/map#map?view=good&good=${r.good}`}>Show them on the map →</a></p>
+        {groups.map(g => (
+          <Fragment>
+            <h3>{g.heading}</h3>
+            <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+              {g.items.map(i => <li><a href={i.path}>{i.name}</a>{i.country && <span class="text-slate-400 ml-1.5">{i.country}</span>}</li>)}
+            </ul>
+          </Fragment>
+        ))}
+      </Fragment>
+    )}
+
+    <h2 id="method">About these figures</h2>
+    <ul>
+      {prod && <li><strong>Production</strong> is mine production by {prod.basis}, from the U.S. Geological Survey. The table is transcribed from the report; its sums are checked against the world totals.</li>}
+      <li><strong>Trade</strong> covers HS {r.hs.rev.replace('HS', '20')} codes {r.hs.codes.join(', ')}{r.hs.precision === 'partial' ? ' and does not capture every form of the resource' : ''}.{r.hs.note && ` ${r.hs.note}`}</li>
+      <li>More on how the data is built in the <a href="/methodology">methodology</a>; all datasets on the <a href="/sources">sources</a> page.</li>
+    </ul>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="text-sm">
+      {prod && <li>U.S. Geological Survey, 2026, Mineral commodity summaries 2026, p. {prod.page}: <a href="https://doi.org/10.3133/mcs2026" {...ext}>doi.org/10.3133/mcs2026</a> (public domain).</li>}
+      <li>CEPII BACI, version 202601, trade year {trade.year}: <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" {...ext}>cepii.fr</a> (Etalab 2.0).</li>
+    </ol>
+    <p class="text-sm text-slate-400">Other resources: {RESOURCES.filter(o => o.slug !== slug).map((o, i) => <Fragment>{i > 0 && ' · '}<a href={resourcePath(o.slug)}>{o.name.charAt(0).toUpperCase() + o.name.slice(1)}</a></Fragment>)}</p>
+  </article>
+</BaseLayout>

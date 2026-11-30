@@ -187,7 +187,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Open Grid Europe (OGE)",
-        "capacity": "Hub for approx. 25 bn m³ / year",
+        "capacity": "Eastern starting point of the MEGAL pipeline (approx. 22 bn m³ / year)",
         "summary": "Central continental gas crossing point on the German-Czech border.",
         "description": "Historically an entry point for Russian gas, now converted to reverse flow: gas can be moved flexibly between Germany, Czechia, Austria and south-eastern Europe.",
         "supply_chain_stage": "transport",
@@ -197,13 +197,13 @@
         ],
         "aha_moment": {
           "title": "Compressing and pumping over hundreds of kilometres",
-          "explanation": "Gas loses pressure through friction as it flows. Huge turbines in Waidhaus recompress it to up to 100 bar so that it keeps flowing all the way to Munich or Stuttgart.",
+          "explanation": "Gas loses pressure through friction as it flows. Huge turbines in Waidhaus recompress it to about 80 bar so that it keeps flowing all the way to Munich or Stuttgart.",
           "everyday_impact": "Keeps Bavaria’s glass and ceramics industry and car factories running."
         },
         "source": {
-          "name": "Open Grid Europe network data",
-          "url": "https://www.oge.net",
-          "year": 2025
+          "name": "Wikipedia – MEGAL pipeline",
+          "url": "https://en.wikipedia.org/wiki/MEGAL_pipeline",
+          "year": 2026
         }
       }
     },
@@ -244,8 +244,8 @@
         "type": "pipeline",
         "status": "operational",
         "operator": "Open Grid Europe / Gasunie",
-        "length_km": 341,
-        "capacity": "approx. 20 bn m³ / year",
+        "length_km": 408,
+        "capacity": "approx. 21.4 bn m³ / year",
         "flow_direction": "Dornum (North Sea) → Lower Saxony → Saxony-Anhalt",
         "summary": "Main east-west supply axis for Norwegian gas across northern Germany.",
         "description": "Connects the Dornum coastal landing station with storage facilities and the eastern German gas grid.",
@@ -259,9 +259,9 @@
           "everyday_impact": "Supplies millions of households with reliable heating energy."
         },
         "source": {
-          "name": "FNB Gas network development plan",
-          "url": "https://www.fnb-gas.de",
-          "year": 2025
+          "name": "Wikipedia – Netra (Norddeutsche Erdgas Transversale)",
+          "url": "https://en.wikipedia.org/wiki/Netra",
+          "year": 2026
         }
       }
     },
@@ -317,9 +317,9 @@
           "everyday_impact": "Backbone of industry’s future clean energy supply."
         },
         "source": {
-          "name": "Gascade company information",
-          "url": "https://www.gascade.de",
-          "year": 2025
+          "name": "Fluxys – EUGAL: Full capacities available",
+          "url": "https://www.fluxys.com/news/fluxys-deutschland/2021/20210408_eugal_full-capacity",
+          "year": 2021
         }
       }
     },
@@ -376,9 +376,9 @@
           "everyday_impact": "Keeps hundreds of thousands of industrial jobs in southern Germany productive."
         },
         "source": {
-          "name": "Open Grid Europe MEGAL data sheet",
-          "url": "https://www.oge.net",
-          "year": 2025
+          "name": "Wikipedia – MEGAL pipeline",
+          "url": "https://en.wikipedia.org/wiki/MEGAL_pipeline",
+          "year": 2026
         }
       }
     },

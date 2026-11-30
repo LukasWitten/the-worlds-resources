@@ -19,17 +19,26 @@ Geprüft wurden alle Features, die bei den Korrekturen in PR #23 und #28 nicht a
 | `gas-storage-rehden` | Quelle nur Startseite (Zahl stimmte) | [SEFE Storage – Rehden](https://sefe-storage.de/en/storage-locations/rehden-storage-facility) | Quelle ersetzt |
 | `lithium-salar-atacama` | 180.000 t LCE veraltet; die Angabe „fast die Hälfte der Weltreserven“ stimmte nicht | [USGS MCS 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf) | 56.000 t Li-Inhalt 2025 (rund 300.000 t LCE); Chile hat etwa ein Viertel der Reserven (9,2 von 37 Mt) |
 
-## Offen (nicht geändert, weil keine belastbare Quelle)
+## Nachträglich geklärt (zweite Runde)
 
-| Feature-ID | Problem | Hinweis |
+| Feature-ID | Ergebnis | Beleg |
 |---|---|---|
-| `pipeline-ndo` | 5 Mt/a | Zwei Sekundärquellen (GEM-Wiki, tankterminals.com) nennen 8 Mt/a. Eine Angabe von NDO oder Holborn fehlt. |
-| `pipeline-rdo` | 10 Mt/a ohne Beleg | Laut Concawe hat TAL-OR (Ingolstadt–Karlsruhe) 14 Mt/a. Klären, ob RDO und TAL-OR hier dieselbe Leitung meinen. |
-| `pipeline-tal`, `trieste-port` | Die Texte widersprechen sich: „100 % Bayern, 50 % BW“ gegen „über 90 % in Bayern und BW“ | Eine dpa-Meldung nennt laut TAL 100 % für beide Länder. Die TAL-Seite selbst ist noch nicht geprüft. |
-| `pipeline-netra` | 20 Mrd. m³ | Wikipedia nennt 21,4 Mrd. m³. Eine Angabe von OGE fehlt. |
-| `gas-hub-waidhaus` | „Hub für ca. 25 Mrd. m³“ | Nicht belegt; MEGAL allein hat rund 22 Mrd. m³. |
-| `lithium-salar-atacama` | „2–3 g Lithium pro Smartphone“ | Nicht belegt |
-| `refinery-lingen` | „größte Industrie-Elektrolyseure Deutschlands“ | Nicht belegt |
-| Quellen | Noch nur Startseiten: `trieste-port`, `refinery-leuna`, `refinery-miro`, `refinery-bayernoil`, `pipeline-ndo`, `pipeline-tal`, `pipeline-rdo`, `shipping-*`, `gas-hub-waidhaus`, `pipeline-megal`, `pipeline-eugal`, `pipeline-netra`, `gas-hub-salzwedel`, `gas-hub-eugal-south`, `gas-hub-megal-west`, `gas-hub-lubmin`, `pipeline-etzel-rehden`, `pipeline-midal-*`, Lithium Hamburg/Schwarzheide/Antofagasta, `copper-nkt-cologne`, `rail-kansanshi-daressalaam` | Die Zahlen von Leuna (12 Mt), MiRO (14,9 Mt), Bayernoil (10,3 Mt), MEGAL (22 Mrd. m³) und EUGAL (55 Mrd. m³) passen zu Sekundärquellen. Es fehlt jeweils nur die konkrete Unterseite. |
+| `trieste-port`, `pipeline-tal` | TAL nennt für Süddeutschland 100 %, für Österreich 90 % und für Tschechien 50 %. Statt 43 Mt Kapazität steht jetzt der Ist-Wert 2024: 40,3 Mt entladen, 40 Mt gepumpt. Der Widerspruch zwischen den beiden Texten ist aufgelöst. | [TAL – Company profile](https://www.tal-oil.com/en/tal-group/company-profile), [TAL – Key facts](https://www.tal-oil.com/en/tal-group/keyfacts) |
+| `pipeline-rdo` | Gemeint ist der TAL-Westast TAL-OR von Lenting nach Karlsruhe. Er ist 266 km lang statt 290 km (731 km ab Triest minus 465 km bis Ingolstadt). Für die 10 Mt gibt es keinen Beleg, deshalb steht dort jetzt „Hauptzulauf der MiRO (ca. 15 Mt)“. Die Angabe „über Schwäbisch Gmünd“ ist gestrichen. | [TAL – Lenting](https://www.tal-oil.com/en/transalpine-pipeline/lenting-tank-farm) |
+| `pipeline-ndo` | Die 8 Mt stammen nur aus Sekundärquellen. Die Leitung trägt jetzt die Angabe „versorgt Holborn (ca. 5 Mt)“. | [OGJ 2024](https://www.ogj.com/refining-processing/article/55133818/holborn-taps-topsoe-technology-for-german-renewable-fuels-complex) |
+| `pipeline-netra` | 21,4 Mrd. m³ und 408 km statt 20 Mrd. m³ und 341 km | [Wikipedia – Netra](https://en.wikipedia.org/wiki/Netra) |
+| `gas-hub-waidhaus`, `pipeline-megal` | Die 25 Mrd. m³ waren nicht belegt. Jetzt steht dort „Startpunkt der MEGAL (ca. 22 Mrd. m³)“. Der Druck beträgt 80 bar, nicht 100 bar. | [Wikipedia – MEGAL](https://en.wikipedia.org/wiki/MEGAL_pipeline) |
+| `refinery-miro` | ca. 15 Mt. Laut Unternehmen liefert MiRO ein Drittel des Benzins und ein Achtel des Diesels in Deutschland. Die Angabe „jeder vierte Liter Benzin und Diesel“ war ungenau. | [Wikipedia – MiRO](https://en.wikipedia.org/wiki/Mineraloelraffinerie_Oberrhein) |
+| `refinery-leuna` | bis zu 12 Mt, bestätigt | [Pressemitteilung Sachsen-Anhalt 87/2022](https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/ministerium-fuer-wissenschaft-energie-klimaschutz-und-umwelt_09_11_2022_Pressemitteilung_willingmann-besucht-totalenergies-raffinerie-mitteldeutschland-in-leuna.pdf) |
+| `refinery-bayernoil` | 10,3 Mt, bestätigt | [OGJ 2024](https://ogj.com/refining-processing/refining/article/55236530/fire-erupts-at-german-refinerys-crude-unit) |
+| `pipeline-eugal` | 55 Mrd. m³, bestätigt | [Fluxys 2021](https://www.fluxys.com/news/fluxys-deutschland/2021/20210408_eugal_full-capacity) |
+| `processing-schwarzheide` | 400.000 E-Autos gilt als Anfangskapazität laut Planung von 2020 | [BASF 2020](https://www.basf.com/global/en/media/news-releases/2020/02/p-20-127) |
+| `refinery-lingen` | „Deutschlands größte Elektrolyseure“ war nicht belegt; in Lingen baut auch RWE. Jetzt steht dort der 100-MW-Elektrolyseur von bp mit bis zu 11.000 t Wasserstoff im Jahr. | [bp, 23.7.2026](https://www.bp.com/de_de/germany/home/presse/nachrichten/2026-07-23-lingen-green-hydrogen-grosskomponenten-erreichen-den-standort.html) |
+| `lithium-salar-atacama` | Die Angaben „2–3 g pro Smartphone“ und „8–12 kg pro E-Auto“ hatten keinen belastbaren Beleg und sind gestrichen. Jetzt steht dort der USGS-Wert: 88 % des Lithiums gehen in Batterien. | [USGS MCS 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf) |
 
-Ölfelder und Exportkorridore (`oil_fields`, `oil_export_corridors`) sind nur auf Lage geprüft. Ihre Quellen sind Länderanalysen der EIA und tragen keine eigenen Kapazitätsangaben.
+## Weiterhin offen
+
+- **Nicht belegte Einzelaussagen in Texten:** Leuna „rund 1.300 Tankstellen“, Bayernoil „Flughafen München direkt aus Bayernoil und Burghausen“ sowie Schwarzheide „liefert an ACC und CATL“.
+- **Quellen nur als Startseite:** Das betrifft nur noch beschreibende Features ohne Zahlen: Schifffahrtskorridore (`shipping-*`, `crude-origin-mediterranean`), Gasknoten und -verbindungen (`gas-hub-salzwedel`, `gas-hub-eugal-south`, `gas-hub-megal-west`, `gas-hub-lubmin`, `gas-hub-hetlingen`, `pipeline-etzel-rehden`, `pipeline-midal-*`, `pipeline-hetlingen-salzwedel`), die Kupfer-Logistik (`port-*-copper`, `copper-nkt-cologne`, `rail-*`) und die Lithium-Logistik (`port-antofagasta`, `port-hamburg-lithium`, `route-*`). Keines davon enthält eine Zahl, die geprüft werden müsste.
+
+Ölfelder und Exportkorridore (`oil_fields`, `oil_export_corridors`) sind nur auf ihre Lage geprüft. Als Quellen dienen Länderanalysen der EIA, die keine eigenen Kapazitätsangaben enthalten.

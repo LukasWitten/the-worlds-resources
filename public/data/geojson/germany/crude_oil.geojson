@@ -111,7 +111,7 @@
         "status": "operational",
         "country": "IT",
         "operator": "SIOT / TAL Group",
-        "capacity": "approx. 43 million tonnes of crude oil / year",
+        "capacity": "40.3 million tonnes of crude oil unloaded in 2024",
         "summary": "Southern gateway for crude oil to Bavaria, Baden-Württemberg and Central Europe.",
         "description": "Crude oil tankers from the Mediterranean, North Africa and the Middle East discharge in Trieste. From here, the Transalpine Pipeline (TAL) pumps the oil across the Alps directly to southern German refineries.",
         "supply_chain_stage": "import",
@@ -122,13 +122,13 @@
         ],
         "aha_moment": {
           "title": "Oil flows across the Alps",
-          "explanation": "More than 90% of the crude oil in Bavaria and Baden-Württemberg does not come from the North Sea – it is pumped via Trieste and spectacular mountain tunnels right across Austria into Germany.",
+          "explanation": "According to TAL, all of southern Germany’s crude oil does not come from the North Sea – it is pumped via Trieste and spectacular mountain tunnels right across Austria into Germany.",
           "everyday_impact": "The fuel for every car and truck on Bavaria’s motorways originally arrived on ships in the Adriatic."
         },
         "source": {
-          "name": "TAL Group (Transalpine Pipeline)",
-          "url": "https://www.tal-oil.com/",
-          "year": 2025
+          "name": "TAL Group – Key facts",
+          "url": "https://www.tal-oil.com/en/tal-group/keyfacts",
+          "year": 2026
         }
       }
     },
@@ -191,7 +191,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "TotalEnergies",
-        "capacity": "approx. 12 million tonnes / year",
+        "capacity": "up to 12 million tonnes of crude oil / year",
         "summary": "Germany’s most modern refinery and the energy supplier of central Germany.",
         "description": "Leuna (Saxony-Anhalt) is home to one of the most advanced large refineries in Europe. It supplies around 1,300 filling stations in central Germany and delivers petrochemical feedstocks to the Leuna chemical site.",
         "supply_chain_stage": "processing",
@@ -208,9 +208,9 @@
           "everyday_impact": "Keeps Saxony, Saxony-Anhalt and Thuringia moving and supplies plastics for packaging."
         },
         "source": {
-          "name": "TotalEnergies Central Germany",
-          "url": "https://totalenergies.de/",
-          "year": 2025
+          "name": "Sachsen-Anhalt Ministry of Energy – press release 87/2022 on the Leuna refinery",
+          "url": "https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/ministerium-fuer-wissenschaft-energie-klimaschutz-und-umwelt_09_11_2022_Pressemitteilung_willingmann-besucht-totalenergies-raffinerie-mitteldeutschland-in-leuna.pdf",
+          "year": 2022
         }
       }
     },
@@ -232,9 +232,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "MiRO GmbH & Co. KG",
-        "capacity": "approx. 14.9 million tonnes / year",
+        "capacity": "approx. 15 million tonnes of crude oil / year",
         "summary": "Germany’s largest fuel refinery and a central pillar of the south-west.",
-        "description": "One in four litres of gasoline and diesel consumed in Germany comes from MiRO in Karlsruhe. It is fed mainly via the Transalpine Pipeline (TAL) from Trieste.",
+        "description": "According to the company, MiRO in Karlsruhe produces about a third of the gasoline and an eighth of the diesel used in Germany. It is fed mainly via the Transalpine Pipeline (TAL) from Trieste.",
         "supply_chain_stage": "processing",
         "consumer_products": [
           "Premium gasoline & Super Plus",
@@ -244,14 +244,14 @@
           "Petroleum coke for aluminium smelters"
         ],
         "aha_moment": {
-          "title": "25% of all car journeys in Germany",
-          "explanation": "Statistically, one in four tank fills anywhere in Germany comes from the distillation towers on the banks of the Rhine in Karlsruhe.",
+          "title": "A third of Germany’s gasoline",
+          "explanation": "Statistically, about every third tank of gasoline filled anywhere in Germany comes from the distillation towers on the banks of the Rhine in Karlsruhe.",
           "everyday_impact": "Powers cars, trucks and farm machinery throughout Baden-Württemberg, Rhineland-Palatinate and Hesse."
         },
         "source": {
-          "name": "MiRO annual data & en2x",
-          "url": "https://www.miro-ka.de/",
-          "year": 2025
+          "name": "Wikipedia – Mineraloelraffinerie Oberrhein",
+          "url": "https://en.wikipedia.org/wiki/Mineraloelraffinerie_Oberrhein",
+          "year": 2026
         }
       }
     },
@@ -369,9 +369,9 @@
           "everyday_impact": "Secures heat and mobility for millions of people in the Free State of Bavaria."
         },
         "source": {
-          "name": "Bayernoil Raffineriegesellschaft",
-          "url": "https://www.bayernoil.de/",
-          "year": 2025
+          "name": "Oil & Gas Journal – Fire erupts at German refinery’s crude unit (Bayernoil)",
+          "url": "https://ogj.com/refining-processing/refining/article/55236530/fire-erupts-at-german-refinerys-crude-unit",
+          "year": 2024
         }
       }
     },
@@ -405,12 +405,12 @@
         ],
         "aha_moment": {
           "title": "The bridge to the future",
-          "explanation": "Here, traditional crude oil processing meets Germany’s largest industrial electrolysers for green hydrogen.",
+          "explanation": "Right next to the crude oil units, bp is building a 100-megawatt electrolyser that is to make up to 11,000 tonnes of green hydrogen a year.",
           "everyday_impact": "Shows how the transition from fossil infrastructure to renewable e-fuels is actually taking place."
         },
         "source": {
-          "name": "bp Raffinerie Lingen – Was wir tun",
-          "url": "https://www.bp.com/de_de/germany/home/wo-wir-sind/raffinerie-lingen/ueber-uns/was-wir-tun.html",
+          "name": "bp Deutschland – Lingen Green Hydrogen: large components reach the site",
+          "url": "https://www.bp.com/de_de/germany/home/presse/nachrichten/2026-07-23-lingen-green-hydrogen-grosskomponenten-erreichen-den-standort.html",
           "year": 2026
         }
       }
@@ -555,7 +555,7 @@
         "status": "operational",
         "operator": "NDO GmbH",
         "length_km": 143,
-        "capacity": "approx. 5 million tonnes / year",
+        "capacity": "Carries the crude oil for the Holborn refinery (approx. 5 million tonnes / year)",
         "flow_direction": "Wilhelmshaven Oil Hub → Holborn Europa Refinery (Hamburg)",
         "summary": "Outbound pipeline from the Wilhelmshaven oil hub to the Hamburg refining area.",
         "description": "The Norddeutsche Oelleitung leaves the Wilhelmshaven hub eastward and supplies the Holborn Europa refinery in Hamburg-Harburg. Together with the NWO it shows how one import hub feeds multiple regions.",
@@ -569,9 +569,9 @@
           "everyday_impact": "Secures the fuel supply for shipping and the airport in Hamburg."
         },
         "source": {
-          "name": "NDO / en2x",
-          "url": "https://www.en2x.de",
-          "year": 2025
+          "name": "Oil & Gas Journal – Holborn taps Topsoe technology for German renewable fuels complex",
+          "url": "https://www.ogj.com/refining-processing/article/55133818/holborn-taps-topsoe-technology-for-german-renewable-fuels-complex",
+          "year": 2024
         }
       }
     },
@@ -675,7 +675,7 @@
         "status": "operational",
         "operator": "TAL Group (Società Italiana per l'Oleodotto Transalpino / Transalpine Ölleitung in Österreich / Deutsche Transalpine Oelleitung)",
         "length_km": 465,
-        "capacity": "approx. 43 million tonnes / year",
+        "capacity": "40 million tonnes moved to refineries in 2024 (whole TAL network)",
         "flow_direction": "Trieste (Adriatic) → Felbertauern / Alps → Ingolstadt (Bavaria)",
         "summary": "A European engineering masterpiece across the Alps.",
         "description": "Runs from Trieste through Italy, crosses the Alps in Carinthia and Salzburg in tunnels at up to 1,572 metres above sea level, and reaches the refinery centre in Bavaria.",
@@ -686,12 +686,12 @@
         "aha_moment": {
           "title": "Oil in an Alpine tunnel at 1,500 m",
           "explanation": "To get the crude oil over the Alps, giant high-pressure pumps push it through the Felbertauern tunnel – a 7.3 km mountain tunnel built just for oil.",
-          "everyday_impact": "Supplies 100% of Bavaria’s and about 50% of Baden-Württemberg’s crude oil."
+          "everyday_impact": "According to TAL, it covers 100% of southern Germany’s crude oil needs, 90% of Austria’s and 50% of Czechia’s."
         },
         "source": {
-          "name": "TAL Group official report",
-          "url": "https://www.tal-oil.com/",
-          "year": 2025
+          "name": "TAL Group – Company profile",
+          "url": "https://www.tal-oil.com/en/tal-group/company-profile",
+          "year": 2026
         }
       }
     },
@@ -724,7 +724,7 @@
       },
       "properties": {
         "id": "pipeline-rdo",
-        "name": "Rhine-Danube Oil Pipeline (TAL-West / RDO)",
+        "name": "TAL-OR (western TAL branch, Ingolstadt – Karlsruhe)",
         "resource": "crude_oil",
         "category": "edge",
         "from_node_id": "refinery-bayernoil",
@@ -732,11 +732,11 @@
         "type": "pipeline",
         "status": "operational",
         "operator": "Deutsche Transalpine Oelleitung GmbH",
-        "length_km": 290,
-        "capacity": "approx. 10 million tonnes / year",
+        "length_km": 266,
+        "capacity": "Main crude feed for the MiRO refinery (approx. 15 million tonnes / year)",
         "flow_direction": "Ingolstadt (Bavaria) → Karlsruhe (MiRO, Baden-Württemberg)",
         "summary": "Western branch of the TAL from Bavaria to Baden-Württemberg.",
-        "description": "Carries crude oil from the Transalpine Pipeline from Ingolstadt via Schwäbisch Gmünd directly to the large MiRO refinery on the Rhine in Karlsruhe.",
+        "description": "From the TAL pumping station at the Lenting tank farm near Ingolstadt, the TAL-OR branch carries crude oil westwards to the MiRO refinery on the Rhine in Karlsruhe, where the oil ends its 731 km journey from Trieste.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil supply for south-west Germany"
@@ -747,9 +747,9 @@
           "everyday_impact": "Makes Baden-Württemberg’s crude supply independent of low water levels for Rhine shipping."
         },
         "source": {
-          "name": "TAL Group & MiRO",
-          "url": "https://www.tal-oil.com/",
-          "year": 2025
+          "name": "TAL Group – Lenting tank farm",
+          "url": "https://www.tal-oil.com/en/transalpine-pipeline/lenting-tank-farm",
+          "year": 2026
         }
       }
     },

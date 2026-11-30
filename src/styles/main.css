@@ -299,3 +299,30 @@ body.map-mode main {
     @apply inline-block w-2.5 h-2.5 rounded-full mr-1.5 align-middle;
   }
 }
+
+/* Map: the floating buttons (sidebar toggle, top menu, legend, view chip) sit above the
+   inspector drawer's stacking context. Hide them wherever the drawer covers the screen:
+   always in fullscreen reader mode, and on phones where the drawer is full width. */
+body.inspector-fullscreen #sidebar-toggle-btn,
+body.inspector-fullscreen #navbar-toggle-btn,
+body.inspector-fullscreen #map-legend {
+  display: none !important;
+}
+@media (max-width: 639px) {
+  body.inspector-open #sidebar-toggle-btn,
+  body.inspector-open #navbar-toggle-btn,
+  body.inspector-open #map-legend,
+  body.inspector-open #map-view-chip {
+    display: none !important;
+  }
+}
+
+/* Map on phones: the zoom control sits top right (map.js); keep it below the legend pill */
+@media (max-width: 639px) {
+  #leaflet-map .leaflet-top.leaflet-right {
+    top: 3.25rem;
+  }
+  #leaflet-map .leaflet-top.leaflet-right .leaflet-control {
+    margin-right: 1rem; /* same right edge as the legend (right-4) */
+  }
+}

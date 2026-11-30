@@ -5,7 +5,6 @@
  * Template sentences only state what the figures carry; each names year and source.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CitePage from '../../components/CitePage.astro';
 import { absoluteUrl } from '../../lib/site.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { TYPE_GROUPS } from '../../lib/infrastructure.js';
@@ -13,6 +12,7 @@ import { RESOURCES, resourceEntry, resourcePath, pct, usd, tonnes } from '../../
 import { countryLink, money } from '../../lib/countries.js';
 import { allRoutes } from '../../lib/routes.js';
 import { countryName } from '../../lib/infrastructure.js';
+import CitePage from '../../components/CitePage.astro';
 
 export function getStaticPaths() {
   return RESOURCES.map(r => ({ params: { slug: r.slug } }));

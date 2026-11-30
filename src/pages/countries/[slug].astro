@@ -5,13 +5,13 @@
  * figures carry them; every figure names year and source.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CitePage from '../../components/CitePage.astro';
 import { SITE, absoluteUrl } from '../../lib/site.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { allRoutes } from '../../lib/routes.js';
 import { countryName } from '../../lib/infrastructure.js';
 import { loadData } from '../../lib/data.js';
 import { countriesWithPages, countryEntry, countryPath, inText, share, money, concentration, lowerLabel as lower, shortName } from '../../lib/countries.js';
+import CitePage from '../../components/CitePage.astro';
 
 export function getStaticPaths() {
   return countriesWithPages().map(c => ({ params: { slug: c.slug }, props: { code: c.code } }));

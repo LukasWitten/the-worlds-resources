@@ -556,10 +556,10 @@ Voraussetzung erfüllt (EP Phase 0 gemergt). Läuft parallel zu A2a (MapLibre). 
 ### Phase 2: Entitätsseiten = Stufe B2
 
 **2a: mit vorhandenen Daten (ca. 5–6 PT):**
-- `/infrastructure/*` (69 Seiten);
+- `/infrastructure/*` (69 Seiten); ✅ **Erledigt 29.11.2026:** alle 119 Orte und Routen, dazu die Übersicht `/infrastructure` und ein Link aus dem Detailbereich der Karte. Seiten mit weniger als 40 Wörtern redaktionellem Text bekommen `noindex` und stehen nicht in der Sitemap (derzeit 11 Routen).
 - `/supply-chains/*` (3–6 kuratierte Ketten);
 - `/resources/*` für 3 Güter, mit USGS-Förderdaten (**USGS-Import aus EP Phase 4 vorziehen**, E5);
-- statische Kartenbilder (Vektor);
+- statische Kartenbilder (Vektor); ✅ für Infrastrukturseiten: SVG beim Build aus `src/data/world.json` (Natural Earth 1:50m, vereinfacht; neu erzeugen mit `npm run data:world`).
 - `pageFor(state)` und Links aus der App;
 - IndexNow;
 - `/stories/*` für kuratierte Stories (F7), zuerst Lebkuchen. Jede Seite enthält alle Schritte als Text mit Bild ohne JS, die Abspielfunktion kommt mit C1. Entitätsseiten können eine passende Story einbetten.

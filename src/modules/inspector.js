@@ -210,6 +210,12 @@ class Inspector {
             </div>
           </div>
 
+          <!-- Static page of this feature (/infrastructure/<id>): facts, chain and source, citable -->
+          <a href="/infrastructure/${encodeURIComponent(p.id)}" class="flex items-center justify-between rounded-xl border border-slate-700 hover:border-slate-500 hover:bg-slate-800/60 px-4 py-3 text-sm text-slate-200 transition">
+            <span>Facts, sources and supply chain on its own page</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
           <!-- Official Data Source Footer -->
           <div class="pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6">
             <span>Data source: <strong>${e(source.name || 'Public official data')}</strong> (${e(source.year || '2025/2026')})</span>

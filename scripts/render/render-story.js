@@ -22,7 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { parseArgs, readDbf, RAW_DIR } from '../pipeline/lib.js';
+import { parseArgs, readDbf, readShpPolygons, RAW_DIR } from '../pipeline/lib.js';
 
 const NE_SHP = path.join(RAW_DIR, 'naturalearth', 'ne_50m_admin_0_countries.shp');
 const NE_DBF = NE_SHP.replace(/\.shp$/, '.dbf');
@@ -47,36 +47,6 @@ const C = {
   muted: '#94a3b8', accent: '#fbbf24', link: '#818cf8'
 };
 const FONT = "-apple-system, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif";
-
-/* ---------- Natural Earth shapefile (polygons only) ---------- */
-
-function readShpPolygons(file) {
-  const buf = fs.readFileSync(file);
-  const shapes = [];
-  let off = 100;
-  while (off < buf.length) {
-    const len = buf.readInt32BE(off + 4) * 2;
-    const rec = off + 8;
-    const type = buf.readInt32LE(rec);
-    const rings = [];
-    if (type === 5 || type === 15) {
-      const numParts = buf.readInt32LE(rec + 36);
-      const numPoints = buf.readInt32LE(rec + 40);
-      const parts = [];
-      for (let i = 0; i < numParts; i++) parts.push(buf.readInt32LE(rec + 44 + i * 4));
-      const pts = rec + 44 + numParts * 4;
-      for (let p = 0; p < numParts; p++) {
-        const end = p + 1 < numParts ? parts[p + 1] : numPoints;
-        const ring = [];
-        for (let i = parts[p]; i < end; i++) ring.push([buf.readDoubleLE(pts + i * 16), buf.readDoubleLE(pts + i * 16 + 8)]);
-        rings.push(ring);
-      }
-    }
-    shapes.push(rings);
-    off = rec + len;
-  }
-  return shapes;
-}
 
 function loadCountries() {
   if (!fs.existsSync(NE_SHP)) {

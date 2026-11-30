@@ -265,6 +265,20 @@ body.map-mode main {
   .story-legend {
     @apply !list-none !pl-0 !space-y-0 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300;
   }
+  /* Infrastructure pages: the supply chain as a vertical list */
+  .infra-chain {
+    @apply !list-none !pl-0 !space-y-0 border-l-2 border-slate-700 ml-1 mb-6 text-sm;
+  }
+  .infra-chain li {
+    @apply relative pl-5 py-1.5;
+  }
+  .infra-chain li::before {
+    content: '';
+    @apply absolute -left-[5px] top-[0.85rem] w-2 h-2 rounded-full bg-slate-500;
+  }
+  .infra-chain li.is-current::before {
+    @apply bg-amber-400 ring-4 ring-amber-400/25;
+  }
   .story-dot {
     @apply inline-block w-2.5 h-2.5 rounded-full mr-1.5 align-middle;
   }

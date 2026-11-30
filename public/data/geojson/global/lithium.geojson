@@ -44,7 +44,7 @@
         ],
         "aha_moment": {
           "title": "From salt lake to your smartphone",
-          "explanation": "Every smartphone contains about 2 to 3 grams of pure lithium, an electric car battery between 8 and 12 kilograms. About a quarter of the world’s known reserves lie in Chile.",
+          "explanation": "About 88% of the world’s lithium goes into batteries, from smartphones to electric cars. About a quarter of the world’s known reserves lie in Chile.",
           "everyday_impact": "Provides the cordless energy for modern laptops, electric cars and energy storage."
         },
         "source": {
@@ -146,7 +146,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "BASF SE",
-        "capacity": "Cathode material for approx. 400,000 electric vehicles / year",
+        "capacity": "Initial capacity: cathode material for approx. 400,000 electric vehicles / year",
         "summary": "Europe’s most modern large-scale production of cathode active materials (CAM) and battery recycling.",
         "description": "In Schwarzheide (Brandenburg), BASF synthesises high-purity cathode materials from imported lithium, nickel, cobalt and manganese. They are delivered directly to European battery cell makers such as ACC and CATL and to German carmakers.",
         "supply_chain_stage": "processing",
@@ -161,9 +161,9 @@
           "everyday_impact": "Your next electric car or the solar battery in your basement uses material refined right here."
         },
         "source": {
-          "name": "BASF Battery Materials press releases",
-          "url": "https://www.basf.com",
-          "year": 2025
+          "name": "BASF – BASF further invests in Europe for battery materials (Schwarzheide)",
+          "url": "https://www.basf.com/global/en/media/news-releases/2020/02/p-20-127",
+          "year": 2020
         }
       }
     },

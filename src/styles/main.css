@@ -7,7 +7,7 @@
   --bg-card: #131b2e;
   --border-subtle: #1e293b;
 
-  /* Colours of the goods (oil, gas, lithium …) come from public/data/reference/goods.json */
+  /* Colours of the goods (oil, gas, lithium, copper …) come from public/data/reference/goods.json */
 
   /* Ports & Shipping (Cyan / Sky) */
   --accent-port: #38bdf8;

@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "name": "validator_fixture",
+  "metadata": {
+    "note": "A node without an id."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.1,
+          53.5
+        ]
+      },
+      "properties": {
+        "name": "Test test-port",
+        "resource": "crude_oil",
+        "category": "node",
+        "type": "import_hub",
+        "country": "DE",
+        "summary": "Test node.",
+        "source": {
+          "name": "Test source",
+          "url": "https://example.org/source",
+          "year": 2025
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.0,
+          52.0
+        ]
+      },
+      "properties": {
+        "id": "test-refinery",
+        "name": "Test test-refinery",
+        "resource": "crude_oil",
+        "category": "node",
+        "type": "processing_hub",
+        "country": "DE",
+        "summary": "Test node.",
+        "source": {
+          "name": "Test source",
+          "url": "https://example.org/source",
+          "year": 2025
+        }
+      }
+    }
+  ]
+}

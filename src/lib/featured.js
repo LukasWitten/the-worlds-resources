@@ -13,7 +13,7 @@ export const SUPPLY_CHAINS = [
     id: 'refinery-rheinland',
     title: 'Jet fuel for Frankfurt Airport',
     question: 'How does crude oil from the Americas become kerosene for Frankfurt Airport?',
-    route: 'Texas, Venezuela and Canada → Wilhelmshaven and Rotterdam → Cologne',
+    route: 'Texas, Venezuela and Canada → Rotterdam → Cologne',
     resource: 'Crude oil',
     textClass: 'text-amber-300',
     dotClass: 'bg-amber-400',

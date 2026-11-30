@@ -252,6 +252,8 @@ const description = 'Explore oil fields, mines, wind farms, ports, pipelines and
       <div class="flex-grow h-full relative z-0">
         <!-- Map container (MapLibre, src/modules/map.js) -->
         <div id="map-canvas" class="w-full h-full"></div>
+        <!-- Basemap attribution as plain HTML, so it shows with the first paint (map.js keeps the text in line with the provider) -->
+        <div id="map-attribution" class="absolute bottom-0 left-0 z-[1000] px-1.5 py-0.5 rounded-tr bg-[rgba(11,15,25,0.7)] text-[11px] leading-4 text-slate-400 [&_a]:text-slate-400 [&_a:hover]:underline">&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
 
         <!-- Map legend (body filled from the goods catalogue by ui.js) -->
         <div id="map-legend" class="absolute top-4 right-4 z-[1040] w-auto max-w-[calc(100%-2rem)] rounded-xl bg-cardbg/95 backdrop-blur-md border border-slate-700/80 shadow-2xl text-xs text-slate-200">

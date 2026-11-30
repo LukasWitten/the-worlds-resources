@@ -70,8 +70,9 @@ class MapController {
     // because Safari's floating bottom toolbar on iOS covers the bottom of the page.
     const phone = window.matchMedia('(max-width: 639px)').matches;
     this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), phone ? 'top-right' : 'bottom-right');
-    this.attribution = new maplibregl.AttributionControl({ compact: false, customAttribution: basemap.attributionHtml() });
-    this.map.addControl(this.attribution, 'bottom-left');
+    // The attribution is plain HTML in map.astro (#map-attribution): visible with the first
+    // paint instead of after MapLibre has loaded; only its text follows the provider
+    this.updateAttribution();
 
     this.popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'glass-popup', maxWidth: '280px', offset: 14 });
 
@@ -117,12 +118,14 @@ class MapController {
       this.map.addSource('basemap', { type: 'raster', tiles: basemap.tiles(), tileSize: 256, maxzoom: basemap.maxZoom() });
       this.map.addLayer({ id: 'basemap', type: 'raster', source: 'basemap' }, 'oil-fields-fill');
       this.map.setMaxZoom(basemap.maxZoom() - 1);
-      // Attribution: replace the control so the text follows the provider
-      this.map.removeControl(this.attribution);
-      this.attribution = new maplibregl.AttributionControl({ compact: false, customAttribution: basemap.attributionHtml() });
-      this.map.addControl(this.attribution, 'bottom-left');
     };
+    this.updateAttribution();
     this.ready.then(apply);
+  }
+
+  updateAttribution() {
+    const el = document.getElementById('map-attribution');
+    if (el) el.innerHTML = basemap.attributionHtml();
   }
 
   setTileProvider(provider, apiKey = '') {

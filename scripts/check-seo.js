@@ -7,6 +7,8 @@
  *  - no inline scripts (the CSP only allows script-src 'self'); JSON-LD parses
  *  - internal links and images point to files that exist
  *  - sitemap lists every indexable page (and nothing else), robots.txt and llms.txt
+ *  - /data/pages.json (the map's links to the pages): every state that pageFor()
+ *    resolves leads to a built page
  *  - vercel.json redirects point to built pages; every country page has its
  *    ISO-code redirect (/countries/de → /countries/germany) and no other
  *    /countries/<xx> redirect exists (npm run data:redirects)
@@ -16,6 +18,7 @@
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { PAGE_INDEX_PATH, pageFor, routePageFor } from '../src/modules/pages.js';
 
 const DIST = path.resolve('dist');
 const SITE = 'https://www.theworldsresources.org';
@@ -174,6 +177,29 @@ if (!existsSync(llmsFile)) {
 } else {
   for (const [, url] of readFileSync(llmsFile, 'utf-8').matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) {
     if (url.startsWith(SITE) && !resolves(new URL(url).pathname)) error('llms.txt', `broken link ${url}`);
+  }
+}
+
+// 4. Page index for the map (pageFor) ------------------------------------------
+const pageIndexFile = path.join(DIST, PAGE_INDEX_PATH);
+if (!existsSync(pageIndexFile)) {
+  error(PAGE_INDEX_PATH, 'missing');
+} else {
+  const index = JSON.parse(readFileSync(pageIndexFile, 'utf-8'));
+  const states = [
+    ...Object.keys(index.countries || {}).map(country => ({ country })),
+    ...Object.keys(index.resources || {}).map(good => ({ view: 'good', good })),
+    ...(index.infrastructure || []).map(feature => ({ feature }))
+  ];
+  for (const state of states) {
+    const page = pageFor(state, index);
+    if (!page) error(PAGE_INDEX_PATH, `no page for ${JSON.stringify(state)}`);
+    else if (!resolves(page.path)) error(PAGE_INDEX_PATH, `${page.path} is not built`);
+  }
+  for (const key of Object.keys(index.routes || {})) {
+    const [good, from, to] = key.split('|');
+    const page = routePageFor(from, to, good, index);
+    if (!page || !resolves(page)) error(PAGE_INDEX_PATH, `route ${key} → ${page} is not built`);
   }
 }
 

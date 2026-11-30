@@ -8,6 +8,7 @@ import { supplyChain } from './supplyChain.js';
 import { getEdgeColor } from './colors.js';
 import { goods, withAlpha } from './goods.js';
 import { mapState } from './mapState.js';
+import { pageFor } from './pages.js';
 
 const TYPE_ICONS = {
   oil_field: '🛢️',
@@ -114,6 +115,8 @@ class Inspector {
         `).join('')
       : '<span class="text-xs text-slate-500">No specific end products listed.</span>';
 
+    const page = this.pageFor(feature);
+
     this.container.innerHTML = `
       <!-- Fixed / Sticky Top Header Bar -->
       <div class="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-cardbg/95 backdrop-blur-md border-b border-slate-800 shrink-0">
@@ -215,10 +218,12 @@ class Inspector {
           </div>
 
           <!-- Static page of this feature (/infrastructure/<id>): facts, chain and source, citable -->
-          <a href="/infrastructure/${encodeURIComponent(p.id)}" class="flex items-center justify-between rounded-xl border border-slate-700 hover:border-slate-500 hover:bg-slate-800/60 px-4 py-3 text-sm text-slate-200 transition">
+          ${page ? `
+          <a href="${e(page.path)}" class="flex items-center justify-between rounded-xl border border-slate-700 hover:border-slate-500 hover:bg-slate-800/60 px-4 py-3 text-sm text-slate-200 transition">
             <span>Facts, sources and supply chain on its own page</span>
             <span aria-hidden="true">→</span>
           </a>
+          ` : ''}
 
           <!-- Official Data Source Footer -->
           <div class="pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6">
@@ -322,8 +327,19 @@ class Inspector {
       </div>`;
   }
 
-  /** Link that opens the map directly on the current feature, in the current view. */
+  /** Static page of a feature ({ type, path }), or null if the page index isn't loaded or has none. */
+  pageFor(feature) {
+    const id = feature?.properties?.id;
+    return id ? pageFor({ feature: id }, this.pageIndex) : null;
+  }
+
+  /**
+   * Link to share: the feature's own page where there is one (indexable, with a
+   * preview image; it links back into the map), otherwise the map on this feature.
+   */
   getShareUrl(feature = this.currentFeature) {
+    const page = this.pageFor(feature);
+    if (page) return new URL(page.path, window.location.origin).href;
     return mapState.shareUrl({ feature: feature?.properties?.id || null });
   }
 

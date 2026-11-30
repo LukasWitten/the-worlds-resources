@@ -11,6 +11,7 @@ import { goods } from './modules/goods.js';
 import { mapState } from './modules/mapState.js';
 import { supplyChain } from './modules/supplyChain.js';
 import { DATASETS, GOODS_PATH } from './modules/datasets.js';
+import { loadPageIndex } from './modules/pages.js';
 
 async function bootstrap() {
   console.log('[App] Initializing "The World\'s Resources" WebApp...');
@@ -24,10 +25,14 @@ async function bootstrap() {
   uiController.enterMap();
 
   // 3. Load the goods catalogue and all datasets (absolute paths from the site root)
-  await Promise.all([
+  //    and the list of static pages, so sidebar and inspector can link to them (null if it fails)
+  const [pageIndex] = await Promise.all([
+    loadPageIndex(),
     goods.load(GOODS_PATH),
     ...DATASETS.map(({ id, path }) => dataService.loadDataset(id, path))
   ]);
+  uiController.pageIndex = pageIndex;
+  inspector.pageIndex = pageIndex;
 
   // 4. Initial Render
   mapState.normalize = normalizeMapState;

@@ -54,7 +54,7 @@ By contributing data you agree that it is published under [CC BY 4.0](public/dat
 
 ## Code contributions
 
-The stack is deliberately simple: **Astro** (static site generator, bundling with Vite) for the pages, **Vanilla JavaScript** (ES modules) for the interactive map, **Leaflet** and **Tailwind CSS**. No client-side UI framework.
+The stack is deliberately simple: **Astro** (static site generator, bundling with Vite) for the pages, **Vanilla JavaScript** (ES modules) for the interactive map, **MapLibre GL** for the map page (the homepage map still uses Leaflet until it moves over too) and **Tailwind CSS**. No client-side UI framework.
 
 A few rules that keep the site fast and safe:
 
@@ -77,7 +77,9 @@ Where things live:
 | `src/modules/mapState.js` | Map state in the URL (`#map/<id>?view=…&story=…&step=…`) |
 | `src/modules/pages.js` | Map state → static page (`pageFor`), used by the map and the build |
 | `src/modules/story.js` | Story timeline: `frameAt(story, t)` for playback and exports |
-| `src/modules/map.js` | Leaflet map, markers, routes, chain highlight |
+| `src/modules/map.js` | MapLibre map: basemap, route and oil-field layers, place markers, chain highlight |
+| `src/modules/mapStyle.js` | Pure helpers: route looks, flowing dashes from the time, feature bounds (tested) |
+| `src/modules/basemap.js` | Basemap provider, CARTO key, tile URLs, attribution |
 | `src/modules/inspector.js` | Detail drawer and supply-chain timeline |
 | `src/modules/ui.js` | Map page UI: sidebar, search, filters, dialogs |
 | `scripts/validate-data.js` | Data validator (local and CI) |

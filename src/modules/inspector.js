@@ -2,7 +2,6 @@
  * Inspector Module - Manages the details drawer, scroll isolation, and fullscreen reader mode.
  */
 
-import L from 'leaflet';
 import { escapeHtml, safeHttpUrl } from './html.js';
 import { supplyChain } from './supplyChain.js';
 import { getEdgeColor } from './colors.js';
@@ -63,13 +62,7 @@ class Inspector {
     this.container = document.getElementById(containerId);
     if (!this.container) return;
 
-    // Prevent any scroll or click event inside inspector from zooming or moving the Leaflet map
-    if (L.DomEvent) {
-      L.DomEvent.disableScrollPropagation(this.container);
-      L.DomEvent.disableClickPropagation(this.container);
-    }
-
-    // Explicit native event listeners to prevent event bubbling to background canvas
+    // Keep scrolls and clicks inside the inspector from reaching the map behind it
     const stopPropagation = (e) => e.stopPropagation();
     this.container.addEventListener('wheel', stopPropagation, { passive: false });
     this.container.addEventListener('touchmove', stopPropagation, { passive: false });

@@ -319,10 +319,43 @@ body.inspector-fullscreen #map-legend {
 
 /* Map on phones: the zoom control sits top right (map.js); keep it below the legend pill */
 @media (max-width: 639px) {
-  #leaflet-map .leaflet-top.leaflet-right {
+  #leaflet-map .maplibregl-ctrl-top-right {
     top: 3.25rem;
   }
-  #leaflet-map .leaflet-top.leaflet-right .leaflet-control {
+  #leaflet-map .maplibregl-ctrl-top-right .maplibregl-ctrl {
     margin-right: 1rem; /* same right edge as the legend (right-4) */
   }
 }
+
+/* MapLibre map page: dark controls, glass tooltips, markers fade like the routes */
+#leaflet-map .maplibregl-ctrl-group {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+#leaflet-map .maplibregl-ctrl-group button + button {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+#leaflet-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+#leaflet-map .maplibregl-ctrl-attrib {
+  background: rgba(11, 15, 25, 0.7);
+  color: #94a3b8;
+}
+#leaflet-map .maplibregl-ctrl-attrib a {
+  color: #94a3b8;
+}
+.glass-popup .maplibregl-popup-content {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+.glass-popup { pointer-events: none; }
+.glass-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: rgba(15, 23, 42, 0.95); }
+.glass-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: rgba(15, 23, 42, 0.95); }
+.glass-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: rgba(15, 23, 42, 0.95); }
+.glass-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: rgba(15, 23, 42, 0.95); }

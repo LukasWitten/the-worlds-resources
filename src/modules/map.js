@@ -1,154 +1,248 @@
 /**
- * Map Module - Leaflet Map setup, dark styling, glowing SVG markers, and animated pipeline routes.
+ * Map module: MapLibre GL map of the map page (A2a, docs/a2a-maplibre-plan.md).
+ *
+ *  - Basemap: the same raster tiles as before (src/modules/basemap.js).
+ *  - Routes and oil fields: WebGL layers from one GeoJSON source. Each route
+ *    type has its own dash pattern; the dashes flow along the route, computed
+ *    from the time (W7: no CSS animation decides what the map shows). A wider,
+ *    blurred line underneath gives the glow.
+ *  - Places: HTML markers with the same look as before (emoji, pulse,
+ *    multi-colour border from the connected routes). Symbol layers follow
+ *    when the export view brings hundreds of markers.
+ *  - Supply-chain highlight: feature-state on the layers, CSS classes on the markers.
+ *
+ * Zoom levels are one lower than in Leaflet (MapLibre uses 512 px tiles).
  */
 
-import L from 'leaflet';
+import maplibregl from 'maplibre-gl/dist/maplibre-gl-csp.js';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-csp-worker.js?url';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { inspector } from './inspector.js';
 import { escapeHtml } from './html.js';
 import { getEdgeColor, routeColorOrder } from './colors.js';
 import { goods, withAlpha } from './goods.js';
+import { basemap } from './basemap.js';
+import { ROUTE_STYLES, ROUTE_TYPES, shiftedDash, dashPhase, featureBounds } from './mapStyle.js';
 
-// =========================================================================
-// Project CARTO basemap keys. They are public by nature (sent with every tile
-// request) and restricted by HTTP referrer in the CARTO dashboard:
-//  - production key: theworldsresources.org / .com (with and without www)
-//  - local key:      localhost, 127.0.0.1, *.localhost
-// =========================================================================
-const CARTO_KEY_PRODUCTION = 'cb1_5axy_1_4f1f333309a9b1bc4633b172';
-const CARTO_KEY_LOCAL = 'cb1_5axy_2_2d564d6ce4dbe4c07cae3fc8';
+// The CSP allows workers only from our own origin: load MapLibre's worker as a file
+maplibregl.setWorkerUrl(workerUrl);
 
-const LOCAL_HOST_PATTERN = /^(localhost|127\.0\.0\.1|.+\.localhost)$/;
-const isLocalHost = typeof window !== 'undefined' && LOCAL_HOST_PATTERN.test(window.location.hostname);
+export { DEFAULT_CARTO_API_KEY } from './basemap.js';
 
-export const DEFAULT_CARTO_API_KEY = isLocalHost ? CARTO_KEY_LOCAL : CARTO_KEY_PRODUCTION;
+const GERMANY = { center: [10.4515, 51.1657], zoom: 5 };
+const SOURCE = 'features';
+const DIM = ['boolean', ['feature-state', 'dim'], false];
+const IN_CHAIN = ['boolean', ['feature-state', 'inChain'], false];
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-const PROJECT_CARTO_KEYS = new Set([CARTO_KEY_PRODUCTION, CARTO_KEY_LOCAL]);
-
-/** A key the visitor entered themselves (project keys saved by older versions are ignored). */
-function readCustomCartoKey() {
-  try {
-    const stored = localStorage.getItem('carto_api_key');
-    return stored && !PROJECT_CARTO_KEYS.has(stored) ? stored : '';
-  } catch {
-    return '';
-  }
-}
 
 class MapController {
   constructor() {
     this.map = null;
-    this.tileLayer = null;
-    this.layersGroup = null;
+    this.markers = new Map(); // id → { marker, element }
     this.activeFeatures = [];
-    this.layersById = new Map();
     this.highlight = null; // { ids: Set<string>, selectedId } while a supply chain is shown
-
-    // A key the visitor saved in the basemap dialog wins over the project default
-    this.cartoApiKey = readCustomCartoKey() || DEFAULT_CARTO_API_KEY || '';
-    
-    // Default to CARTO if a key exists; otherwise fallback to Esri
-    if (this.cartoApiKey) {
-      this.currentProvider = localStorage.getItem('tile_provider') || 'carto';
-    } else {
-      this.currentProvider = localStorage.getItem('tile_provider') || 'esri';
-    }
+    this.ready = null;
+    this.popup = null;
   }
+
+  // Basemap settings live in basemap.js; the basemap dialog (ui.js) reads them here
+  get cartoApiKey() { return basemap.cartoApiKey; }
+  get currentProvider() { return basemap.currentProvider; }
 
   init(containerId) {
     if (this.map) return;
 
-    // Centered on Germany for the MVP
-    this.map = L.map(containerId, {
-      zoomControl: false,
+    this.map = new maplibregl.Map({
+      container: containerId,
+      style: this.style(),
+      center: GERMANY.center,
+      zoom: GERMANY.zoom,
+      minZoom: 1,
+      maxZoom: basemap.maxZoom() - 1,
       attributionControl: false,
-      minZoom: 2,
-      maxZoom: 18
-    }).setView([51.1657, 10.4515], 6);
-
-    // Setup Basemap Layer
-    this.setupTileLayer();
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      renderWorldCopies: true
+    });
+    this.map.touchZoomRotate.disableRotation();
+    // Dev server only: the map instance for debugging in the browser console
+    if (import.meta.env.DEV) window.__twrMap = this.map;
 
     // Zoom control: bottom right; on phones top right (below the legend pill, see main.css),
     // because Safari's floating bottom toolbar on iOS covers the bottom of the page.
     const phone = window.matchMedia('(max-width: 639px)').matches;
-    L.control.zoom({ position: phone ? 'topright' : 'bottomright' }).addTo(this.map);
+    this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), phone ? 'top-right' : 'bottom-right');
+    this.attribution = new maplibregl.AttributionControl({ compact: false, customAttribution: basemap.attributionHtml() });
+    this.map.addControl(this.attribution, 'bottom-left');
 
-    // Attribution control bottom left
-    this.attributionControl = L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(this.map);
-    this.updateAttribution();
+    this.popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'glass-popup', maxWidth: '280px', offset: 14 });
 
-    this.layersGroup = L.layerGroup().addTo(this.map);
+    this.ready = new Promise(resolve => this.map.once('load', resolve)).then(() => {
+      this.addLayers();
+      this.bindLayerEvents();
+      this.startFlow();
+    });
 
     // Close inspector when clicking on empty map space
     this.map.on('click', (e) => {
-      if (!e.originalEvent._layerClicked) {
-        inspector.hide();
-        this.highlightChain(null);
-      }
+      if (this.hitFeature(e.point)) return;
+      inspector.hide();
+      this.highlightChain(null);
     });
+
+    // Tooltips never outlive a camera move (touch devices have no mouseleave)
+    this.map.on('movestart', () => this.popup.remove());
+
+    basemap.onChange(() => this.updateBasemap());
   }
 
-  setupTileLayer() {
-    if (this.tileLayer && this.map) {
-      this.map.removeLayer(this.tileLayer);
-    }
-
-    this.tileLayer = this.createTileLayer();
-
-    if (this.map) {
-      this.tileLayer.addTo(this.map);
-      this.updateAttribution();
-    }
+  /** Style with only the raster basemap; data layers are added on load. */
+  style() {
+    return {
+      version: 8,
+      sources: {
+        basemap: { type: 'raster', tiles: basemap.tiles(), tileSize: 256, maxzoom: basemap.maxZoom() }
+      },
+      layers: [
+        { id: 'background', type: 'background', paint: { 'background-color': '#070a12' } },
+        { id: 'basemap', type: 'raster', source: 'basemap' }
+      ]
+    };
   }
 
-  /** A new basemap layer for the current provider (also used by the homepage map). */
-  createTileLayer() {
-    const key = this.cartoApiKey || DEFAULT_CARTO_API_KEY;
-
-    if (this.currentProvider === 'carto') {
-      // CARTO Dark Matter; the key is passed with the official "?key=..." parameter
-      const query = key ? `?key=${encodeURIComponent(key)}` : '';
-      return L.tileLayer(`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png${query}`, {
-        maxZoom: 19,
-        subdomains: 'abcd'
-      });
-    }
-    // Esri World Dark Gray Canvas: free, no watermark
-    return L.tileLayer(
-      'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 16 }
-    );
-  }
-
-  /** Attribution HTML for the current basemap provider. */
-  attributionHtml() {
-    return this.currentProvider === 'carto'
-      ? '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      : '&copy; <a href="https://www.esri.com/">Esri</a> &copy; OpenStreetMap contributors';
-  }
-
-  updateAttribution() {
-    if (!this.attributionControl) return;
-    this.attributionControl.setPrefix(false);
-    this.attributionControl.addAttribution(this.attributionHtml());
+  /** Switch the basemap tiles without touching the data layers (basemap dialog). */
+  updateBasemap() {
+    if (!this.map) return;
+    const apply = () => {
+      this.map.removeLayer('basemap');
+      this.map.removeSource('basemap');
+      this.map.addSource('basemap', { type: 'raster', tiles: basemap.tiles(), tileSize: 256, maxzoom: basemap.maxZoom() });
+      this.map.addLayer({ id: 'basemap', type: 'raster', source: 'basemap' }, 'oil-fields-fill');
+      this.map.setMaxZoom(basemap.maxZoom() - 1);
+      // Attribution: replace the control so the text follows the provider
+      this.map.removeControl(this.attribution);
+      this.attribution = new maplibregl.AttributionControl({ compact: false, customAttribution: basemap.attributionHtml() });
+      this.map.addControl(this.attribution, 'bottom-left');
+    };
+    this.ready.then(apply);
   }
 
   setTileProvider(provider, apiKey = '') {
-    this.currentProvider = provider || 'carto';
-    const customKey = apiKey ? apiKey.trim() : '';
-    const isCustom = customKey && !PROJECT_CARTO_KEYS.has(customKey);
-    this.cartoApiKey = isCustom ? customKey : (DEFAULT_CARTO_API_KEY || '');
+    basemap.setProvider(provider, apiKey);
+  }
 
-    try {
-      localStorage.setItem('tile_provider', this.currentProvider);
-      // Only persist keys the visitor entered; project keys always come from the code
-      if (isCustom) localStorage.setItem('carto_api_key', customKey);
-      else localStorage.removeItem('carto_api_key');
-    } catch {
-      // Storage unavailable (private mode etc.) – settings just won't persist
+  addLayers() {
+    const map = this.map;
+    map.addSource(SOURCE, { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, promoteId: 'id' });
+
+    // Oil fields ("lakes"): fill scales slightly with reserves
+    map.addLayer({
+      id: 'oil-fields-fill', type: 'fill', source: SOURCE, filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'fill-color': '#f59e0b', 'fill-opacity': ['case', DIM, 0.05, ['get', '_fill']], 'fill-opacity-transition': { duration: 350 } }
+    });
+    map.addLayer({
+      id: 'oil-fields-line', type: 'line', source: SOURCE, filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'line-color': '#f59e0b', 'line-width': 1.5, 'line-opacity': ['case', DIM, 0.12, 0.85] }
+    });
+
+    const isLine = ['==', ['geometry-type'], 'LineString'];
+    // Glow under every route, in the route's colour
+    map.addLayer({
+      id: 'routes-glow', type: 'line', source: SOURCE, filter: isLine,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': ['get', '_color'],
+        'line-width': ['+', ['get', '_width'], ['case', IN_CHAIN, 6, 4]],
+        'line-blur': 4,
+        'line-opacity': ['case', DIM, 0, 0.35],
+        'line-opacity-transition': { duration: 350 }
+      }
+    });
+    // One dashed layer per route type (each has its own dash pattern and speed)
+    for (const type of ROUTE_TYPES) {
+      map.addLayer({
+        id: `routes-${type}`, type: 'line', source: SOURCE, filter: ['all', isLine, ['==', ['get', 'type'], type]],
+        layout: { 'line-cap': 'butt', 'line-join': 'round' },
+        paint: {
+          'line-color': ['get', '_color'],
+          'line-width': ['case', IN_CHAIN, 5, ROUTE_STYLES[type].width],
+          'line-opacity': ['case', DIM, 0.12, 0.9],
+          'line-opacity-transition': { duration: 350 },
+          'line-dasharray': ROUTE_STYLES[type].dash
+        }
+      });
     }
+    // Invisible, wide lines that catch the mouse on thin routes
+    map.addLayer({
+      id: 'routes-hit', type: 'line', source: SOURCE, filter: isLine,
+      paint: { 'line-color': '#000', 'line-width': 14, 'line-opacity': 0 }
+    });
+  }
 
-    this.setupTileLayer();
+  bindLayerEvents() {
+    const map = this.map;
+    for (const layer of ['routes-hit', 'oil-fields-fill']) {
+      map.on('mousemove', layer, (e) => {
+        const f = e.features?.[0];
+        if (!f) return;
+        map.getCanvas().style.cursor = 'pointer';
+        this.popup.setLngLat(e.lngLat).setHTML(this.tooltipHtml(this.featureById(f.properties.id))).addTo(map);
+      });
+      map.on('mouseleave', layer, () => {
+        map.getCanvas().style.cursor = '';
+        this.popup.remove();
+      });
+      map.on('click', layer, (e) => {
+        const f = this.featureById(e.features?.[0]?.properties.id);
+        if (f) inspector.show(f);
+      });
+    }
+  }
+
+  /** Route or oil field under a screen point (used to tell map clicks from feature clicks). */
+  hitFeature(point) {
+    if (!this.map?.getLayer('routes-hit')) return null;
+    return this.map.queryRenderedFeatures(point, { layers: ['routes-hit', 'oil-fields-fill'] })[0] || null;
+  }
+
+  featureById(id) {
+    return this.activeFeatures.find(f => f.properties?.id === id) || null;
+  }
+
+  tooltipHtml(feature) {
+    const p = feature?.properties || {};
+    if (feature?.geometry?.type === 'Polygon') {
+      const reserves = Number(p.reserves_billion_bbl) || 20;
+      return `<div class="text-xs font-sans">
+        <strong class="text-white">${escapeHtml(p.name || 'Oil field')}</strong><br>
+        <span class="text-amber-300">${escapeHtml(reserves)} bn bbl</span>
+        ${p.country ? `<span class="text-slate-400"> · ${escapeHtml(p.country)}</span>` : ''}<br>
+        <span class="text-slate-300">${escapeHtml(p.summary)}</span>
+      </div>`;
+    }
+    const detail = feature?.geometry?.type === 'Point' ? (p.capacity || p.summary) : (p.flow_direction || p.summary);
+    return `<div class="text-xs font-sans">
+      <strong class="text-white">${escapeHtml(p.name)}</strong><br>
+      <span class="text-slate-300">${escapeHtml(detail)}</span>
+    </div>`;
+  }
+
+  /** Flowing dashes: one paint update per route type, about 30 times a second, from the time. */
+  startFlow() {
+    if (reducedMotion()) return;
+    let last = 0;
+    const tick = (now) => {
+      if (now - last > 33 && this.map) {
+        last = now;
+        for (const type of ROUTE_TYPES) {
+          this.map.setPaintProperty(`routes-${type}`, 'line-dasharray', shiftedDash(ROUTE_STYLES[type].dash, dashPhase(type, now)));
+        }
+      }
+      this.flowFrame = requestAnimationFrame(tick);
+    };
+    this.flowFrame = requestAnimationFrame(tick);
   }
 
   /**
@@ -159,34 +253,19 @@ class MapController {
   getConnectedRouteColors(nodeId, edges) {
     const found = new Set();
     if (!nodeId) return [];
-
     for (const edge of edges) {
       const p = edge.properties || {};
-      if (p.from_node_id === nodeId || p.to_node_id === nodeId) {
-        found.add(getEdgeColor(edge));
-      }
+      if (p.from_node_id === nodeId || p.to_node_id === nodeId) found.add(getEdgeColor(edge));
     }
-
     return routeColorOrder().filter(c => found.has(c));
   }
 
-  /**
-   * Build a CSS conic-gradient border from an ordered list of colors.
-   */
+  /** CSS border (conic gradient for several colours) from an ordered list of colours. */
   buildMultiColorBorder(colors) {
-    if (!colors || colors.length === 0) {
-      return 'border: 2px solid rgba(255,255,255,0.55);';
-    }
-    if (colors.length === 1) {
-      return `border: 2.5px solid ${colors[0]};`;
-    }
-    // Equal segments around the circle
+    if (!colors || colors.length === 0) return 'border: 2px solid rgba(255,255,255,0.55);';
+    if (colors.length === 1) return `border: 2.5px solid ${colors[0]};`;
     const step = 100 / colors.length;
-    const stops = colors.map((c, i) => {
-      const start = (i * step).toFixed(1);
-      const end = ((i + 1) * step).toFixed(1);
-      return `${c} ${start}% ${end}%`;
-    }).join(', ');
+    const stops = colors.map((c, i) => `${c} ${(i * step).toFixed(1)}% ${((i + 1) * step).toFixed(1)}%`).join(', ');
     return `
       border: 2.5px solid transparent;
       background:
@@ -196,22 +275,72 @@ class MapController {
   }
 
   renderFeatures(features) {
-    if (!this.map || !this.layersGroup) return;
-
-    this.layersGroup.clearLayers();
-    this.layersById.clear();
+    if (!this.map) return;
     this.activeFeatures = features;
+    this.popup?.remove();
+    const edges = features.filter(f => f.geometry?.type.includes('LineString'));
+    const nodes = features.filter(f => f.geometry?.type === 'Point');
 
-    // Order: lakes (polygons) → routes (lines) → nodes (points)
-    const lakes = features.filter(f => f.geometry && f.geometry.type === 'Polygon');
-    const edges = features.filter(f => f.geometry && f.geometry.type.includes('LineString'));
-    const nodes = features.filter(f => f.geometry && f.geometry.type === 'Point');
-
-    lakes.forEach(lake => this.renderOilField(lake));
-    edges.forEach(edge => this.renderEdge(edge));
+    // Markers are DOM elements: replace them right away
+    for (const { marker } of this.markers.values()) marker.remove();
+    this.markers.clear();
     nodes.forEach(node => this.renderNode(node, edges));
 
+    // Layers: lines and polygons with their drawing properties precomputed
+    const layerData = {
+      type: 'FeatureCollection',
+      features: features.filter(f => f.geometry && f.geometry.type !== 'Point').map(f => {
+        const p = f.properties || {};
+        if (f.geometry.type === 'Polygon') {
+          const reserves = Number(p.reserves_billion_bbl) || 20;
+          return { ...f, properties: { ...p, _fill: Math.min(0.22 + Math.log10(Math.max(reserves, 5)) * 0.06, 0.42) } };
+        }
+        // MultiLineStrings are drawn as LineStrings per part (same id, same style)
+        return { ...f, properties: { ...p, _color: getEdgeColor(f), _width: (ROUTE_STYLES[p.type] || ROUTE_STYLES.pipeline).width } };
+      }).flatMap(f => f.geometry.type === 'MultiLineString'
+        ? f.geometry.coordinates.map(line => ({ ...f, geometry: { type: 'LineString', coordinates: line } }))
+        : [f])
+    };
+    this.ready.then(() => {
+      this.map.getSource(SOURCE).setData(layerData);
+      this.applyHighlight();
+    });
     this.applyHighlight();
+  }
+
+  renderNode(feature, edges = []) {
+    const p = feature.properties || {};
+    const { mainColor, glowColor, icon } = nodeLook(p);
+    const borderStyle = this.buildMultiColorBorder(this.getConnectedRouteColors(p.id, edges));
+
+    const element = document.createElement('div');
+    element.className = 'custom-node-icon';
+    element.innerHTML = `
+      <div class="relative flex items-center justify-center cursor-pointer group" style="width: 36px; height: 36px;">
+        <div class="absolute inset-0 rounded-full pulse-marker" style="background-color: ${glowColor};"></div>
+        <div class="relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-xs shadow-lg"
+             style="background-color: ${mainColor}; color: #0f172a; ${borderStyle}">
+          ${icon}
+        </div>
+      </div>`;
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-label', p.name || '');
+
+    const lngLat = feature.geometry.coordinates;
+    const marker = new maplibregl.Marker({ element, anchor: 'center' }).setLngLat(lngLat).addTo(this.map);
+
+    element.addEventListener('mouseenter', () => {
+      this.popup.setLngLat(lngLat).setHTML(this.tooltipHtml(feature)).addTo(this.map);
+    });
+    element.addEventListener('mouseleave', () => this.popup.remove());
+    element.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.popup.remove();
+      inspector.show(feature);
+      this.map.panTo(lngLat);
+    });
+
+    this.markers.set(p.id, { marker, element });
   }
 
   /**
@@ -227,200 +356,39 @@ class MapController {
     if (!this.map) return;
     const active = Boolean(this.highlight);
     this.map.getContainer().classList.toggle('chain-active', active);
-    for (const [id, layer] of this.layersById) {
+    for (const [id, { element }] of this.markers) {
       const inChain = active && this.highlight.ids.has(id);
-      const isSelected = active && id === this.highlight.selectedId;
-      for (const el of layerElements(layer)) {
-        el.classList.toggle('in-chain', inChain);
-        el.classList.toggle('chain-selected', isSelected);
-      }
+      element.classList.toggle('in-chain', inChain);
+      element.classList.toggle('chain-selected', active && id === this.highlight.selectedId);
       // Keep chain markers above the faded ones
-      if (layer.setZIndexOffset) layer.setZIndexOffset(inChain ? 1000 : 0);
+      element.style.zIndex = inChain ? '2' : '';
     }
+    if (!this.map.getSource(SOURCE)) return;
+    for (const f of this.activeFeatures) {
+      const id = f.properties?.id;
+      if (!id || f.geometry?.type === 'Point') continue;
+      const inChain = active && this.highlight.ids.has(id);
+      this.map.setFeatureState({ source: SOURCE, id }, { dim: active && !inChain, inChain });
+    }
+  }
+
+  /** Padding that keeps a part of the map free on the right (open inspector). */
+  padding(rightInset = 0) {
+    return { top: 60, left: 60, bottom: 60, right: 60 + rightInset };
   }
 
   /** Fit a set of features (e.g. a whole supply chain) into view. */
   fitFeatures(features, rightInset = 0) {
     if (!this.hasSize() || !features?.length) return;
-    const bounds = L.geoJSON({ type: 'FeatureCollection', features }).getBounds();
-    if (!bounds.isValid()) return;
-    this.map.flyToBounds(bounds, {
-      paddingTopLeft: [60, 60],
-      paddingBottomRight: [60 + rightInset, 60],
-      maxZoom: 7,
-      duration: 1.4
-    });
-  }
-
-  /**
-   * Render a major oil field as a semi-transparent "lake".
-   * Fill opacity scales slightly with reserves for visual hierarchy.
-   */
-  renderOilField(feature) {
-    const p = feature.properties || {};
-    const reserves = Number(p.reserves_billion_bbl) || 20;
-    // Soft scale: larger reserves → slightly stronger fill (capped)
-    const fillOpacity = Math.min(0.22 + Math.log10(Math.max(reserves, 5)) * 0.06, 0.42);
-
-    const layer = L.geoJSON(feature, {
-      style: {
-        color: '#f59e0b',
-        weight: 1.5,
-        opacity: 0.85,
-        fillColor: '#f59e0b',
-        fillOpacity: fillOpacity,
-        className: 'oil-field-lake'
-      }
-    });
-
-    layer.bindTooltip(`
-      <div class="text-xs font-sans">
-        <strong class="text-white">${escapeHtml(p.name || 'Oil field')}</strong><br>
-        <span class="text-amber-300">${escapeHtml(reserves)} bn bbl</span>
-        ${p.country ? `<span class="text-slate-400"> · ${escapeHtml(p.country)}</span>` : ''}<br>
-        <span class="text-slate-300">${escapeHtml(p.summary)}</span>
-      </div>
-    `, {
-      sticky: true,
-      className: 'glass-tooltip'
-    });
-
-    layer.on('click', (e) => {
-      if (e.originalEvent) e.originalEvent._layerClicked = true;
-      inspector.show(feature);
-    });
-
-    this.layersGroup.addLayer(layer);
-    this.layersById.set(p.id, layer);
+    const bounds = featureBounds(features);
+    if (!bounds) return;
+    this.map.fitBounds(bounds, { padding: this.padding(rightInset), maxZoom: 6, duration: 1400 });
   }
 
   focusOilFields() {
     if (!this.map) return;
     // Wide view covering major global oil provinces
-    this.map.flyTo([25, 20], 2.2, { duration: 1.6 });
-  }
-
-  renderNode(feature, edges = []) {
-    const coords = feature.geometry.coordinates;
-    const p = feature.properties || {};
-    const latLng = [coords[1], coords[0]]; // GeoJSON [lon, lat] -> Leaflet [lat, lon]
-
-    let mainColor = '#f59e0b';
-    let glowColor = 'rgba(245, 158, 11, 0.45)';
-    let iconSymbol = '📍';
-
-    if (p.type === 'extraction_site') {
-      mainColor = '#c084fc';
-      glowColor = 'rgba(192, 132, 252, 0.55)';
-      iconSymbol = '⛏️';
-    } else if (p.type === 'power_plant') {
-      // Wind farm, power station … in the colour of the electricity it generates
-      mainColor = goods.color(p.resource);
-      glowColor = withAlpha(mainColor, 0.5);
-      iconSymbol = '🌬️';
-    } else if (p.type === 'import_hub') {
-      mainColor = '#38bdf8';
-      glowColor = 'rgba(56, 189, 248, 0.5)';
-      iconSymbol = '⚓';
-    } else if (p.type === 'transit_point') {
-      mainColor = '#22d3ee';
-      glowColor = 'rgba(34, 211, 238, 0.45)';
-      iconSymbol = '🧭';
-    } else if (p.type === 'storage_hub') {
-      mainColor = '#10b981';
-      glowColor = 'rgba(16, 185, 129, 0.5)';
-      iconSymbol = '🏬';
-    } else if (p.type === 'processing_hub') {
-      // Refinery 🏭, gas hub 🔥, cathode plant 🔋 … in the colour of the good it processes
-      mainColor = goods.color(p.resource);
-      glowColor = withAlpha(mainColor, 0.5);
-      iconSymbol = goods.processingIcon(p.resource);
-    }
-
-    // Multi-color border from all connected routes (fixed color order)
-    const routeColors = this.getConnectedRouteColors(p.id, edges);
-    const borderStyle = this.buildMultiColorBorder(routeColors);
-
-    const customIcon = L.divIcon({
-      className: 'custom-node-icon',
-      html: `
-        <div class="relative flex items-center justify-center cursor-pointer group" style="width: 36px; height: 36px;">
-          <div class="absolute inset-0 rounded-full pulse-marker" style="background-color: ${glowColor};"></div>
-          <div class="relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-xs shadow-lg"
-               style="background-color: ${mainColor}; color: #0f172a; ${borderStyle}">
-            ${iconSymbol}
-          </div>
-        </div>
-      `,
-      iconSize: [36, 36],
-      iconAnchor: [18, 18]
-    });
-
-    const marker = L.marker(latLng, { icon: customIcon });
-
-    marker.bindTooltip(`
-      <div class="text-xs font-sans">
-        <strong class="text-white">${escapeHtml(p.name)}</strong><br>
-        <span class="text-slate-300">${escapeHtml(p.capacity || p.summary)}</span>
-      </div>
-    `, {
-      direction: 'top',
-      offset: [0, -14],
-      className: 'glass-tooltip'
-    });
-
-    marker.on('click', (e) => {
-      e.originalEvent._layerClicked = true;
-      inspector.show(feature);
-      this.map.panTo(latLng, { animate: true });
-    });
-
-    this.layersGroup.addLayer(marker);
-    this.layersById.set(p.id, marker);
-  }
-
-  renderEdge(feature) {
-    const coords = feature.geometry.coordinates;
-    const p = feature.properties || {};
-    const latLngs = coords.map(c => [c[1], c[0]]);
-
-    const color = getEdgeColor(feature);
-    const style = {
-      pipeline: { className: 'pipeline-glow', weight: 4 },
-      shipping_route: { className: 'shipping-glow', weight: 3 },
-      rail_corridor: { className: 'rail-glow', weight: 3.5 },
-      road_corridor: { className: 'road-glow', weight: 3 },
-      power_line: { className: 'power-glow', weight: 3.5 }
-    }[p.type] || { className: 'pipeline-glow', weight: 4 };
-
-    const polyline = L.polyline(latLngs, {
-      color: color,
-      weight: style.weight,
-      opacity: 0.9,
-      className: `route-glow ${style.className}`,
-      lineCap: 'round',
-      lineJoin: 'round'
-    });
-    // The glow takes the route's colour (CSS can't read the stroke colour itself)
-    polyline.on('add', () => polyline.getElement()?.style.setProperty('--route-glow', withAlpha(color, 0.45)));
-
-    polyline.bindTooltip(`
-      <div class="text-xs font-sans">
-        <strong class="text-white">${escapeHtml(p.name)}</strong><br>
-        <span class="text-slate-300">${escapeHtml(p.flow_direction || p.summary)}</span>
-      </div>
-    `, {
-      sticky: true,
-      className: 'glass-tooltip'
-    });
-
-    polyline.on('click', (e) => {
-      e.originalEvent._layerClicked = true;
-      inspector.show(feature);
-    });
-
-    this.layersGroup.addLayer(polyline);
-    this.layersById.set(p.id, polyline);
+    this.map.flyTo({ center: [20, 25], zoom: 1.2, duration: 1600 });
   }
 
   /**
@@ -432,67 +400,56 @@ class MapController {
   focusFeature(feature, rightInset = 0) {
     if (!this.hasSize() || !feature?.geometry) return;
     if (feature.geometry.type === 'Point') {
-      const [lon, lat] = feature.geometry.coordinates;
-      const zoom = Math.max(this.map.getZoom(), 7);
-      const target = this.map.unproject(
-        this.map.project([lat, lon], zoom).add([rightInset / 2, 0]),
-        zoom
-      );
-      this.map.flyTo(target, zoom, { duration: 1.2 });
+      const zoom = Math.max(this.map.getZoom(), 6);
+      this.map.flyTo({ center: feature.geometry.coordinates, zoom, offset: [-rightInset / 2, 0], duration: 1200 });
       return;
     }
-    const bounds = L.geoJSON(feature).getBounds();
-    if (bounds.isValid()) {
-      this.map.flyToBounds(bounds, {
-        paddingTopLeft: [60, 60],
-        paddingBottomRight: [60 + rightInset, 60],
-        maxZoom: 8,
-        duration: 1.2
-      });
-    }
+    const bounds = featureBounds([feature]);
+    if (bounds) this.map.fitBounds(bounds, { padding: this.padding(rightInset), maxZoom: 7, duration: 1200 });
   }
 
-  /**
-   * Leaflet computes NaN positions when it animates a map without a size
-   * (e.g. while its section is hidden or the viewport is changing), so
-   * camera moves are skipped in that case.
-   */
+  /** Camera moves need a map with a size (its section may be hidden while the viewport changes). */
   hasSize() {
     if (!this.map) return false;
-    this.map.invalidateSize(false);
-    const size = this.map.getSize();
-    return size.x > 0 && size.y > 0;
+    this.map.resize();
+    const el = this.map.getContainer();
+    return el.clientWidth > 0 && el.clientHeight > 0;
   }
 
   focusGermany() {
-    if (this.map) {
-      this.map.flyTo([51.1657, 10.4515], 6, { duration: 1.5 });
-    }
+    this.map?.flyTo({ ...GERMANY, duration: 1500 });
   }
 
   focusGlobalRoute() {
-    if (this.map) {
-      this.map.flyTo([20.0, -30.0], 3, { duration: 1.8 });
-    }
+    this.map?.flyTo({ center: [-30, 20], zoom: 2, duration: 1800 });
   }
 
   invalidateSize() {
-    if (this.map) {
-      setTimeout(() => this.map.invalidateSize(), 150);
-      setTimeout(() => this.map.invalidateSize(), 350);
-    }
+    if (!this.map) return;
+    setTimeout(() => this.map.resize(), 150);
+    setTimeout(() => this.map.resize(), 350);
   }
 }
 
-/** DOM elements of a rendered layer (marker icon, SVG path, or all paths of a GeoJSON group). */
-function layerElements(layer) {
-  if (layer.eachLayer) {
-    const els = [];
-    layer.eachLayer(l => { const el = l.getElement?.(); if (el) els.push(el); });
-    return els;
+/** Fill colour, glow and emoji of a place marker. */
+function nodeLook(p) {
+  switch (p.type) {
+    case 'extraction_site': return { mainColor: '#c084fc', glowColor: 'rgba(192, 132, 252, 0.55)', icon: '⛏️' };
+    case 'power_plant': {
+      // Wind farm, power station … in the colour of the electricity it generates
+      const c = goods.color(p.resource);
+      return { mainColor: c, glowColor: withAlpha(c, 0.5), icon: '🌬️' };
+    }
+    case 'import_hub': return { mainColor: '#38bdf8', glowColor: 'rgba(56, 189, 248, 0.5)', icon: '⚓' };
+    case 'transit_point': return { mainColor: '#22d3ee', glowColor: 'rgba(34, 211, 238, 0.45)', icon: '🧭' };
+    case 'storage_hub': return { mainColor: '#10b981', glowColor: 'rgba(16, 185, 129, 0.5)', icon: '🏬' };
+    case 'processing_hub': {
+      // Refinery 🏭, gas hub 🔥, cathode plant 🔋 … in the colour of the good it processes
+      const c = goods.color(p.resource);
+      return { mainColor: c, glowColor: withAlpha(c, 0.5), icon: goods.processingIcon(p.resource) };
+    }
+    default: return { mainColor: '#f59e0b', glowColor: 'rgba(245, 158, 11, 0.45)', icon: '📍' };
   }
-  const el = layer.getElement?.();
-  return el ? [el] : [];
 }
 
 export const mapController = new MapController();

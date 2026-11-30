@@ -4,7 +4,7 @@
  */
 
 import L from 'leaflet';
-import { mapController } from './map.js';
+import { basemap } from './basemap.js';
 import { dataService } from './dataService.js';
 import { supplyChain } from './supplyChain.js';
 import { getEdgeColor } from './colors.js';
@@ -45,9 +45,10 @@ class HeroMap {
     if (start && this.hasSize()) this.map.fitBounds(start, this.fitOptions());
     else this.map.setView([40, 0], 3);
 
-    mapController.createTileLayer().addTo(this.map);
+    const tiles = basemap.leafletTemplate();
+    L.tileLayer(tiles.url, tiles.options).addTo(this.map);
     L.control.attribution({ position: 'topright', prefix: false })
-      .addAttribution(mapController.attributionHtml())
+      .addAttribution(basemap.attributionHtml())
       .addTo(this.map);
 
     // The home section can be hidden at start (deep link to #map): refit once it gets a size

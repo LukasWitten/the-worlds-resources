@@ -1,6 +1,6 @@
 # A2a: Umstieg von Leaflet auf MapLibre GL
 
-Stand: 30.11.2026 · Status: **Plan, eine Entscheidung offen (Abschnitt 5).** Grundlage: [vision-assessment.md](vision-assessment.md) W2/W3, Entscheidungen F4 (MapLibre vor der Export-Ansicht) und F5 (CARTO bleibt auf der Live-Karte, eigener Basemap zuerst für Export und offline).
+Stand: 30.11.2026 · Status: **Option A entschieden (30.11.2026). Schritte 1–4 umgesetzt** (Kartenseite auf MapLibre); offen: Schritt 5 (Startseiten-Karte) und 6 (Leaflet entfernen). Grundlage: [vision-assessment.md](vision-assessment.md) W2/W3, Entscheidungen F4 (MapLibre vor der Export-Ansicht) und F5 (CARTO bleibt auf der Live-Karte, eigener Basemap zuerst für Export und offline).
 
 ## 1. Warum jetzt
 
@@ -47,3 +47,12 @@ Empfehlung: **A** im ersten Schritt, **B** danach als eigener kleiner PR nach ei
 ## 6. Aufwand
 
 5–7 Personentage laut Roadmap, verteilt auf die sechs PRs aus Abschnitt 3.
+
+## 7. Umsetzung Schritte 1–4 (30.11.2026)
+
+- `src/modules/map.js` auf MapLibre GL 5 (CSP-Build: Worker als eigene Datei, `worker-src 'self' blob:`). Öffentliche Schnittstelle unverändert, `app.js` und `ui.js` brauchten keine Änderung.
+- `src/modules/basemap.js`: Anbieter, CARTO-Schlüssel, Kachel-URLs und Quellenangabe für beide Karten.
+- Strecken: eine Ebene je Typ mit eigenem Strichmuster, darunter eine weichgezeichnete Glow-Linie, darüber eine unsichtbare breite Linie für Maus und Finger. Die Striche fließen, berechnet aus der Zeit (`src/modules/mapStyle.js`, W7). Die Phase rastet auf 16 Stufen ein: MapLibre legt jedes Strichmuster in einem begrenzten Atlas ab, endlos neue Muster führten zu Fehlern.
+- Orte: HTML-Marker mit dem bisherigen Aussehen. Kettenhervorhebung über `feature-state` (Strecken, Ölfelder) und CSS-Klassen (Marker).
+- CSP: `connect-src` für CARTO und Esri (MapLibre lädt Kacheln per `fetch`), `img-src blob:`, `worker-src 'self' blob:`.
+- Zoomstufen eine niedriger als in Leaflet (512-px-Welt); Ausschnitt beim Start im Bildvergleich gleich.

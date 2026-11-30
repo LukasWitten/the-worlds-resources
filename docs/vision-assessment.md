@@ -178,7 +178,7 @@ Spalte „Herkunft“: EP = Kartenerweiterung, SEO = SEO/GEO-Plan, NEU = aus die
 |---|---|---|---|---|---|
 | ✅ | Güterkatalog, mapState, Ressourcen-Ansicht, Korridore | EP 0 | erledigt | – | – |
 | ✅ | Länder, BACI-Pipeline, Validierung, Fluss-API | EP 1 | erledigt | – | – |
-| **W** | Weichen W1, W4, W5, W6, W7, W8 | NEU | 🆕 | ca. 3–4 PT + Anwalt | – |
+| **W** | Weichen W1, W4, W5, W6, W7, W8 | NEU | ✅ W1, W4–W7 erledigt (W5–W7 am 30.11.2026: `mode`/`confidence`/`sources` an allen Features, alle zunächst „plausible“; `story`/`step` im Kartenzustand; `frameAt()` in `src/modules/story.js`). ⬜ W8 offen: Copyright-Zeile in `LICENSE` und CLA-Text vom Anwalt | ca. 3–4 PT + Anwalt | – |
 | **L** | 🆕 **Lebkuchen-Beitrag** (F15): Format W1 vorziehen, Renderskript für Bilder pro Schritt (Vorstufe von C1), Gewürze, Mandeln, Honig in Katalog und BACI-Pipeline, Recherche, Karussell-Post Anfang Dezember | NEU | 🆕 | ca. 4–5 PT + Recherche | W1 |
 | **A2a** | MapLibre-Umstieg (W2), Basemap-Option (W3), **Darstellung gemeinsamer Teilstücke** (Idee 6) | EP 7 + NEU | ↪️ vorgezogen | 5–7 PT | W4 |
 | **A2** | Export-Ansicht. ✏️ auf MapLibre, ✏️ liefert eine Auto-Story mit (ohne Abspiel-UI) | EP 2 | ✏️ | ca. 1 Woche | A2a |

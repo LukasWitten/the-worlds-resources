@@ -17,3 +17,20 @@ menuButton?.addEventListener('click', () => {
   const open = menu.classList.toggle('hidden') === false;
   menuButton.setAttribute('aria-expanded', String(open));
 });
+
+// Copy buttons (e.g. "Cite this page"): hidden until JavaScript can use the clipboard
+document.querySelectorAll('[data-copy]').forEach(button => {
+  if (!navigator.clipboard) return;
+  button.classList.remove('hidden');
+  button.addEventListener('click', async () => {
+    const text = document.getElementById(button.dataset.copy)?.textContent.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Select and copy';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  });
+});

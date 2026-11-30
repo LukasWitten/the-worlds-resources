@@ -5,6 +5,8 @@
  * Template sentences only state what the figures carry; each names year and source.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Editorial from '../../components/Editorial.astro';
+import { editorialFor } from '../../lib/editorial.js';
 import { absoluteUrl } from '../../lib/site.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { TYPE_GROUPS } from '../../lib/infrastructure.js';
@@ -59,6 +61,8 @@ const jsonLd = [{
   temporalCoverage: prod ? `${trade.year}/${prod.year}` : String(trade.year),
   spatialCoverage: 'World'
 }];
+// Human-written context (src/content/editorial/resources/<slug>.md), only once reviewed
+const editorial = await editorialFor('resources', slug);
 ---
 <BaseLayout
   title={title}
@@ -167,6 +171,8 @@ const jsonLd = [{
         ))}
       </Fragment>
     )}
+
+    {editorial && <Editorial entry={editorial} />}
 
     <h2 id="method">About these figures</h2>
     <ul>

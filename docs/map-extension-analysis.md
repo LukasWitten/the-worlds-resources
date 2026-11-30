@@ -640,6 +640,8 @@ Nichts davon verzögert die ersten Phasen spürbar. Es sind Namens- und Struktur
 **Phase 3: Import-Ansicht (ca. 3–4 Tage)**
 15. Gleiche Komponenten mit `direction=import`, dazu die Lieferantenkonzentration (HHI).
 
+> ✅ **Erledigt 30.11.2026:** Knopf „📥 Imports“ (`view=trade&direction=import`), Marker in der Farbe des Leitimports, Länderpanel mit den größten Lieferanten, Bögen laufen am Zielland gebündelt zusammen, echte Routen der kuratierten Korridore (z. B. Rohöl nach Deutschland aus SA, KW, IQ, AE, US, CA, VE) mit Werten aus allen bilateralen Flüssen. Lieferantenkonzentration als Kasten mit Einordnung (HHI < 0,15 gestreut, 0,15–0,25 mäßig, > 0,25 konzentriert, Bänder wie in den US-Fusionsrichtlinien) und „so konzentriert wie etwa n gleich große Lieferanten“ (1/HHI). Auto-Story für beide Richtungen: `tradeStory()` mit `exportStory()`/`importStory()` in `src/modules/tradeStory.js`, mit Test. Legende, Hinweistext und Kartenchip richten sich nach der Richtung.
+
 **C1 (Rev. 3, neu): Story-Engine und Präsentationsmodus (ca. 1,5 Wochen)**: Stories abspielen (Website-Ansichten und kuratierte Ketten), PNG-Export pro Schritt (16:9, 4:5, 9:16). Ersetzt „Ansicht als Bild exportieren“ aus SEO Phase 3.
 
 **Phase 4: Kombinationen I und Produktion der Rohstoffe (ca. 1 Woche)**

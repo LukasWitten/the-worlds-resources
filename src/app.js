@@ -115,8 +115,8 @@ function normalizeMapState(state) {
   if (next.view === 'good' && !mappedGoods().includes(next.good)) next.view = 'overview';
 
   if (next.view === 'trade') {
-    // Export view (A2); the import view (A3) will allow 'import' as well
-    next.direction = 'export';
+    // Export view (A2) and import view (A3)
+    if (next.direction !== 'import') next.direction = 'export';
     if (!tradeView.hasGood(next.good)) next.good = null;
     if (!tradeView.isCountry(next.country)) next.country = null;
     if (!next.country) next.good = null;

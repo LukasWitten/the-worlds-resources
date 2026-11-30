@@ -77,3 +77,20 @@ test('a single partner in its direction gets a plain curved arc', async () => {
   assert.deepEqual(line[0], [0, 0]);
   assert.ok(line[20][1] > 0.3, 'bends off the straight line');
 });
+
+test('the import story walks country → imports → suppliers with arcs into the country', async () => {
+  const { importStory } = await import('../src/modules/tradeStory.js');
+  const de = {
+    meta: { country: 'DE', year: 2024 },
+    totals: { importUsd: 1.3e12 },
+    top: { import: ['natural_gas'] },
+    imports: [{ good: 'natural_gas', N: 0.018, G: 0.063, rank: 6, partners: [['NO', 12e9, 0.5], ['ZZ', 1e9, 0.04], ['NL', 6e9, 0.25]] }]
+  };
+  const where = { DE: [10, 51], NO: [8, 61], NL: [5, 52] };
+  const names2 = { DE: 'Germany', NO: 'Norway', NL: 'Netherlands' };
+  const story = importStory(de, { anchor: c => where[c], name: c => names2[c], label: () => 'Natural gas' });
+  assert.deepEqual(story.steps.map(s => s.id), ['country', 'good-natural_gas', 'supplier-natural_gas-NO', 'supplier-natural_gas-NL']);
+  assert.match(story.steps[0].text, /imported goods worth \$1300 billion/);
+  assert.match(story.steps[2].text, /Norway supplied 50% of it/);
+  assert.deepEqual(story.steps[2].reveal, [countryId('NO'), arcId('natural_gas', 'NO', 'DE')]);
+});

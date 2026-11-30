@@ -183,7 +183,7 @@ Spalte „Herkunft“: EP = Kartenerweiterung, SEO = SEO/GEO-Plan, NEU = aus die
 | **A2a** | MapLibre-Umstieg (W2), Basemap-Option (W3), **Darstellung gemeinsamer Teilstücke** (Idee 6) | EP 7 + NEU | ✅ MapLibre-Umstieg erledigt 30.11.2026 (Option A, CARTO-Raster; siehe `docs/a2a-maplibre-plan.md`). ⬜ offen: eigener Basemap (W3) und gemeinsame Teilstücke | 5–7 PT | W4 |
 | **A2** | Export-Ansicht. ✏️ auf MapLibre, ✏️ liefert eine Auto-Story mit (ohne Abspiel-UI) | EP 2 | ✅ erledigt 30.11.2026 (Ansicht, Auto-Story, echte Routen, Bottom-Sheet, Bündelung, Legende; offen nur eine zugängliche Markerliste) | ca. 1 Woche | A2a |
 | **B1** | Astro-Fundament, App auf `/map` | SEO 1 | unverändert, **parallel** zu A2a/A2 möglich (andere Dateien) | 6–8 PT | Absprache zu `index.html`/`app.js` |
-| **A3** | Import-Ansicht | EP 3 | unverändert | 3–4 Tage | A2 |
+| **A3** | Import-Ansicht | EP 3 | ✅ erledigt 30.11.2026 (Lieferanten, HHI mit Einordnung, echte Routen, Auto-Story) | 3–4 Tage | A2 |
 | **C1** | 🆕 **Story-Engine + Präsentationsmodus** (Website-Ansichten und kuratierte Ketten), **PNG-Export** pro Schritt (vereint mit SEO 3 „Ansicht als Bild“) | NEU + SEO 3 | 🆕 / ↪️ (Bild-Export vorgezogen) | ca. 1,5 Wochen | A2, W3 |
 | **A4** | Länderprofil, Produktion (USGS vorgezogen laut SEO E5), Abhängigkeit Tiefe 1 | EP 4 | unverändert | ca. 1 Woche | A3 |
 | **B2** | Entitätsseiten 2a/2b | SEO 2 | ✏️ Seiten können eine Story einbetten | 10–13 PT | B1, A3 |

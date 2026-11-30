@@ -1,6 +1,6 @@
 /**
- * Auto-story of the export view (EP Phase 2, item 14b): country → its lead
- * goods → their largest buyers, one after the other. Same step format as the
+ * Auto-story of the export and import view (EP Phase 2, item 14b; Phase 3):
+ * country → its lead goods → their largest buyers or suppliers, one after the other. Same step format as the
  * curated stories (project-1.schema.json, src/modules/story.js), so the
  * presentation mode (C1) can play it without special cases. No UI yet.
  *
@@ -25,25 +25,31 @@ function boundsAround(points, margin = 4) {
 }
 
 /**
- * profile:  by-country profile (public/data/trade/<year>/by-country/<CC>.json)
- * anchor:   code → [lon, lat] (countries.json), or undefined
- * name:     code → country name
- * label:    good id → label
- * buyers:   buyers shown per good (default 3)
- * goods:    goods to tell (default: the profile's top export goods)
+ * profile:   by-country profile (public/data/trade/<year>/by-country/<CC>.json)
+ * anchor:    code → [lon, lat] (countries.json), or undefined
+ * name:      code → country name
+ * label:     good id → label
+ * buyers:    partners shown per good (default 3)
+ * goods:     goods to tell (default: the profile's top goods in this direction)
+ * direction: 'export' (country → goods → buyers) or 'import' (country → goods → suppliers)
  */
-export function exportStory(profile, { anchor, name, label, buyers = 3, goods = null }) {
+export function tradeStory(profile, { anchor, name, label, buyers = 3, goods = null, direction = 'export' }) {
+  const isExport = direction === 'export';
   const code = profile.meta.country;
   const home = anchor(code);
   if (!home) return null;
-  const byGood = new Map(profile.exports.map(r => [r.good, r]));
-  const lead = (goods || profile.top.export).map(g => byGood.get(g)).filter(Boolean);
+  const list = profile[isExport ? 'exports' : 'imports'] || [];
+  const byGood = new Map(list.map(r => [r.good, r]));
+  const lead = (goods || profile.top[direction]).map(g => byGood.get(g)).filter(Boolean);
+  const total = profile.totals[isExport ? 'exportUsd' : 'importUsd'];
+  const verb = isExport ? 'exported' : 'imported';
+  const flows = isExport ? 'exports' : 'imports';
   const steps = [{
     id: 'country',
     title: name(code),
     text: lead.length
-      ? `${name(code)} exported goods worth $${Math.round(profile.totals.exportUsd / 1e9)} billion in ${profile.meta.year}.`
-      : `${name(code)} has no resource export above the thresholds.`,
+      ? `${name(code)} ${verb} goods worth $${Math.round(total / 1e9)} billion in ${profile.meta.year}.`
+      : `${name(code)} has no resource ${isExport ? 'export' : 'import'} above the thresholds.`,
     camera: { center: home, zoom: 2 },
     transition: 'fly',
     reveal: [countryId(code)],
@@ -53,25 +59,32 @@ export function exportStory(profile, { anchor, name, label, buyers = 3, goods = 
     steps.push({
       id: `good-${row.good}`,
       title: label(row.good),
-      text: `${label(row.good)}: ${pct(row.N)} of ${poss(name(code))} exports and ${pct(row.G)} of world exports${row.rank === 1 ? ', the largest exporter' : ''}.`,
+      text: `${label(row.good)}: ${pct(row.N)} of ${poss(name(code))} ${flows} and ${pct(row.G)} of world ${flows}${row.rank === 1 ? `, the largest ${isExport ? 'exporter' : 'importer'}` : ''}.`,
       camera: { center: home, zoom: 2 },
       transition: 'fly',
       reveal: [],
       focus: [countryId(code)]
     });
     const partners = row.partners.filter(([c]) => c !== 'ZZ' && anchor(c)).slice(0, buyers);
-    for (const [to, , share] of partners) {
+    for (const [other, , share] of partners) {
+      const [from, to] = isExport ? [code, other] : [other, code];
       steps.push({
-        id: `buyer-${row.good}-${to}`,
-        title: `${label(row.good)} → ${name(to)}`,
-        text: `${name(to)} bought ${pct(share)} of it.`,
-        camera: { bounds: boundsAround([home, anchor(to)]) },
+        id: `${isExport ? 'buyer' : 'supplier'}-${row.good}-${other}`,
+        title: `${label(row.good)} ${isExport ? '→' : '←'} ${name(other)}`,
+        text: isExport ? `${name(other)} bought ${pct(share)} of it.` : `${name(other)} supplied ${pct(share)} of it.`,
+        camera: { bounds: boundsAround([home, anchor(other)]) },
         transition: 'fly',
-        reveal: [countryId(to), arcId(row.good, code, to)],
-        focus: [countryId(code), countryId(to), arcId(row.good, code, to)],
+        reveal: [countryId(other), arcId(row.good, from, to)],
+        focus: [countryId(code), countryId(other), arcId(row.good, from, to)],
         durationMs: 3500
       });
     }
   }
   return { steps };
 }
+
+/** Export view: country → its lead exports → their largest buyers. */
+export const exportStory = (profile, ctx) => tradeStory(profile, { ...ctx, direction: 'export' });
+
+/** Import view: country → its lead imports → their largest suppliers. */
+export const importStory = (profile, ctx) => tradeStory(profile, { ...ctx, direction: 'import' });

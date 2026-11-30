@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { ALTERNATES } from './src/lib/site.js';
 import { DATASETS } from './src/modules/datasets.js';
+import { STORIES, storyPath } from './src/lib/stories.js';
 
 // Reuse the production security headers from vercel.json for `astro preview`, so the Content-Security-Policy is tested locally before deploying.
 const vercel = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf-8'));
@@ -17,6 +18,11 @@ const dataUpdated = DATASETS
   .sort()
   .at(-1);
 const DATA_PAGES = new Set(['/', '/map', '/sources']);
+// Story pages: last change of their project file (meta.modified)
+const STORY_MODIFIED = Object.fromEntries(STORIES.flatMap(({ id, files }) => Object.entries(files).map(([lang, file]) => [
+  storyPath(id, lang),
+  JSON.parse(readFileSync(new URL(`./public/data/stories/${file}`, import.meta.url), 'utf-8')).meta.modified
+])));
 
 export default defineConfig({
   site: 'https://www.theworldsresources.org',
@@ -31,6 +37,7 @@ export default defineConfig({
       serialize(item) {
         const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
         if (DATA_PAGES.has(path) && dataUpdated) item.lastmod = dataUpdated;
+        if (STORY_MODIFIED[path]) item.lastmod = STORY_MODIFIED[path];
         const alternates = ALTERNATES[path];
         if (alternates) {
           item.links = alternates.map(({ lang, path: altPath }) => ({

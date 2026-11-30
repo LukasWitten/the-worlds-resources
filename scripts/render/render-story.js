@@ -3,6 +3,7 @@
  *
  *   npm run render:story -- --project public/data/stories/lebkuchen.twr.json
  *   options: --out exports/stories/<name>   --formats 4x5,9x16   --svg-only
+ *   npm run render:story -- --project … --web   (maps for the story page → public/images/stories/<name>/)
  *
  * Vector only: country outlines from Natural Earth (data-raw/naturalearth/
  * ne_50m_admin_0_countries.shp, see scripts/pipeline/lib.js), routes and places
@@ -32,6 +33,13 @@ const FORMATS = {
   // 9:16 keeps text out of the zones Instagram/TikTok cover (about 200 px top, 300 px bottom).
   '9x16': { w: 1080, h: 1920, top: 190, header: 560, map: [560, 1400], text: 1420, footer: 1640 },
   '1x1': { w: 1080, h: 1080, header: 250, map: [250, 800], text: 820, footer: 1050 }
+};
+
+// Story pages on the website (--web): the map alone, title and text are HTML on the page.
+// og is the link preview (Open Graph, 1200 × 630) with the story title on the map.
+const WEB_FORMATS = {
+  step: { w: 1000, h: 640, map: [24, 616], simplify: 1.6 },
+  og: { w: 1200, h: 630, map: [150, 600] }
 };
 
 const C = {
@@ -123,8 +131,8 @@ function loadProject(file) {
 
 /** Fixed slide texts and catalogue labels per project language (meta.language); English is the fallback. */
 const UI = {
-  en: { sources: 'Sources', footer: 'Map: Natural Earth · Routes schematic', next: 'swipe →' },
-  de: { sources: 'Quellen', footer: 'Karte: Natural Earth · Routen schematisch', next: 'weiter →' }
+  en: { sources: 'Sources', footer: 'Map: Natural Earth · Routes schematic', next: 'swipe →', story: 'STORY' },
+  de: { sources: 'Quellen', footer: 'Karte: Natural Earth · Routen schematisch', next: 'weiter →', story: 'GESCHICHTE' }
 };
 const GOOD_LABELS = {
   de: {
@@ -157,19 +165,26 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const r1 = n => Math.round(n * 10) / 10;
 
 function countriesSvg(countries, project, highlight, fmt) {
+  // fmt.simplify: drop points closer than this many pixels to the last one (web maps use more, to stay small).
+  const tol = fmt.simplify || 0.8;
+  const num = fmt.simplify ? n => Math.round(n) : r1;
   const out = [];
   for (const c of countries) {
     let d = '';
     for (const ring of c.rings) {
       let last = null, seg = '';
       let n = 0;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
       for (const pt of ring) {
         const [x, y] = project(pt);
-        if (last && Math.abs(x - last[0]) < 0.8 && Math.abs(y - last[1]) < 0.8) continue;
-        seg += `${n ? 'L' : 'M'}${r1(x)} ${r1(y)}`;
+        if (last && Math.abs(x - last[0]) < tol && Math.abs(y - last[1]) < tol) continue;
+        seg += `${n ? 'L' : 'M'}${num(x)} ${num(y)}`;
         last = [x, y]; n++;
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
       }
-      if (n > 2) d += seg + 'Z';
+      // Rings entirely outside the image are left out.
+      const outside = maxX < 0 || maxY < 0 || minX > fmt.w || minY > fmt.h;
+      if (n > 2 && !outside) d += seg + 'Z';
     }
     if (!d) continue;
     const fill = c.iso2 === 'DE' ? C.germany : highlight.get(c.iso2) || C.land;
@@ -361,15 +376,7 @@ function slideSvg({ project, countries, state, index, total, fmt }) {
   const side = 64 * unit;
   const inner = fmt.w - 2 * side;
 
-  // Supplier countries of the newly shown routes get a tint of their good's colour.
-  const highlight = new Map();
-  for (const id of state.visible) {
-    const e = project.edgeMap.get(id);
-    const from = e && project.nodeMap.get(e.from);
-    if (from?.country && from.kind === 'site' && (state.added.has(id) || !highlight.has(from.country))) {
-      highlight.set(from.country, mix(goodColor(e.goods[0]), C.land, state.added.has(id) ? 0.38 : 0.18));
-    }
-  }
+  const highlight = highlights(project, state);
 
   const titleSize = 58 * unit;
   const titleLines = wrap(step.title, titleSize, inner, 0.54);
@@ -419,6 +426,45 @@ ${index + 1 < total ? `<text x="${fmt.w - side}" y="${footerY}" font-size="${19 
 `;
 }
 
+/** Supplier countries of the visible routes get a tint of their good's colour (stronger for new routes). */
+function highlights(project, state) {
+  const highlight = new Map();
+  for (const id of state.visible) {
+    const e = project.edgeMap.get(id);
+    const from = e && project.nodeMap.get(e.from);
+    if (from?.country && from.kind === 'site' && (state.added.has(id) || !highlight.has(from.country))) {
+      highlight.set(from.country, mix(goodColor(e.goods[0]), C.land, state.added.has(id) ? 0.38 : 0.18));
+    }
+  }
+  return highlight;
+}
+
+/** The map of one step without any text around it, for the story page (title and text are HTML there). */
+function mapSvg({ project, countries, state, fmt, overlay = '' }) {
+  const toXY = camera(state.step, fmt);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${fmt.w}" height="${fmt.h}" viewBox="0 0 ${fmt.w} ${fmt.h}" font-family="${FONT}">
+<rect width="100%" height="100%" fill="${C.bg}"/>
+${countriesSvg(countries, toXY, highlights(project, state), fmt)}
+${routesSvg(project, state, toXY, fmt)}
+${placesSvg(project, state, toXY, fmt)}
+${overlay}
+</svg>
+`;
+}
+
+/** Link preview: the last step (all routes) under the story title. */
+function ogSvg({ project, countries, state, fmt }) {
+  const unit = fmt.w / 1080;
+  const side = 56 * unit;
+  const overlay = `<defs><linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0.75" stop-color="${C.bg}"/><stop offset="1" stop-color="${C.bg}" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="0" width="${fmt.w}" height="${fmt.map[0] + 10}" fill="url(#top)"/>
+<text x="${side}" y="${58 * unit}" font-size="${20 * unit}" font-weight="600" letter-spacing="${2 * unit}" fill="${C.accent}">${esc(`THEWORLDSRESOURCES.ORG · ${ui('story')}`)}</text>
+<text x="${side}" y="${112 * unit}" font-size="${50 * unit}" font-weight="800" fill="${C.text}" letter-spacing="${-0.5 * unit}">${esc(project.meta.title)}</text>`;
+  // Same map, but without the place labels of the last step: the title carries the message.
+  const quiet = { ...state, step: { ...state.step, focus: [] }, added: new Set() };
+  return mapSvg({ project, countries, state: quiet, fmt, overlay });
+}
+
 function mix(hex, base, t) {
   const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const [a, b] = [p(hex), p(base)];
@@ -463,6 +509,25 @@ function main() {
 
   const countries = loadCountries();
   const states = stepStates(project);
+
+  if (args.web) {
+    // Images for the story page: one SVG map per step, plus the link preview as PNG.
+    const dir = typeof args.web === 'string' ? args.web : path.join('public', 'images', 'stories', name);
+    fs.mkdirSync(dir, { recursive: true });
+    states.forEach((state, index) => {
+      const file = path.join(dir, `${String(index + 1).padStart(2, '0')}-${state.step.id}.svg`);
+      fs.writeFileSync(file, mapSvg({ project, countries, state, fmt: WEB_FORMATS.step }));
+    });
+    const og = path.join(dir, 'og.svg');
+    fs.writeFileSync(og, ogSvg({ project, countries, state: states.at(-1), fmt: WEB_FORMATS.og }));
+    if (chrome) {
+      toPng(chrome, og, og.replace(/\.svg$/, '.png'), WEB_FORMATS.og);
+      fs.unlinkSync(og);
+    }
+    console.log(`web: ${states.length} step maps${chrome ? ' and og.png' : ' and og.svg'} → ${dir}`);
+    return;
+  }
+
   for (const f of formats) {
     const fmt = FORMATS[f];
     if (!fmt) throw new Error(`Unknown format ${f} (known: ${Object.keys(FORMATS).join(', ')})`);

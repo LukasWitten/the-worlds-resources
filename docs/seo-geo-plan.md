@@ -563,6 +563,7 @@ Voraussetzung erfüllt (EP Phase 0 gemergt). Läuft parallel zu A2a (MapLibre). 
 - `pageFor(state)` und Links aus der App;
 - IndexNow;
 - `/stories/*` für kuratierte Stories (F7), zuerst Lebkuchen. Jede Seite enthält alle Schritte als Text mit Bild ohne JS, die Abspielfunktion kommt mit C1. Entitätsseiten können eine passende Story einbetten.
+  ✅ **Erledigt 29.11.2026:** `/stories/lebkuchen` und `/de/geschichten/lebkuchen`, dazu die Übersichten `/stories` und `/de/geschichten`. Die Kartenbilder kommen aus `npm run render:story -- --project … --web` und liegen in `public/images/stories/`.
 
 **2b: mit Handelsdaten (ca. 5–7 PT; Daten liegen seit EP Phase 1 vor, die interaktiven Kartenzustände für Export/Import kommen mit A2/A3):**
 - `/countries/*` (mit Schwelle);

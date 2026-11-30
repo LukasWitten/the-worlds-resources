@@ -1,0 +1,47 @@
+---
+/** List of all curated stories in one language (/stories, /de/geschichten). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { STORIES, loadStory, storyPath, storiesIndexPath, storyAlternates, storyText } from '../lib/stories.js';
+
+const { lang = 'en' } = Astro.props;
+const t = storyText(lang);
+const de = lang === 'de';
+const stories = STORIES.filter(s => s.files[lang]).map(s => loadStory(s.id, lang));
+const path = storiesIndexPath(lang);
+---
+<BaseLayout
+  lang={lang}
+  title={t.stories}
+  description={de
+    ? 'Geschichten zu Lieferketten, Schritt für Schritt auf der Karte erzählt, mit Handelsdaten und Quellen.'
+    : 'Stories about supply chains, told step by step on the map, with trade data and sources.'}
+  breadcrumbs={[{ name: t.stories, path }]}
+  alternates={storyAlternates(null)}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>{t.stories}</h1>
+    <p class="lead">{de
+      ? 'Woher kommen die Dinge des Alltags? Jede Geschichte folgt einer Lieferkette Schritt für Schritt auf der Karte. Zahlen und Quellen stehen dabei.'
+      : 'Where do everyday things come from? Each story follows a supply chain step by step on the map, with the numbers and sources.'}</p>
+    <ul class="!list-none !pl-0 grid gap-6 sm:grid-cols-2">
+      {stories.map(story => (
+        <li class="rounded-xl border border-slate-800 bg-cardbg/60 overflow-hidden">
+          <a href={storyPath(story.id, lang)} class="block !no-underline group">
+            <img src={story.steps.at(-1).image} alt="" width="1000" height="640" class="block w-full h-auto" loading="lazy" decoding="async">
+            <span class="block p-4">
+              <span class="block text-lg font-semibold text-white group-hover:text-indigo-300">{story.meta.title}</span>
+              <span class="block text-sm text-slate-400 mt-1">{story.meta.subtitle}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <h2>{de ? 'Wie die Geschichten entstehen' : 'How the stories are made'}</h2>
+    <p>{de
+      ? 'Lieferländer und Anteile stammen aus der Handelsdatenbank BACI des CEPII und beziehen sich auf alle Importe eines Landes, nicht auf die Lieferkette eines bestimmten Unternehmens. Die Routen sind schematisch. Jeder Schritt nennt seine Quellen.'
+      : 'Supplier countries and shares come from the BACI trade database by CEPII and refer to all imports of a country, not to the supply chain of a particular company. Routes are schematic. Every step names its sources.'}</p>
+    <p>{de ? <Fragment>Mehr dazu in der <a href="/methodology" hreflang="en">Methodik</a> (Englisch). Texte, Karten und Daten stehen unter CC BY 4.0.</Fragment>
+      : <Fragment>More in the <a href="/methodology">methodology</a>. Text, maps and data are licensed under CC BY 4.0.</Fragment>}</p>
+  </div>
+</BaseLayout>

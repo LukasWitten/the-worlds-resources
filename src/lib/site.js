@@ -2,6 +2,8 @@
  * Site-wide constants and structured data (JSON-LD) shared by all pages.
  */
 
+import { STORIES, storyAlternates } from './stories.js';
+
 export const SITE = {
   name: "The World's Resources",
   url: 'https://www.theworldsresources.org',
@@ -15,6 +17,7 @@ export const SITE = {
 /** Main navigation (header) – also used for the footer and llms.txt. */
 export const NAV = [
   { href: '/map', label: 'Resource Map' },
+  { href: '/stories', label: 'Stories' },
   { href: '/methodology', label: 'Methodology' },
   { href: '/sources', label: 'Data Sources' },
   { href: '/about', label: 'About' }
@@ -27,7 +30,7 @@ export const NAV = [
 const LEGAL = [{ lang: 'en', path: '/legal' }, { lang: 'de', path: '/de/impressum' }];
 const PRIVACY = [{ lang: 'en', path: '/privacy' }, { lang: 'de', path: '/de/datenschutz' }];
 export const ALTERNATES = Object.fromEntries(
-  [LEGAL, PRIVACY].flatMap(group => group.map(({ path }) => [path, group]))
+  [LEGAL, PRIVACY, storyAlternates(null), ...STORIES.map(s => storyAlternates(s.id))].flatMap(group => group.map(({ path }) => [path, group]))
 );
 
 export const absoluteUrl = (path) => new URL(path, SITE.url).href;

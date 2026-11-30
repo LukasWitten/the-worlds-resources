@@ -1,0 +1,167 @@
+---
+/**
+ * A curated story as a static page: every step as heading, map image and text,
+ * then the supplier table and the numbered source list. Readable without JavaScript.
+ * Used by /stories/[id] (English) and /de/geschichten/[id] (German).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl } from '../lib/site.js';
+import { loadStory, storyAlternates, storyPath, storiesIndexPath, storyText, formatUsd, formatShare } from '../lib/stories.js';
+
+const { id, lang = 'en' } = Astro.props;
+const story = loadStory(id, lang);
+const t = storyText(lang);
+const de = lang === 'de';
+const path = storyPath(id, lang);
+const alternates = storyAlternates(id);
+const other = alternates.find(a => a.lang !== lang);
+const otherTitle = other && loadStory(id, other.lang).meta.title;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const { meta } = story;
+
+const L = de ? {
+  facts: `${story.steps.length} Schritte · ${story.countryCount} Lieferländer · Handelsdaten ${meta.dataYear}`,
+  onPage: 'Auf dieser Seite',
+  suppliers: 'Lieferländer',
+  suppliersId: 'lieferlaender',
+  suppliersLead: `Anteile an den deutschen Importen der jeweiligen Zutat, nach Wert, ${meta.dataYear}. Quelle: CEPII BACI.`,
+  cols: ['Zutat', 'Land', 'Anteil', 'Wert'],
+  about: 'Über diese Geschichte',
+  aboutId: 'ueber',
+  sourcesId: 'quellen',
+  license: 'Text, Karten und Daten stehen unter',
+  download: 'Projektdatei herunterladen (JSON)',
+  map: 'Zur interaktiven Karte',
+  otherLang: 'English version:',
+  accessed: 'abgerufen am'
+} : {
+  facts: `${story.steps.length} steps · ${story.countryCount} supplier countries · trade data ${meta.dataYear}`,
+  onPage: 'On this page',
+  suppliers: 'Supplier countries',
+  suppliersId: 'suppliers',
+  suppliersLead: `Shares of Germany's imports of each ingredient, by value, ${meta.dataYear}. Source: CEPII BACI.`,
+  cols: ['Ingredient', 'Country', 'Share', 'Value'],
+  about: 'About this story',
+  aboutId: 'about',
+  sourcesId: 'sources',
+  license: 'Text, maps and data are licensed under',
+  download: 'Download the project file (JSON)',
+  map: 'Explore the interactive map',
+  otherLang: 'Deutsche Fassung:',
+  accessed: 'accessed'
+};
+
+const licenseUrl = de ? 'https://creativecommons.org/licenses/by/4.0/deed.de' : 'https://creativecommons.org/licenses/by/4.0/';
+// Subtitle plus the opening of the first step, cut at a word boundary (≤ 155 characters).
+const fullDescription = `${meta.subtitle}. ${story.steps[0].text}`;
+const description = fullDescription.length <= 155 ? fullDescription : fullDescription.slice(0, 154).replace(/\s+\S*$/, '') + '…';
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: meta.title,
+  alternativeHeadline: meta.subtitle,
+  description,
+  inLanguage: lang,
+  url: absoluteUrl(path),
+  mainEntityOfPage: absoluteUrl(path),
+  image: absoluteUrl(story.ogImage),
+  datePublished: meta.created,
+  dateModified: meta.modified,
+  author: { '@id': `${SITE.url}/#organization` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isBasedOn: story.sources.filter(s => s.type === 'dataset').map(s => s.url),
+  citation: story.sources.map(s => s.url)
+}];
+---
+<BaseLayout
+  lang={lang}
+  title={meta.title}
+  description={description}
+  ogType="article"
+  image={story.ogImage}
+  imageAlt={`${meta.title}: ${meta.subtitle}`}
+  breadcrumbs={[{ name: t.stories, path: storiesIndexPath(lang) }, { name: meta.title, path }]}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page story-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-amber-300 mb-3">{t.stories}</p>
+    <h1>{meta.title}</h1>
+    <p class="lead !mb-3">{meta.subtitle}.</p>
+    <p class="text-sm text-slate-400 mb-2">{L.facts}</p>
+    {other && (
+      <p class="text-sm text-slate-400 mb-10">{L.otherLang} <a href={other.path} hreflang={other.lang} lang={other.lang}>{otherTitle}</a></p>
+    )}
+
+    <nav aria-label={L.onPage} class="mb-10 rounded-xl border border-slate-800 bg-cardbg/60 p-5 text-sm">
+      <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">{L.onPage}</p>
+      <ol>
+        {story.steps.map(step => <li><a href={`#${step.anchor}`}>{step.title}</a></li>)}
+        <li class="list-none -ml-5 mt-2"><a href={`#${L.suppliersId}`}>{L.suppliers}</a> · <a href={`#${L.aboutId}`}>{L.about}</a> · <a href={`#${L.sourcesId}`}>{t.sources}</a></li>
+      </ol>
+    </nav>
+
+    {story.steps.map(step => (
+      <section id={step.anchor} class="story-step" aria-labelledby={`${step.anchor}-title`}>
+        <h2 id={`${step.anchor}-title`}>
+          <span class="block text-xs uppercase tracking-wider font-semibold text-amber-300 mb-1">{t.step} {step.number}/{story.steps.length}</span>
+          {step.title}
+        </h2>
+        <figure class="mb-5 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+          <img src={step.image} alt={step.alt} width="1000" height="640" class="block w-full h-auto"
+            loading={step.number === 1 ? 'eager' : 'lazy'} decoding="async" fetchpriority={step.number === 1 ? 'high' : undefined}>
+        </figure>
+        <p class="text-lg text-slate-200">{step.text}</p>
+        {step.goods.length > 0 && (
+          <ul class="story-legend" aria-label={t.newRoutes}>
+            {step.goods.map(g => (
+              <li><span class="story-dot" style={`background:${g.color}`} aria-hidden="true"></span>{g.label}</li>
+            ))}
+          </ul>
+        )}
+        {step.sources.length > 0 && (
+          <p class="text-xs text-slate-400">{t.sources}: {step.sources.map((s, i) => (
+            <Fragment>{i > 0 && '; '}<a href={`#source-${s.n}`}>{s.publisher || s.title} [{s.n}]</a></Fragment>
+          ))}</p>
+        )}
+      </section>
+    ))}
+
+    <h2 id={L.suppliersId}>{L.suppliers}</h2>
+    <p>{L.suppliersLead}</p>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr>{L.cols.map((c, i) => <th scope="col" class={i >= 2 ? '!text-right !pr-0 sm:!pr-4' : undefined}>{c}</th>)}</tr></thead>
+        <tbody>
+          {story.table.flatMap(({ good, rows }) => rows.map((row, i) => (
+            <tr>
+              {i === 0 && <th scope="rowgroup" rowspan={rows.length} class="!text-sm !normal-case !tracking-normal !text-slate-100 align-top"><span class="story-dot" style={`background:${good.color}`} aria-hidden="true"></span>{good.label}</th>}
+              <td>{row.country}</td>
+              <td class="text-right tabular-nums whitespace-nowrap">{formatShare(row.share, lang)}</td>
+              <td class="text-right tabular-nums whitespace-nowrap">{formatUsd(row.value, lang)}</td>
+            </tr>
+          )))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id={L.aboutId}>{L.about}</h2>
+    <p>{meta.disclaimer}</p>
+    <p>{L.license} <a href={licenseUrl} {...ext}>CC BY 4.0</a> ({meta.author}, {meta.modified}).</p>
+    <ul>
+      <li><a href={story.projectFile} download>{L.download}</a></li>
+      <li><a href="/map">{L.map}</a></li>
+    </ul>
+
+    <h2 id={L.sourcesId}>{t.sources}</h2>
+    <ol class="text-sm">
+      {story.sources.map(s => (
+        <li id={`source-${s.n}`} class="scroll-mt-20">
+          {s.publisher}: <a href={s.url} {...ext}>{s.title}</a>{s.accessed && <span class="text-slate-400"> ({L.accessed} {s.accessed})</span>}
+        </li>
+      ))}
+    </ol>
+  </article>
+</BaseLayout>

@@ -286,7 +286,10 @@ class UIController {
       const where = state.country ? ` touching ${countryName(state.country)}` : '';
       hint.textContent = {
         oil_fields: 'Isolated view: major oil deposits (lakes) + crude oil routes and hubs only.',
-        good: `All sources, routes and destinations of ${goods.label(state.good)}${where}.`
+        good: `All sources, routes and destinations of ${goods.label(state.good)}${where}.`,
+        trade: state.country
+          ? `What ${countryName(state.country)} exports and who buys it (CEPII BACI). Arcs are trade relations, not transport routes.`
+          : 'Each country in the colour of its lead resource export; a gold ring marks a global leader. Click a country for its buyers.'
       }[state.view] || (state.country
         ? `All resources in ${countryName(state.country)} and the supply chains that touch it.`
         : 'Overview shows all active resources. Resource focuses on one of them. Oil Fields isolates major global deposits and the crude supply chain.');
@@ -326,7 +329,7 @@ class UIController {
   renderCorridors(state) {
     const box = document.getElementById('country-corridors');
     if (!box) return;
-    if (!state.country || state.view === 'oil_fields') {
+    if (!state.country || state.view === 'oil_fields' || state.view === 'trade') {
       box.innerHTML = '';
       this.shownCorridors = [];
       return;
@@ -427,13 +430,14 @@ class UIController {
     const text = document.getElementById('map-view-chip-text');
     if (!chip || !text) return;
     const parts = [];
-    if (state.view === 'good') parts.push(`${goods.icon(state.good)} ${goods.label(state.good)}`);
+    if (state.view === 'trade') parts.push('📤 Exports');
+    if (state.view === 'good' || (state.view === 'trade' && state.good)) parts.push(`${goods.icon(state.good)} ${goods.label(state.good)}`);
     if (state.country) parts.push(countryName(state.country));
     const show = parts.length > 0;
     chip.classList.toggle('hidden', !show);
     chip.classList.toggle('flex', show);
     if (!show) return;
-    text.textContent = visibleCount > 0
+    text.textContent = visibleCount > 0 || state.view === 'trade'
       ? parts.join(' · ')
       : `${parts.join(' · ')}: nothing recorded yet`;
   }
@@ -511,6 +515,8 @@ class UIController {
 
   /** Features the current map state + sidebar filters show. */
   visibleFeatures(state = mapState.get()) {
+    // The export view shows countries and arcs (tradeView.js), no infrastructure
+    if (state.view === 'trade') return [];
     const scopeIds = state.country ? supplyChain.countryScope(state.country) : null;
     return dataService.getFilteredFeatures({ view: state.view, good: state.good, scopeIds });
   }

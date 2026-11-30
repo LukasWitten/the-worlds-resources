@@ -71,9 +71,31 @@ class Inspector {
     this.container.addEventListener('dblclick', stopPropagation);
   }
 
+  /**
+   * Show other content in the drawer, e.g. the country panel of the export view.
+   * kind names the content (inspector.panelKind); onClose runs when it is closed;
+   * bind(container) attaches the content's event listeners.
+   */
+  showPanel(html, { kind = 'panel', onClose = null, bind = null } = {}) {
+    if (!this.container) return;
+    this.currentFeature = null;
+    this.currentChain = null;
+    this.panelKind = kind;
+    this.panelOnClose = onClose;
+    this.container.innerHTML = html;
+    this.container.querySelector('[data-close-panel]')?.addEventListener('click', () => this.hide());
+    bind?.(this.container);
+    this.container.classList.remove('translate-x-full');
+    this.container.classList.add('translate-x-0');
+    this.isOpen = true;
+    this.syncBodyState();
+  }
+
   show(feature) {
     if (!this.container || !feature) return;
     this.currentFeature = feature;
+    this.panelKind = null;
+    this.panelOnClose = null;
 
     const p = feature.properties || {};
     const aha = p.aha_moment || {};
@@ -388,6 +410,13 @@ class Inspector {
     const wasOpen = this.isOpen;
     this.isOpen = false;
     this.syncBodyState();
+    if (this.panelKind) {
+      const onClose = this.panelOnClose;
+      this.panelKind = null;
+      this.panelOnClose = null;
+      if (wasOpen) onClose?.();
+      return;
+    }
     if (wasOpen) this.onFeatureChange?.(null);
   }
 }

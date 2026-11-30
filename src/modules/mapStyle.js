@@ -49,3 +49,32 @@ export function featureBounds(features) {
   for (const f of features || []) if (f?.geometry?.coordinates) visit(f.geometry.coordinates);
   return Number.isFinite(w) ? [[w, s], [e, n]] : null;
 }
+
+/**
+ * A curved trade arc from a to b ([lon, lat]) as a list of points: a quadratic
+ * curve bending to the left of the direction of travel, so arcs in both
+ * directions between two countries do not overlap. By default the arc stays
+ * on the flat world map (−180…180°), so a country and all its partners fit
+ * into one view; wrap: true takes the short way across the date line instead.
+ */
+export function arcLine(a, b, { bend = 0.18, points = 32, wrap = false } = {}) {
+  const [x1, y1] = a;
+  let [x2, y2] = b;
+  if (wrap && x2 - x1 > 180) x2 -= 360;
+  else if (wrap && x1 - x2 > 180) x2 += 360;
+  const dx = x2 - x1, dy = y2 - y1;
+  // Control point: the middle of the chord, shifted perpendicular to it
+  const cx = (x1 + x2) / 2 - dy * bend;
+  const cy = (y1 + y2) / 2 + dx * bend;
+  const line = [];
+  for (let i = 0; i <= points; i++) {
+    const t = i / points;
+    const u = 1 - t;
+    const y = u * u * y1 + 2 * u * t * cy + t * t * y2;
+    line.push([u * u * x1 + 2 * u * t * cx + t * t * x2, Math.max(-85, Math.min(85, y))]);
+  }
+  return line;
+}
+
+/** Arc width in px for a share (0–1) of the country's trade in the good. */
+export const arcWidth = (share) => 1.5 + 9 * Math.sqrt(Math.max(0, share));

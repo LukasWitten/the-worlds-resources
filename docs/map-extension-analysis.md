@@ -626,6 +626,8 @@ Nichts davon verzögert die ersten Phasen spürbar. Es sind Namens- und Struktur
 - **A2a: MapLibre GL statt Leaflet** (aus Phase 7 vorgezogen, F4), zunächst mit dem CARTO-Vektorstil. Eigener Basemap (Protomaps/PMTiles) als Option für Export und offline (F5). Darstellung gemeinsamer Teilstücke über Wegpunkte.
 
 **Phase 2: Export-Ansicht (ca. 1 Woche)**, ✏️ Rev. 3: auf MapLibre, liefert eine Auto-Story mit
+
+> **Stand 30.11.2026 (erster Teil umgesetzt):** Ansicht „📤 Exports“ (`view=trade&direction=export`, `src/modules/tradeView.js`). Ein Marker pro Land in der Farbe seines Leitguts (aus `world.json`), goldener Ring für Weltmarktführer; Klick öffnet das Länderpanel (bis zu 3 Leitgüter mit Wert, N, G, Weltrang, weitere aufklappbar; Top 5 Abnehmer mit gestapeltem Balken, „Rest der Welt“, Links zu Routenseiten und zur Länderseite; Quelle und Hinweis „Handelsbeziehung, keine Transportroute“) und zeichnet Bögen zu den 10 größten Abnehmern (Breite nach Anteil). Auto-Story (14b) als reine Funktion `exportStory()` in `src/modules/tradeStory.js`, mit Tests, noch ohne Abspiel-UI. Generisch für Güter und für beide Richtungen gebaut; die Import-Ansicht (Phase 3) braucht nur noch Knopf und Texte. **Offen:** 12 (echte Route hervorheben, wenn ein Korridor existiert), 13 (Bottom-Sheet auf dem Handy; heute deckt das Panel die Karte), 14a (Bündelung der Bögen am Ziel), Legende für die Ansicht, zugängliche Liste der Marker.
 11. Ansichtsumschalter, Länder-Marker nach Leitgut, „Global leader“-Ring, Legende.
 12. Länderpanel mit Top 1–3, Bögen nach Wert, echte Route falls ein Korridor existiert.
 13. Mobil: Bottom-Sheet, kein Rotations-Zwang.

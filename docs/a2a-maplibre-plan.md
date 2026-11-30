@@ -1,0 +1,49 @@
+# A2a: Umstieg von Leaflet auf MapLibre GL
+
+Stand: 30.11.2026 · Status: **Plan, eine Entscheidung offen (Abschnitt 5).** Grundlage: [vision-assessment.md](vision-assessment.md) W2/W3, Entscheidungen F4 (MapLibre vor der Export-Ansicht) und F5 (CARTO bleibt auf der Live-Karte, eigener Basemap zuerst für Export und offline).
+
+## 1. Warum jetzt
+
+Die Export-Ansicht (A2) bringt bis zu 200 Ländermarker und Hunderte Bögen. Als WebGL-Ebenen sind sie schnell und lassen sich später ohne Umbau als Bild und Video exportieren (C1, C3). In Leaflet gebaut, müssten A2 und A3 später neu geschrieben werden.
+
+## 2. Was es heute gibt
+
+| Teil | Leaflet heute | Umfang |
+|---|---|---|
+| `src/modules/map.js` | Rasterkacheln (CARTO `dark_all`, Esri als Ausweich), Knoten als `divIcon` mit Emoji, Puls und mehrfarbigem Rand, Routen als `polyline` mit CSS-Glow, Ölfelder als Polygone, Tooltips, Hervorhebung der Kette, `fitBounds`/`flyTo` | ca. 500 Zeilen, 12 Leaflet-Aufrufe |
+| `src/modules/heroMap.js` | Startseiten-Karte, lädt nach dem Text | 7 Aufrufe |
+| `src/modules/inspector.js` | nur `L.DomEvent` gegen Durchklicken | 3 Aufrufe, einfach zu ersetzen |
+| `src/styles/main.css` | Leaflet-CSS, Tooltip- und Glow-Stile | – |
+| `vercel.json` (CSP) | `img-src` für CARTO und Esri | – |
+
+## 3. Vorgehen in Schritten (je ein PR)
+
+1. **Gerüst:** `maplibre-gl` per npm, Karte mit **demselben Basemap wie heute** (Abschnitt 5), CSP um `worker-src blob:` und `connect-src` für die Kachel-Hosts erweitern. Kamera-Funktionen (`fitFeatures`, `focusFeature`, `focusOilFields`, `focusGermany`) übertragen. Ziel: leere Karte, die sich wie heute verhält.
+2. **Routen und Ölfelder als Ebenen:** eine GeoJSON-Quelle für alle sichtbaren Features; Linien mit datengetriebener Farbe (`getEdgeColor` bleibt die eine Quelle der Farben), Glow als zweite, breitere und weichgezeichnete Linie darunter; Linienart je `type` (gestrichelt für Seewege und Strom). Ölfelder als `fill`- und `line`-Ebene.
+3. **Knoten:** zunächst als HTML-Marker (`maplibregl.Marker` mit demselben DOM wie heute: Emoji, Puls, mehrfarbiger Rand), damit sich das Aussehen nicht ändert. Bei ca. 70 Knoten ist das schnell genug. Für die 200 Ländermarker von A2 kommen später Symbol-Ebenen.
+4. **Interaktion:** Klick öffnet den Inspector, Hover-Tooltips als `Popup` mit den heutigen Stilen, Hervorhebung der Kette über Ausdrücke auf `feature-state` (gedimmt / hervorgehoben) statt CSS-Klassen. `frameAt()` aus `src/modules/story.js` steuert später, was sichtbar ist (W7).
+5. **Startseiten-Karte** (`heroMap.js`) umstellen, LCP prüfen: Das statische Bild bleibt LCP, MapLibre lädt erst bei Sichtbarkeit.
+6. **Aufräumen:** Leaflet und sein CSS entfernen, CONTRIBUTING und README anpassen, Lighthouse-Budget für `/map` prüfen.
+
+Jeder Schritt wird im Browser gegen die heutige Karte verglichen (Desktop und 375 × 812), mit Screenshots im PR.
+
+## 4. Risiken
+
+- **Größe:** MapLibre ist deutlich größer als Leaflet (Richtwert 200 KB gzip). Es lädt nur auf `/map` und bei Sichtbarkeit der Startseiten-Karte.
+- **WebGL fehlt** (alte Geräte, manche Firmen-Rechner): Hinweis mit Link auf die statischen Seiten (Länder, Rohstoffe, Lieferketten), die alles ohne Karte zeigen.
+- **CARTO-Bedingungen:** gelten weiter (E15, nicht-kommerziell, 5 Mio. Anfragen im Monat). Vektorkacheln zählen anders als Rasterkacheln; die Nutzung im CARTO-Konto nach dem Umstieg beobachten.
+- **Glow-Effekt:** CSS-`drop-shadow` gibt es in WebGL nicht; die zweite weichgezeichnete Linie sieht ähnlich, aber nicht gleich aus.
+
+## 5. Offene Entscheidung: welcher Basemap im ersten Schritt?
+
+| Option | Was | Für | Gegen |
+|---|---|---|---|
+| **A: CARTO-Rasterkacheln in MapLibre** (Empfehlung) | MapLibre zeigt dieselben `dark_all`-Kacheln wie heute | Aussehen identisch, kein neuer Endpunkt, CARTO-Schlüssel und Esri-Ausweich funktionieren weiter; nur eine Sache ändert sich | Beschriftung unscharf beim Zoomen zwischen Stufen, kein eigener Stil |
+| B: CARTO-Vektorstil (`dark-matter-gl-style`) | wie im Plan W2 vorgesehen | scharfe Schrift, Stil anpassbar | neues Aussehen, neue Hosts in der CSP, Schlüssel-Frage bei Vektorkacheln ungeklärt |
+| C: eigener Basemap (Protomaps/PMTiles) | selbst gehostet | keine Drittanbieter, Stil frei, offline | laut F5 erst für Export und offline; mehr Arbeit |
+
+Empfehlung: **A** im ersten Schritt, **B** danach als eigener kleiner PR nach einem Bildvergleich. Mit MapLibre ist der Wechsel nur ein anderer `style`.
+
+## 6. Aufwand
+
+5–7 Personentage laut Roadmap, verteilt auf die sechs PRs aus Abschnitt 3.

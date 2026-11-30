@@ -6,7 +6,7 @@
     "resource": "crude_oil",
     "country": "Germany",
     "version": "1.1.0",
-    "last_updated": "2026-11-24",
+    "last_updated": "2026-11-30",
     "description": "Crude oil import ports, domestic extraction, processing refineries, and key supply pipelines for Germany.",
     "primary_sources": [
       "Federal Network Agency (Bundesnetzagentur, BNetzA)",
@@ -69,10 +69,10 @@
         "resource": "crude_oil",
         "category": "node",
         "type": "import_hub",
-        "status": "under_expansion",
+        "status": "operational",
         "country": "DE",
         "operator": "Rostock Port GmbH",
-        "capacity": "approx. 3.5–9 million tonnes / year (being expanded)",
+        "capacity": "Feeds the Rostock–Schwedt pipeline (up to 7 million tonnes of crude oil / year)",
         "summary": "Strategic Baltic Sea import port supplying eastern Germany.",
         "description": "Since deliveries through Russia’s Druzhba pipeline stopped, the port of Rostock has become the vital supply artery for the PCK refinery in Schwedt. Tankers from Norway, North America and West Africa discharge here.",
         "supply_chain_stage": "import",
@@ -87,9 +87,9 @@
           "everyday_impact": "Secures the fuel supply for emergency services, buses and cars in Berlin and Brandenburg."
         },
         "source": {
-          "name": "German Federal Ministry for Economic Affairs and Climate Action (BMWK)",
-          "url": "https://www.bmwk.de",
-          "year": 2025
+          "name": "Deutscher Bundestag – hib 638/2026: PCK Schwedt and the Rostock–Schwedt pipeline",
+          "url": "https://www.bundestag.de/1204982",
+          "year": 2026
         }
       }
     },
@@ -111,7 +111,7 @@
         "status": "operational",
         "country": "IT",
         "operator": "SIOT / TAL Group",
-        "capacity": "approx. 43 million tonnes of crude oil / year",
+        "capacity": "40.3 million tonnes of crude oil unloaded in 2024",
         "summary": "Southern gateway for crude oil to Bavaria, Baden-Württemberg and Central Europe.",
         "description": "Crude oil tankers from the Mediterranean, North Africa and the Middle East discharge in Trieste. From here, the Transalpine Pipeline (TAL) pumps the oil across the Alps directly to southern German refineries.",
         "supply_chain_stage": "import",
@@ -122,13 +122,13 @@
         ],
         "aha_moment": {
           "title": "Oil flows across the Alps",
-          "explanation": "More than 90% of the crude oil in Bavaria and Baden-Württemberg does not come from the North Sea – it is pumped via Trieste and spectacular mountain tunnels right across Austria into Germany.",
+          "explanation": "According to TAL, all of southern Germany’s crude oil does not come from the North Sea – it is pumped via Trieste and spectacular mountain tunnels right across Austria into Germany.",
           "everyday_impact": "The fuel for every car and truck on Bavaria’s motorways originally arrived on ships in the Adriatic."
         },
         "source": {
-          "name": "TAL Group (Transalpine Pipeline)",
-          "url": "https://www.tal-oil.com/",
-          "year": 2025
+          "name": "TAL Group – Key facts",
+          "url": "https://www.tal-oil.com/en/tal-group/keyfacts",
+          "year": 2026
         }
       }
     },
@@ -137,8 +137,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          14.34,
-          53.09
+          14.2372,
+          53.0953
         ]
       },
       "properties": {
@@ -167,9 +167,9 @@
           "everyday_impact": "Your holiday flight to Mallorca or your drive around the Berlin ring road is powered from here."
         },
         "source": {
-          "name": "PCK Raffinerie GmbH company profile",
-          "url": "https://www.pck.de/",
-          "year": 2025
+          "name": "Deutscher Bundestag – hib 638/2026: PCK Schwedt and the Rostock–Schwedt pipeline",
+          "url": "https://www.bundestag.de/1204982",
+          "year": 2026
         }
       }
     },
@@ -178,8 +178,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.015,
-          51.315
+          12.0014,
+          51.2892
         ]
       },
       "properties": {
@@ -191,9 +191,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "TotalEnergies",
-        "capacity": "approx. 12 million tonnes / year",
-        "summary": "Germany’s most modern refinery and the energy supplier of central Germany.",
-        "description": "Leuna (Saxony-Anhalt) is home to one of the most advanced large refineries in Europe. It supplies around 1,300 filling stations in central Germany and delivers petrochemical feedstocks to the Leuna chemical site.",
+        "capacity": "up to 12 million tonnes of crude oil / year",
+        "summary": "One of Europe’s most modern refineries and the energy supplier of central Germany.",
+        "description": "Leuna (Saxony-Anhalt) is home to one of the most advanced large refineries in Europe. Embedded in Europe’s largest contiguous chemical park, it delivers fuels and petrochemical feedstocks. Before the war in Ukraine more than 90% of its crude came from Russia; TotalEnergies ended those purchases by the end of 2022.",
         "supply_chain_stage": "processing",
         "consumer_products": [
           "Gasoline & diesel",
@@ -208,9 +208,9 @@
           "everyday_impact": "Keeps Saxony, Saxony-Anhalt and Thuringia moving and supplies plastics for packaging."
         },
         "source": {
-          "name": "TotalEnergies Central Germany",
-          "url": "https://totalenergies.de/",
-          "year": 2025
+          "name": "Sachsen-Anhalt Ministry of Energy – press release 87/2022 on the Leuna refinery",
+          "url": "https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/ministerium-fuer-wissenschaft-energie-klimaschutz-und-umwelt_09_11_2022_Pressemitteilung_willingmann-besucht-totalenergies-raffinerie-mitteldeutschland-in-leuna.pdf",
+          "year": 2022
         }
       }
     },
@@ -232,9 +232,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "MiRO GmbH & Co. KG",
-        "capacity": "approx. 14.9 million tonnes / year",
+        "capacity": "approx. 15 million tonnes of crude oil / year",
         "summary": "Germany’s largest fuel refinery and a central pillar of the south-west.",
-        "description": "One in four litres of gasoline and diesel consumed in Germany comes from MiRO in Karlsruhe. It is fed mainly via the Transalpine Pipeline (TAL) from Trieste.",
+        "description": "According to the company, MiRO in Karlsruhe produces about a third of the gasoline and an eighth of the diesel used in Germany. It is fed mainly via the Transalpine Pipeline (TAL) from Trieste.",
         "supply_chain_stage": "processing",
         "consumer_products": [
           "Premium gasoline & Super Plus",
@@ -244,14 +244,14 @@
           "Petroleum coke for aluminium smelters"
         ],
         "aha_moment": {
-          "title": "25% of all car journeys in Germany",
-          "explanation": "Statistically, one in four tank fills anywhere in Germany comes from the distillation towers on the banks of the Rhine in Karlsruhe.",
+          "title": "A third of Germany’s gasoline",
+          "explanation": "Statistically, about every third tank of gasoline filled anywhere in Germany comes from the distillation towers on the banks of the Rhine in Karlsruhe.",
           "everyday_impact": "Powers cars, trucks and farm machinery throughout Baden-Württemberg, Rhineland-Palatinate and Hesse."
         },
         "source": {
-          "name": "MiRO annual data & en2x",
-          "url": "https://www.miro-ka.de/",
-          "year": 2025
+          "name": "MiRO – Unternehmen",
+          "url": "https://www.miro-ka.de/unternehmen",
+          "year": 2026
         }
       }
     },
@@ -306,14 +306,14 @@
       },
       "properties": {
         "id": "refinery-gelsenkirchen",
-        "name": "BP Refinery Gelsenkirchen (Horst & Scholven)",
+        "name": "Gelsenkirchen Refinery (Horst & Scholven)",
         "resource": "crude_oil",
         "category": "node",
         "type": "processing_hub",
         "status": "operational",
         "country": "DE",
-        "operator": "Ruhr Oel GmbH / BP Europa SE",
-        "capacity": "approx. 12.8 million tonnes / year",
+        "operator": "Ruhr Oel GmbH (Klesch Group since August 2026, previously bp)",
+        "capacity": "approx. 12 million tonnes of crude oil / year (265,000 barrels / day)",
         "summary": "Petrochemical powerhouse in the heart of the Ruhr area.",
         "description": "Closely integrated into the north-west European pipeline network. Besides fuels, it produces feedstocks for the entire chemical industry of the Ruhr area.",
         "supply_chain_stage": "processing",
@@ -325,13 +325,13 @@
         ],
         "aha_moment": {
           "title": "From crude oil to smartphone casing",
-          "explanation": "Naphtha delivered from Wilhelmshaven is cracked into ethylene here – the basis for polyethylene, used in modern smartphone displays, cable insulation and medical products.",
+          "explanation": "Crude oil from Wilhelmshaven and Rotterdam is turned into naphtha here and cracked into ethylene – the basis for polyethylene, used in modern smartphone displays, cable insulation and medical products.",
           "everyday_impact": "Without this petrochemistry there would be no modern screens, lightweight cars or sterile packaging."
         },
         "source": {
-          "name": "BP Europa SE",
-          "url": "https://www.bp.com/de_de/germany/home.html",
-          "year": 2025
+          "name": "Oilprice.com – BP completes sale of Gelsenkirchen refinery to Klesch Group",
+          "url": "https://oilprice.com/Company-News/BP-Completes-Sale-of-Gelsenkirchen-Refinery-to-Klesch-Group.amp.html",
+          "year": 2026
         }
       }
     },
@@ -360,18 +360,18 @@
         "consumer_products": [
           "Premium gasoline & diesel",
           "Liquefied petroleum gas (LPG)",
-          "Kerosene for Munich Airport (MUC)",
+          "Kerosene (jet fuel)",
           "Bitumen"
         ],
         "aha_moment": {
           "title": "The engine of the south",
-          "explanation": "Munich Airport is supplied with jet fuel directly from Bayernoil and Burghausen. Bavaria’s industry also relies on their process heat and base materials.",
+          "explanation": "Bayernoil processes about 10 million tonnes of crude oil a year – and all of it has crossed the Alps first, pumped through the TAL pipeline from the port of Trieste.",
           "everyday_impact": "Secures heat and mobility for millions of people in the Free State of Bavaria."
         },
         "source": {
-          "name": "Bayernoil Raffineriegesellschaft",
-          "url": "https://www.bayernoil.de/",
-          "year": 2025
+          "name": "Oil & Gas Journal – Fire erupts at German refinery’s crude unit (Bayernoil)",
+          "url": "https://ogj.com/refining-processing/refining/article/55236530/fire-erupts-at-german-refinerys-crude-unit",
+          "year": 2024
         }
       }
     },
@@ -393,7 +393,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "BP Europa SE",
-        "capacity": "approx. 4.7 million tonnes / year",
+        "capacity": "approx. 5 million tonnes of crude oil / year",
         "summary": "Specialised refinery and pioneer in green hydrogen and co-processing.",
         "description": "Supplied via the NWO pipeline from Wilhelmshaven. Lingen is taking a pioneering role today by increasingly combining fossil crude oil with biogenic residues and green hydrogen to make sustainable aviation fuel (SAF).",
         "supply_chain_stage": "processing",
@@ -405,13 +405,13 @@
         ],
         "aha_moment": {
           "title": "The bridge to the future",
-          "explanation": "Here, traditional crude oil processing meets Germany’s largest industrial electrolysers for green hydrogen.",
+          "explanation": "Right next to the crude oil units, bp is building a 100-megawatt electrolyser that is to make up to 11,000 tonnes of green hydrogen a year.",
           "everyday_impact": "Shows how the transition from fossil infrastructure to renewable e-fuels is actually taking place."
         },
         "source": {
-          "name": "BP Refinery Lingen profile",
-          "url": "https://www.bp.com",
-          "year": 2025
+          "name": "bp Deutschland – Lingen Green Hydrogen: large components reach the site",
+          "url": "https://www.bp.com/de_de/germany/home/presse/nachrichten/2026-07-23-lingen-green-hydrogen-grosskomponenten-erreichen-den-standort.html",
+          "year": 2026
         }
       }
     },
@@ -433,7 +433,7 @@
         "status": "operational",
         "country": "DE",
         "operator": "Holborn Europa Raffinerie GmbH",
-        "capacity": "approx. 5.2 million tonnes / year",
+        "capacity": "approx. 5 million tonnes of crude oil / year",
         "summary": "Supplier for the Hamburg metropolitan region and Schleswig-Holstein.",
         "description": "Receives crude oil via the NDO pipeline from Wilhelmshaven. Supplies the Port of Hamburg, the maritime economy and local public transport.",
         "supply_chain_stage": "processing",
@@ -449,9 +449,9 @@
           "everyday_impact": "Keeps the movement of goods in northern Germany going."
         },
         "source": {
-          "name": "Holborn Europa Raffinerie",
-          "url": "https://www.holborn.de/",
-          "year": 2025
+          "name": "Oil & Gas Journal – Holborn taps Topsoe technology for German renewable fuels complex",
+          "url": "https://www.ogj.com/refining-processing/article/55133818/holborn-taps-topsoe-technology-for-german-renewable-fuels-complex",
+          "year": 2024
         }
       }
     },
@@ -500,7 +500,7 @@
         "capacity": "approx. 16.3 million tonnes / year",
         "flow_direction": "Wilhelmshaven Oil Hub → Gelsenkirchen (Ruhr area)",
         "summary": "Main outbound pipeline from the Wilhelmshaven oil hub to the refineries in the Ruhr area.",
-        "description": "The Nord-West Oelleitung is the primary artery leaving the Wilhelmshaven hub. It carries crude that has just been unloaded from tankers southward to the BP refineries in Gelsenkirchen (Scholven and Horst), with a branch to Lingen. Its last section from Hünxe to Wesseling is temporarily shut, because Shell no longer processes crude in Wesseling.",
+        "description": "The Nord-West Oelleitung is the primary artery leaving the Wilhelmshaven hub. It carries crude that has just been unloaded from tankers southward to the refineries in Gelsenkirchen (Scholven and Horst), with a branch to Lingen. Its last section from Hünxe to Wesseling is temporarily shut, because Shell no longer processes crude in Wesseling.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for refineries in the west"
@@ -555,7 +555,7 @@
         "status": "operational",
         "operator": "NDO GmbH",
         "length_km": 143,
-        "capacity": "approx. 5 million tonnes / year",
+        "capacity": "Carries the crude oil for the Holborn refinery (approx. 5 million tonnes / year)",
         "flow_direction": "Wilhelmshaven Oil Hub → Holborn Europa Refinery (Hamburg)",
         "summary": "Outbound pipeline from the Wilhelmshaven oil hub to the Hamburg refining area.",
         "description": "The Norddeutsche Oelleitung leaves the Wilhelmshaven hub eastward and supplies the Holborn Europa refinery in Hamburg-Harburg. Together with the NWO it shows how one import hub feeds multiple regions.",
@@ -569,9 +569,9 @@
           "everyday_impact": "Secures the fuel supply for shipping and the airport in Hamburg."
         },
         "source": {
-          "name": "NDO / en2x",
-          "url": "https://www.en2x.de",
-          "year": 2025
+          "name": "Oil & Gas Journal – Holborn taps Topsoe technology for German renewable fuels complex",
+          "url": "https://www.ogj.com/refining-processing/article/55133818/holborn-taps-topsoe-technology-for-german-renewable-fuels-complex",
+          "year": 2024
         }
       }
     },
@@ -597,8 +597,8 @@
             53.25
           ],
           [
-            14.34,
-            53.09
+            14.2372,
+            53.0953
           ]
         ]
       },
@@ -610,13 +610,13 @@
         "from_node_id": "rostock-port",
         "to_node_id": "refinery-schwedt",
         "type": "pipeline",
-        "status": "under_expansion",
+        "status": "operational",
         "operator": "PCK Raffinerie GmbH / German federal government",
         "length_km": 203,
-        "capacity": "approx. 6–9 million tonnes / year (being upgraded)",
+        "capacity": "up to 7 million tonnes / year, depending on the crude grade",
         "flow_direction": "Port of Rostock → PCK Schwedt",
         "summary": "Strategic supply line from the Baltic coast to the Uckermark region.",
-        "description": "Has replaced deliveries through the Druzhba pipeline since 2023. The German federal government is funding a technical upgrade with drag-reducing agents to increase capacity.",
+        "description": "Has replaced deliveries through the Druzhba pipeline since 2023. A federally funded upgrade to about 9 million tonnes a year was planned, but has not been carried out.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for Berlin-Brandenburg"
@@ -627,9 +627,9 @@
           "everyday_impact": "Keeps Berlin’s public transport and emergency services on the road."
         },
         "source": {
-          "name": "BMWK press release on the PCK upgrade",
-          "url": "https://www.bmwk.de",
-          "year": 2025
+          "name": "Deutscher Bundestag – hib 638/2026: PCK Schwedt and the Rostock–Schwedt pipeline",
+          "url": "https://www.bundestag.de/1204982",
+          "year": 2026
         }
       }
     },
@@ -675,7 +675,7 @@
         "status": "operational",
         "operator": "TAL Group (Società Italiana per l'Oleodotto Transalpino / Transalpine Ölleitung in Österreich / Deutsche Transalpine Oelleitung)",
         "length_km": 465,
-        "capacity": "approx. 43 million tonnes / year",
+        "capacity": "40 million tonnes moved to refineries in 2024 (whole TAL network)",
         "flow_direction": "Trieste (Adriatic) → Felbertauern / Alps → Ingolstadt (Bavaria)",
         "summary": "A European engineering masterpiece across the Alps.",
         "description": "Runs from Trieste through Italy, crosses the Alps in Carinthia and Salzburg in tunnels at up to 1,572 metres above sea level, and reaches the refinery centre in Bavaria.",
@@ -686,12 +686,12 @@
         "aha_moment": {
           "title": "Oil in an Alpine tunnel at 1,500 m",
           "explanation": "To get the crude oil over the Alps, giant high-pressure pumps push it through the Felbertauern tunnel – a 7.3 km mountain tunnel built just for oil.",
-          "everyday_impact": "Supplies 100% of Bavaria’s and about 50% of Baden-Württemberg’s crude oil."
+          "everyday_impact": "According to TAL, it covers 100% of southern Germany’s crude oil needs, 90% of Austria’s and 50% of Czechia’s."
         },
         "source": {
-          "name": "TAL Group official report",
-          "url": "https://www.tal-oil.com/",
-          "year": 2025
+          "name": "TAL Group – Company profile",
+          "url": "https://www.tal-oil.com/en/tal-group/company-profile",
+          "year": 2026
         }
       }
     },
@@ -724,7 +724,7 @@
       },
       "properties": {
         "id": "pipeline-rdo",
-        "name": "Rhine-Danube Oil Pipeline (TAL-West / RDO)",
+        "name": "TAL-OR (western TAL branch, Ingolstadt – Karlsruhe)",
         "resource": "crude_oil",
         "category": "edge",
         "from_node_id": "refinery-bayernoil",
@@ -732,11 +732,11 @@
         "type": "pipeline",
         "status": "operational",
         "operator": "Deutsche Transalpine Oelleitung GmbH",
-        "length_km": 290,
-        "capacity": "approx. 10 million tonnes / year",
+        "length_km": 266,
+        "capacity": "Main crude feed for the MiRO refinery (approx. 15 million tonnes / year)",
         "flow_direction": "Ingolstadt (Bavaria) → Karlsruhe (MiRO, Baden-Württemberg)",
         "summary": "Western branch of the TAL from Bavaria to Baden-Württemberg.",
-        "description": "Carries crude oil from the Transalpine Pipeline from Ingolstadt via Schwäbisch Gmünd directly to the large MiRO refinery on the Rhine in Karlsruhe.",
+        "description": "From the TAL pumping station at the Lenting tank farm near Ingolstadt, the TAL-OR branch carries crude oil westwards to the MiRO refinery on the Rhine in Karlsruhe, where the oil ends its 731 km journey from Trieste.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil supply for south-west Germany"
@@ -747,9 +747,9 @@
           "everyday_impact": "Makes Baden-Württemberg’s crude supply independent of low water levels for Rhine shipping."
         },
         "source": {
-          "name": "TAL Group & MiRO",
-          "url": "https://www.tal-oil.com/",
-          "year": 2025
+          "name": "TAL Group – Lenting tank farm",
+          "url": "https://www.tal-oil.com/en/transalpine-pipeline/lenting-tank-farm",
+          "year": 2026
         }
       }
     },
@@ -813,13 +813,13 @@
         ],
         "aha_moment": {
           "title": "In the wake of supertankers",
-          "explanation": "Ships with up to 250,000 tonnes deadweight and 20 metres draught can only berth here. Nowhere else on Germany’s coast is the sea deep enough.",
+          "explanation": "Ships with up to 260,000 tonnes deadweight and 20 metres draught can only berth here. Nowhere else on Germany’s coast is the sea deep enough.",
           "everyday_impact": "Connects Germany to the world’s oil markets."
         },
         "source": {
-          "name": "German Federal Waterways and Shipping Administration (WSV)",
-          "url": "https://www.wsv.de/",
-          "year": 2025
+          "name": "NWO – Tanker jetty Wilhelmshaven",
+          "url": "https://nwowhv.de/tankerloeschbruecke/",
+          "year": 2026
         }
       }
     },
@@ -876,20 +876,20 @@
         "capacity": "Permanent shipping corridor",
         "flow_direction": "Suez Canal / Mediterranean → Adriatic → Trieste",
         "summary": "Mediterranean shipping corridor for crude oil imports to Central Europe.",
-        "description": "Carries crude oil from the Middle East, Central Asia (via the Bosporus / Caspian Sea) and North Africa through the Ionian Sea and the Adriatic to Trieste.",
+        "description": "Carries crude oil from loading ports around the Mediterranean and beyond through the Ionian Sea and the Adriatic to the SIOT marine terminal in Trieste.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil imports for southern Germany & the Alpine region"
         ],
         "aha_moment": {
           "title": "The Silk Road of liquid gold",
-          "explanation": "Through this sea route, crude oil from the major producing regions of the Middle East flows directly to Trieste and ends up as gasoline in car tanks in Munich or Stuttgart.",
+          "explanation": "In 2024, 423 tankers unloaded 40.3 million tonnes of crude oil in Trieste. Pumped over the Alps, it ends up as gasoline in car tanks in Munich or Stuttgart.",
           "everyday_impact": "Connects German drivers with global trade routes spanning thousands of nautical miles."
         },
         "source": {
-          "name": "SIOT / Port of Trieste traffic report",
-          "url": "https://www.porto.trieste.it/",
-          "year": 2025
+          "name": "TAL Group – Key facts",
+          "url": "https://www.tal-oil.com/en/tal-group/keyfacts",
+          "year": 2026
         }
       }
     },
@@ -927,9 +927,9 @@
           "everyday_impact": "A significant share of diesel and gasoline used in southern Germany has travelled this Mediterranean–Adriatic–TAL route."
         },
         "source": {
-          "name": "SIOT / TAL / Open shipping data",
-          "year": "2025",
-          "url": "https://www.tal-oil.com"
+          "name": "U.S. EIA – World Oil Transit Chokepoints",
+          "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+          "year": 2025
         }
       }
     },
@@ -1219,9 +1219,9 @@
           "everyday_impact": "Feeds the Rotterdam-Rhine Pipeline that keeps refineries in Cologne and Gelsenkirchen running."
         },
         "source": {
-          "name": "Port of Rotterdam Authority",
-          "url": "https://www.portofrotterdam.com/en",
-          "year": 2025
+          "name": "Wikipedia – Eurogeul",
+          "url": "https://en.wikipedia.org/wiki/Eurogeul",
+          "year": 2026
         }
       }
     },
@@ -1323,9 +1323,9 @@
         "country": "INT",
         "operator": "N.V. Rotterdam-Rijn Pijpleiding Maatschappij (RRP)",
         "capacity": "approx. 320,000 barrels / day (RRP crude line, 2014)",
-        "flow_direction": "Rotterdam Europoort → Venlo → Wesel → BP Gelsenkirchen",
-        "summary": "Northern branch of the Rotterdam-Rhine Pipeline supplying crude oil from Rotterdam via Venlo to BP Gelsenkirchen.",
-        "description": "At the Venlo intermediate tank terminal near the Dutch-German border, the RRP splits northward toward Wesel and the Ruhr area to deliver seaborne crude oil directly to the BP Gelsenkirchen refinery complex.",
+        "flow_direction": "Rotterdam Europoort → Venlo → Wesel → Gelsenkirchen",
+        "summary": "Northern branch of the Rotterdam-Rhine Pipeline supplying crude oil from Rotterdam via Venlo to the Gelsenkirchen refinery.",
+        "description": "At the Venlo intermediate tank terminal near the Dutch-German border, the RRP splits northward toward Wesel and the Ruhr area to deliver seaborne crude oil directly to the Gelsenkirchen refinery complex.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Crude oil feed for Ruhr area fuels and petrochemicals"
@@ -1402,8 +1402,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            14.34,
-            53.09
+            14.2372,
+            53.0953
           ],
           [
             13.7,
@@ -1418,8 +1418,8 @@
             51.7
           ],
           [
-            12.015,
-            51.315
+            12.0014,
+            51.2892
           ]
         ]
       },

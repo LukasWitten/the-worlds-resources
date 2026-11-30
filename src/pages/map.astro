@@ -5,8 +5,8 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const title = 'Supply Chain Map: Oil, Gas, Lithium, Copper';
-const description = 'Explore oil fields, mines, ports, pipelines and refineries on an open map. Click any place to see its whole supply chain – every entry links to its source.';
+const title = 'Supply Chain Map: Oil, Gas, Metals, Power';
+const description = 'Explore oil fields, mines, wind farms, ports, pipelines and power lines on an open map. Click any place to see its whole supply chain, with sources.';
 ---
 <BaseLayout title={title} description={description} bodyClass="map-mode" slimFooter navCollapsed mainClass="flex-grow flex flex-col">
   <noscript slot="head"><style>
@@ -144,6 +144,13 @@ const description = 'Explore oil fields, mines, ports, pipelines and refineries 
                 <input type="checkbox" checked data-filter-type="categories" data-filter-key="extraction_site" class="rounded bg-slate-900 border-slate-700 text-purple-500 focus:ring-purple-500 h-4 w-4">
               </label>
               <label class="flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-800/60 cursor-pointer">
+                <span class="flex items-center space-x-2 text-lime-300">
+                  <span>🌬️</span>
+                  <span>Power plants</span>
+                </span>
+                <input type="checkbox" checked data-filter-type="categories" data-filter-key="power_plant" class="rounded bg-slate-900 border-slate-700 text-lime-500 focus:ring-lime-500 h-4 w-4">
+              </label>
+              <label class="flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-800/60 cursor-pointer">
                 <span class="flex items-center space-x-2 text-sky-300">
                   <span>⚓</span>
                   <span>Import terminals & ports</span>
@@ -191,6 +198,13 @@ const description = 'Explore oil fields, mines, ports, pipelines and refineries 
                   <span>Road corridors</span>
                 </span>
                 <input type="checkbox" checked data-filter-type="categories" data-filter-key="road_corridor" class="rounded bg-slate-900 border-slate-700 text-blue-500 focus:ring-blue-500 h-4 w-4">
+              </label>
+              <label class="flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-800/60 cursor-pointer">
+                <span class="flex items-center space-x-2 text-lime-300">
+                  <span>🔌</span>
+                  <span>Power lines</span>
+                </span>
+                <input type="checkbox" checked data-filter-type="categories" data-filter-key="power_line" class="rounded bg-slate-900 border-slate-700 text-lime-500 focus:ring-lime-500 h-4 w-4">
               </label>
               <label class="flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-800/60 cursor-pointer">
                 <span class="flex items-center space-x-2 text-teal-300">

@@ -61,6 +61,11 @@ body {
   --route-speed: 18s;
 }
 
+.power-glow {
+  stroke-dasharray: 12, 4;
+  --route-speed: 10s;
+}
+
 .road-glow {
   stroke-dasharray: 2, 6;
   --route-speed: 20s;

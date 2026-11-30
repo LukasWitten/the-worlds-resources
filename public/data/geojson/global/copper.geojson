@@ -6,7 +6,7 @@
     "resource": "copper",
     "country": "Global / Chile & Zambia to Germany",
     "version": "1.0.0",
-    "last_updated": "2026-11-24",
+    "last_updated": "2026-11-30",
     "description": "Global copper supply chains from mines in Chile and Zambia through export ports and sea lanes to the Aurubis copper smelter in Hamburg and downstream cable and transformer plants in Germany.",
     "primary_sources": [
       "U.S. Geological Survey (USGS) Mineral Commodity Summaries: Copper",
@@ -162,9 +162,9 @@
           "everyday_impact": "Delays or congestion at this single East African port can ripple through European and Asian metal supply chains."
         },
         "source": {
-          "name": "Tanzania Ports Authority",
-          "url": "https://www.ports.go.tz/",
-          "year": 2025
+          "name": "The Citizen – How Dar es Salaam port is ready to revolutionise Zambia’s exports",
+          "url": "https://thecitizen.co.tz/tanzania/business/how-dar-es-salaam-port-is-ready-to-revolutionise-zambia-s-exports-and-outpace-regional-competitors-4758860",
+          "year": 2024
         }
       }
     },
@@ -195,13 +195,13 @@
         ],
         "aha_moment": {
           "title": "From ocean bulk carrier straight to the smelter",
-          "explanation": "Hamburg is both Germany's largest seaport and home to Europe's largest copper smelter just a few kilometres upriver, keeping land transport of heavy raw ore concentrate to a minimum.",
+          "explanation": "Hamburg is both Germany's largest seaport and home to Aurubis' largest copper smelter (about 400,000 tonnes of copper a year) just a few kilometres upriver, keeping land transport of heavy raw ore concentrate to a minimum.",
           "everyday_impact": "A large share of the copper used in German power lines, appliances and trains arrives through these Elbe berths."
         },
         "source": {
-          "name": "Port of Hamburg (Hafen Hamburg Marketing)",
-          "url": "https://www.hafen-hamburg.de/en/",
-          "year": 2025
+          "name": "Aurubis – Environmental protection at the Hamburg site",
+          "url": "https://www.aurubis.com/en/verantwortung/umwelt-energie-und-klima/umweltschutz-an-den-standorten/umweltschutz-am-standort-hamburg",
+          "year": 2026
         }
       }
     },
@@ -278,9 +278,9 @@
           "everyday_impact": "Carries power from substations and wind farms to city neighbourhoods, EV charging stations and homes."
         },
         "source": {
-          "name": "NKT – Power cable solutions",
-          "url": "https://www.nkt.com/",
-          "year": 2025
+          "name": "NKT – Order for two power cable projects and additional high-voltage capacity in Cologne",
+          "url": "https://nkt.com/news-press-releases/nkt-secures-order-for-two-power-cable-projects-and-invests-in-additional-high-voltage-capacity-in-germany",
+          "year": 2024
         }
       }
     },
@@ -581,7 +581,7 @@
         "capacity": "Overland copper export corridor (rail and road)",
         "flow_direction": "Kansanshi (Zambia) → Kapiri Mposhi → Mbeya → Port of Dar es Salaam (Tanzania)",
         "summary": "Overland rail and highway freight corridor linking Zambia's copper mines with the Indian Ocean port of Dar es Salaam.",
-        "description": "Copper anodes and cathodes from Zambia's North-Western Province and Copperbelt move east through Kapiri Mposhi along the TAZARA railway and parallel TANZAM highway across Tanzania to the Port of Dar es Salaam.",
+        "description": "Copper anodes and cathodes from Zambia's North-Western Province and Copperbelt move east through Kapiri Mposhi along the TAZARA railway and parallel TANZAM highway across Tanzania to the Port of Dar es Salaam. Because the railway carries only a fraction of its design capacity, much of the copper travels by truck.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Copper anodes and cathodes in transit"
@@ -592,9 +592,9 @@
           "everyday_impact": "Without overland corridors like this, African copper cannot reach European refineries or electrical manufacturers."
         },
         "source": {
-          "name": "First Quantum Minerals – Zambian operations & logistics",
-          "url": "https://www.first-quantum.com/",
-          "year": 2025
+          "name": "Wikipedia – TAZARA Railway",
+          "url": "https://en.wikipedia.org/wiki/TAZARA_Railway",
+          "year": 2026
         }
       }
     },
@@ -699,7 +699,7 @@
       },
       "properties": {
         "id": "ship-daressalaam-hamburg-copper",
-        "name": "East Africa → Suez → Hamburg Copper Shipping Route",
+        "name": "Dar es Salaam → Suez → Hamburg Copper Shipping",
         "resource": "copper",
         "category": "edge",
         "from_node_id": "port-dar-es-salaam-copper",
@@ -768,9 +768,9 @@
           "everyday_impact": "Tight port-to-plant integration avoids thousands of heavy truck movements through Hamburg's city streets."
         },
         "source": {
-          "name": "Port of Hamburg (Hafen Hamburg Marketing)",
-          "url": "https://www.hafen-hamburg.de/en/",
-          "year": 2025
+          "name": "Aurubis – Environmental protection at the Hamburg site",
+          "url": "https://www.aurubis.com/en/verantwortung/umwelt-energie-und-klima/umweltschutz-an-den-standorten/umweltschutz-am-standort-hamburg",
+          "year": 2026
         }
       }
     },
@@ -799,7 +799,7 @@
       },
       "properties": {
         "id": "rail-aurubis-nkt-cologne",
-        "name": "Copper Wire Rod Corridor (Hamburg → Cologne)",
+        "name": "Refined Copper Corridor (Hamburg → Cologne)",
         "resource": "copper",
         "category": "edge",
         "from_node_id": "copper-aurubis-hamburg",
@@ -808,10 +808,10 @@
         "status": "operational",
         "country": "DE",
         "operator": "German rail and road freight operators",
-        "capacity": "Continuous-cast copper wire rod coils for cable manufacturing",
+        "capacity": "Refined copper for cable manufacturing",
         "flow_direction": "Aurubis Hamburg → Rhine-Ruhr / NKT Cable Plant Cologne",
         "summary": "Inland freight corridor supplying refined copper wire rod from Hamburg to high-voltage cable manufacturing in Cologne.",
-        "description": "Coils of continuous-cast copper wire rod produced at Aurubis in Hamburg are shipped southwest across northern Germany and the Ruhr area to cable makers along the Rhine such as NKT in Cologne.",
+        "description": "Refined copper from Aurubis travels southwest across northern Germany and the Ruhr area to cable makers along the Rhine such as NKT in Cologne. The route shows a typical supply path, not a documented supply contract.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Refined copper rod for power cables"
@@ -822,9 +822,9 @@
           "everyday_impact": "Directly connects Hamburg's copper refinery to the underground power cables laid in German cities and wind-power corridors."
         },
         "source": {
-          "name": "Aurubis AG / NKT",
-          "url": "https://www.nkt.com/",
-          "year": 2025
+          "name": "Aurubis – Environmental protection at the Hamburg site",
+          "url": "https://www.aurubis.com/en/verantwortung/umwelt-energie-und-klima/umweltschutz-an-den-standorten/umweltschutz-am-standort-hamburg",
+          "year": 2026
         }
       }
     },
@@ -869,7 +869,7 @@
         "capacity": "Refined copper cathodes and shapes for electrical engineering",
         "flow_direction": "Aurubis Hamburg → Central Germany → Siemens Energy Transformer Factory Nuremberg",
         "summary": "North-south freight corridor delivering refined copper from Hamburg to heavy electrical and transformer manufacturing in Franconia.",
-        "description": "Refined copper shapes and rod from Hamburg travel south along Germany's main north-south freight axis toward industrial electrical engineering centres in Bavaria, including power transformer manufacturing in Nuremberg.",
+        "description": "Refined copper from Hamburg travels south along Germany's main north-south freight axis toward electrical engineering centres in Bavaria, including power transformer manufacturing in Nuremberg. The route shows a typical supply path, not a documented supply contract.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Refined copper for power transformers"
@@ -880,9 +880,9 @@
           "everyday_impact": "Supplies the metal heart of the transformers that keep regional power grids stable."
         },
         "source": {
-          "name": "Aurubis AG / Siemens Energy",
-          "url": "https://www.siemens-energy.com/",
-          "year": 2025
+          "name": "Aurubis – Environmental protection at the Hamburg site",
+          "url": "https://www.aurubis.com/en/verantwortung/umwelt-energie-und-klima/umweltschutz-an-den-standorten/umweltschutz-am-standort-hamburg",
+          "year": 2026
         }
       }
     }

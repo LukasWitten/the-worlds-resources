@@ -12,16 +12,18 @@ import { mapState } from './mapState.js';
 const TYPE_ICONS = {
   oil_field: '🛢️',
   extraction_site: '⛏️',
+  power_plant: '🌬️',
   import_hub: '⚓',
   processing_hub: '🏭',
   storage_hub: '🏬',
   transit_point: '🧭',
   rail_corridor: '🚂',
   road_corridor: '🚚',
+  power_line: '🔌',
   shipping_route: '🚢'
 };
 
-const ROUTE_TYPES = new Set(['pipeline', 'rail_corridor', 'road_corridor', 'shipping_route']);
+const ROUTE_TYPES = new Set(['pipeline', 'rail_corridor', 'road_corridor', 'shipping_route', 'power_line']);
 
 /** Icon for a node; for routes a short line in the route's map color (plus 🚢/🚂/🚚). */
 function chainIcon(feature) {
@@ -97,6 +99,8 @@ class Inspector {
       pipeline: '<span class="px-2.5 py-1 text-xs rounded-full bg-indigo-950 text-indigo-400 border border-indigo-800">⚡ Pipeline Corridor</span>',
       rail_corridor: '<span class="px-2.5 py-1 text-xs rounded-full bg-yellow-950 text-yellow-400 border border-yellow-800">🚂 Rail Freight Corridor</span>',
       road_corridor: '<span class="px-2.5 py-1 text-xs rounded-full bg-blue-950 text-blue-400 border border-blue-800">🚚 Road Freight Corridor</span>',
+      power_line: '<span class="px-2.5 py-1 text-xs rounded-full bg-lime-950 text-lime-300 border border-lime-800">🔌 Power Line</span>',
+      power_plant: '<span class="px-2.5 py-1 text-xs rounded-full bg-lime-950 text-lime-300 border border-lime-800">🌬️ Power Plant</span>',
       shipping_route: '<span class="px-2.5 py-1 text-xs rounded-full bg-teal-950 text-teal-400 border border-teal-800">🚢 Ocean Shipping Route</span>'
     }[p.type] || '<span class="px-2.5 py-1 text-xs rounded-full bg-slate-800 text-slate-300">Infrastructure</span>';
 
@@ -163,7 +167,7 @@ class Inspector {
             </div>
             <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
               <span class="text-slate-500 block mb-1">Status</span>
-              <span class="font-semibold text-emerald-400 text-sm capitalize">${p.status === 'operational' ? 'Operational' : 'Under development / Active'}</span>
+              <span class="font-semibold text-emerald-400 text-sm capitalize">${p.status === 'operational' ? 'Operational' : p.status === 'planned' ? 'Planned / under construction' : 'Under development / Active'}</span>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
               <span class="text-slate-500 block mb-1">Supply-chain stage</span>

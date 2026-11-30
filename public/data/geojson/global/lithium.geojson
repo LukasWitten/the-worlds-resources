@@ -6,7 +6,7 @@
     "resource": "lithium",
     "country": "Global / Chile, Argentina & Australia to Europe & China",
     "version": "1.1.0",
-    "last_updated": "2026-11-24",
+    "last_updated": "2026-11-30",
     "description": "Intercontinental supply chains of lithium: brine extraction in Chile and Argentina and hard-rock spodumene mining in Western Australia, connected via ports and sea lanes to refining and battery cathode manufacturing in China and Germany.",
     "primary_sources": [
       "USGS (U.S. Geological Survey) Lithium Mineral Commodity Summaries",
@@ -34,7 +34,7 @@
         "status": "operational",
         "country": "CL",
         "operator": "SQM / Albemarle",
-        "capacity": "approx. 180,000 tonnes of lithium carbonate equivalent (LCE) / year",
+        "capacity": "approx. 56,000 tonnes of lithium content mined in Chile in 2025 (about 300,000 tonnes of LCE), from the two brine operations on the salar",
         "summary": "The world’s richest lithium deposit, in South America’s ‘Lithium Triangle’.",
         "description": "Located at 2,300 metres altitude. Lithium-bearing brine is pumped to the surface from underground reservoirs and concentrated over months in huge evaporation ponds by the intense sunshine of the Atacama Desert.",
         "supply_chain_stage": "extraction",
@@ -44,13 +44,13 @@
         ],
         "aha_moment": {
           "title": "From salt lake to your smartphone",
-          "explanation": "Every smartphone contains about 2 to 3 grams of pure lithium, an electric car battery between 8 and 12 kilograms. Nearly half of the world’s reserves lie here in the Chilean Andes.",
+          "explanation": "About 88% of the world’s lithium goes into batteries, from smartphones to electric cars. About a quarter of the world’s known reserves lie in Chile.",
           "everyday_impact": "Provides the cordless energy for modern laptops, electric cars and energy storage."
         },
         "source": {
-          "name": "USGS Mineral Commodity Summaries: Lithium",
-          "url": "https://www.usgs.gov",
-          "year": 2025
+          "name": "USGS Mineral Commodity Summaries 2026: Lithium",
+          "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
+          "year": 2026
         }
       }
     },
@@ -73,8 +73,8 @@
         "country": "CL",
         "operator": "Empresa Portuaria Antofagasta (EPA)",
         "capacity": "Central Pacific export hub for Chilean minerals",
-        "summary": "The world’s gateway for lithium and copper exports overseas.",
-        "description": "This is where the dried and refined white lithium carbonate powder is loaded into containers and onto cargo ships for transport to Europe and Asia.",
+        "summary": "Pacific port close to Chile’s lithium carbonate plants and copper mines.",
+        "description": "Near Antofagasta, chemical plants such as Albemarle’s La Negra turn concentrated brine from the Salar de Atacama into white lithium carbonate powder. Ports on this coast load it into containers for Europe and Asia.",
         "supply_chain_stage": "transport",
         "consumer_products": [
           "Global seaborne raw materials trade"
@@ -85,9 +85,9 @@
           "everyday_impact": "Links the driest desert on Earth with Germany’s high-tech factories."
         },
         "source": {
-          "name": "Port of Antofagasta annual report",
-          "url": "https://www.anfport.cl",
-          "year": 2025
+          "name": "Albemarle Chile – Lithium processing at La Negra",
+          "url": "https://www.albemarle.com/cl/en/what-we-offer/reliable-supply/la-negra",
+          "year": 2026
         }
       }
     },
@@ -118,13 +118,13 @@
         ],
         "aha_moment": {
           "title": "From ocean giant to rail",
-          "explanation": "State-of-the-art automated cranes lift the containers from ship to freight train within minutes, ensuring a seamless supply chain for electric mobility.",
+          "explanation": "At Altenwerder, driverless vehicles carry containers from the ship cranes to the yard, and the terminal’s own rail station loads them onto freight trains.",
           "everyday_impact": "Without the Port of Hamburg, production of German electric vehicles would come to a halt."
         },
         "source": {
-          "name": "HHLA sustainability report",
-          "url": "https://hhla.de",
-          "year": 2025
+          "name": "HHLA – CTA Hamburg: the Container Terminal Altenwerder",
+          "url": "https://hhla.de/en/the-power-of-networks/automation/cta-hamburg-the-container-terminal-altenwerder",
+          "year": 2026
         }
       }
     },
@@ -146,9 +146,9 @@
         "status": "operational",
         "country": "DE",
         "operator": "BASF SE",
-        "capacity": "Cathode material for approx. 400,000 electric vehicles / year",
-        "summary": "Europe’s most modern large-scale production of cathode active materials (CAM) and battery recycling.",
-        "description": "In Schwarzheide (Brandenburg), BASF synthesises high-purity cathode materials from imported lithium, nickel, cobalt and manganese. They are delivered directly to European battery cell makers such as ACC and CATL and to German carmakers.",
+        "capacity": "Initial capacity: cathode material for approx. 400,000 electric vehicles / year",
+        "summary": "Large-scale production of cathode active materials (CAM) for electric-car batteries in Lusatia.",
+        "description": "In Schwarzheide (Brandenburg), BASF synthesises high-purity cathode materials from imported lithium, nickel, cobalt and manganese. The cathode material goes to battery cell makers in Europe.",
         "supply_chain_stage": "processing",
         "consumer_products": [
           "Lithium-ion battery cells for electric cars",
@@ -161,9 +161,9 @@
           "everyday_impact": "Your next electric car or the solar battery in your basement uses material refined right here."
         },
         "source": {
-          "name": "BASF Battery Materials press releases",
-          "url": "https://www.basf.com",
-          "year": 2025
+          "name": "BASF – BASF further invests in Europe for battery materials (Schwarzheide)",
+          "url": "https://www.basf.com/global/en/media/news-releases/2020/02/p-20-127",
+          "year": 2020
         }
       }
     },
@@ -307,9 +307,9 @@
         "to_node_id": "port-hamburg-lithium",
         "type": "shipping_route",
         "status": "operational",
-        "operator": "International container shipping lines (Hapag-Lloyd, Maersk)",
+        "operator": "International container lines, e.g. Hapag-Lloyd’s weekly SWX service",
         "length_km": 12850,
-        "capacity": "Regular overseas liner service",
+        "capacity": "Weekly liner services between North Europe and the west coast of South America",
         "flow_direction": "Antofagasta (Chile) → Pacific → Panama Canal → Caribbean → North Atlantic → English Channel → Hamburg",
         "summary": "Intercontinental deep-sea transport artery for the global energy transition.",
         "description": "Covers almost 13,000 kilometres: from the Pacific through the locks of the Panama Canal into the Caribbean, across the North Atlantic and through the North Sea straight into the Elbe estuary to Hamburg.",
@@ -323,9 +323,9 @@
           "everyday_impact": "Illustrates the enormous global division of labour – and dependence – behind modern future technologies."
         },
         "source": {
-          "name": "World Shipping Council / BGR raw materials report",
-          "url": "https://www.bgr.bund.de",
-          "year": 2025
+          "name": "Hapag-Lloyd – North Europe – South America West Coast Service (SWX)",
+          "url": "https://www.hapag-lloyd.com/en/services-information/news/2021/09/updates-for-our-north-europe---south-america-west-coast-service-.html",
+          "year": 2021
         }
       }
     },
@@ -377,12 +377,12 @@
         ],
         "aha_moment": {
           "title": "Low-emission transport right to the factory gate",
-          "explanation": "A single freight train replaces up to 52 trucks on the A24 and A13 motorways and brings the raw material directly to the chemical reactor.",
+          "explanation": "According to DB Cargo, a single freight train replaces around 52 trucks – and brings the raw material straight to the plant’s rail siding.",
           "everyday_impact": "Secures just-in-time production without traffic jams on the roads."
         },
         "source": {
-          "name": "DB Cargo network overview",
-          "url": "https://www.dbcargo.com",
+          "name": "DB Cargo – Sustainable logistics becomes a competitive factor (DVZ ZERO 2025)",
+          "url": "https://www.dbcargo.com/rail-de-en/logistics-news/dvz-zero-2025-db-cargo-sustainable-logistics-13692428",
           "year": 2025
         }
       }
@@ -413,10 +413,10 @@
         "status": "operational",
         "country": "CL",
         "operator": "Mining operators / Chilean logistics (e.g. SQM, Albemarle supply chains)",
-        "capacity": "Concentrated lithium products to export port",
+        "capacity": "Concentrated brine (about 6% lithium) in tanker trucks",
         "length_km": 220,
         "summary": "Land transport corridor from the Salar de Atacama brine operations to the Pacific export port of Antofagasta.",
-        "description": "Lithium carbonate and related products produced at the Salar de Atacama are moved by road and rail roughly 200–250 km west to the port of Antofagasta. From there they are loaded onto ships for the intercontinental route to Europe.",
+        "description": "The salt flat itself only produces a concentrated brine. Tanker trucks carry it about 200 km west to chemical plants near Antofagasta, such as Albemarle’s La Negra plant, where it is turned into lithium carbonate for export.",
         "flow_direction": "Salar de Atacama → Port of Antofagasta → Ocean vessels",
         "supply_chain_stage": "transport",
         "consumer_products": [
@@ -426,13 +426,13 @@
         ],
         "aha_moment": {
           "title": "From desert brine to the Pacific",
-          "explanation": "After lithium is extracted from the salt flats, it still has to cross the desert to the coast. Only then does the long sea journey to Europe begin.",
+          "explanation": "The sun concentrates the brine from about 0.2% to 6% lithium. Even then it still has to cross the desert to the coast, where the white powder is made. Only then does the long sea journey to Europe begin.",
           "everyday_impact": "Every lithium shipment that later arrives in Hamburg has first travelled this short but essential desert corridor."
         },
         "source": {
-          "name": "Chilean mining & port logistics / open data",
-          "year": "2025",
-          "url": "https://www.usgs.gov"
+          "name": "Albemarle Chile – Salar de Atacama",
+          "url": "https://www.albemarle.com/cl/en/what-we-offer/reliable-supply/salar-de-atacama",
+          "year": 2026
         }
       }
     },
@@ -609,7 +609,7 @@
       },
       "properties": {
         "id": "route-greenbushes-bunbury",
-        "name": "Greenbushes → Port of Bunbury Spodumene Road Haulage",
+        "name": "Greenbushes → Bunbury Spodumene Trucking",
         "resource": "lithium",
         "category": "edge",
         "from_node_id": "lithium-greenbushes",
@@ -801,9 +801,9 @@
           "everyday_impact": "Bridges the ocean voyage from Australia to the factories producing battery chemicals."
         },
         "source": {
-          "name": "Tianqi Lithium",
-          "url": "https://www.tianqilithium.com/",
-          "year": 2025
+          "name": "Wikipedia – Zhangjiagang",
+          "url": "https://en.wikipedia.org/wiki/Zhangjiagang",
+          "year": 2026
         }
       }
     },
@@ -874,7 +874,7 @@
       },
       "properties": {
         "id": "route-olaroz-antofagasta",
-        "name": "Salar de Olaroz → Antofagasta Trans-Andean Corridor (Paso de Jama)",
+        "name": "Olaroz → Antofagasta via Paso de Jama",
         "resource": "lithium",
         "category": "edge",
         "from_node_id": "lithium-salar-olaroz",

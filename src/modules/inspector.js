@@ -72,6 +72,69 @@ class Inspector {
   }
 
   /**
+   * Slide the drawer in. On wide screens it covers the right side of the map; on
+   * phones (main.css) it is a bottom sheet that opens half high ("peek") and can be
+   * pulled up to almost full height or pulled down to close.
+   */
+  open() {
+    if (!this.isOpen) this.sheetExpanded = false;
+    this.addSheetHandle();
+    this.container.classList.remove('translate-x-full');
+    this.container.classList.add('translate-x-0');
+    this.isOpen = true;
+    this.syncBodyState();
+  }
+
+  /** Phones: half-high sheet (false) or almost full height (true). */
+  setSheetExpanded(expanded) {
+    this.sheetExpanded = Boolean(expanded);
+    this.syncBodyState();
+    this.onSheetChange?.(this.sheetExpanded);
+  }
+
+  /** Grip at the top of the bottom sheet (hidden from sm up): tap to toggle, drag up or down. */
+  addSheetHandle() {
+    if (this.container.querySelector('[data-sheet-handle]')) return;
+    const handle = document.createElement('button');
+    handle.type = 'button';
+    handle.dataset.sheetHandle = '';
+    handle.className = 'sm:hidden shrink-0 w-full flex justify-center pt-2.5 pb-1.5 cursor-grab touch-none';
+    handle.innerHTML = '<span class="block w-10 h-1.5 rounded-full bg-slate-600"></span>';
+    const label = () => handle.setAttribute('aria-label', this.sheetExpanded ? 'Shrink panel' : 'Expand panel');
+    label();
+    let startY = null;
+    let dy = 0;
+    handle.addEventListener('pointerdown', (e) => {
+      startY = e.clientY;
+      dy = 0;
+      handle.setPointerCapture(e.pointerId);
+      this.container.style.transition = 'none';
+    });
+    handle.addEventListener('pointermove', (e) => {
+      if (startY === null) return;
+      dy = e.clientY - startY;
+      // The sheet follows the finger downwards; upwards it only expands on release
+      this.container.style.transform = dy > 0 ? `translate3d(0, ${dy}px, 0)` : '';
+    });
+    const end = () => {
+      if (startY === null) return;
+      startY = null;
+      this.container.style.transition = '';
+      this.container.style.transform = '';
+      if (Math.abs(dy) < 8) this.setSheetExpanded(!this.sheetExpanded);
+      else if (dy < -40) this.setSheetExpanded(true);
+      else if (dy > 60) {
+        if (this.sheetExpanded) this.setSheetExpanded(false);
+        else this.hide();
+      }
+      label();
+    };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    this.container.prepend(handle);
+  }
+
+  /**
    * Show other content in the drawer, e.g. the country panel of the export view.
    * kind names the content (inspector.panelKind); onClose runs when it is closed;
    * bind(container) attaches the content's event listeners.
@@ -85,10 +148,7 @@ class Inspector {
     this.container.innerHTML = html;
     this.container.querySelector('[data-close-panel]')?.addEventListener('click', () => this.hide());
     bind?.(this.container);
-    this.container.classList.remove('translate-x-full');
-    this.container.classList.add('translate-x-0');
-    this.isOpen = true;
-    this.syncBodyState();
+    this.open();
   }
 
   show(feature) {
@@ -272,10 +332,7 @@ class Inspector {
       this.toggleFullscreen();
     });
 
-    this.container.classList.remove('translate-x-full');
-    this.container.classList.add('translate-x-0');
-    this.isOpen = true;
-    this.syncBodyState();
+    this.open();
     this.onFeatureChange?.(feature);
   }
 
@@ -401,6 +458,8 @@ class Inspector {
   syncBodyState() {
     document.body.classList.toggle('inspector-open', this.isOpen);
     document.body.classList.toggle('inspector-fullscreen', this.isOpen && this.isFullscreen);
+    document.body.classList.toggle('inspector-sheet-expanded', this.isOpen && Boolean(this.sheetExpanded));
+    this.onVisibilityChange?.(this.isOpen);
   }
 
   hide() {

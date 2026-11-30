@@ -367,10 +367,50 @@ class UIController {
   }
 
   /** Collapsible legend on the map: route colours per resource, place types, marker rings. */
-  renderLegend() {
+  /** Legend of the current view: routes and places, or (export/import view) countries, arcs and routes. */
+  renderLegend(state = mapState.get()) {
     const body = document.getElementById('map-legend-body');
     const toggle = document.getElementById('map-legend-toggle');
     if (!body || !toggle) return;
+    const e = escapeHtml;
+    const heading = (text) => `<h4 class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-1.5">${e(text)}</h4>`;
+    const kind = state.view === 'trade' ? `trade-${state.direction || 'export'}` : 'infrastructure';
+    if (body.dataset.kind !== kind) {
+      body.dataset.kind = kind;
+      body.innerHTML = state.view === 'trade' ? this.tradeLegendHtml(state.direction || 'export', heading) : this.infrastructureLegendHtml(heading);
+    }
+    this.bindLegendToggle(toggle, body);
+  }
+
+  /**
+   * Export/import view: marker colour = lead good of the country, gold ring = global
+   * leader, arcs = trade relations (width by share), solid lines = curated routes.
+   * tradeLegend(direction) is set by the app: { goods: [ids, most frequent first], leaderShare, year }.
+   */
+  tradeLegendHtml(direction, heading) {
+    const e = escapeHtml;
+    const isExport = direction === 'export';
+    const info = this.tradeLegend?.(direction) || { goods: [], leaderShare: 0.15, year: null };
+    const dot = (color, ring = '#0b0f19', size = 12) => `<span class="inline-block rounded-full shrink-0" style="width:${size}px;height:${size}px;background:${color};box-shadow:0 0 0 ${ring === '#0b0f19' ? 1.5 : 2.5}px ${ring}"></span>`;
+    const row = (symbol, label) => `<li class="flex items-center gap-2"><span class="w-6 flex justify-center shrink-0">${symbol}</span><span>${label}</span></li>`;
+    const goodsList = info.goods.map(id => `<li class="flex items-center gap-1.5 min-w-0">${dot(goods.color(id), '#0b0f19', 9)}<span class="truncate">${e(goods.label(id))}</span></li>`).join('');
+    const arc = (w, o = 0.85) => `<span class="inline-block w-6 rounded-full" style="height:${w}px;background:#94a3b8;opacity:${o}"></span>`;
+    const route = '<span class="inline-block w-6 h-[3px] rounded-full bg-slate-400" style="box-shadow:0 0 0 1.5px #f8fafc"></span>';
+    return `
+      <div>${heading('Countries')}<ul class="space-y-1.5">
+        ${row(dot('#94a3b8'), `Colour: the country's lead ${isExport ? 'export' : 'import'}`)}
+        ${row(dot('#94a3b8', '#fbbf24'), `Gold ring: global leader (largest ${isExport ? 'exporter' : 'importer'} or ≥ ${Math.round(info.leaderShare * 100)}% of world ${isExport ? 'exports' : 'imports'})`)}
+        ${row(dot('#94a3b8', '#0b0f19', 18), 'Selected country')}
+      </ul></div>
+      ${goodsList ? `<div>${heading(isExport ? 'Lead exports' : 'Lead imports')}<ul class="grid grid-cols-2 gap-x-3 gap-y-1">${goodsList}</ul></div>` : ''}
+      <div>${heading('Lines')}<ul class="space-y-1.5">
+        ${row(`<span class="flex flex-col gap-0.5">${arc(2)}${arc(6)}</span>`, `Trade relation to a ${isExport ? 'buyer' : 'supplier'}; wider = larger share`)}
+        ${row(route, 'Transport route we have mapped (pipelines, sea routes)')}
+      </ul></div>
+      <p class="text-[10px] text-slate-400 leading-relaxed">Arcs are not transport routes: they join the two countries of a trade. Click a country to see its ${isExport ? 'buyers' : 'suppliers'}. Source: CEPII BACI${info.year ? `, ${info.year}` : ''}.</p>`;
+  }
+
+  infrastructureLegendHtml(heading) {
     const e = escapeHtml;
     const line = (color) => `<span class="inline-block w-5 h-[3px] rounded-full shrink-0" style="background:${color}"></span>`;
     const row = (symbol, label) => `<li class="flex items-center gap-2">${symbol}<span>${e(label)}</span></li>`;
@@ -398,12 +438,13 @@ class UIController {
       row(icon('🧭'), 'Shipping approach')
     ];
 
-    const heading = (text) => `<h4 class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-1.5">${e(text)}</h4>`;
-    body.innerHTML = `
+    return `
       <div>${heading('Routes')}<ul class="space-y-1">${routes.join('')}</ul></div>
       <div>${heading('Places')}<ul class="space-y-1">${places.join('')}</ul></div>
       <p class="text-[10px] text-slate-400 leading-relaxed">The ring around a place shows the colours of the routes connected to it. Click a place or route to see its whole supply chain.</p>`;
+  }
 
+  bindLegendToggle(toggle, body) {
     if (!toggle.dataset.bound) {
       toggle.dataset.bound = 'true';
       toggle.addEventListener('click', () => {

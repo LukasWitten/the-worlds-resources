@@ -40,8 +40,27 @@ async function bootstrap() {
   tradeView.map = mapController;
   tradeView.inspector = inspector;
   tradeView.setState = (patch) => mapState.set(patch);
+  // Legend of the export/import view: lead goods on the map, most frequent first
+  uiController.tradeLegend = (direction) => {
+    const count = new Map();
+    for (const top of Object.values(tradeView.world)) {
+      const good = top[direction]?.[0]?.good;
+      if (good) count.set(good, (count.get(good) || 0) + 1);
+    }
+    return {
+      goods: [...count].sort((a, b) => b[1] - a[1]).map(([g]) => g),
+      leaderShare: tradeView.meta?.selection?.leaderGlobalShare ?? 0.15,
+      year: tradeView.meta?.year ?? null
+    };
+  };
   mapController.onCountryClick = (code) => mapState.set({ country: code, good: null });
   mapController.rightInset = inspectorInset;
+  mapController.bottomInset = sheetInset;
+  inspector.onVisibilityChange = () => { if (!sheetInset()) mapController.setLoose(false); };
+  // Phones: the map keeps what it shows in the part above the bottom sheet
+  inspector.onSheetChange = () => setTimeout(() => {
+    if (mapState.get().view === 'trade') tradeView.refocus();
+  }, 320);
 
   // 4. Initial Render
   mapState.normalize = normalizeMapState;
@@ -58,11 +77,8 @@ async function bootstrap() {
   };
 
   inspector.onShowChain = (features) => {
-    // On phones the inspector covers the map: close it so the chain is visible
-    if (window.innerWidth < 640) {
-      inspector.hide();
-      mapController.highlightChain(new Set(features.map(f => f.properties.id)));
-    }
+    // On phones the bottom sheet goes back to half height, so the chain is visible above it
+    if (window.innerWidth < 640 && inspector.sheetExpanded) inspector.setSheetExpanded(false);
     // Fullscreen reader: go back to the sidebar first and wait for its width
     const wasFullscreen = inspector.isFullscreen;
     if (wasFullscreen) inspector.toggleFullscreen();
@@ -130,6 +146,7 @@ function onMapStateChange(state, changed) {
 
   if (filterChanged) {
     uiController.syncMapControls(state);
+    uiController.renderLegend(state);
     uiController.refreshMap();
     // An open place that the new view doesn't show is closed
     if (state.feature && !uiController.visibleFeatures(state).some(f => f.properties.id === state.feature)) {
@@ -176,6 +193,15 @@ function inspectorInset() {
   const drawer = document.getElementById('inspector-drawer');
   if (!inspector.isOpen || !drawer || window.innerWidth < 640) return 0;
   return drawer.offsetWidth < window.innerWidth ? drawer.offsetWidth : 0;
+}
+
+/** Height in px the bottom sheet covers at the bottom of the map (phones only). */
+function sheetInset() {
+  const drawer = document.getElementById('inspector-drawer');
+  if (!inspector.isOpen || !drawer || window.innerWidth >= 640 || inspector.isFullscreen) return 0;
+  // The sheet's height animates: take the height it is going to have (main.css)
+  const map = document.getElementById('map-canvas');
+  return Math.round((map?.clientHeight || drawer.offsetHeight) * (inspector.sheetExpanded ? 0.92 : 0.55));
 }
 
 // Bootstrap once DOM is ready

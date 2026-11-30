@@ -53,3 +53,27 @@ test('the story plays with frameAt: arcs revealed earlier stay visible', () => {
   assert.equal(frame.visible.get(arcId('copper', 'CL', 'JP')), 1);
   assert.ok(frame.camera.bounds);
 });
+
+test('bundled arcs start at the hub, end at their partners and share a trunk per direction', async () => {
+  const { bundledArcs } = await import('../src/modules/mapStyle.js');
+  const hub = [-71, -35];
+  const ends = [[104, 35], [127, 36], [138, 36], [-98, 39], [-47, -15]];
+  const lines = bundledArcs(hub, ends);
+  assert.equal(lines.length, ends.length);
+  lines.forEach((line, i) => {
+    assert.deepEqual(line[0], hub);
+    assert.deepEqual(line.at(-1).map(v => Math.round(v * 1e6) / 1e6), ends[i]);
+  });
+  // China, Korea and Japan lie in a similar direction: their arcs run together at first
+  assert.deepEqual(lines[0][1], lines[1][1]);
+  assert.deepEqual(lines[1][1], lines[2][1]);
+  // The United States lie the other way: that arc leaves on its own
+  assert.notDeepEqual(lines[3][1], lines[0][1]);
+});
+
+test('a single partner in its direction gets a plain curved arc', async () => {
+  const { bundledArcs } = await import('../src/modules/mapStyle.js');
+  const [line] = bundledArcs([0, 0], [[10, 0]]);
+  assert.deepEqual(line[0], [0, 0]);
+  assert.ok(line[20][1] > 0.3, 'bends off the straight line');
+});

@@ -12,7 +12,10 @@
 import { trade, REST_OF_WORLD } from './trade.js';
 import { goods } from './goods.js';
 import { escapeHtml } from './html.js';
-import { arcLine, arcWidth } from './mapStyle.js';
+import { bundledArcs, arcWidth } from './mapStyle.js';
+import { supplyChain } from './supplyChain.js';
+import { dataService } from './dataService.js';
+import { getEdgeColor } from './colors.js';
 import { exportStory, countryId, arcId } from './tradeStory.js';
 import { pageFor, routePageFor } from './pages.js';
 
@@ -92,9 +95,15 @@ class TradeView {
       const list = profile?.[direction === 'export' ? 'exports' : 'imports'] || [];
       row = list.find(r => r.good === state.good) || list.find(r => r.good === profile.top[direction][0]) || list[0] || null;
     }
+    await this.loadCorridorFlows(selected, row, direction);
+    if (token !== this.token) return;
     this.map.setTrade({
       type: 'FeatureCollection',
-      features: [...this.markerFeatures(direction, selected, row), ...this.arcFeatures(selected, row, direction)]
+      features: [
+        ...this.arcFeatures(selected, row, direction),
+        ...this.routeFeatures(selected, row, direction),
+        ...this.markerFeatures(direction, selected, row)
+      ]
     });
     if (selected && profile) {
       this.showPanel(profile, row, direction);
@@ -137,38 +146,143 @@ class TradeView {
     return features;
   }
 
-  /** Arcs from the selected country to the largest partners for the chosen good. */
+  /** Arcs from the selected country to the largest partners for the chosen good, bundled at the country. */
   arcFeatures(selected, row, direction) {
     if (!selected || !row) return [];
     const home = this.anchor(selected);
     if (!home) return [];
     const color = goods.color(row.good);
-    return row.partners
-      .filter(([c]) => c !== REST_OF_WORLD && this.anchor(c))
-      .slice(0, ARC_BUYERS)
-      .map(([code, value, share]) => {
-        const [from, to] = direction === 'export' ? [selected, code] : [code, selected];
-        return {
-          type: 'Feature',
-          geometry: { type: 'LineString', coordinates: arcLine(this.anchor(from), this.anchor(to)) },
-          properties: {
-            id: arcId(row.good, from, to),
-            kind: 'arc',
-            _color: color,
-            _width: arcWidth(share),
-            _tip: `<div class="text-xs font-sans"><strong class="text-white">${e(this.name(from))} → ${e(this.name(to))}</strong><br>`
-              + `<span class="text-slate-300">${e(goods.label(row.good))}: ${usd(value)} · ${pct(share)}</span><br>`
-              + `<span class="text-slate-500">Trade relation, not a transport route</span></div>`
-          }
-        };
+    const partners = row.partners
+      .filter(([c]) => c !== REST_OF_WORLD && c !== selected && this.anchor(c))
+      .slice(0, ARC_BUYERS);
+    const curated = new Set(this.corridorsFor(selected, row.good, direction).map(c => c.partner));
+    const lines = bundledArcs(home, partners.map(([c]) => this.anchor(c)));
+    return partners.map(([code, value, share], i) => {
+      const [from, to] = direction === 'export' ? [selected, code] : [code, selected];
+      const hasRoute = curated.has(code);
+      return {
+        type: 'Feature',
+        geometry: { type: 'LineString', coordinates: direction === 'export' ? lines[i] : [...lines[i]].reverse() },
+        properties: {
+          id: arcId(row.good, from, to),
+          kind: 'arc',
+          _color: color,
+          _width: arcWidth(share),
+          // Where the real route is drawn, the arc steps back
+          _opacity: hasRoute ? 0.35 : 0.85,
+          _tip: `<div class="text-xs font-sans"><strong class="text-white">${e(this.name(from))} → ${e(this.name(to))}</strong><br>`
+            + `<span class="text-slate-300">${e(goods.label(row.good))}: ${usd(value)} · ${pct(share)}</span><br>`
+            + `<span class="text-slate-500">${hasRoute ? 'Trade relation; the solid line shows the transport route' : 'Trade relation, not a transport route'}</span></div>`
+        }
+      };
+    });
+  }
+
+  /**
+   * Curated corridors (supplyChain.corridors()) that carry the chosen good between
+   * the selected country and a trade partner, in the view's direction:
+   * [{ partner, corridor, value, share, rank }]. Value, share and rank come from
+   * all bilateral flows of the good (loaded by loadCorridorFlows); null where
+   * the trade data records no flow of at least $1 million.
+   */
+  corridorsFor(selected, good, direction) {
+    if (!selected || !good) return [];
+    let list;
+    try {
+      list = supplyChain.corridors();
+    } catch {
+      return [];
+    }
+    const flows = this.corridorFlows?.key === `${selected}|${good}|${direction}` ? this.corridorFlows.byPartner : new Map();
+    return list
+      .filter(c => c.good === good && c.from !== c.to && (direction === 'export' ? c.from === selected : c.to === selected))
+      .map(c => {
+        const partner = direction === 'export' ? c.to : c.from;
+        const flow = flows.get(partner);
+        return { partner, corridor: c, value: flow?.value ?? null, share: flow?.share ?? null, rank: flow?.rank ?? null };
       });
+  }
+
+  /** Bilateral flows of the good for the selected country, where curated corridors need their figures. */
+  async loadCorridorFlows(selected, row, direction) {
+    this.corridorFlows = null;
+    if (!row || !this.corridorsFor(selected, row.good, direction).length) return;
+    const flows = await trade.flowsOf(row.good, { country: selected, direction }).catch(() => []);
+    const byPartner = new Map();
+    flows
+      .filter(f => f.from !== REST_OF_WORLD && f.to !== REST_OF_WORLD)
+      .sort((a, b) => b.valueUsd - a.valueUsd)
+      .forEach((f, i) => {
+        const partner = direction === 'export' ? f.to : f.from;
+        byPartner.set(partner, { value: f.valueUsd, share: row.valueUsd ? f.valueUsd / row.valueUsd : null, rank: i + 1 });
+      });
+    this.corridorFlows = { key: `${selected}|${row.good}|${direction}`, byPartner };
+  }
+
+  /** The real transport routes of those corridors (curated lines from the infrastructure data). */
+  routeFeatures(selected, row, direction) {
+    if (!selected || !row) return [];
+    const features = [];
+    const seen = new Set();
+    for (const { partner, corridor } of this.corridorsFor(selected, row.good, direction)) {
+      for (const id of corridor.ids) {
+        const f = dataService.getFeatureById(id);
+        const type = f?.geometry?.type;
+        if (!f || seen.has(id) || (type !== 'LineString' && type !== 'MultiLineString')) continue;
+        seen.add(id);
+        const p = f.properties || {};
+        const parts = type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates];
+        for (const coordinates of parts) {
+          features.push({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates },
+            properties: {
+              id: `route:${id}`,
+              kind: 'route',
+              _color: getEdgeColor(f),
+              _tip: `<div class="text-xs font-sans"><strong class="text-white">${e(p.name || 'Route')}</strong><br>`
+                + `<span class="text-slate-300">Transport route ${e(this.name(corridor.from))} → ${e(this.name(corridor.to))}</span><br>`
+                + `<span class="text-slate-500">Curated from operator and agency sources</span></div>`
+            }
+          });
+        }
+      }
+    }
+    return features;
   }
 
   /** Fit the selected country and its arcs (with their curves) into the part of the map beside the panel. */
   focusArcs(selected, row, direction = 'export') {
-    const arcs = this.arcFeatures(selected, row, direction);
+    this.focused = { selected, row, direction };
+    const arcs = [...this.arcFeatures(selected, row, direction), ...this.routeFeatures(selected, row, direction)];
     const points = arcs.length ? arcs.flatMap(f => f.geometry.coordinates) : [this.anchor(selected)].filter(Boolean);
     this.map.fitPoints(points);
+  }
+
+  /** Fit the last focused country again (e.g. after the bottom sheet changed its height). */
+  refocus() {
+    if (this.focused) {
+      const { selected, row, direction } = this.focused;
+      this.focusArcs(selected, row, direction);
+    }
+  }
+
+  /** Panel section: curated transport routes drawn on the map for this good. */
+  routesHtml(code, row, direction) {
+    const list = this.corridorsFor(code, row.good, direction);
+    if (!list.length) return '';
+    const isExport = direction === 'export';
+    const items = list.map(({ partner, value, share, rank }) => {
+      const [from, to] = isExport ? [code, partner] : [partner, code];
+      const figures = value != null
+        ? `${usd(value)}${share != null ? ` · ${pct(share)}` : ''} · #${rank} ${isExport ? 'buyer' : 'supplier'}`
+        : `under $1 million in ${this.meta?.year || 'the data year'}`;
+      return `<li class="flex items-baseline gap-2"><span class="inline-block w-4 h-[3px] rounded-full shrink-0 self-center ring-1 ring-white/70" style="background:${goods.color(row.good)}"></span><span class="text-slate-200">${e(this.name(from))} → ${e(this.name(to))}</span><span class="ml-auto text-xs tabular-nums text-slate-400">${figures}</span></li>`;
+    }).join('');
+    return `
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-6 mb-2">Transport routes on the map</h3>
+        <ul class="space-y-1.5 text-sm">${items}</ul>
+        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Solid lines show how the ${e(goods.label(row.good).toLowerCase())} actually travels: pipelines, sea routes and terminals we have mapped from operator and agency sources.</p>`;
   }
 
   showPanel(profile, row, direction) {
@@ -209,6 +323,7 @@ class TradeView {
           }).join('')}
           ${rest > 0.001 ? `<li class="flex items-baseline gap-2 text-slate-500"><span>Rest of the world (${row.partnerCount - shown.length} countries)</span><span class="ml-auto w-12 text-right tabular-nums">${pct(rest)}</span></li>` : ''}
         </ol>
+        ${this.routesHtml(code, row, direction)}
         ${!isExport && row.hhi != null ? `<p class="text-xs text-slate-400 mt-2">Supplier concentration (HHI): ${row.hhi.toFixed(2)}</p>` : ''}`;
     }
 

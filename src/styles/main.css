@@ -237,12 +237,31 @@ body.inspector-fullscreen #map-legend {
   display: none !important;
 }
 @media (max-width: 639px) {
-  body.inspector-open #sidebar-toggle-btn,
-  body.inspector-open #navbar-toggle-btn,
-  body.inspector-open #map-legend,
-  body.inspector-open #map-view-chip {
+  body.inspector-open #map-view-chip,
+  body.inspector-sheet-expanded #sidebar-toggle-btn,
+  body.inspector-sheet-expanded #navbar-toggle-btn,
+  body.inspector-sheet-expanded #map-legend {
     display: none !important;
   }
+}
+
+/* Phones: the inspector is a bottom sheet (inspector.js). It opens half high, so the
+   map stays visible above it; pulled up it covers almost the whole map. */
+@media (max-width: 639px) {
+  #inspector-drawer {
+    top: auto;
+    bottom: 0;
+    height: 55%;
+    border-left-width: 0;
+    border-top-width: 1px;
+    border-top-left-radius: 1.25rem;
+    border-top-right-radius: 1.25rem;
+    transition-property: transform, height;
+  }
+  #inspector-drawer.translate-x-full { transform: translate3d(0, 100%, 0); }
+  #inspector-drawer.translate-x-0 { transform: translate3d(0, 0, 0); }
+  body.inspector-sheet-expanded #inspector-drawer { height: 92%; }
+  body.inspector-fullscreen #inspector-drawer { height: 100%; border-radius: 0; }
 }
 
 /* Map on phones: the zoom control sits top right (map.js); keep it below the legend pill */

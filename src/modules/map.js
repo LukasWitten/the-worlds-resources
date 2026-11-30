@@ -186,16 +186,28 @@ class MapController {
     map.addLayer({
       id: 'trade-arcs-glow', type: 'line', source: TRADE, filter: isArc,
       layout: { 'line-cap': 'round' },
-      paint: { 'line-color': ['get', '_color'], 'line-width': ['+', ['get', '_width'], 5], 'line-blur': 4, 'line-opacity': 0.3 }
+      paint: { 'line-color': ['get', '_color'], 'line-width': ['+', ['get', '_width'], 5], 'line-blur': 4, 'line-opacity': ['*', 0.35, ['coalesce', ['get', '_opacity'], 0.85]] }
     });
     map.addLayer({
       id: 'trade-arcs', type: 'line', source: TRADE, filter: isArc,
       layout: { 'line-cap': 'round' },
-      paint: { 'line-color': ['get', '_color'], 'line-width': ['get', '_width'], 'line-opacity': 0.85 }
+      paint: { 'line-color': ['get', '_color'], 'line-width': ['get', '_width'], 'line-opacity': ['coalesce', ['get', '_opacity'], 0.85] }
+    });
+    // Curated transport routes of the selected country's partners: a solid line with a light casing
+    const isRoute = ['==', ['get', 'kind'], 'route'];
+    map.addLayer({
+      id: 'trade-routes-casing', type: 'line', source: TRADE, filter: isRoute,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#f8fafc', 'line-width': 5.5, 'line-opacity': 0.9 }
     });
     map.addLayer({
-      id: 'trade-arcs-hit', type: 'line', source: TRADE, filter: isArc,
-      paint: { 'line-color': '#000', 'line-width': ['+', ['get', '_width'], 10], 'line-opacity': 0 }
+      id: 'trade-routes', type: 'line', source: TRADE, filter: isRoute,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', '_color'], 'line-width': 3 }
+    });
+    map.addLayer({
+      id: 'trade-arcs-hit', type: 'line', source: TRADE, filter: ['any', isArc, isRoute],
+      paint: { 'line-color': '#000', 'line-width': ['+', ['coalesce', ['get', '_width'], 4], 10], 'line-opacity': 0 }
     });
     map.addLayer({
       id: 'trade-countries', type: 'circle', source: TRADE, filter: isCountry,
@@ -433,9 +445,40 @@ class MapController {
     }
   }
 
-  /** Padding that keeps a part of the map free on the right (open inspector). */
+  /**
+   * Padding that keeps the part of the map free that the open inspector covers:
+   * the right side on wide screens (rightInset), the bottom sheet on phones (bottomInset()).
+   */
   padding(rightInset = 0) {
-    return { top: 60, left: 60, bottom: 60, right: 60 + rightInset };
+    const bottom = this.bottomInset?.() || 0;
+    this.setLoose(bottom > 0);
+    const height = this.map?.getContainer().clientHeight || 0;
+    // Keep at least a fifth of the map for the content on small screens
+    const top = Math.min(60, Math.max(16, height * 0.08));
+    return { top, left: 60, bottom: Math.min(top + bottom, Math.max(top, height * 0.78 - top)), right: 60 + rightInset };
+  }
+
+  /**
+   * Phones with the bottom sheet open: the world map may move up into the part
+   * above the sheet and zoom out further than the screen height allows. MapLibre
+   * normally keeps the map filling the whole screen, so a country in the south
+   * would stay hidden behind the sheet. Back to normal when the sheet closes.
+   */
+  setLoose(loose) {
+    if (!this.map || Boolean(this.loose) === loose) return;
+    this.loose = loose;
+    if (loose) {
+      this.map.setMinZoom(-1);
+      this.map.setTransformConstrain((lngLat, zoom) => ({
+        center: new maplibregl.LngLat(lngLat.lng, Math.max(-80, Math.min(80, lngLat.lat))),
+        zoom: Math.max(-1, Math.min(this.map.getMaxZoom(), zoom))
+      }));
+    } else {
+      this.map.setTransformConstrain(null);
+      this.map.setMinZoom(0);
+      // Let the normal rules take hold again (the map fills the screen)
+      this.map.easeTo({ center: this.map.getCenter(), zoom: Math.max(this.map.getZoom(), 0), duration: 400 });
+    }
   }
 
   /** Fit a set of features (e.g. a whole supply chain) into view. */
@@ -462,7 +505,7 @@ class MapController {
     if (!this.hasSize() || !feature?.geometry) return;
     if (feature.geometry.type === 'Point') {
       const zoom = Math.max(this.map.getZoom(), 6);
-      this.map.flyTo({ center: feature.geometry.coordinates, zoom, offset: [-rightInset / 2, 0], duration: 1200 });
+      this.map.flyTo({ center: feature.geometry.coordinates, zoom, offset: [-rightInset / 2, -(this.bottomInset?.() || 0) / 2], duration: 1200 });
       return;
     }
     const bounds = featureBounds([feature]);

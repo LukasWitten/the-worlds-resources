@@ -78,3 +78,73 @@ export function arcLine(a, b, { bend = 0.18, points = 32, wrap = false } = {}) {
 
 /** Arc width in px for a share (0–1) of the country's trade in the good. */
 export const arcWidth = (share) => 1.5 + 9 * Math.sqrt(Math.max(0, share));
+
+/**
+ * Trade arcs that leave (or reach) one hub country, lightly bundled at the hub
+ * (EP item 14a): partners in a similar direction share a short trunk before
+ * their arcs fan out, so ten arcs from Chile leave as two or three strands
+ * instead of ten. No general edge bundling: only the part near the hub is shared.
+ *
+ * hub:  [lon, lat] of the selected country
+ * ends: [[lon, lat], …] of its partners
+ * Returns one line per end, each from the hub to its end (the import view
+ * reverses them). Pure, so the same input always gives the same picture.
+ */
+export function bundledArcs(hub, ends, { maxGap = 35, maxSpread = 70, trunk = 0.28, maxTrunk = 22, bend = 0.18, points = 40 } = {}) {
+  const [hx, hy] = hub;
+  const deg = 180 / Math.PI;
+  const items = ends.map(([x, y], i) => {
+    const dx = x - hx, dy = y - hy;
+    return { i, x, y, d: Math.hypot(dx, dy), angle: Math.atan2(dy, dx) * deg };
+  });
+  const lines = new Array(ends.length);
+
+  // Partners at the hub itself (or right next to it) get a plain arc
+  const far = items.filter(it => it.d > 1e-6);
+  for (const it of items) if (it.d <= 1e-6) lines[it.i] = [hub, [it.x, it.y]];
+
+  // Group by direction: sort by angle, start a new group at gaps wider than maxGap
+  // or when a group would spread over more than maxSpread degrees
+  const sorted = [...far].sort((a, b) => a.angle - b.angle);
+  let groups = [];
+  for (const it of sorted) {
+    const g = groups.at(-1);
+    if (g && it.angle - g.at(-1).angle <= maxGap && it.angle - g[0].angle <= maxSpread) g.push(it);
+    else groups.push([it]);
+  }
+  // Angles wrap around at ±180°: join the last and first group if they are close
+  if (groups.length > 1) {
+    const first = groups[0], last = groups.at(-1);
+    if (first[0].angle + 360 - last.at(-1).angle <= maxGap && first.at(-1).angle + 360 - last[0].angle <= maxSpread) {
+      groups = [[...last, ...first], ...groups.slice(1, -1)];
+    }
+  }
+
+  for (const group of groups) {
+    // Shared direction (mean of the unit vectors) and trunk length (a share of the nearest partner's distance)
+    let ux = 0, uy = 0;
+    for (const it of group) { ux += (it.x - hx) / it.d; uy += (it.y - hy) / it.d; }
+    const norm = Math.hypot(ux, uy) || 1;
+    ux /= norm; uy /= norm;
+    const L = Math.min(maxTrunk, trunk * Math.min(...group.map(it => it.d)));
+    const shared = group.length > 1;
+    // Junction: the arcs of a group run together up to here
+    const jx = hx + ux * L * (shared ? 0.55 : 0), jy = hy + uy * L * (shared ? 0.55 : 0);
+    for (const it of group) {
+      const dx = it.x - hx, dy = it.y - hy;
+      // Same bend as arcLine (to the left of the direction of travel), applied near the end
+      const cx = (hx + it.x) / 2 - dy * bend, cy = (hy + it.y) / 2 + dx * bend;
+      const p1 = [jx + ux * L, jy + uy * L];
+      const p2 = [it.x + (cx - it.x) * 0.6, it.y + (cy - it.y) * 0.6];
+      const line = shared ? [[hx, hy]] : [];
+      for (let k = 0; k <= points; k++) {
+        const t = k / points, u = 1 - t;
+        const x = u * u * u * jx + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * it.x;
+        const y = u * u * u * jy + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * it.y;
+        line.push([x, Math.max(-85, Math.min(85, y))]);
+      }
+      lines[it.i] = line;
+    }
+  }
+  return lines;
+}

@@ -1,0 +1,26 @@
+---
+/**
+ * "Cite this page": text and BibTeX (src/lib/cite.js). Readable without
+ * JavaScript; the copy buttons are wired in src/scripts/site.js.
+ */
+import { citation } from '../lib/cite.js';
+
+const { title, path, data, dataLabel } = Astro.props;
+const c = citation({ title, path, data, dataLabel });
+const id = 'cite';
+---
+<h2 id={id}>Cite this page</h2>
+<div class="cite-box text-sm">
+  <p class="!mb-1 text-slate-400">Text</p>
+  <div class="flex items-start gap-2">
+    <p id={`${id}-text`} class="flex-1 rounded-lg border border-slate-800 bg-cardbg/60 p-3 !mb-0">{c.text}</p>
+    <button type="button" data-copy={`${id}-text`} class="hidden shrink-0 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-slate-500 hover:text-white">Copy</button>
+  </div>
+  <details class="mt-3">
+    <summary class="cursor-pointer text-slate-400">BibTeX</summary>
+    <div class="mt-2 flex items-start gap-2">
+      <pre id={`${id}-bibtex`} class="flex-1 overflow-x-auto rounded-lg border border-slate-800 bg-cardbg/60 p-3 text-xs !my-0"><code>{c.bibtex}</code></pre>
+      <button type="button" data-copy={`${id}-bibtex`} class="hidden shrink-0 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-slate-500 hover:text-white">Copy</button>
+    </div>
+  </details>
+</div>

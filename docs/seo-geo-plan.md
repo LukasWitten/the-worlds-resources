@@ -574,7 +574,7 @@ Voraussetzung erfüllt (EP Phase 0 gemergt). Läuft parallel zu A2a (MapLibre). 
 
 ### Phase 3: Zitieren, Einbetten, Herunterladen (ca. 4–5 PT) = Stufe B3
 
-- „Cite this page“ (Text, BibTeX, Datenstand). Optional ein Zenodo-DOI je Datenrelease.
+- „Cite this page“ (Text, BibTeX, Datenstand). Optional ein Zenodo-DOI je Datenrelease. ✅ **Erledigt 30.11.2026** (ohne DOI): Abschnitt `#cite` am Ende der Länder-, Rohstoff-, Routen-, Infrastruktur- und Lieferkettenseiten (`src/components/CitePage.astro`, `src/lib/cite.js`), mit Datenstand je Seite (z. B. „USGS Mineral Commodity Summaries 2026, production 2025; CEPII BACI 2024“, bei Infrastruktur die Quelle). Ohne JavaScript lesbar, Kopierknöpfe nur mit JavaScript. Bewusst ohne „Updated“-Datum, damit sich `<main>` und damit IndexNow nur mit den Daten ändern.
 - Downloads CSV/JSON je Seite, Lizenzhinweis je Datei (6.2).
 - `/embed/*` mit eigener CSP (`frame-ancestors *`) und Snippet-Generator. Embeds können eine Story im Präsentationsmodus zeigen (nach C1). Ein späteres PowerPoint-Add-in nutzt dieselbe `/embed/`-Seite.
 - Teilen-Links ohne Skripte von Drittanbietern (mailto, LinkedIn, Bluesky, X, Reddit, Web Share API).

@@ -4,6 +4,7 @@
  * mine or oil field to the plant, with facts, a map and all sources (SEO plan B2a).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CitePage from '../../components/CitePage.astro';
 import { absoluteUrl } from '../../lib/site.js';
 import { SUPPLY_CHAINS, supplyChainPath, chainHref } from '../../lib/featured.js';
 import { supplyChainEntry, infrastructurePath } from '../../lib/infrastructure.js';
@@ -117,5 +118,7 @@ const jsonLd = [{
     <ul>
       {SUPPLY_CHAINS.filter(o => o.slug !== slug).map(o => <li><a href={supplyChainPath(o.slug)}>{o.title}</a> <span class="text-slate-400">({o.route})</span></li>)}
     </ul>
+
+    <CitePage title={c.title} path={path} data={`${c.sources.length} public ${c.sources.length === 1 ? 'source' : 'sources'} listed on the page${tradeRoutes.length ? `; CEPII BACI 2024` : ''}`} />
   </article>
 </BaseLayout>

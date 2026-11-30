@@ -6,7 +6,7 @@
     "resource": "lithium",
     "country": "Global / Chile, Argentina & Australia to Europe & China",
     "version": "1.1.0",
-    "last_updated": "2026-11-24",
+    "last_updated": "2026-11-30",
     "description": "Intercontinental supply chains of lithium: brine extraction in Chile and Argentina and hard-rock spodumene mining in Western Australia, connected via ports and sea lanes to refining and battery cathode manufacturing in China and Germany.",
     "primary_sources": [
       "USGS (U.S. Geological Survey) Lithium Mineral Commodity Summaries",
@@ -34,7 +34,7 @@
         "status": "operational",
         "country": "CL",
         "operator": "SQM / Albemarle",
-        "capacity": "approx. 180,000 tonnes of lithium carbonate equivalent (LCE) / year",
+        "capacity": "approx. 56,000 tonnes of lithium content mined in Chile in 2025 (about 300,000 tonnes of LCE), from the two brine operations on the salar",
         "summary": "The world’s richest lithium deposit, in South America’s ‘Lithium Triangle’.",
         "description": "Located at 2,300 metres altitude. Lithium-bearing brine is pumped to the surface from underground reservoirs and concentrated over months in huge evaporation ponds by the intense sunshine of the Atacama Desert.",
         "supply_chain_stage": "extraction",
@@ -44,13 +44,13 @@
         ],
         "aha_moment": {
           "title": "From salt lake to your smartphone",
-          "explanation": "Every smartphone contains about 2 to 3 grams of pure lithium, an electric car battery between 8 and 12 kilograms. Nearly half of the world’s reserves lie here in the Chilean Andes.",
+          "explanation": "Every smartphone contains about 2 to 3 grams of pure lithium, an electric car battery between 8 and 12 kilograms. About a quarter of the world’s known reserves lie in Chile.",
           "everyday_impact": "Provides the cordless energy for modern laptops, electric cars and energy storage."
         },
         "source": {
-          "name": "USGS Mineral Commodity Summaries: Lithium",
-          "url": "https://www.usgs.gov",
-          "year": 2025
+          "name": "USGS Mineral Commodity Summaries 2026: Lithium",
+          "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
+          "year": 2026
         }
       }
     },

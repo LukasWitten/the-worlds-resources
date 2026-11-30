@@ -16,6 +16,7 @@ import { countriesWithPages, countryEntry, countryPath, inText, share, money, co
 import CitePage from '../../components/CitePage.astro';
 import Downloads from '../../components/Downloads.astro';
 import { countryDownload } from '../../lib/downloads.js';
+import { ogPath } from '../../lib/ogImage.js';
 
 export function getStaticPaths() {
   return countriesWithPages().map(c => ({ params: { slug: c.slug }, props: { code: c.code } }));
@@ -71,6 +72,8 @@ const editorial = await editorialFor('countries', c.slug);
 const download = countryDownload(code);
 ---
 <BaseLayout
+  image={ogPath('countries', c.slug)}
+  imageAlt={`Map of ${c.name}'s largest resource suppliers and buyers.`}
   title={title}
   description={description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…'}
   breadcrumbs={[{ name: 'Countries', path: '/countries' }, { name: c.name, path }]}

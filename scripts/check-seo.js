@@ -69,7 +69,7 @@ const pages = listHtml(DIST).map(file => {
   const canonical = attr(html.match(/<link[^>]+rel="canonical"[^>]*>/i)?.[0] ?? '', 'href');
 
   if (!title) error(where, 'missing <title>');
-  else if (title.length > 70) warn(where, `title is ${title.length} characters (aim for ≤ 60): "${title}"`);
+  else if (title.length > 70 && !noindex) warn(where, `title is ${title.length} characters (aim for ≤ 60): "${title}"`);
   if (!description) error(where, 'missing meta description');
   else if (description.length > 160) warn(where, `description is ${description.length} characters (aim for ≤ 155)`);
   if (!/<html[^>]+lang="[a-z-]+"/i.test(html)) error(where, '<html> has no lang attribute');
@@ -81,6 +81,13 @@ const pages = listHtml(DIST).map(file => {
     if (canonical !== expected) error(where, `canonical is ${canonical ?? 'missing'}, expected ${expected}`);
     for (const key of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card']) {
       if (!metaContent(key)) error(where, `missing ${key}`);
+    }
+    // The preview image must exist and be a PNG or JPEG (most networks ignore SVG)
+    const ogImage = metaContent('og:image');
+    if (ogImage?.startsWith(SITE)) {
+      const imagePath = new URL(ogImage).pathname;
+      if (!resolves(imagePath)) error(where, `og:image ${imagePath} does not exist`);
+      else if (!/\.(png|jpe?g)$/i.test(imagePath)) error(where, `og:image ${imagePath} is not a PNG or JPEG`);
     }
   }
 
@@ -166,7 +173,7 @@ for (const where of countryPages) {
 // 2c. Header rules (vercel.json): noindex only for single paths, never site-wide
 for (const rule of JSON.parse(readFileSync('vercel.json', 'utf-8')).headers || []) {
   const robots = rule.headers.find(h => h.key.toLowerCase() === 'x-robots-tag');
-  if (robots && /noindex/i.test(robots.value) && rule.source === '/(.*)') error('vercel.json', 'X-Robots-Tag: noindex on every page');
+  if (robots && /noindex/i.test(robots.value) && (rule.source === '/((?!embed/).*)' || rule.source === '/(.*)')) error('vercel.json', 'X-Robots-Tag: noindex on every page');
 }
 
 // 3. robots.txt and llms.txt -------------------------------------------------

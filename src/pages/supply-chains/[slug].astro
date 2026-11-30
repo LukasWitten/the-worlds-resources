@@ -5,6 +5,7 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CitePage from '../../components/CitePage.astro';
+import Downloads from '../../components/Downloads.astro';
 import { absoluteUrl } from '../../lib/site.js';
 import { SUPPLY_CHAINS, supplyChainPath, chainHref } from '../../lib/featured.js';
 import { supplyChainEntry, infrastructurePath } from '../../lib/infrastructure.js';
@@ -13,6 +14,7 @@ import { resourceForGood, resourcePath } from '../../lib/resources.js';
 import { countryLink } from '../../lib/countries.js';
 import { allRoutes } from '../../lib/routes.js';
 import { countryName } from '../../lib/infrastructure.js';
+import { ogPath } from '../../lib/ogImage.js';
 
 export function getStaticPaths() {
   return SUPPLY_CHAINS.map(c => ({ params: { slug: c.slug } }));
@@ -55,6 +57,8 @@ const jsonLd = [{
 }];
 ---
 <BaseLayout
+  image={ogPath('supply-chains', slug)}
+  imageAlt={`Map of the supply chain: ${c.route}.`}
   title={c.title}
   description={metaDescription}
   breadcrumbs={[{ name: 'Supply chains', path: '/supply-chains' }, { name: c.title, path }]}
@@ -118,6 +122,8 @@ const jsonLd = [{
     <ul>
       {SUPPLY_CHAINS.filter(o => o.slug !== slug).map(o => <li><a href={supplyChainPath(o.slug)}>{o.title}</a> <span class="text-slate-400">({o.route})</span></li>)}
     </ul>
+
+    <Downloads links={[{ label: 'This supply chain (GeoJSON)', href: `/downloads/supply-chains/${slug}.geojson` }]} />
 
     <CitePage title={c.title} path={path} data={`${c.sources.length} public ${c.sources.length === 1 ? 'source' : 'sources'} listed on the page${tradeRoutes.length ? `; CEPII BACI 2024` : ''}`} />
   </article>

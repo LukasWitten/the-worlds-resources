@@ -13,6 +13,7 @@ import { inText, share, money, lowerLabel, shortName } from '../../lib/countries
 import { resourceForGood } from '../../lib/resources.js';
 import Downloads from '../../components/Downloads.astro';
 import { routeDownload } from '../../lib/downloads.js';
+import { ogPath } from '../../lib/ogImage.js';
 
 export function getStaticPaths() {
   return allRoutes().map(r => ({ params: { slug: r.slug } }));
@@ -56,6 +57,8 @@ const sides = [
 const download = routeDownload(r.slug);
 ---
 <BaseLayout
+  image={ogPath('routes', r.slug)}
+  imageAlt={`Map of the ${good} trade route from ${r.fromName} to ${r.toName}.`}
   title={pageTitle}
   description={description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…'}
   breadcrumbs={[{ name: 'Trade routes', path: '/routes' }, { name: title, path }]}

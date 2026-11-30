@@ -1,0 +1,124 @@
+---
+/**
+ * Trade route page (SEO plan 3.1): one good from one country to another, with
+ * the flow's weight on both sides, the alternatives and the curated corridor.
+ * Template sentences appear only when the figures carry them.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl } from '../../lib/site.js';
+import { MAP_SIZE } from '../../lib/staticMap.js';
+import { allRoutes, routeEntry, ROUTE_YEAR } from '../../lib/routes.js';
+import { inText, share, money, lowerLabel, shortName } from '../../lib/countries.js';
+import { resourceForGood } from '../../lib/resources.js';
+
+export function getStaticPaths() {
+  return allRoutes().map(r => ({ params: { slug: r.slug } }));
+}
+
+const r = routeEntry(Astro.params.slug);
+const path = `/routes/${r.slug}`;
+const BACI = `CEPII BACI ${ROUTE_YEAR}`;
+// Short resource name where there is a resource page ("natural gas"), else the catalogue label.
+const good = resourceForGood(r.good)?.name || lowerLabel(r.label);
+const Good = good.charAt(0).toUpperCase() + good.slice(1);
+const poss = (name) => (name.endsWith('s') ? `${name}'` : `${name}'s`);
+const From = inText(r.from, true), from = inText(r.from), to = inText(r.to);
+const ordinal = (n) => n === 1 ? 'largest' : n === 2 ? 'second-largest' : n === 3 ? 'third-largest' : `${n}th-largest`;
+const tonnes = (t) => t >= 1e6 ? `${(t / 1e6).toFixed(t >= 1e7 ? 0 : 1).replace(/\.0$/, '')} million t` : `${Math.round(t).toLocaleString('en-US')} t`;
+
+const title = `${Good} from ${From} to ${to}`;
+// "<good>: <from> → <to> – The World's Resources" stays within about 70 characters.
+const titleCore = `${Good}: ${r.fromName} → ${r.toName}`.length <= 46 ? `${Good}: ${r.fromName} → ${r.toName}` : `${Good}: ${shortName(r.from)} → ${shortName(r.to)}`;
+const pageTitle = titleCore.length <= 39 ? `${titleCore} (${ROUTE_YEAR})` : titleCore;
+const description = `${From} exported ${good} worth ${money(r.value)} to ${to} in ${ROUTE_YEAR}: ${share(r.shareOfExports)} of its ${good} exports, ${share(r.shareOfImports)} of ${poss(to)} imports (${BACI}).`;
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${title}, ${ROUTE_YEAR}`,
+  description,
+  url: absoluteUrl(path),
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE.url}/#organization` },
+  temporalCoverage: String(ROUTE_YEAR),
+  isBasedOn: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37',
+  variableMeasured: ['Trade value (USD)', 'Quantity (t)', 'Share of exporter’s exports', 'Share of importer’s imports']
+}];
+
+const sides = [
+  { id: 'buyers', heading: `Where ${poss(from)} ${good} goes`, rows: r.otherBuyers, total: r.buyerCount, label: 'buyers' },
+  { id: 'suppliers', heading: `Where ${poss(to)} ${good} comes from`, rows: r.otherSuppliers, total: r.supplierCount, label: 'suppliers' }
+];
+---
+<BaseLayout
+  title={pageTitle}
+  description={description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…'}
+  breadcrumbs={[{ name: 'Trade routes', path: '/routes' }, { name: title, path }]}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
+      <span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>Trade route · {r.resourcePath ? <a href={r.resourcePath} class="!text-slate-300 hover:!text-white">{r.label}</a> : r.label} · {ROUTE_YEAR}
+    </p>
+    <h1>{title}</h1>
+    <p class="lead !mb-6">
+      {From} exported {good} worth <strong>{money(r.value)}</strong> to {to} in {ROUTE_YEAR}{r.qty > 0 && ` (${tonnes(r.qty)})`}.
+      That was {share(r.shareOfExports)} of {poss(from)} {good} exports and {share(r.shareOfImports)} of {poss(to)} {good} imports.
+      {r.rankAsSupplier > 0 && r.rankAsSupplier <= 3 && ` ${From} was ${poss(to)} ${ordinal(r.rankAsSupplier)} supplier of ${good}.`}
+      {r.rankAsBuyer > 0 && r.rankAsBuyer <= 3 && ` ${r.toName === to ? to : to.charAt(0).toUpperCase() + to.slice(1)} was ${poss(from)} ${ordinal(r.rankAsBuyer)} buyer.`}
+    </p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={`/images/routes/${r.slug}.svg`} alt={`Map of ${good} trade from ${from} to ${to}, with ${poss(to)} other main suppliers.`} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">Bright arc: this route. Faint arcs: {poss(to)} other main suppliers of {good}.{r.corridor && ' Thin lines: the corridor traced on the map.'} Line width by value. Source: {BACI}; map: Natural Earth.</p>
+
+    <h2 id="facts">Key figures</h2>
+    <dl class="grid sm:grid-cols-[16rem_1fr] gap-x-6 gap-y-2 mb-6 text-sm">
+      <dt class="text-slate-400">Value {ROUTE_YEAR}</dt><dd class="text-slate-100">{money(r.value)}</dd>
+      {r.qty > 0 && <Fragment><dt class="text-slate-400">Quantity</dt><dd class="text-slate-100">{tonnes(r.qty)} (gross weight)</dd></Fragment>}
+      <dt class="text-slate-400">Share of {poss(from)} {good} exports</dt><dd class="text-slate-100">{share(r.shareOfExports)}{r.rankAsBuyer > 0 && ` · rank ${r.rankAsBuyer} of ${r.buyerCount} buyers`}</dd>
+      <dt class="text-slate-400">Share of {poss(to)} {good} imports</dt><dd class="text-slate-100">{share(r.shareOfImports)}{r.rankAsSupplier > 0 && ` · rank ${r.rankAsSupplier} of ${r.supplierCount} suppliers`}</dd>
+      <dt class="text-slate-400">Share of world {good} trade</dt><dd class="text-slate-100">{share(r.worldShare)}</dd>
+      <dt class="text-slate-400">Countries</dt><dd class="text-slate-100">{r.fromPath ? <a href={r.fromPath}>{r.fromName}</a> : r.fromName} → {r.toPath ? <a href={r.toPath}>{r.toName}</a> : r.toName}</dd>
+    </dl>
+
+    {r.corridor && (
+      <Fragment>
+        <h2 id="corridor">On the map</h2>
+        <p>This route is traced on the map through {r.corridor.count} places and routes, each with its own page and source.{r.corridor.chains.length > 0 && <Fragment> It is part of {r.corridor.chains.map((c, i) => <Fragment>{i > 0 && ', '}<a href={c.path}>{c.title}</a></Fragment>)}.</Fragment>}</p>
+        {r.corridor.groups.map(g => (
+          <Fragment>
+            <h3>{g.heading}</h3>
+            <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">{g.items.map(i => <li><a href={i.path}>{i.name}</a></li>)}</ul>
+          </Fragment>
+        ))}
+      </Fragment>
+    )}
+
+    {sides.map(s => (
+      <Fragment>
+        <h2 id={s.id}>{s.heading}</h2>
+        <div class="overflow-x-auto">
+          <table class="compact-table">
+            <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">Value</th><th scope="col" class="!text-right">Share</th></tr></thead>
+            <tbody>
+              {s.rows.map(x => (
+                <tr class:list={[x.current && 'text-white font-semibold']}>
+                  <td>{x.current ? <span>{x.name} <span class="text-xs font-normal text-slate-400">(this route)</span></span> : x.routePath ? <a href={x.routePath}>{x.name}</a> : x.countryPath ? <a href={x.countryPath}>{x.name}</a> : x.name}</td>
+                  <td class="text-right tabular-nums whitespace-nowrap">{money(x.value)}</td>
+                  <td class="text-right tabular-nums">{share(x.share)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400">Top {s.rows.length} of {s.total} {s.label} recorded in {ROUTE_YEAR}. Linked names open the route page where there is one.</p>
+      </Fragment>
+    ))}
+
+    <h2 id="method">About these figures</h2>
+    <p class="text-sm">Values in US dollars and quantities in tonnes (gross weight) from CEPII BACI, version 202601, which reconciles what exporters and importers report. Goods are counted for the country they were shipped from, so re-exports via a third country count for that country, not for the origin of the resource. Which trade codes count as {good} is listed on {r.resourcePath ? <a href={r.resourcePath}>the resource page</a> : 'the methodology page'}. A route has its own page when it is worth at least $1 billion and makes up at least 10% of one side's trade in the good, or when it is traced on the map.</p>
+    <p class="text-sm text-slate-400">Source: CEPII BACI, version 202601, trade year {ROUTE_YEAR} (<a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" target="_blank" rel="noopener noreferrer">cepii.fr</a>, Etalab 2.0). Data on this page: CC BY 4.0. <a href="/routes">All trade routes</a></p>
+  </article>
+</BaseLayout>

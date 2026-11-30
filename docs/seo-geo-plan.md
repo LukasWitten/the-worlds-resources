@@ -567,7 +567,7 @@ Voraussetzung erfüllt (EP Phase 0 gemergt). Läuft parallel zu A2a (MapLibre). 
 
 **2b: mit Handelsdaten (ca. 5–7 PT; Daten liegen seit EP Phase 1 vor, die interaktiven Kartenzustände für Export/Import kommen mit A2/A3):**
 - `/countries/*` (mit Schwelle); ✅ **Erledigt 30.11.2026:** 124 Länder über der Kandidatenschwelle (≥ 100 Mio. USD und N ≥ 2 % oder G ≥ 5 %, Export oder Import), dazu `/countries`. ISO-Kürzel leiten per 301 weiter (E3), erzeugt mit `npm run data:redirects` in `vercel.json`; `check:seo` prüft, dass beides zusammenpasst. Redaktionelle Einordnung fehlt noch (E14).
-- `/routes/*`;
+- `/routes/*`; ✅ **Erledigt 30.11.2026:** 306 Routen: Flüsse ≥ 1 Mrd. USD mit ≥ 10 % Anteil an den Exporten des Herkunfts- oder den Importen des Ziellands (Entscheidung 30.11.2026, strenger als der Vorschlag in 3.3), dazu die kuratierten Korridore der Karte mit erfasstem Direkthandel. Vier Korridore haben 2024 keinen direkten BACI-Handel und daher keine Seite: Rohöl VE→DE und KW→DE, Lithium AR→DE, Kupfer ZM→DE (vermutlich über Drittländer oder unter 1 Mio. USD).
 - Ressourcen um BACI-Tabellen und weitere Güter erweitern (E6);
 - Vorlagensystem;
 - redaktionelle Texte für die 30 Länder und 20 Ressourcen, fortlaufend.

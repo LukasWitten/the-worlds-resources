@@ -7,7 +7,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, absoluteUrl } from '../../lib/site.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
-import { countriesWithPages, countryEntry, countryPath, inText, share, money, concentration, lowerLabel as lower } from '../../lib/countries.js';
+import { allRoutes } from '../../lib/routes.js';
+import { countryName } from '../../lib/infrastructure.js';
+import { loadData } from '../../lib/data.js';
+import { countriesWithPages, countryEntry, countryPath, inText, share, money, concentration, lowerLabel as lower, shortName } from '../../lib/countries.js';
 
 export function getStaticPaths() {
   return countriesWithPages().map(c => ({ params: { slug: c.slug }, props: { code: c.code } }));
@@ -24,6 +27,9 @@ const poss = (name) => (name.endsWith('s') ? `${name}'` : `${name}'s`);
 const TheS = poss(The);
 const theS = poss(the);
 
+const routesOut = allRoutes().filter(x => x.from === code);
+const routesIn = allRoutes().filter(x => x.to === code);
+const goodLabel = (g) => loadData().goods.label(g);
 const [i1, i2, i3] = c.imports;
 const [e1, e2, e3] = c.exports;
 const named = (rows) => rows.filter(Boolean).map(r => lower(r.label));
@@ -32,8 +38,8 @@ const leaders = c.exports.filter(r => r.value >= 1e8 && (r.G >= 0.15 || r.rank =
 const concentrated = c.imports.filter(r => r.value >= 1e8 && r.hhi >= 0.25 && r.partners[0]);
 
 // "<name>: … – The World's Resources" stays within about 70 characters.
-const shortName = c.name.length > 23 ? c.name.replace('Democratic Republic of the', 'DR') : c.name;
-const title = shortName.length > 9 ? `${shortName}: resource trade (${c.year})` : `${shortName}: resource imports and exports (${c.year})`;
+const titleName = c.name.length > 23 ? shortName(code) : c.name;
+const title = titleName.length > 9 ? `${titleName}: resource trade (${c.year})` : `${titleName}: resource imports and exports (${c.year})`;
 const description = `Which raw materials ${the} imports and exports: ${list(named([i1, e1]).filter((v, i, a) => a.indexOf(v) === i))} and more, by value, share and partner country (${BACI}).`;
 
 const tables = [
@@ -104,6 +110,22 @@ const jsonLd = [{
         </div>
       </Fragment>
     ))}
+
+    {(routesOut.length > 0 || routesIn.length > 0) && (
+      <Fragment>
+        <h2 id="routes">Main trade routes</h2>
+        <div class="grid sm:grid-cols-2 gap-x-8 text-sm">
+          {[[routesIn, 'Into ' + the, 'from'], [routesOut, 'Out of ' + the, 'to']].map(([list, heading, dir]) => list.length > 0 && (
+            <div>
+              <h3>{heading}</h3>
+              <ul class="!list-none !pl-0 !space-y-0">
+                {list.map(x => <li><a href={`/routes/${x.slug}`}>{goodLabel(x.good)} {dir} {countryName(dir === 'from' ? x.from : x.to)}</a> <span class="text-slate-400 tabular-nums">{money(x.value)}</span></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Fragment>
+    )}
 
     {c.chains.length > 0 && (
       <Fragment>

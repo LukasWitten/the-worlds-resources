@@ -9,7 +9,9 @@ import { absoluteUrl } from '../../lib/site.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { TYPE_GROUPS } from '../../lib/infrastructure.js';
 import { RESOURCES, resourceEntry, resourcePath, pct, usd, tonnes } from '../../lib/resources.js';
-import { countryLink } from '../../lib/countries.js';
+import { countryLink, money } from '../../lib/countries.js';
+import { allRoutes } from '../../lib/routes.js';
+import { countryName } from '../../lib/infrastructure.js';
 
 export function getStaticPaths() {
   return RESOURCES.map(r => ({ params: { slug: r.slug } }));
@@ -27,6 +29,7 @@ const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -
 const [p1, p2, p3] = prod?.countries || [];
 const [e1, e2] = trade.exporters;
 const [i1] = trade.importers;
+const routes = allRoutes().filter(x => x.good === r.good).slice(0, 10);
 const top3Export = trade.exporters.slice(0, 3).reduce((s, e) => s + e.share, 0);
 
 const title = `${r.Name} supply chain: where it comes from`;
@@ -129,6 +132,16 @@ const jsonLd = [{
       </table>
     </div>
     <p class="text-xs text-slate-400">Values in US dollars by the country the goods were shipped from; re-exports count for the shipping country. Import totals include flows of at least ${Math.round(trade.minFlowUsd / 1e6)} million. Source: {BACI} (HS {r.hs.rev.replace('HS', '20')} codes {r.hs.codes.join(', ')}).</p>
+
+    {routes.length > 0 && (
+      <Fragment>
+        <h2 id="routes">Largest trade routes</h2>
+        <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+          {routes.map(x => <li><a href={`/routes/${x.slug}`}>{countryName(x.from)} → {countryName(x.to)}</a> <span class="text-slate-400 tabular-nums">{money(x.value)}</span></li>)}
+        </ul>
+        <p class="text-sm"><a href={`/routes#${r.good}`}>All {r.name} routes →</a></p>
+      </Fragment>
+    )}
 
     {r.chains.length > 0 && (
       <Fragment>

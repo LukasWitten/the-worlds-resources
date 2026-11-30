@@ -10,6 +10,7 @@ import { supplyChainEntry, infrastructurePath } from '../../lib/infrastructure.j
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { resourceForGood, resourcePath } from '../../lib/resources.js';
 import { countryLink } from '../../lib/countries.js';
+import { allRoutes } from '../../lib/routes.js';
 import { countryName } from '../../lib/infrastructure.js';
 
 export function getStaticPaths() {
@@ -21,6 +22,8 @@ const c = supplyChainEntry(slug);
 const path = supplyChainPath(slug);
 const image = `/images/supply-chains/${slug}.svg`;
 const resource = resourceForGood(c.end.resource);
+// Trade routes whose curated corridor ends at this chain's end point
+const tradeRoutes = allRoutes().filter(x => x.corridor?.ids.has(c.id));
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
@@ -101,6 +104,8 @@ const jsonLd = [{
     )}
 
     {resource && <p>Who mines, exports and buys {resource.name} worldwide: <a href={resourcePath(resource.slug)}>{resource.name.charAt(0).toUpperCase() + resource.name.slice(1)}</a>.</p>}
+
+    {tradeRoutes.length > 0 && <p>Trade behind this chain: {tradeRoutes.map((x, i) => <Fragment>{i > 0 && ', '}<a href={`/routes/${x.slug}`}>{countryName(x.from)} → {countryName(x.to)}</a></Fragment>)} (CEPII BACI).</p>}
 
     <h2 id="sources">Sources</h2>
     <p>Every step on this page cites one of these sources. All data under CC BY 4.0.</p>

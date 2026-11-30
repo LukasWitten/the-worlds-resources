@@ -1,0 +1,36 @@
+---
+/** Index of all trade routes with a page, grouped by resource. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadData } from '../../lib/data.js';
+import { allRoutes, ROUTE_YEAR } from '../../lib/routes.js';
+import { countryName } from '../../lib/infrastructure.js';
+import { money } from '../../lib/countries.js';
+
+const { goods } = loadData();
+const routes = allRoutes();
+const byGood = [...goods.goods.keys()].map(good => ({ good, label: goods.label(good), color: goods.color(good), items: routes.filter(r => r.good === good) })).filter(g => g.items.length);
+---
+<BaseLayout
+  title="Trade routes"
+  description={`The ${routes.length} largest resource trade routes between countries in ${ROUTE_YEAR}: crude oil, gas, coal, metals and more, by value and share (CEPII BACI).`}
+  breadcrumbs={[{ name: 'Trade routes', path: '/routes' }]}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Trade routes</h1>
+    <p class="lead">The flows that matter most: each route here was worth at least $1 billion in {ROUTE_YEAR} and made up at least 10% of the exporter's or the importer's trade in that resource. Routes traced as corridors on the map are listed too, even when they are smaller.</p>
+    <nav aria-label="On this page" class="mb-10 rounded-xl border border-slate-800 bg-cardbg/60 p-5 text-sm">
+      <ul class="!list-none !pl-0 flex flex-wrap gap-x-4 gap-y-1 !space-y-0">
+        {byGood.map(g => <li><a href={`#${g.good}`}>{g.label}</a> <span class="text-slate-400">({g.items.length})</span></li>)}
+      </ul>
+    </nav>
+    {byGood.map(g => (
+      <section aria-labelledby={g.good}>
+        <h2 id={g.good}><span class="story-dot" style={`background:${g.color}`} aria-hidden="true"></span>{g.label}</h2>
+        <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+          {g.items.map(r => <li><a href={`/routes/${r.slug}`}>{countryName(r.from)} → {countryName(r.to)}</a> <span class="text-slate-400 tabular-nums">{money(r.value)}{r.corridor ? ' · on the map' : ''}</span></li>)}
+        </ul>
+      </section>
+    ))}
+    <p class="mt-10 text-sm text-slate-400">Source: CEPII BACI, version 202601, trade year {ROUTE_YEAR}. See also <a href="/countries">countries</a> and <a href="/resources">resources</a>.</p>
+  </div>
+</BaseLayout>

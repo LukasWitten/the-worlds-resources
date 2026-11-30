@@ -53,7 +53,7 @@ function fit(features, { w, h }, pad = 0.14) {
   return ([lon, lat]) => [w / 2 + (mx(lon) - cx) * k, h / 2 + (my(lat) - cy) * k];
 }
 
-function countriesSvg(project, { w, h }, home) {
+function countriesSvg(project, { w, h }, home, tolerance = 1.2) {
   const out = [];
   for (const c of loadWorld()) {
     let d = '';
@@ -62,13 +62,13 @@ function countriesSvg(project, { w, h }, home) {
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
       for (const pt of ring) {
         const [x, y] = project(pt);
-        if (last && Math.abs(x - last[0]) < 1.2 && Math.abs(y - last[1]) < 1.2) continue;
+        if (last && Math.abs(x - last[0]) < tolerance && Math.abs(y - last[1]) < tolerance) continue;
         seg += `${n ? 'L' : 'M'}${Math.round(x)} ${Math.round(y)}`;
         last = [x, y]; n++;
         minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
       }
       const outside = maxX < 0 || maxY < 0 || minX > w || minY > h;
-      if (n > 2 && !outside && (maxX - minX > 1.5 || maxY - minY > 1.5)) d += seg + 'Z';
+      if (n > 2 && !outside && (maxX - minX > tolerance + 0.3 || maxY - minY > tolerance + 0.3)) d += seg + 'Z';
     }
     if (d) out.push(`<path d="${d}" fill="${home.has(c.iso2) ? C.home : C.land}"/>`);
   }
@@ -173,7 +173,7 @@ function arcsMap(flows, { infra = [], focus = null, size = MAP_SIZE } = {}) {
   const max = Math.max(1, ...usable.map(f => f.value));
   const arcs = [], dots = new Map();
   const WRAP = 160;
-  for (const { from, to, value, color } of [...usable].sort((a, b) => a.value - b.value)) {
+  for (const { from, to, value, color, opacity = 0.7 } of [...usable].sort((a, b) => (a.opacity ?? 0.7) - (b.opacity ?? 0.7) || a.value - b.value)) {
     const a = anchors[from].anchor, b = anchors[to].anchor;
     const d = b[0] - a[0];
     const shift = d > WRAP ? -360 : d < -WRAP ? 360 : 0;
@@ -182,7 +182,7 @@ function arcsMap(flows, { infra = [], focus = null, size = MAP_SIZE } = {}) {
     const dx = x2 - x1, dy = y2 - y1;
     const cx = (x1 + x2) / 2 - dy * 0.18, cy = (y1 + y2) / 2 + dx * 0.18;
     const w = 1.2 + 9 * Math.sqrt(value / max);
-    const arc = (offset) => `<path d="M${r1(x1 + offset)} ${r1(y1)}Q${r1(cx + offset)} ${r1(cy)} ${r1(x2 + offset)} ${r1(y2)}" fill="none" stroke="${color}" stroke-width="${r1(w)}" stroke-opacity="0.7" stroke-linecap="round"/>`;
+    const arc = (offset) => `<path d="M${r1(x1 + offset)} ${r1(y1)}Q${r1(cx + offset)} ${r1(cy)} ${r1(x2 + offset)} ${r1(y2)}" fill="none" stroke="${color}" stroke-width="${r1(w)}" stroke-opacity="${opacity}" stroke-linecap="round"/>`;
     arcs.push(arc(0));
     // The part that leaves one edge comes back in at the other.
     if (shift) arcs.push(arc(shift > 0 ? -worldWidth : worldWidth));
@@ -198,7 +198,7 @@ function arcsMap(flows, { infra = [], focus = null, size = MAP_SIZE } = {}) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size.w}" height="${size.h}" viewBox="0 0 ${size.w} ${size.h}" font-family="${FONT}">
 <rect width="100%" height="100%" fill="${C.bg}"/>
-${countriesSvg(project, size, home)}
+${countriesSvg(project, size, home, 2.2)}
 <g>${under.join('')}</g>
 <g>${arcs.join('')}</g>
 <g>${points.join('')}</g>
@@ -234,4 +234,19 @@ export function countryFlowMap(code, profile, { perGood = 4, top = 40 } = {}) {
     }
   }
   return arcsMap(flows.sort((a, b) => b.value - a.value).slice(0, top), { focus: code });
+}
+
+/**
+ * Map of one trade route: the flow itself, the destination's other suppliers of
+ * that good faintly for context, and the curated corridor (if any) underneath.
+ */
+export function routeMap(route, suppliers, corridorIds = []) {
+  const { goods, dataService } = loadData();
+  const color = goods.color(route.good);
+  const flows = [
+    ...suppliers.filter(s => s.code !== route.from).map(s => ({ from: s.code, to: route.to, value: s.value, color, opacity: 0.22 })),
+    { from: route.from, to: route.to, value: route.value, color, opacity: 0.95 }
+  ];
+  const infra = corridorIds.map(id => dataService.getFeatureById(id)).filter(Boolean);
+  return arcsMap(flows, { infra, focus: route.to });
 }

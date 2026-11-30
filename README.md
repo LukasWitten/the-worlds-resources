@@ -60,14 +60,16 @@ Then open the address shown in the terminal (usually `http://localhost:4321`).
 | `npm run data:trade` | Rebuilds `public/data/trade/` from CEPII BACI (needs the raw data, see below) |
 | `npm run render:story` | Renders story slides (SVG/PNG) from a `*.twr.json` file (needs Natural Earth raw data; optional Chrome for PNG) |
 
-### Rebuilding the trade data
+### Rebuilding the data
 
-The trade data in `public/data/trade/` and the country list are generated and
-committed, so you only need this to update them. Download the raw files into
-`data-raw/` (ignored by git):
+The trade data in `public/data/trade/`, the production tables in
+`public/data/production/` and the country list are generated and committed, so
+you only need this to update them. Download the raw files into `data-raw/`
+(ignored by git):
 
 - `data-raw/baci/BACI_HS17_V202601.zip` from [CEPII BACI](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37) (about 800 MB, Etalab 2.0)
 - `data-raw/naturalearth/ne_50m_admin_0_countries.zip` from [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), unzipped in the same folder
+- `data-raw/usgs/mcs2026.pdf`, the [USGS Mineral Commodity Summaries 2026](https://doi.org/10.3133/mcs2026) (public domain). The tables in `public/data/production/usgs-mcs-2026.json` are transcribed from it by hand (page numbers are in the file); `npm run validate:data` checks the sums.
 
 Then run `npm run data:countries`, `npm run data:trade` and `npm run validate:data`.
 Which goods are included comes from the HS codes in `public/data/reference/goods.json`.

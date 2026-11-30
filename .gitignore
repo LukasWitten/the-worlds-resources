@@ -15,3 +15,7 @@ exports/
 # Private working notes (e.g. the press list): kept locally, never committed
 docs/private/
 .indexnow/
+
+# Claude Code: worktrees and personal settings stay local; .claude/launch.json is shared
+.claude/worktrees/
+.claude/settings.local.json

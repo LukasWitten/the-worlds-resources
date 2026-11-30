@@ -1,17 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, organizationJsonLd, websiteJsonLd } from '../lib/site.js';
-import { siteStats, chainMeta } from '../lib/data.js';
-import { FEATURED, supplyChainPath } from '../lib/featured.js';
+import { siteStats, chainMeta, loadData } from '../lib/data.js';
+import { FEATURED, HERO_CHAINS, supplyChainPath } from '../lib/featured.js';
 
 const stats = siteStats();
+
+// Bounds of the first hero chain, so the map can start there before the data loads
+const heroBounds = (() => {
+  const { supplyChain } = loadData();
+  const points = supplyChain.features(supplyChain.getChain(HERO_CHAINS[0].id))
+    .flatMap(f => {
+      const { type, coordinates } = f.geometry;
+      if (type === 'Point') return [coordinates];
+      if (type === 'LineString') return coordinates;
+      if (type === 'MultiLineString' || type === 'Polygon') return coordinates.flat();
+      return [];
+    });
+  if (!points.length) return null;
+  const lons = points.map(p => p[0]);
+  const lats = points.map(p => p[1]);
+  return [[Math.min(...lats), Math.min(...lons)], [Math.max(...lats), Math.max(...lons)]];
+})();
 ---
 <BaseLayout title="The World's Resources – Where does your fuel come from?" description={SITE.description} jsonLd={[websiteJsonLd(), organizationJsonLd()]}>
   <script slot="head" is:inline src="/legacy-hash.js"></script>
 
   <!-- Hero: live map with one highlighted supply chain -->
   <div class="relative border-b border-slate-800/80 lg:h-[min(80vh,720px)] lg:min-h-[560px]">
-    <div id="hero-map" class="relative z-0 h-[22rem] sm:h-[26rem] lg:absolute lg:inset-0 lg:h-auto bg-darkbg" role="region" aria-label="Map preview: one supply chain at a time"></div>
+    <div id="hero-map" data-bounds={heroBounds && JSON.stringify(heroBounds)} class="relative z-0 h-[22rem] sm:h-[26rem] lg:absolute lg:inset-0 lg:h-auto bg-darkbg" role="region" aria-label="Map preview: one supply chain at a time"></div>
     <div class="pointer-events-none hidden lg:block absolute inset-0 z-[401] bg-gradient-to-r from-darkbg via-darkbg/85 to-transparent"></div>
     <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[401] h-24 bg-gradient-to-t from-darkbg to-transparent"></div>
 
@@ -25,7 +42,7 @@ const stats = siteStats();
           Where does your fuel come from?
         </h1>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-          Follow oil, gas, lithium and copper from the oil field or mine to the products you use every day – on an open map where every place has a source.
+          Follow oil, gas, lithium, copper and electricity from the oil field, mine or wind farm to the products you use every day – on an open map where every place has a source.
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="/map" class="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-200 transition">

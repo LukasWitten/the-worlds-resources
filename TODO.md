@@ -9,7 +9,6 @@
 ### Daten & Ressourcen
 
 ### Rechtliches & Datenschutz
-- [ ] **Datenschutzerklärung prüfen:** Abschnitte zu CARTO/Esri und Local Storage wurden ergänzt – bitte inhaltlich gegenlesen.
 
 ### Technik & Architektur
 - [ ] **Später:** Umstieg auf MapLibre GL + Vektor-Tiles, sobald die Datenmenge wächst.
@@ -17,6 +16,9 @@
 ---
 
 ## Erledigt
+
+### Rechtliches & Datenschutz
+- [x] **Datenschutzerklärung mit den geladenen Diensten abgeglichen** (PR #41) und um USA-Übermittlung (Data Privacy Framework) und Betroffenenrechte ergänzt (PR #42). Offen bleibt nur eine rechtliche Prüfung durch Fachleute und die EuGH-Berufung C-703/25 P zum Data Privacy Framework.
 
 ### Daten & Ressourcen
 - [x] **Strom & Windkraft:** Offshore-Windparks DanTysk/Sandbank → SylWin1 → Büttel → SuedLink (2 Leitungen) sowie SuedOstLink (`germany/electricity.geojson`); neue Typen `power_plant` und `power_line`.

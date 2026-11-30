@@ -609,7 +609,7 @@
       },
       "properties": {
         "id": "route-greenbushes-bunbury",
-        "name": "Greenbushes → Port of Bunbury Spodumene Road Haulage",
+        "name": "Greenbushes → Bunbury Spodumene Trucking",
         "resource": "lithium",
         "category": "edge",
         "from_node_id": "lithium-greenbushes",
@@ -874,7 +874,7 @@
       },
       "properties": {
         "id": "route-olaroz-antofagasta",
-        "name": "Salar de Olaroz → Antofagasta Trans-Andean Corridor (Paso de Jama)",
+        "name": "Olaroz → Antofagasta via Paso de Jama",
         "resource": "lithium",
         "category": "edge",
         "from_node_id": "lithium-salar-olaroz",

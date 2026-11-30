@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "World mine production and reserves by country, transcribed from the tables 'World Mine (and Refinery) Production and Reserves' in USGS Mineral Commodity Summaries 2026. Footnote markers removed; every table adds up to its 'World total (rounded)' (checked by validate-data.js). 'ZZ' = other countries. null = not reported; W (withheld) is recorded as null with a note.",
+  "description": "World production and reserves by country, transcribed from the tables 'World Mine (Refinery, Smelter) Production and Reserves' in USGS Mineral Commodity Summaries 2026. Footnote markers removed. 'stage' says what is counted (default mine; smelter for aluminium and silicon metal) and names the production columns. Every table adds up to its 'World total (rounded)' within 3 % or to the same rounding (checked by validate-data.js); columns listed in 'unlisted' have a world total that includes countries USGS does not list. 'ZZ' = other countries. null = not reported; W (withheld) is recorded as null with a note.",
   "provenance": {
    "sourceId": "usgs-mcs-2026",
    "kind": "observed"
@@ -542,6 +542,1105 @@
    },
    "notes": [
     "Reserves for other countries and the world are given as 'more than' (>9.1 and >140 million tons)."
+   ]
+  },
+  "cobalt": {
+   "page": 71,
+   "basis": "cobalt content",
+   "unit": "t",
+   "reservesUnit": "t",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     200,
+     300,
+     70000
+    ],
+    [
+     "AU",
+     4780,
+     3700,
+     1700000
+    ],
+    [
+     "CA",
+     3350,
+     3500,
+     220000
+    ],
+    [
+     "CN",
+     2000,
+     2000,
+     160000
+    ],
+    [
+     "CD",
+     226000,
+     230000,
+     6000000
+    ],
+    [
+     "CU",
+     3450,
+     2000,
+     500000
+    ],
+    [
+     "ID",
+     35000,
+     44000,
+     760000
+    ],
+    [
+     "MG",
+     3100,
+     3900,
+     100000
+    ],
+    [
+     "PG",
+     2630,
+     2800,
+     84000
+    ],
+    [
+     "PH",
+     3100,
+     3700,
+     260000
+    ],
+    [
+     "RU",
+     8000,
+     7700,
+     800000
+    ],
+    [
+     "TR",
+     2200,
+     1900,
+     91000
+    ],
+    [
+     "ZZ",
+     7780,
+     9100,
+     780000
+    ]
+   ],
+   "world": {
+    "mine2024": 302000,
+    "mine2025": 310000,
+    "reserves": 12000000
+   },
+   "notes": [
+    "All mine production figures are USGS estimates.",
+    "Australia: reserves compliant with the Joint Ore Reserves Committee (JORC) code or equivalent were 680,000 tons."
+   ]
+  },
+  "graphite": {
+   "page": 93,
+   "basis": "natural graphite",
+   "unit": "t",
+   "reservesUnit": "t",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     0,
+     0,
+     null
+    ],
+    [
+     "AT",
+     100,
+     200,
+     null
+    ],
+    [
+     "BR",
+     58000,
+     65000,
+     74000000
+    ],
+    [
+     "CA",
+     11700,
+     8000,
+     5900000
+    ],
+    [
+     "CN",
+     1270000,
+     1400000,
+     100000000
+    ],
+    [
+     "DE",
+     140,
+     140,
+     null
+    ],
+    [
+     "IN",
+     17600,
+     17000,
+     8600000
+    ],
+    [
+     "KP",
+     8100,
+     8000,
+     2000000
+    ],
+    [
+     "KR",
+     1000,
+     500,
+     1800000
+    ],
+    [
+     "MG",
+     85000,
+     80000,
+     27000000
+    ],
+    [
+     "MX",
+     706,
+     740,
+     3100000
+    ],
+    [
+     "MZ",
+     39000,
+     60000,
+     25000000
+    ],
+    [
+     "NO",
+     5340,
+     6600,
+     600000
+    ],
+    [
+     "RU",
+     20000,
+     25000,
+     14000000
+    ],
+    [
+     "LK",
+     3000,
+     3200,
+     1500000
+    ],
+    [
+     "TZ",
+     27000,
+     75000,
+     18000000
+    ],
+    [
+     "TR",
+     2600,
+     2200,
+     6900000
+    ],
+    [
+     "UA",
+     900,
+     800,
+     null
+    ],
+    [
+     "VN",
+     500,
+     500,
+     9700000
+    ]
+   ],
+   "world": {
+    "mine2024": 1550000,
+    "mine2025": 1800000,
+    "reserves": 310000000
+   },
+   "unlisted": [
+    "reserves"
+   ],
+   "notes": [
+    "Reserves of Austria, Germany, Ukraine and the United States are not listed separately but are included in the world total."
+   ]
+  },
+  "manganese": {
+   "page": 125,
+   "basis": "manganese content",
+   "unit": "kt",
+   "reservesUnit": "kt",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     0,
+     0,
+     0
+    ],
+    [
+     "AU",
+     1600,
+     1600,
+     580000
+    ],
+    [
+     "BR",
+     705,
+     800,
+     300000
+    ],
+    [
+     "CN",
+     690,
+     700,
+     260000
+    ],
+    [
+     "CI",
+     340,
+     350,
+     null
+    ],
+    [
+     "GA",
+     4640,
+     5000,
+     61000
+    ],
+    [
+     "GH",
+     1280,
+     2000,
+     13000
+    ],
+    [
+     "IN",
+     731,
+     790,
+     34000
+    ],
+    [
+     "ZA",
+     7490,
+     7600,
+     550000
+    ],
+    [
+     "ZZ",
+     1240,
+     1300,
+     null
+    ]
+   ],
+   "world": {
+    "mine2024": 18700,
+    "mine2025": 20000,
+    "reserves": 1800000
+   },
+   "notes": [
+    "Production and reserves are manganese content; trade values cover the gross weight of ore.",
+    "Australia: JORC-compliant or equivalent reserves were 110 million tons. Reserves of other countries are given as small."
+   ]
+  },
+  "rare_earths": {
+   "page": 153,
+   "basis": "rare-earth-oxide (REO) equivalent",
+   "unit": "t",
+   "reservesUnit": "t",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     45500,
+     51000,
+     1900000
+    ],
+    [
+     "AU",
+     29000,
+     29000,
+     6300000
+    ],
+    [
+     "BR",
+     560,
+     2000,
+     11000000
+    ],
+    [
+     "MM",
+     27000,
+     22000,
+     null
+    ],
+    [
+     "CA",
+     0,
+     0,
+     830000
+    ],
+    [
+     "CN",
+     270000,
+     270000,
+     44000000
+    ],
+    [
+     "GL",
+     0,
+     0,
+     1500000
+    ],
+    [
+     "IN",
+     2900,
+     2900,
+     null
+    ],
+    [
+     "MG",
+     1400,
+     2700,
+     null
+    ],
+    [
+     "MY",
+     140,
+     110,
+     710000
+    ],
+    [
+     "NG",
+     1500,
+     1500,
+     null
+    ],
+    [
+     "RU",
+     2600,
+     2600,
+     3800000
+    ],
+    [
+     "ZA",
+     0,
+     0,
+     860000
+    ],
+    [
+     "TZ",
+     0,
+     0,
+     890000
+    ],
+    [
+     "TH",
+     2100,
+     4800,
+     null
+    ],
+    [
+     "VN",
+     300,
+     150,
+     3500000
+    ],
+    [
+     "ZZ",
+     1000,
+     550,
+     null
+    ]
+   ],
+   "world": {
+    "mine2024": 380000,
+    "mine2025": 390000,
+    "reserves": 75000000
+   },
+   "notes": [
+    "Mine production figures are USGS estimates, except the reported 2024 value for the United States. Burma, Madagascar, Malaysia, Thailand and Vietnam are estimated from reported imports of China.",
+    "World reserves are given as more than 75 million tons. Australia: JORC-compliant or equivalent reserves were 3.3 million tons."
+   ]
+  },
+  "bauxite": {
+   "page": 51,
+   "basis": "dry bauxite",
+   "unit": "kt",
+   "reservesUnit": "kt",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     null,
+     null,
+     20000
+    ],
+    [
+     "AU",
+     100000,
+     97000,
+     3700000
+    ],
+    [
+     "BR",
+     33000,
+     33000,
+     1700000
+    ],
+    [
+     "CN",
+     80500,
+     87000,
+     710000
+    ],
+    [
+     "GR",
+     970,
+     960,
+     null
+    ],
+    [
+     "GN",
+     142000,
+     150000,
+     7400000
+    ],
+    [
+     "IN",
+     25000,
+     25000,
+     650000
+    ],
+    [
+     "ID",
+     9900,
+     10000,
+     2900000
+    ],
+    [
+     "JM",
+     5890,
+     6200,
+     2000000
+    ],
+    [
+     "KZ",
+     4780,
+     4800,
+     160000
+    ],
+    [
+     "RU",
+     5470,
+     5700,
+     650000
+    ],
+    [
+     "SA",
+     5500,
+     5700,
+     180000
+    ],
+    [
+     "TR",
+     3660,
+     3800,
+     69000
+    ],
+    [
+     "VN",
+     3710,
+     3800,
+     3100000
+    ],
+    [
+     "ZZ",
+     7780,
+     8000,
+     5300000
+    ]
+   ],
+   "world": {
+    "mine2024": 428000,
+    "mine2025": 440000,
+    "reserves": 29000000
+   },
+   "notes": [
+    "United States: production withheld by USGS to avoid disclosing company proprietary data (W); world totals exclude it.",
+    "Australia: JORC-compliant or equivalent reserves were 1.7 billion tons."
+   ]
+  },
+  "aluminium": {
+   "page": 41,
+   "stage": "smelter",
+   "basis": "primary aluminium",
+   "unit": "kt",
+   "columns": [
+    "country",
+    "smelter2024",
+    "smelter2025"
+   ],
+   "rows": [
+    [
+     "US",
+     676,
+     660
+    ],
+    [
+     "AU",
+     1570,
+     1500
+    ],
+    [
+     "BH",
+     1620,
+     1600
+    ],
+    [
+     "BR",
+     1100,
+     1200
+    ],
+    [
+     "CA",
+     3320,
+     3300
+    ],
+    [
+     "CN",
+     44000,
+     45000
+    ],
+    [
+     "IS",
+     742,
+     750
+    ],
+    [
+     "IN",
+     4200,
+     4200
+    ],
+    [
+     "MY",
+     1050,
+     1100
+    ],
+    [
+     "NO",
+     1300,
+     1300
+    ],
+    [
+     "RU",
+     3880,
+     3900
+    ],
+    [
+     "AE",
+     2690,
+     2700
+    ],
+    [
+     "ZZ",
+     6680,
+     7000
+    ]
+   ],
+   "world": {
+    "smelter2024": 72800,
+    "smelter2025": 74000
+   },
+   "notes": [
+    "Bauxite, the ore of aluminium, has its own page."
+   ]
+  },
+  "gold": {
+   "page": 91,
+   "basis": "gold content",
+   "unit": "t",
+   "reservesUnit": "t",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     163,
+     160,
+     3000
+    ],
+    [
+     "AU",
+     284,
+     280,
+     13000
+    ],
+    [
+     "BR",
+     82,
+     80,
+     2500
+    ],
+    [
+     "CA",
+     200,
+     200,
+     3200
+    ],
+    [
+     "CN",
+     377,
+     380,
+     3200
+    ],
+    [
+     "GH",
+     149,
+     150,
+     1000
+    ],
+    [
+     "ID",
+     94,
+     90,
+     3600
+    ],
+    [
+     "KZ",
+     130,
+     130,
+     2300
+    ],
+    [
+     "MX",
+     140,
+     140,
+     1400
+    ],
+    [
+     "PE",
+     108,
+     110,
+     2200
+    ],
+    [
+     "RU",
+     310,
+     310,
+     12000
+    ],
+    [
+     "ZA",
+     90,
+     90,
+     5000
+    ],
+    [
+     "UZ",
+     129,
+     130,
+     2200
+    ],
+    [
+     "ZZ",
+     1020,
+     1000,
+     11000
+    ]
+   ],
+   "world": {
+    "mine2024": 3280,
+    "mine2025": 3300,
+    "reserves": 66000
+   },
+   "notes": [
+    "Australia: JORC-compliant or equivalent reserves were 4,500 tons."
+   ]
+  },
+  "silicon": {
+   "page": 171,
+   "stage": "smelter",
+   "basis": "metallurgical-grade silicon metal",
+   "unit": "kt",
+   "columns": [
+    "country",
+    "smelter2024",
+    "smelter2025"
+   ],
+   "rows": [
+    [
+     "US",
+     null,
+     null
+    ],
+    [
+     "AU",
+     47,
+     47
+    ],
+    [
+     "BR",
+     190,
+     180
+    ],
+    [
+     "CA",
+     34,
+     34
+    ],
+    [
+     "CN",
+     4800,
+     4000
+    ],
+    [
+     "FR",
+     90,
+     68
+    ],
+    [
+     "DE",
+     29,
+     13
+    ],
+    [
+     "IS",
+     28,
+     16
+    ],
+    [
+     "KZ",
+     7,
+     7
+    ],
+    [
+     "NO",
+     140,
+     130
+    ],
+    [
+     "RU",
+     59,
+     35
+    ],
+    [
+     "ZA",
+     15,
+     10
+    ],
+    [
+     "ES",
+     6,
+     4
+    ],
+    [
+     "ZZ",
+     42,
+     46
+    ]
+   ],
+   "world": {
+    "smelter2024": 5500,
+    "smelter2025": 4600
+   },
+   "notes": [
+    "All figures are USGS estimates. United States: production withheld (W); world totals exclude it.",
+    "Silicon metal only, as in the trade codes; ferrosilicon (about 4.6 million tons of silicon content in 2024) is not included."
+   ]
+  },
+  "platinum": {
+   "page": 145,
+   "basis": "platinum content",
+   "unit": "kg",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025"
+   ],
+   "rows": [
+    [
+     "US",
+     3010,
+     1800
+    ],
+    [
+     "CA",
+     5700,
+     5000
+    ],
+    [
+     "RU",
+     22000,
+     20000
+    ],
+    [
+     "ZA",
+     126000,
+     120000
+    ],
+    [
+     "ZW",
+     18400,
+     18000
+    ],
+    [
+     "ZZ",
+     3860,
+     3900
+    ]
+   ],
+   "world": {
+    "mine2024": 179000,
+    "mine2025": 170000
+   },
+   "notes": [
+    "Russia: USGS estimates.",
+    "USGS gives reserves only for all platinum-group metals together: more than 76,000 tons worldwide, of which South Africa holds 63,000 tons."
+   ]
+  },
+  "tin": {
+   "page": 195,
+   "basis": "tin content",
+   "unit": "t",
+   "reservesUnit": "t",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     0,
+     0,
+     0
+    ],
+    [
+     "AU",
+     11300,
+     12000,
+     570000
+    ],
+    [
+     "BO",
+     21200,
+     15000,
+     400000
+    ],
+    [
+     "BR",
+     27600,
+     28000,
+     700000
+    ],
+    [
+     "MM",
+     20000,
+     12000,
+     700000
+    ],
+    [
+     "CN",
+     71000,
+     71000,
+     1200000
+    ],
+    [
+     "CD",
+     26000,
+     27000,
+     91000
+    ],
+    [
+     "ID",
+     55000,
+     61000,
+     1400000
+    ],
+    [
+     "LA",
+     1860,
+     1800,
+     null
+    ],
+    [
+     "MY",
+     5460,
+     5000,
+     null
+    ],
+    [
+     "NG",
+     3100,
+     3500,
+     null
+    ],
+    [
+     "PE",
+     32300,
+     33000,
+     150000
+    ],
+    [
+     "RU",
+     3260,
+     4500,
+     460000
+    ],
+    [
+     "RW",
+     4100,
+     4600,
+     null
+    ],
+    [
+     "VN",
+     11000,
+     11000,
+     23000
+    ],
+    [
+     "ZZ",
+     1570,
+     1700,
+     310000
+    ]
+   ],
+   "world": {
+    "mine2024": 294000,
+    "mine2025": 290000,
+    "reserves": 6000000
+   },
+   "notes": [
+    "World reserves are given as more than 6 million tons. Australia: JORC-compliant or equivalent reserves were 220,000 tons."
+   ]
+  },
+  "zinc": {
+   "page": 213,
+   "basis": "zinc content of concentrates",
+   "unit": "kt",
+   "reservesUnit": "kt",
+   "columns": [
+    "country",
+    "mine2024",
+    "mine2025",
+    "reserves"
+   ],
+   "rows": [
+    [
+     "US",
+     759,
+     670,
+     9300
+    ],
+    [
+     "AU",
+     1100,
+     1100,
+     64000
+    ],
+    [
+     "BO",
+     512,
+     500,
+     null
+    ],
+    [
+     "CN",
+     4000,
+     4100,
+     60000
+    ],
+    [
+     "IN",
+     870,
+     870,
+     10000
+    ],
+    [
+     "KZ",
+     380,
+     360,
+     7400
+    ],
+    [
+     "MX",
+     773,
+     780,
+     14000
+    ],
+    [
+     "PE",
+     1270,
+     1500,
+     18000
+    ],
+    [
+     "RU",
+     310,
+     430,
+     29000
+    ],
+    [
+     "SE",
+     239,
+     230,
+     4100
+    ],
+    [
+     "ZZ",
+     1730,
+     2000,
+     25000
+    ]
+   ],
+   "world": {
+    "mine2024": 11900,
+    "mine2025": 13000,
+    "reserves": 240000
+   },
+   "notes": [
+    "Australia: JORC-compliant or equivalent reserves were 19 million tons."
    ]
   }
  }

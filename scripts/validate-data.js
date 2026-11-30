@@ -284,11 +284,18 @@ for (const file of fs.existsSync(PRODUCTION_DIR) ? listFiles(PRODUCTION_DIR, ['.
       if (!knownCountry(row[0])) fail(file, `${good}: unknown country "${row[0]}"`);
       row.slice(1).forEach((v, i) => { if (v !== null && !(Number.isFinite(v) && v >= 0)) fail(file, `${good}: ${row[0]} ${cols[i + 1]} is not a number ≥ 0`); });
     }
+    if (table.stage && !cols.some(c => c.startsWith(table.stage))) fail(file, `${good}: no column for stage "${table.stage}"`);
     for (const [col, total] of Object.entries(table.world || {})) {
       const i = cols.indexOf(col);
       if (i < 1) { fail(file, `${good}: world total for unknown column "${col}"`); continue; }
       const sum = table.rows.reduce((s, row) => s + (row[i] || 0), 0);
-      if (Math.abs(sum - total) > total * PRODUCTION_TOLERANCE) {
+      // USGS rounds world totals to two or three significant digits.
+      const digits = String(total).replace(/0+$/, '').length;
+      const sameRounding = Number(sum.toPrecision(Math.max(digits, 1))) === total;
+      // The world total includes countries USGS does not list: the listed ones may only add up to less.
+      if (table.unlisted?.includes(col)) {
+        if (sum > total * (1 + PRODUCTION_TOLERANCE)) fail(file, `${good}: ${col} adds up to ${sum}, more than the world total ${total}`);
+      } else if (Math.abs(sum - total) > total * PRODUCTION_TOLERANCE && !sameRounding) {
         fail(file, `${good}: ${col} adds up to ${sum}, but the world total is ${total} (more than ${PRODUCTION_TOLERANCE * 100} % apart)`);
       }
     }

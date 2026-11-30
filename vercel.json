@@ -101,6 +101,16 @@
       "permanent": true
     },
     {
+      "source": "/countries/bf",
+      "destination": "/countries/burkina-faso",
+      "permanent": true
+    },
+    {
+      "source": "/countries/kh",
+      "destination": "/countries/cambodia",
+      "permanent": true
+    },
+    {
       "source": "/countries/cm",
       "destination": "/countries/cameroon",
       "permanent": true
@@ -138,6 +148,11 @@
     {
       "source": "/countries/hr",
       "destination": "/countries/croatia",
+      "permanent": true
+    },
+    {
+      "source": "/countries/cu",
+      "destination": "/countries/cuba",
       "permanent": true
     },
     {
@@ -236,8 +251,18 @@
       "permanent": true
     },
     {
+      "source": "/countries/hk",
+      "destination": "/countries/hong-kong",
+      "permanent": true
+    },
+    {
       "source": "/countries/hu",
       "destination": "/countries/hungary",
+      "permanent": true
+    },
+    {
+      "source": "/countries/is",
+      "destination": "/countries/iceland",
       "permanent": true
     },
     {
@@ -296,8 +321,18 @@
       "permanent": true
     },
     {
+      "source": "/countries/kg",
+      "destination": "/countries/kyrgyzstan",
+      "permanent": true
+    },
+    {
       "source": "/countries/la",
       "destination": "/countries/laos",
+      "permanent": true
+    },
+    {
+      "source": "/countries/lb",
+      "destination": "/countries/lebanon",
       "permanent": true
     },
     {
@@ -323,6 +358,11 @@
     {
       "source": "/countries/my",
       "destination": "/countries/malaysia",
+      "permanent": true
+    },
+    {
+      "source": "/countries/ml",
+      "destination": "/countries/mali",
       "permanent": true
     },
     {
@@ -401,6 +441,11 @@
       "permanent": true
     },
     {
+      "source": "/countries/mk",
+      "destination": "/countries/north-macedonia",
+      "permanent": true
+    },
+    {
       "source": "/countries/no",
       "destination": "/countries/norway",
       "permanent": true
@@ -471,6 +516,11 @@
       "permanent": true
     },
     {
+      "source": "/countries/rw",
+      "destination": "/countries/rwanda",
+      "permanent": true
+    },
+    {
       "source": "/countries/lc",
       "destination": "/countries/saint-lucia",
       "permanent": true
@@ -531,13 +581,28 @@
       "permanent": true
     },
     {
+      "source": "/countries/sr",
+      "destination": "/countries/suriname",
+      "permanent": true
+    },
+    {
       "source": "/countries/se",
       "destination": "/countries/sweden",
       "permanent": true
     },
     {
+      "source": "/countries/ch",
+      "destination": "/countries/switzerland",
+      "permanent": true
+    },
+    {
       "source": "/countries/tw",
       "destination": "/countries/taiwan",
+      "permanent": true
+    },
+    {
+      "source": "/countries/tj",
+      "destination": "/countries/tajikistan",
       "permanent": true
     },
     {

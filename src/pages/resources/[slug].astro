@@ -31,8 +31,11 @@ const [e1, e2] = trade.exporters;
 const [i1] = trade.importers;
 const routes = allRoutes().filter(x => x.good === r.good).slice(0, 10);
 const top3Export = trade.exporters.slice(0, 3).reduce((s, e) => s + e.share, 0);
+// Mine production for ores, smelter production for metals such as aluminium (USGS table).
+const smelter = prod?.stage === 'smelter';
+const stageLabel = smelter ? 'smelter' : 'mine';
 
-const title = `${r.Name} supply chain: where it comes from`;
+const title = `${r.short || r.Name} supply chain: where ${r.plural ? 'they come' : 'it comes'} from`;
 const description = prod
   ? `${r.Name}: top producing countries (USGS ${prod.year}), largest exporters and buyers (CEPII BACI ${trade.year}), routes and infrastructure, with sources.`
   : `${r.Name}: largest exporters and buyers (CEPII BACI ${trade.year}), the routes in between and the infrastructure on the map, with sources.`;
@@ -67,10 +70,10 @@ const jsonLd = [{
     <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
       <span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>Resource
     </p>
-    <h1>Where does {r.name} come from?</h1>
+    <h1>Where {r.plural ? 'do' : 'does'} {r.name} come from?</h1>
 
     <p class="lead !mb-6">
-      {prod && p1 && <Fragment>{p1.name} produced {pct(p1.share)} of the world's mined {r.name} in {prod.year}{p2 && <Fragment>, followed by {p2.name} ({pct(p2.share)}){p3 && <Fragment> and {p3.name} ({pct(p3.share)})</Fragment>}</Fragment>} ({USGS}, estimate). </Fragment>}
+      {prod && p1 && <Fragment>{p1.name} produced {pct(p1.share)} of the world's {smelter ? `${r.name} smelter output` : `mined ${r.name}`} in {prod.year}{p2 && <Fragment>, followed by {p2.name} ({pct(p2.share)}){p3 && <Fragment> and {p3.name} ({pct(p3.share)})</Fragment>}</Fragment>} ({USGS}, estimate). </Fragment>}
       {e1 && <Fragment>{prod ? 'Measured by exports' : 'Measured by trade'}, the largest supplier in {trade.year} was {e1.name}, with {pct(e1.share)} of world exports{e2 && <Fragment>, ahead of {e2.name} ({pct(e2.share)})</Fragment>} ({BACI}). </Fragment>}
       {i1 && <Fragment>The largest buyer was {i1.name} ({pct(i1.share)}).</Fragment>}
     </p>
@@ -84,18 +87,18 @@ const jsonLd = [{
       <Fragment>
         <h2 id="production">Production</h2>
         <p>
-          World mine production was about <strong>{tonnes(prod.world, prod.unit)}</strong> ({prod.basis}) in {prod.year}.
-          {p1 && p2 && p3 && ` The three largest producers mined ${pct(p1.share + p2.share + p3.share)} of it.`}
+          World {stageLabel} production was about <strong>{tonnes(prod.world, prod.unit)}</strong> ({prod.basis}) in {prod.year}.
+          {p1 && p2 && p3 && ` The three largest producers ${smelter ? 'produced' : 'mined'} ${pct(p1.share + p2.share + p3.share)} of it.`}
           {prod.worldReserves && ` Known reserves are about ${tonnes(prod.worldReserves, prod.reservesUnit)}.`}
         </p>
         <div class="overflow-x-auto">
           <table>
-            <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">Mine production {prod.year}</th><th scope="col" class="!text-right">Share</th><th scope="col" class="!text-right">Reserves</th></tr></thead>
+            <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">{smelter ? 'Smelter' : 'Mine'} production {prod.year}</th><th scope="col" class="!text-right">Share</th>{prod.hasReserves && <th scope="col" class="!text-right">Reserves</th>}</tr></thead>
             <tbody>
               {prod.countries.map(c => (
-                <tr><td>{countryLink(c.code) ? <a href={countryLink(c.code)}>{c.name}</a> : c.name}</td><td class="text-right tabular-nums whitespace-nowrap">{tonnes(c.qty, prod.unit)}</td><td class="text-right tabular-nums">{pct(c.share)}</td><td class="text-right tabular-nums whitespace-nowrap">{c.reserves ? tonnes(c.reserves, prod.reservesUnit) : '–'}</td></tr>
+                <tr><td>{countryLink(c.code) ? <a href={countryLink(c.code)}>{c.name}</a> : c.name}</td><td class="text-right tabular-nums whitespace-nowrap">{tonnes(c.qty, prod.unit)}</td><td class="text-right tabular-nums">{pct(c.share)}</td>{prod.hasReserves && <td class="text-right tabular-nums whitespace-nowrap">{c.reserves ? tonnes(c.reserves, prod.reservesUnit) : '–'}</td>}</tr>
               ))}
-              {prod.other && <tr><td class="text-slate-400">Other countries</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.qty ? tonnes(prod.other.qty, prod.unit) : '–'}</td><td class="text-right tabular-nums">{prod.other.qty ? pct(prod.other.qty / prod.world) : ''}</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.reserves ? tonnes(prod.other.reserves, prod.reservesUnit) : '–'}</td></tr>}
+              {prod.other && <tr><td class="text-slate-400">Other countries</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.qty ? tonnes(prod.other.qty, prod.unit) : '–'}</td><td class="text-right tabular-nums">{prod.other.qty ? pct(prod.other.qty / prod.world) : ''}</td>{prod.hasReserves && <td class="text-right tabular-nums whitespace-nowrap">{prod.other.reserves ? tonnes(prod.other.reserves, prod.reservesUnit) : '–'}</td>}</tr>}
             </tbody>
           </table>
         </div>
@@ -167,7 +170,7 @@ const jsonLd = [{
 
     <h2 id="method">About these figures</h2>
     <ul>
-      {prod && <li><strong>Production</strong> is mine production by {prod.basis}, from the U.S. Geological Survey. The table is transcribed from the report; its sums are checked against the world totals.</li>}
+      {prod && <li><strong>Production</strong> is {stageLabel} production ({prod.basis}), from the U.S. Geological Survey. The table is transcribed from the report; its sums are checked against the world totals.</li>}
       <li><strong>Trade</strong> covers HS {r.hs.rev.replace('HS', '20')} codes {r.hs.codes.join(', ')}{r.hs.precision === 'partial' ? ' and does not capture every form of the resource' : ''}.{r.hs.note && ` ${r.hs.note}`}</li>
       <li>More on how the data is built in the <a href="/methodology">methodology</a>; all datasets on the <a href="/sources">sources</a> page.</li>
     </ul>

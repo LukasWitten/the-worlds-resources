@@ -134,6 +134,90 @@
       "exporters": 165,
       "importers": 219,
       "rows": 322
+    },
+    "cobalt": {
+      "worldUsd": 5589522754,
+      "worldQty": 799119,
+      "exporters": 79,
+      "importers": 132,
+      "rows": 317
+    },
+    "graphite": {
+      "worldUsd": 537443871,
+      "worldQty": 494477,
+      "exporters": 102,
+      "importers": 157,
+      "rows": 185
+    },
+    "manganese": {
+      "worldUsd": 6405046328,
+      "worldQty": 43347600,
+      "exporters": 84,
+      "importers": 122,
+      "rows": 184
+    },
+    "rare_earths": {
+      "worldUsd": 3090118382,
+      "worldQty": 246945,
+      "exporters": 80,
+      "importers": 139,
+      "rows": 219
+    },
+    "bauxite": {
+      "worldUsd": 11533100605,
+      "worldQty": 182929197,
+      "exporters": 84,
+      "importers": 111,
+      "rows": 212
+    },
+    "aluminium": {
+      "worldUsd": 78887871658,
+      "worldQty": 30702394,
+      "exporters": 161,
+      "importers": 189,
+      "rows": 1479
+    },
+    "uranium": {
+      "worldUsd": 12289400642,
+      "worldQty": 89383,
+      "exporters": 52,
+      "importers": 61,
+      "rows": 89
+    },
+    "gold": {
+      "worldUsd": 564901962328,
+      "worldQty": 9758,
+      "exporters": 157,
+      "importers": 171,
+      "rows": 1154
+    },
+    "silicon": {
+      "worldUsd": 7515610966,
+      "worldQty": 1721370,
+      "exporters": 94,
+      "importers": 167,
+      "rows": 356
+    },
+    "platinum": {
+      "worldUsd": 20961539136,
+      "worldQty": 831,
+      "exporters": 84,
+      "importers": 116,
+      "rows": 390
+    },
+    "tin": {
+      "worldUsd": 8125224264,
+      "worldQty": 352587,
+      "exporters": 108,
+      "importers": 152,
+      "rows": 476
+    },
+    "zinc": {
+      "worldUsd": 27243719585,
+      "worldQty": 21790092,
+      "exporters": 129,
+      "importers": 162,
+      "rows": 834
     }
   },
   "countries": [
@@ -363,5 +447,5 @@
     "ZM",
     "ZW"
   ],
-  "generated": "2026-11-23"
+  "generated": "2026-11-30"
 }

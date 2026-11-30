@@ -36,9 +36,16 @@ Geprüft wurden alle Features, die bei den Korrekturen in PR #23 und #28 nicht a
 | `refinery-lingen` | „Deutschlands größte Elektrolyseure“ war nicht belegt; in Lingen baut auch RWE. Jetzt steht dort der 100-MW-Elektrolyseur von bp mit bis zu 11.000 t Wasserstoff im Jahr. | [bp, 23.7.2026](https://www.bp.com/de_de/germany/home/presse/nachrichten/2026-07-23-lingen-green-hydrogen-grosskomponenten-erreichen-den-standort.html) |
 | `lithium-salar-atacama` | Die Angaben „2–3 g pro Smartphone“ und „8–12 kg pro E-Auto“ hatten keinen belastbaren Beleg und sind gestrichen. Jetzt steht dort der USGS-Wert: 88 % des Lithiums gehen in Batterien. | [USGS MCS 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf) |
 
+## Einzelaussagen (dritte Runde)
+
+| Feature-ID | Aussage | Ergebnis | Neu |
+|---|---|---|---|
+| `refinery-leuna` | „versorgt rund 1.300 Tankstellen“ | Keine Quelle gefunden | Gestrichen. Stattdessen steht dort, was die Quelle belegt: Die Raffinerie liegt im größten zusammenhängenden Chemiepark Europas. Vor dem Ukraine-Krieg kamen über 90 % des Rohöls aus Russland, Ende 2022 wurden diese Käufe beendet. Statt „modernste Raffinerie Deutschlands“ heißt es jetzt „eine der modernsten Europas“, wie in der Pressemitteilung. |
+| `refinery-bayernoil` | „Flughafen München wird direkt aus Bayernoil und Burghausen versorgt“ | Nicht belegt. Laut [Bundeswehr](https://www.bundeswehr.de/de/organisation/luftwaffe/aktuelles/einmal-volltanken-bitte-was-unsere-jets-wo-tanken-5060220) wird München unter anderem über die NATO-Pipeline CEPS versorgt; das Kerosin kommt außerdem per Bahn. | Neuer Aha-Moment: Das gesamte Rohöl (rund 10 Mt) hat vorher über die TAL die Alpen überquert. Das Produkt heißt jetzt „Kerosin“ ohne „für MUC“. |
+| `processing-schwarzheide` | „liefert an ACC und CATL“ | ACC kommt in keiner Quelle vor. Mit CATL hat BASF nur einen weltweiten Rahmenvertrag ohne Werksangabe. Den Liefervertrag für Schwarzheide hat BASF 2025 mit einem ungenannten Kunden verlängert ([BASF 2025](https://www.basf.com/global/en/media/news-releases/2025/09/p-25-159)). | „geht an Batteriezellhersteller in Europa“. Die Zusammenfassung lautet jetzt nicht mehr „modernste Europas“. |
+
 ## Weiterhin offen
 
-- **Nicht belegte Einzelaussagen in Texten:** Leuna „rund 1.300 Tankstellen“, Bayernoil „Flughafen München direkt aus Bayernoil und Burghausen“ sowie Schwarzheide „liefert an ACC und CATL“.
 - **Quellen nur als Startseite:** Das betrifft nur noch beschreibende Features ohne Zahlen: Schifffahrtskorridore (`shipping-*`, `crude-origin-mediterranean`), Gasknoten und -verbindungen (`gas-hub-salzwedel`, `gas-hub-eugal-south`, `gas-hub-megal-west`, `gas-hub-lubmin`, `gas-hub-hetlingen`, `pipeline-etzel-rehden`, `pipeline-midal-*`, `pipeline-hetlingen-salzwedel`), die Kupfer-Logistik (`port-*-copper`, `copper-nkt-cologne`, `rail-*`) und die Lithium-Logistik (`port-antofagasta`, `port-hamburg-lithium`, `route-*`). Keines davon enthält eine Zahl, die geprüft werden müsste.
 
 Ölfelder und Exportkorridore (`oil_fields`, `oil_export_corridors`) sind nur auf ihre Lage geprüft. Als Quellen dienen Länderanalysen der EIA, die keine eigenen Kapazitätsangaben enthalten.

@@ -32,8 +32,8 @@ Aus der Vision-Bewertung (F1–F3, W8, Abschnitt 7.3). Diese Aufgaben liegen bei
   **Start:** search.google.com/search-console → „Domain“ → TXT-Eintrag in Cloudflare-DNS anlegen → bestätigen → Sitemap `https://www.theworldsresources.org/sitemap.xml` einreichen. Nach Phase 1 die neue Sitemap erneut einreichen.
 - [ ] **Bing Webmaster Tools.** Wichtig, weil ChatGPT-Suche und Copilot auf Bing zurückgreifen.
   **Start:** bing.com/webmasters → „Import from Google Search Console“ (übernimmt Verifizierung und Sitemap in 2 Minuten).
-- [ ] **IndexNow** aktivieren, sobald die Key-Datei aus Phase 2a live ist.
-  **Start:** In Bing Webmaster → IndexNow prüfen, ob Pings ankommen.
+- [ ] **IndexNow** prüfen: Key-Datei und Workflow sind seit Phase 2a da (`/f5db6f85a15fc7fb5f61d60b374ecde3.txt`, Action „IndexNow“ nach jedem Deploy).
+  **Start:** GitHub → Actions → IndexNow: Lief der letzte Deploy durch? Dann in Bing Webmaster → IndexNow prüfen, ob die URLs ankommen.
 - [ ] **Cloudflare:** prüfen, dass „Block AI bots“ und „Managed robots.txt“ **aus** sind (Stand heute: aus).
   **Start:** Cloudflare-Dashboard → Security → Bots (bzw. „AI Crawl Control“).
 - [ ] **Monatliche KI-Stichprobe** (10 Minuten): Diese Fragen in ChatGPT, Claude, Perplexity und Google stellen und notieren, ob die Seite genannt wird.

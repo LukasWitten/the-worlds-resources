@@ -1,0 +1,52 @@
+name: IndexNow
+
+# After each successful production deploy on Vercel, submit the pages whose
+# content changed to IndexNow (Bing, Yandex, Seznam …). See scripts/indexnow.js.
+# Vercel reports deploys as a commit status with the context "Vercel"; a
+# successful one on the head of main is the production deploy.
+
+on:
+  status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' &&
+       github.event.state == 'success' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Hashes of the last submitted state; a new cache entry is saved after every run.
+      - name: Restore IndexNow state
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+
+      - name: Submit changed pages
+        run: node scripts/indexnow.js
+
+      - name: Save IndexNow state
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}

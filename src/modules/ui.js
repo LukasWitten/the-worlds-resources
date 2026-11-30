@@ -9,6 +9,7 @@ import { escapeHtml } from './html.js';
 import { mapState } from './mapState.js';
 import { supplyChain } from './supplyChain.js';
 import { RAIL_COLOR, ROAD_COLOR } from './colors.js';
+import { pageFor, routePageFor } from './pages.js';
 
 /** Goods with places or routes on the map, in catalogue order (filters, resource view, legend). */
 export function mappedGoods() {
@@ -278,6 +279,7 @@ class UIController {
     }
 
     this.renderCorridors(state);
+    this.renderPageLink(state);
 
     const hint = document.getElementById('view-mode-hint');
     if (hint) {
@@ -297,6 +299,24 @@ class UIController {
       panelResources.style.opacity = off ? '0.45' : '1';
       panelResources.style.pointerEvents = off ? 'none' : '';
     }
+  }
+
+  /**
+   * Link from the sidebar to the static page of the chosen country or resource
+   * (SEO plan 3.2): the page is the citable, shareable version of this view.
+   */
+  renderPageLink(state) {
+    const link = document.getElementById('map-page-link');
+    const text = document.getElementById('map-page-link-text');
+    if (!link || !text) return;
+    const page = state.view === 'oil_fields' ? null : pageFor({ ...state, feature: null }, this.pageIndex);
+    link.classList.toggle('hidden', !page);
+    link.classList.toggle('flex', Boolean(page));
+    if (!page) return;
+    link.href = page.path;
+    text.textContent = page.type === 'country'
+      ? `${countryName(state.country)}: resource trade by country and good`
+      : `${goods.label(state.good)}: production, exporters and buyers`;
   }
 
   /**
@@ -322,13 +342,16 @@ class UIController {
     const item = (c) => {
       const color = goods.color(c.good);
       const route = c.from === c.to ? `Within ${countryName(c.from)}` : `${countryName(c.from)} → ${countryName(c.to)}`;
+      // Trade figures of this corridor on its route page, where it has one (CEPII BACI)
+      const page = c.from !== c.to ? routePageFor(c.from, c.to, c.good, this.pageIndex) : null;
       return `
-        <li>
-          <button type="button" data-corridor="${index++}" class="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-[11px] text-slate-200 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition cursor-pointer">
+        <li class="flex items-center gap-1">
+          <button type="button" data-corridor="${index++}" class="min-w-0 flex-1 flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-[11px] text-slate-200 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition cursor-pointer">
             <span class="inline-block w-3.5 h-[3px] rounded-full shrink-0" style="background:${color}"></span>
             <span class="truncate">${e(route)}</span>
             <span class="ml-auto shrink-0 text-[10px] text-slate-500">${e(goods.label(c.good))}</span>
           </button>
+          ${page ? `<a href="${e(page)}" class="shrink-0 px-1.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-slate-800 border border-transparent hover:border-slate-700 transition" title="Trade figures for ${e(route)} (${e(goods.label(c.good))})" aria-label="Trade figures for ${e(route)}, ${e(goods.label(c.good))}">→</a>` : ''}
         </li>`;
     };
     const group = (title, list) => list.length

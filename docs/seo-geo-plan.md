@@ -561,7 +561,7 @@ Voraussetzung erfüllt (EP Phase 0 gemergt). Läuft parallel zu A2a (MapLibre). 
 - `/resources/*` für 3 Güter, mit USGS-Förderdaten (**USGS-Import aus EP Phase 4 vorziehen**, E5); ✅ **Erledigt 30.11.2026:** 7 Güter (Rohöl, Erdgas, Kohle, Lithium, Kupfer, Nickel, Eisenerz) unter `/resources/*`. Förderung und Reserven für die vier Metalle aus USGS MCS 2026, aus dem PDF übertragen (die CSV auf ScienceBase blockiert automatische Abrufe) nach `public/data/production/usgs-mcs-2026.json`; `validate:data` prüft die Summen gegen die Weltwerte. Für Öl, Gas und Kohle fehlt die Förderung noch (EIA). Redaktionelle Einordnung fehlt noch (E14).
 - statische Kartenbilder (Vektor); ✅ für Infrastrukturseiten: SVG beim Build aus `src/data/world.json` (Natural Earth 1:50m, vereinfacht; neu erzeugen mit `npm run data:world`).
 - `pageFor(state)` und Links aus der App;
-- IndexNow;
+- IndexNow; ✅ **Erledigt 30.11.2026:** Key-Datei `public/f5db6f85a15fc7fb5f61d60b374ecde3.txt`, Workflow `.github/workflows/indexnow.yml` nach jedem erfolgreichen Vercel-Deploy auf `main` (Commit-Status „Vercel“; Vercel legt keine GitHub-Deployments an). `scripts/indexnow.js` meldet nur Seiten, deren `<main>` sich seit dem letzten Lauf geändert hat (Hashes im Actions-Cache); der erste Lauf meldet alle.
 - `/stories/*` für kuratierte Stories (F7), zuerst Lebkuchen. Jede Seite enthält alle Schritte als Text mit Bild ohne JS, die Abspielfunktion kommt mit C1. Entitätsseiten können eine passende Story einbetten.
   ✅ **Erledigt 29.11.2026:** `/stories/lebkuchen` und `/de/geschichten/lebkuchen`, dazu die Übersichten `/stories` und `/de/geschichten`. Die Kartenbilder kommen aus `npm run render:story -- --project … --web` und liegen in `public/images/stories/`.
 

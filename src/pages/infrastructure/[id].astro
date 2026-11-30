@@ -5,6 +5,7 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CitePage from '../../components/CitePage.astro';
+import Downloads from '../../components/Downloads.astro';
 import { SITE, absoluteUrl } from '../../lib/site.js';
 import { safeHttpUrl } from '../../modules/html.js';
 import { allInfrastructure, curatedChainsWith, infrastructureEntry, infrastructurePath, infrastructureImage, mapHref } from '../../lib/infrastructure.js';
@@ -132,6 +133,8 @@ const jsonLd = point?.type === 'Point' ? [{
       ? <p><a href={sourceUrl} {...ext}>{p.source.name}</a>{p.source.year && `, ${p.source.year}`}.</p>
       : <p>{p.source?.name || 'No source recorded yet.'}</p>}
     <p class="text-sm text-slate-400">All sources are listed on the <a href="/sources">data sources</a> page. Found a mistake? <a href={`${SITE.github}/issues`} {...ext}>Report it on GitHub</a>. Data under CC BY 4.0.</p>
+
+    <Downloads links={[{ label: 'This place and its supply chain (GeoJSON)', href: `/downloads/infrastructure/${id}.geojson` }]} />
 
     <CitePage title={title} path={path} dataLabel="source" data={`${p.source?.name || 'no source recorded yet'}${p.source?.year ? `, ${p.source.year}` : ''}`} />
   </article>

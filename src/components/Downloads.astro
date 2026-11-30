@@ -1,16 +1,20 @@
 ---
 /**
- * "Download the data": the page's tables as CSV and JSON (src/lib/downloads.js),
- * with the licence the files carry.
+ * "Download the data": the page's tables as CSV and JSON, or its places and
+ * routes as GeoJSON (src/lib/downloads.js), with the licence the files carry.
+ * Props: kind + slug + download (tables), or links ([{ label, href }]) for GeoJSON.
  */
 import { downloadLinks } from '../lib/downloads.js';
 
-const { kind, slug, download } = Astro.props;
-const links = downloadLinks(kind, slug, download);
+const { kind, slug, download, links: given } = Astro.props;
+const links = given || downloadLinks(kind, slug, download);
+const etalab = download?.sources.some(s => s.license === 'Etalab-2.0');
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 <h2 id="download">Download the data</h2>
 <ul class="!list-none !pl-0 flex flex-wrap gap-2 text-sm">
   {links.map(l => <li><a href={l.href} download class="inline-block rounded-lg border border-slate-700 px-3 py-1.5 no-underline hover:border-slate-500">{l.label}</a></li>)}
 </ul>
-<p class="text-sm text-slate-400">Under <a href="https://creativecommons.org/licenses/by/4.0/" {...ext}>CC BY 4.0</a>: please credit {"The World's Resources"} and link to this page. Each file names its sources and their licences{download.sources.some(s => s.license === 'Etalab-2.0') && ' (CEPII BACI: Etalab Open Licence 2.0)'}. CSV files start with comment lines marked <code>#</code>.</p>
+<p class="text-sm text-slate-400">Under <a href="https://creativecommons.org/licenses/by/4.0/" {...ext}>CC BY 4.0</a>: please credit {"The World's Resources"} and link to this page. {download
+  ? <Fragment>Each file names its sources and their licences{etalab && ' (CEPII BACI: Etalab Open Licence 2.0)'}. CSV files start with comment lines marked <code>#</code>.</Fragment>
+  : 'Every place and route in the file names its source. Coordinates are approximate (about 1 km).'}</p>

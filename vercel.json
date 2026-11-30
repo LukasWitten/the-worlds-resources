@@ -749,6 +749,15 @@
           "value": "*"
         }
       ]
+    },
+    {
+      "source": "/downloads/(.*)\\.geojson",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/geo+json"
+        }
+      ]
     }
   ]
 }

@@ -10,7 +10,7 @@
  * CSV files start with "#" comment lines (licence, sources); most tools can
  * skip them (e.g. pandas: comment='#').
  */
-import { readPublicJson } from './data.js';
+import { loadData, readPublicJson } from './data.js';
 import { SITE, absoluteUrl } from './site.js';
 import { citation } from './cite.js';
 import { countryEntry, countryPath } from './countries.js';
@@ -195,4 +195,33 @@ export function routeDownload(slug) {
       suppliers: { label: `Suppliers of ${r.toName}`, description: `largest suppliers of ${r.toName}'s imports of the resource, 2024`, columns: cols(`share of the destination's imports (0–1)`), rows: side(r.otherSuppliers) }
     }
   };
+}
+
+/* ---------- GeoJSON (places, routes, supply chains) ---------- */
+
+/**
+ * A place or route with its whole supply chain, or a curated chain, as a
+ * GeoJSON FeatureCollection. Our own curated data (CC BY 4.0); each feature
+ * keeps its own source. "role" says where a feature sits relative to the
+ * selected one: selected, upstream or downstream.
+ */
+export function chainGeoJson(id, { title, path }) {
+  const { supplyChain } = loadData();
+  const chain = supplyChain.getChain(id);
+  if (!chain) throw new Error(`Unknown feature ${id}`);
+  const tag = (role) => (f) => ({ type: 'Feature', geometry: f.geometry, properties: { ...f.properties, role } });
+  const features = [
+    ...chain.upstream.flat().map(tag('upstream')),
+    tag('selected')(chain.selected),
+    ...chain.downstream.flat().map(tag('downstream'))
+  ];
+  return JSON.stringify({
+    type: 'FeatureCollection',
+    name: title,
+    page: absoluteUrl(path),
+    license: LICENSE,
+    attribution: `${SITE.name}, ${absoluteUrl(path)} (CC BY 4.0). Coordinates are approximate (about 1 km) and set by hand from operator information and public maps; each feature names its source.`,
+    citation: citation({ title, path, data: 'curated places and routes with their sources' }).text,
+    features
+  }) + '\n';
 }

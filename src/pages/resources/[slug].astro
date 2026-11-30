@@ -9,6 +9,7 @@ import { absoluteUrl } from '../../lib/site.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { TYPE_GROUPS } from '../../lib/infrastructure.js';
 import { RESOURCES, resourceEntry, resourcePath, pct, usd, tonnes } from '../../lib/resources.js';
+import { countryLink } from '../../lib/countries.js';
 
 export function getStaticPaths() {
   return RESOURCES.map(r => ({ params: { slug: r.slug } }));
@@ -89,7 +90,7 @@ const jsonLd = [{
             <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">Mine production {prod.year}</th><th scope="col" class="!text-right">Share</th><th scope="col" class="!text-right">Reserves</th></tr></thead>
             <tbody>
               {prod.countries.map(c => (
-                <tr><td>{c.name}</td><td class="text-right tabular-nums whitespace-nowrap">{tonnes(c.qty, prod.unit)}</td><td class="text-right tabular-nums">{pct(c.share)}</td><td class="text-right tabular-nums whitespace-nowrap">{c.reserves ? tonnes(c.reserves, prod.reservesUnit) : '–'}</td></tr>
+                <tr><td>{countryLink(c.code) ? <a href={countryLink(c.code)}>{c.name}</a> : c.name}</td><td class="text-right tabular-nums whitespace-nowrap">{tonnes(c.qty, prod.unit)}</td><td class="text-right tabular-nums">{pct(c.share)}</td><td class="text-right tabular-nums whitespace-nowrap">{c.reserves ? tonnes(c.reserves, prod.reservesUnit) : '–'}</td></tr>
               ))}
               {prod.other && <tr><td class="text-slate-400">Other countries</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.qty ? tonnes(prod.other.qty, prod.unit) : '–'}</td><td class="text-right tabular-nums">{prod.other.qty ? pct(prod.other.qty / prod.world) : ''}</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.reserves ? tonnes(prod.other.reserves, prod.reservesUnit) : '–'}</td></tr>}
             </tbody>
@@ -110,7 +111,7 @@ const jsonLd = [{
         <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">Exports {trade.year}</th><th scope="col" class="!text-right">World share</th><th scope="col">Main buyer</th></tr></thead>
         <tbody>
           {trade.exporters.map(e => (
-            <tr><td>{e.name}</td><td class="text-right tabular-nums whitespace-nowrap">{usd(e.value)}</td><td class="text-right tabular-nums">{pct(e.share)}</td><td>{e.buyer ? `${e.buyer} (${pct(e.buyerShare)})` : '–'}</td></tr>
+            <tr><td>{countryLink(e.code) ? <a href={countryLink(e.code)}>{e.name}</a> : e.name}</td><td class="text-right tabular-nums whitespace-nowrap">{usd(e.value)}</td><td class="text-right tabular-nums">{pct(e.share)}</td><td>{e.buyer ? `${e.buyer} (${pct(e.buyerShare)})` : '–'}</td></tr>
           ))}
         </tbody>
       </table>
@@ -122,7 +123,7 @@ const jsonLd = [{
         <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">Imports {trade.year}</th><th scope="col" class="!text-right">World share</th></tr></thead>
         <tbody>
           {trade.importers.map(i => (
-            <tr><td>{i.name}</td><td class="text-right tabular-nums whitespace-nowrap">{usd(i.value)}</td><td class="text-right tabular-nums">{pct(i.share)}</td></tr>
+            <tr><td>{countryLink(i.code) ? <a href={countryLink(i.code)}>{i.name}</a> : i.name}</td><td class="text-right tabular-nums whitespace-nowrap">{usd(i.value)}</td><td class="text-right tabular-nums">{pct(i.share)}</td></tr>
           ))}
         </tbody>
       </table>

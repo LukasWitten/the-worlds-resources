@@ -20,6 +20,7 @@ export const NAV = [
   { href: '/resources', label: 'Resources' },
   { href: '/supply-chains', label: 'Supply Chains' },
   { href: '/stories', label: 'Stories' },
+  { href: '/countries', label: 'Countries', footerOnly: true },
   { href: '/infrastructure', label: 'Infrastructure', footerOnly: true },
   { href: '/methodology', label: 'Methodology' },
   { href: '/sources', label: 'Data Sources' },

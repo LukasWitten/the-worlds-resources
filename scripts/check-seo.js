@@ -7,6 +7,9 @@
  *  - no inline scripts (the CSP only allows script-src 'self'); JSON-LD parses
  *  - internal links and images point to files that exist
  *  - sitemap lists every indexable page (and nothing else), robots.txt and llms.txt
+ *  - vercel.json redirects point to built pages; every country page has its
+ *    ISO-code redirect (/countries/de → /countries/germany) and no other
+ *    /countries/<xx> redirect exists (npm run data:redirects)
  *
  * Usage: npm run build && npm run check:seo
  */
@@ -144,6 +147,17 @@ for (const { where, noindex } of pages) {
   const url = SITE + (where === '/' ? '/' : where);
   if (!noindex && !sitemapUrls.has(url)) error('sitemap', `${where} is missing from the sitemap`);
   if (noindex && sitemapUrls.has(url)) error('sitemap', `${where} is noindex but listed in the sitemap`);
+}
+
+// 2b. Redirects (vercel.json) ----------------------------------------------
+const redirects = JSON.parse(readFileSync('vercel.json', 'utf-8')).redirects || [];
+for (const r of redirects) {
+  if (!resolves(r.destination)) error('vercel.json', `redirect ${r.source} → ${r.destination}: target page does not exist`);
+}
+const isoRedirects = new Set(redirects.filter(r => /^\/countries\/[a-z]{2}$/.test(r.source)).map(r => r.destination));
+const countryPages = pages.map(p => p.where).filter(w => /^\/countries\/[^/]+$/.test(w));
+for (const where of countryPages) {
+  if (!isoRedirects.has(where)) error('vercel.json', `no ISO-code redirect to ${where} (run npm run data:redirects)`);
 }
 
 // 3. robots.txt and llms.txt -------------------------------------------------

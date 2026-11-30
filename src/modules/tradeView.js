@@ -16,7 +16,7 @@ import { bundledArcs, arcWidth } from './mapStyle.js';
 import { supplyChain } from './supplyChain.js';
 import { dataService } from './dataService.js';
 import { getEdgeColor } from './colors.js';
-import { exportStory, countryId, arcId } from './tradeStory.js';
+import { tradeStory, countryId, arcId } from './tradeStory.js';
 import { pageFor, routePageFor } from './pages.js';
 
 const COUNTRIES_PATH = '/data/reference/countries.json';
@@ -107,9 +107,7 @@ class TradeView {
     });
     if (selected && profile) {
       this.showPanel(profile, row, direction);
-      this.story = direction === 'export'
-        ? exportStory(profile, { anchor: c => this.anchor(c), name: c => this.name(c), label: g => goods.label(g) })
-        : null;
+      this.story = tradeStory(profile, { direction, anchor: c => this.anchor(c), name: c => this.name(c), label: g => goods.label(g) });
       this.focusArcs(selected, row, direction);
     } else {
       if (this.inspector.panelKind === 'trade') this.inspector.hide();
@@ -267,6 +265,32 @@ class TradeView {
     }
   }
 
+  /**
+   * Import view: how concentrated the suppliers are (Herfindahl-Hirschman index,
+   * the sum of the squared supplier shares: 1 = a single supplier). Bands as in
+   * the US merger guidelines: below 0.15 spread, 0.15–0.25 moderate, above 0.25 concentrated.
+   */
+  concentrationHtml(row) {
+    const hhi = row.hhi;
+    const [label, color, note] = hhi > 0.25
+      ? ['Concentrated', '#f87171', 'A few suppliers deliver most of it']
+      : hhi >= 0.15
+        ? ['Moderately concentrated', '#fbbf24', 'Some suppliers weigh heavily']
+        : ['Spread', '#34d399', 'Many suppliers, none dominates'];
+    // 1/HHI: the number of equal suppliers that would give the same concentration
+    const equal = hhi > 0 ? Math.round(1 / hhi) : null;
+    const like = equal ? `; as concentrated as ${equal >= 10 ? 'ten or more' : `about ${equal}`} equal supplier${equal === 1 ? '' : 's'}` : '';
+    return `
+        <div class="mt-4 rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
+          <div class="flex items-center gap-2 text-sm">
+            <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+            <span class="font-semibold text-white">Supplier concentration: ${label}</span>
+            <span class="ml-auto shrink-0 tabular-nums text-slate-300" title="Herfindahl-Hirschman index">HHI ${hhi.toFixed(2)}</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">${note}${like}. ${row.partnerCount} supplier countries in ${this.meta?.year || 'the data year'}.</p>
+        </div>`;
+  }
+
   /** Panel section: curated transport routes drawn on the map for this good. */
   routesHtml(code, row, direction) {
     const list = this.corridorsFor(code, row.good, direction);
@@ -277,7 +301,7 @@ class TradeView {
       const figures = value != null
         ? `${usd(value)}${share != null ? ` · ${pct(share)}` : ''} · #${rank} ${isExport ? 'buyer' : 'supplier'}`
         : `under $1 million in ${this.meta?.year || 'the data year'}`;
-      return `<li class="flex items-baseline gap-2"><span class="inline-block w-4 h-[3px] rounded-full shrink-0 self-center ring-1 ring-white/70" style="background:${goods.color(row.good)}"></span><span class="text-slate-200">${e(this.name(from))} → ${e(this.name(to))}</span><span class="ml-auto text-xs tabular-nums text-slate-400">${figures}</span></li>`;
+      return `<li class="flex items-center gap-2"><span class="inline-block w-4 h-[3px] rounded-full shrink-0 ring-1 ring-white/70" style="background:${goods.color(row.good)}"></span><span class="min-w-0"><span class="block text-slate-200">${e(this.name(from))} → ${e(this.name(to))}</span><span class="block text-xs tabular-nums text-slate-400">${figures}</span></span></li>`;
     }).join('');
     return `
         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-6 mb-2">Transport routes on the map</h3>
@@ -324,7 +348,7 @@ class TradeView {
           ${rest > 0.001 ? `<li class="flex items-baseline gap-2 text-slate-500"><span>Rest of the world (${row.partnerCount - shown.length} countries)</span><span class="ml-auto w-12 text-right tabular-nums">${pct(rest)}</span></li>` : ''}
         </ol>
         ${this.routesHtml(code, row, direction)}
-        ${!isExport && row.hhi != null ? `<p class="text-xs text-slate-400 mt-2">Supplier concentration (HHI): ${row.hhi.toFixed(2)}</p>` : ''}`;
+        ${!isExport && row.hhi != null ? this.concentrationHtml(row) : ''}`;
     }
 
     const html = `

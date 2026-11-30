@@ -209,7 +209,8 @@ class UIController {
         const view = btn.dataset.mapView;
         // "Resource" keeps the last chosen resource, or starts with the first one
         const good = view === 'good' ? (this.lastGood || mappedGoods()[0]) : null;
-        mapState.set({ view, good });
+        // Exports and imports are one view in two directions; the chosen country stays
+        mapState.set({ view, good, direction: btn.dataset.mapDirection || null });
       });
     });
     document.getElementById('good-select')?.addEventListener('change', (e) => {
@@ -258,8 +259,8 @@ class UIController {
     const active = 'px-2.5 py-2 rounded-lg bg-indigo-950/90 text-[11px] font-semibold text-indigo-200 border border-indigo-600/60 transition cursor-pointer';
     const idle = 'px-2.5 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 transition cursor-pointer';
     document.querySelectorAll('[data-map-view]').forEach(btn => {
-      const on = btn.dataset.mapView === state.view;
-      btn.className = on ? active : idle;
+      const on = btn.dataset.mapView === state.view && (!btn.dataset.mapDirection || btn.dataset.mapDirection === state.direction);
+      btn.className = (btn.dataset.mapView === 'overview' ? 'col-span-2 ' : '') + (on ? active : idle);
       btn.setAttribute('aria-pressed', String(on));
     });
 
@@ -287,9 +288,13 @@ class UIController {
       hint.textContent = {
         oil_fields: 'Isolated view: major oil deposits (lakes) + crude oil routes and hubs only.',
         good: `All sources, routes and destinations of ${goods.label(state.good)}${where}.`,
-        trade: state.country
-          ? `What ${countryName(state.country)} exports and who buys it (CEPII BACI). Arcs are trade relations, not transport routes.`
-          : 'Each country in the colour of its lead resource export; a gold ring marks a global leader. Click a country for its buyers.'
+        trade: state.direction === 'import'
+          ? (state.country
+            ? `What ${countryName(state.country)} imports and where it comes from (CEPII BACI). Arcs are trade relations, not transport routes.`
+            : 'Each country in the colour of its lead resource import; a gold ring marks a global leader. Click a country for its suppliers.')
+          : (state.country
+            ? `What ${countryName(state.country)} exports and who buys it (CEPII BACI). Arcs are trade relations, not transport routes.`
+            : 'Each country in the colour of its lead resource export; a gold ring marks a global leader. Click a country for its buyers.')
       }[state.view] || (state.country
         ? `All resources in ${countryName(state.country)} and the supply chains that touch it.`
         : 'Overview shows all active resources. Resource focuses on one of them. Oil Fields isolates major global deposits and the crude supply chain.');
@@ -471,7 +476,7 @@ class UIController {
     const text = document.getElementById('map-view-chip-text');
     if (!chip || !text) return;
     const parts = [];
-    if (state.view === 'trade') parts.push('📤 Exports');
+    if (state.view === 'trade') parts.push(state.direction === 'import' ? '📥 Imports' : '📤 Exports');
     if (state.view === 'good' || (state.view === 'trade' && state.good)) parts.push(`${goods.icon(state.good)} ${goods.label(state.good)}`);
     if (state.country) parts.push(countryName(state.country));
     const show = parts.length > 0;

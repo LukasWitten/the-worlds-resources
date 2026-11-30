@@ -192,8 +192,8 @@
         "country": "DE",
         "operator": "TotalEnergies",
         "capacity": "up to 12 million tonnes of crude oil / year",
-        "summary": "Germany’s most modern refinery and the energy supplier of central Germany.",
-        "description": "Leuna (Saxony-Anhalt) is home to one of the most advanced large refineries in Europe. It supplies around 1,300 filling stations in central Germany and delivers petrochemical feedstocks to the Leuna chemical site.",
+        "summary": "One of Europe’s most modern refineries and the energy supplier of central Germany.",
+        "description": "Leuna (Saxony-Anhalt) is home to one of the most advanced large refineries in Europe. Embedded in Europe’s largest contiguous chemical park, it delivers fuels and petrochemical feedstocks. Before the war in Ukraine more than 90% of its crude came from Russia; TotalEnergies ended those purchases by the end of 2022.",
         "supply_chain_stage": "processing",
         "consumer_products": [
           "Gasoline & diesel",
@@ -360,12 +360,12 @@
         "consumer_products": [
           "Premium gasoline & diesel",
           "Liquefied petroleum gas (LPG)",
-          "Kerosene for Munich Airport (MUC)",
+          "Kerosene (jet fuel)",
           "Bitumen"
         ],
         "aha_moment": {
           "title": "The engine of the south",
-          "explanation": "Munich Airport is supplied with jet fuel directly from Bayernoil and Burghausen. Bavaria’s industry also relies on their process heat and base materials.",
+          "explanation": "Bayernoil processes about 10 million tonnes of crude oil a year – and all of it has crossed the Alps first, pumped through the TAL pipeline from the port of Trieste.",
           "everyday_impact": "Secures heat and mobility for millions of people in the Free State of Bavaria."
         },
         "source": {

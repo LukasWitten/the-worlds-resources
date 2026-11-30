@@ -1,6 +1,9 @@
 ---
 import { NAV, SITE, pagePath } from '../lib/site.js';
 
+// Index pages that only the footer lists keep the header short.
+const HEADER_NAV = NAV.filter(item => !item.footerOnly);
+
 const current = pagePath(Astro.url);
 // collapsed: the map page starts with the menu hidden (ui.js toggles these classes)
 const { lang, collapsed = false } = Astro.props;
@@ -15,10 +18,10 @@ const isActive = (href) => current === href || current.startsWith(`${href}/`);
         <span class="font-semibold text-base tracking-tight text-white">{SITE.name}</span>
       </a>
 
-      <div class="hidden md:flex items-center space-x-8">
-        {NAV.map(({ href, label }) => (
+      <div class="hidden lg:flex items-center space-x-7">
+        {HEADER_NAV.map(({ href, label }) => (
           <a href={href} aria-current={isActive(href) ? 'page' : undefined}
-            class:list={['font-medium text-sm transition hover:text-indigo-300', isActive(href) ? 'text-indigo-400' : 'text-slate-300']}>{label}</a>
+            class:list={['font-medium text-sm whitespace-nowrap transition hover:text-indigo-300', isActive(href) ? 'text-indigo-400' : 'text-slate-300']}>{label}</a>
         ))}
         <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="border border-slate-700 hover:border-slate-500 hover:bg-slate-800/80 text-slate-200 px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5">
           <span>GitHub</span>
@@ -26,7 +29,7 @@ const isActive = (href) => current === href || current.startsWith(`${href}/`);
         </a>
       </div>
 
-      <div class="md:hidden flex items-center">
+      <div class="lg:hidden flex items-center">
         <button id="mobile-menu-btn" type="button" class="text-slate-400 hover:text-white p-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -37,8 +40,8 @@ const isActive = (href) => current === href || current.startsWith(`${href}/`);
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden md:hidden bg-cardbg border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
-    {NAV.map(({ href, label }) => (
+  <div id="mobile-menu" class="hidden lg:hidden bg-cardbg border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+    {HEADER_NAV.map(({ href, label }) => (
       <a href={href} aria-current={isActive(href) ? 'page' : undefined}
         class:list={['block py-2.5 hover:text-indigo-400', isActive(href) ? 'text-indigo-400' : 'text-slate-300']}>{label}</a>
     ))}

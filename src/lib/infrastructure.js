@@ -5,6 +5,7 @@
  */
 
 import { loadData, readPublicJson } from './data.js';
+import { SUPPLY_CHAINS, supplyChainPath } from './featured.js';
 
 export const infrastructurePath = (id) => `/infrastructure/${encodeURIComponent(id)}`;
 export const infrastructureImage = (id) => `/images/infrastructure/${encodeURIComponent(id)}.svg`;
@@ -44,7 +45,7 @@ export const TYPE_GROUPS = [
 ];
 
 const STATUS_LABELS = { operational: 'In operation', under_expansion: 'Being expanded' };
-const STAGE_LABELS = {
+export const STAGE_LABELS = {
   extraction: 'Extraction', export: 'Export', transport: 'Transport', import: 'Import',
   processing: 'Processing', transmission: 'Transmission'
 };
@@ -119,5 +120,69 @@ export function infrastructureEntry(id) {
     chainSize: all.length,
     countries,
     indexable: isIndexable(p)
+  };
+}
+
+/** Curated chains (featured.js) that a feature is part of, for the "part of" links. */
+export function curatedChainsWith(id) {
+  const { supplyChain } = loadData();
+  return SUPPLY_CHAINS.filter(c => supplyChain.getChain(c.id)?.ids.has(id))
+    .map(c => ({ title: c.title, path: supplyChainPath(c.slug) }));
+}
+
+/** Everything a curated chain page prints: the steps with their features, countries and sources. */
+export function supplyChainEntry(slug) {
+  const curated = SUPPLY_CHAINS.find(c => c.slug === slug);
+  if (!curated) throw new Error(`Unknown supply chain ${slug}`);
+  const { supplyChain, goods } = loadData();
+  const chain = supplyChain.getChain(curated.id);
+  if (!chain) throw new Error(`Supply chain ${slug}: unknown feature ${curated.id}`);
+  const levels = [...[...chain.upstream].reverse(), [chain.selected], ...chain.downstream];
+  const all = levels.flat();
+  const item = (f) => {
+    const p = f.properties;
+    return {
+      id: p.id,
+      name: p.name,
+      path: infrastructurePath(p.id),
+      type: TYPE_LABELS[p.type] || p.type,
+      country: p.country && p.country !== 'INT' ? countryName(p.country) : '',
+      capacity: p.reserves_billion_bbl ? `about ${p.reserves_billion_bbl} billion barrels in reserve` : p.capacity,
+      summary: p.summary,
+      isRoute: isRoute(p)
+    };
+  };
+  const steps = levels.map((level, i) => {
+    const stage = level[0].properties.supply_chain_stage || (level[0].properties.type === 'oil_field' ? 'extraction' : null);
+    return { number: i + 1, stage: STAGE_LABELS[stage] || null, items: level.map(item), isEnd: level.includes(chain.selected) };
+  });
+  const countryCodes = [...new Set(all.map(f => f.properties.country).filter(c => c && c !== 'INT'))];
+  const sources = [];
+  const seen = new Set();
+  for (const f of all) {
+    const src = f.properties.source;
+    if (!src?.url || seen.has(src.url)) continue;
+    seen.add(src.url);
+    sources.push({ name: src.name, url: src.url, year: src.year });
+  }
+  const count = (types) => all.filter(f => types.includes(f.properties.type)).length;
+  return {
+    ...curated,
+    end: chain.selected.properties,
+    starts: levels[0].map(f => f.properties),
+    // Where the chain continues beyond the curated end point (e.g. Bayernoil → MiRO)
+    beyond: chain.downstream.length ? chain.downstream.at(-1).map(f => f.properties) : [],
+    steps,
+    countries: countryCodes.map(countryName),
+    counts: {
+      places: all.filter(f => !isRoute(f.properties)).length,
+      routes: all.filter(f => isRoute(f.properties)).length,
+      seaRoutes: count(['shipping_route']),
+      pipelines: count(['pipeline']),
+      land: count(['rail_corridor', 'road_corridor'])
+    },
+    resourceLabel: goods.label(chain.selected.properties.resource),
+    resourceColor: goods.color(chain.selected.properties.resource),
+    sources
   };
 }

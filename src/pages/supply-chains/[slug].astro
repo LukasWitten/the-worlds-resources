@@ -1,0 +1,110 @@
+---
+/**
+ * A curated supply chain (featured.js) as a static page: every step from the
+ * mine or oil field to the plant, with facts, a map and all sources (SEO plan B2a).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { absoluteUrl } from '../../lib/site.js';
+import { SUPPLY_CHAINS, supplyChainPath, chainHref } from '../../lib/featured.js';
+import { supplyChainEntry, infrastructurePath } from '../../lib/infrastructure.js';
+import { MAP_SIZE } from '../../lib/staticMap.js';
+
+export function getStaticPaths() {
+  return SUPPLY_CHAINS.map(c => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const c = supplyChainEntry(slug);
+const path = supplyChainPath(slug);
+const image = `/images/supply-chains/${slug}.svg`;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+
+const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+const short = (name) => name.replace(/\s*\(.*\)$/, '');
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const transport = [
+  c.counts.seaRoutes && plural(c.counts.seaRoutes, 'sea route', 'sea routes'),
+  c.counts.pipelines && plural(c.counts.pipelines, 'pipeline', 'pipelines'),
+  c.counts.land && plural(c.counts.land, 'rail or road corridor', 'rail or road corridors')
+].filter(Boolean);
+
+const description = `${c.question} ${c.steps.length} steps across ${c.countries.length} countries, from ${list(c.starts.map(p => short(p.name)))} to ${short(c.end.name)}.`;
+const metaDescription = description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…';
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: c.title,
+  description: c.question,
+  url: absoluteUrl(path),
+  numberOfItems: c.steps.length,
+  itemListElement: c.steps.map(step => ({
+    '@type': 'ListItem',
+    position: step.number,
+    name: step.items.map(i => i.name).join(' / '),
+    url: absoluteUrl(infrastructurePath(step.items[0].id))
+  }))
+}];
+---
+<BaseLayout
+  title={c.title}
+  description={metaDescription}
+  breadcrumbs={[{ name: 'Supply chains', path: '/supply-chains' }, { name: c.title, path }]}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
+      <span class="story-dot" style={`background:${c.resourceColor}`} aria-hidden="true"></span>Supply chain · {c.resourceLabel}
+    </p>
+    <h1>{c.title}</h1>
+    <p class="lead !mb-6">{c.question}</p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={image} alt={`Map of the supply chain: ${c.route}.`} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">
+      {c.route}. Routes are schematic. Map: Natural Earth.
+      <a href={chainHref(c.id)} class="ml-1 font-semibold">Open on the interactive map →</a>
+    </p>
+
+    <h2 id="overview">Overview</h2>
+    <p>The chain has <strong>{c.steps.length} steps</strong> across <strong>{plural(c.countries.length, 'country', 'countries')}</strong>: {list(c.countries)}. It starts at {list(c.starts.map(p => short(p.name)))} and leads to <a href={infrastructurePath(c.end.id)}>{c.end.name}</a>{c.beyond.length > 0 && <Fragment>, and from there on to {c.beyond.map((p, i) => <Fragment>{i > 0 && ', '}<a href={infrastructurePath(p.id)}>{short(p.name)}</a></Fragment>)}</Fragment>}.</p>
+    {transport.length > 0 && <p>On the way, the {c.resourceLabel.toLowerCase()} travels along {list(transport)}, through {plural(c.counts.places, 'place', 'places')} in all.</p>}
+    <p class="text-sm text-slate-400">The chain is traced through the map's network of places and routes, each with a public source. It shows how the resource can reach its destination, not the exact share of each supplier. <a href="/methodology#supply-chains">How chains are traced</a>.</p>
+
+    <h2 id="steps">Step by step</h2>
+    <ol class="infra-chain chain-steps">
+      {c.steps.map(step => (
+        <li class:list={[step.isEnd && 'is-current']}>
+          <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 !mb-1">Step {step.number}{step.stage && ` · ${step.stage}`}</p>
+          {step.items.map(item => (
+            <div class="mb-3">
+              <a href={item.path} class="font-semibold">{item.name}</a>
+              <span class="text-xs text-slate-400"> {item.type}{item.country && `, ${item.country}`}</span>
+              <p class="text-sm !mb-0">{item.summary}{item.capacity && <span class="text-slate-400"> Capacity: {item.capacity}.</span>}</p>
+            </div>
+          ))}
+        </li>
+      ))}
+    </ol>
+
+    {c.end.consumer_products?.length > 0 && (
+      <Fragment>
+        <h2 id="products">What it ends up in</h2>
+        <p>Products made at {short(c.end.name)}:</p>
+        <ul>{c.end.consumer_products.map(p => <li>{p}</li>)}</ul>
+      </Fragment>
+    )}
+
+    <h2 id="sources">Sources</h2>
+    <p>Every step on this page cites one of these sources. All data under CC BY 4.0.</p>
+    <ol class="text-sm">
+      {c.sources.map(s => <li><a href={s.url} {...ext}>{s.name}</a>{s.year && `, ${s.year}`}</li>)}
+    </ol>
+
+    <h2 id="more">More supply chains</h2>
+    <ul>
+      {SUPPLY_CHAINS.filter(o => o.slug !== slug).map(o => <li><a href={supplyChainPath(o.slug)}>{o.title}</a> <span class="text-slate-400">({o.route})</span></li>)}
+    </ul>
+  </article>
+</BaseLayout>

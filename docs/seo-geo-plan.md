@@ -557,7 +557,7 @@ Voraussetzung erfüllt (EP Phase 0 gemergt). Läuft parallel zu A2a (MapLibre). 
 
 **2a: mit vorhandenen Daten (ca. 5–6 PT):**
 - `/infrastructure/*` (69 Seiten); ✅ **Erledigt 29.11.2026:** alle 119 Orte und Routen, dazu die Übersicht `/infrastructure` und ein Link aus dem Detailbereich der Karte. Seiten mit weniger als 40 Wörtern redaktionellem Text bekommen `noindex` und stehen nicht in der Sitemap (derzeit 11 Routen).
-- `/supply-chains/*` (3–6 kuratierte Ketten);
+- `/supply-chains/*` (3–6 kuratierte Ketten); ✅ **Erledigt 29.11.2026:** 5 Ketten (Kerosin Frankfurt, Batteriematerial Schwarzheide, Bayern, Kupfer für Stromkabel, Lithium Australien–China), Liste in `src/lib/featured.js`. Titel, Frage und Routentext sind kuratiert, alles andere kommt aus den Daten. Die Startseite verlinkt jetzt auf diese Seiten statt direkt in die Karte.
 - `/resources/*` für 3 Güter, mit USGS-Förderdaten (**USGS-Import aus EP Phase 4 vorziehen**, E5);
 - statische Kartenbilder (Vektor); ✅ für Infrastrukturseiten: SVG beim Build aus `src/data/world.json` (Natural Earth 1:50m, vereinfacht; neu erzeugen mit `npm run data:world`).
 - `pageFor(state)` und Links aus der App;

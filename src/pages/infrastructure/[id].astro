@@ -12,6 +12,7 @@ import { allInfrastructure, curatedChainsWith, infrastructureEntry, infrastructu
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { resourceForGood, resourcePath } from '../../lib/resources.js';
 import { countryLink } from '../../lib/countries.js';
+import { ogPath } from '../../lib/ogImage.js';
 
 export function getStaticPaths() {
   return allInfrastructure().map(f => ({ params: { id: f.properties.id } }));
@@ -53,6 +54,8 @@ const jsonLd = point?.type === 'Point' ? [{
 }] : [];
 ---
 <BaseLayout
+  image={ogPath('infrastructure', id)}
+  imageAlt={alt}
   title={title}
   description={description}
   breadcrumbs={[{ name: 'Infrastructure', path: '/infrastructure' }, { name: p.name, path }]}

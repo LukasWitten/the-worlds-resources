@@ -82,6 +82,13 @@ const pages = listHtml(DIST).map(file => {
     for (const key of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card']) {
       if (!metaContent(key)) error(where, `missing ${key}`);
     }
+    // The preview image must exist and be a PNG or JPEG (most networks ignore SVG)
+    const ogImage = metaContent('og:image');
+    if (ogImage?.startsWith(SITE)) {
+      const imagePath = new URL(ogImage).pathname;
+      if (!resolves(imagePath)) error(where, `og:image ${imagePath} does not exist`);
+      else if (!/\.(png|jpe?g)$/i.test(imagePath)) error(where, `og:image ${imagePath} is not a PNG or JPEG`);
+    }
   }
 
   const h1Count = (html.match(/<h1[\s>]/gi) || []).length;

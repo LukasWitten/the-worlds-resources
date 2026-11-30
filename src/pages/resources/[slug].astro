@@ -17,6 +17,7 @@ import { countryName } from '../../lib/infrastructure.js';
 import CitePage from '../../components/CitePage.astro';
 import Downloads from '../../components/Downloads.astro';
 import { resourceDownload } from '../../lib/downloads.js';
+import { ogPath } from '../../lib/ogImage.js';
 
 export function getStaticPaths() {
   return RESOURCES.map(r => ({ params: { slug: r.slug } }));
@@ -76,6 +77,8 @@ const editorial = await editorialFor('resources', slug);
 const download = resourceDownload(slug);
 ---
 <BaseLayout
+  image={ogPath('resources', slug)}
+  imageAlt={`World map of the largest ${r.name} trade flows.`}
   title={title}
   description={description}
   breadcrumbs={[{ name: 'Resources', path: '/resources' }, { name: r.Name, path }]}

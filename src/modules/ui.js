@@ -10,10 +10,10 @@ import { mapState } from './mapState.js';
 import { supplyChain } from './supplyChain.js';
 import { RAIL_COLOR, ROAD_COLOR } from './colors.js';
 
-/** Raw goods with places or routes on the map, in catalogue order (filters, resource view, legend). */
+/** Goods with places or routes on the map, in catalogue order (filters, resource view, legend). */
 export function mappedGoods() {
   const mapped = dataService.getMappedGoods();
-  return goods.ids('raw').filter(id => mapped.has(id));
+  return goods.ids().filter(id => mapped.has(id));
 }
 
 const regionNames = typeof Intl !== 'undefined' && Intl.DisplayNames
@@ -364,6 +364,7 @@ class UIController {
 
     const places = [
       row(icon('⛏️'), 'Extraction site'),
+      row(icon('🌬️'), 'Power plant'),
       row(`<span class="w-5 h-3 rounded-sm shrink-0 border" style="background:rgba(245,158,11,0.3); border-color:#f59e0b"></span>`, 'Oil field (shape is illustrative)'),
       row(icon('⚓'), 'Port or import terminal'),
       ...raw.map(id => row(icon(goods.processingIcon(id)), `Processing: ${goods.label(id)}`)),

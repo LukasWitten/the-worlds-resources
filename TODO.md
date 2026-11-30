@@ -7,8 +7,6 @@
 ## Offene Punkte
 
 ### Daten & Ressourcen
-- [ ] **Optionale 4. Ressource: Stromnetz & Windkraft**
-  - Anbindung von Nordsee-Offshore-Windparks über Gleichstromtrassen (SuedLink / SuedOstLink) zu den Verbrauchszentren im Süden.
 
 ### Rechtliches & Datenschutz
 - [ ] **Datenschutzerklärung prüfen:** Abschnitte zu CARTO/Esri und Local Storage wurden ergänzt – bitte inhaltlich gegenlesen.
@@ -21,6 +19,7 @@
 ## Erledigt
 
 ### Daten & Ressourcen
+- [x] **Strom & Windkraft:** Offshore-Windparks DanTysk/Sandbank → SylWin1 → Büttel → SuedLink (2 Leitungen) sowie SuedOstLink (`germany/electricity.geojson`); neue Typen `power_plant` und `power_line`.
 - [x] **Ressource 1 (Rohöl & Kraftstoffe):** Deutsche Import-Häfen, Pipelines (u. a. NWO, NDO, RRP, MVL, TAL, RDO), Raffinerien, Mittelplate sowie globale Ölfelder und Tanker-Korridore.
 - [x] **Ressource 2 (Erdgas & LNG):** Deutsche LNG-Terminals (Wilhelmshaven, Brunsbüttel, Mukran), Anlandestationen (Dornum, Emden), Speicher (Rehden, Etzel) und Fernleitungen (NETRA, EUGAL, MEGAL, NEL, MIDAL, OAL, WAL, ETL 180).
 - [x] **Ressource 3 (Lithium / Interkontinental):** Salar de Atacama (Chile) und Salar de Olaroz (Argentinien) ➔ Antofagasta ➔ Panamakanal ➔ Hamburg ➔ BASF Schwarzheide sowie Greenbushes (Australien) ➔ Bunbury ➔ China.

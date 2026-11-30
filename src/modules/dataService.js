@@ -21,6 +21,7 @@ class DataService {
       hiddenResources: new Set(),
       categories: new Set([
         'extraction_site',
+        'power_plant',
         'import_hub',
         'processing_hub',
         'storage_hub',
@@ -28,6 +29,7 @@ class DataService {
         'pipeline',
         'rail_corridor',
         'road_corridor',
+        'power_line',
         'shipping_route',
         'oil_field'
       ]),

@@ -311,6 +311,11 @@ class MapController {
       mainColor = '#c084fc';
       glowColor = 'rgba(192, 132, 252, 0.55)';
       iconSymbol = '⛏️';
+    } else if (p.type === 'power_plant') {
+      // Wind farm, power station … in the colour of the electricity it generates
+      mainColor = goods.color(p.resource);
+      glowColor = withAlpha(mainColor, 0.5);
+      iconSymbol = '🌬️';
     } else if (p.type === 'import_hub') {
       mainColor = '#38bdf8';
       glowColor = 'rgba(56, 189, 248, 0.5)';
@@ -382,7 +387,8 @@ class MapController {
       pipeline: { className: 'pipeline-glow', weight: 4 },
       shipping_route: { className: 'shipping-glow', weight: 3 },
       rail_corridor: { className: 'rail-glow', weight: 3.5 },
-      road_corridor: { className: 'road-glow', weight: 3 }
+      road_corridor: { className: 'road-glow', weight: 3 },
+      power_line: { className: 'power-glow', weight: 3.5 }
     }[p.type] || { className: 'pipeline-glow', weight: 4 };
 
     const polyline = L.polyline(latLngs, {

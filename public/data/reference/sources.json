@@ -35,6 +35,17 @@
       "url": "https://doi.org/10.3133/mcs2026",
       "citation": "U.S. Geological Survey, 2026, Mineral commodity summaries 2026: U.S. Geological Survey, https://doi.org/10.3133/mcs2026.",
       "used_for": "Mine production and reserves of copper, iron ore, lithium and nickel in public/data/production/usgs-mcs-2026.json (transcribed from the report)"
+    },
+    "eia-international": {
+      "name": "U.S. EIA International Energy Statistics",
+      "publisher": "U.S. Energy Information Administration",
+      "version": "bulk file INTL.zip, updated 2026-11-19",
+      "coverage": "Annual production of crude oil (incl. lease condensate), dry natural gas and coal by country, 2023–2024",
+      "license": "Public-Domain",
+      "license_url": "https://www.eia.gov/about/copyrights_reuse.php",
+      "url": "https://www.eia.gov/opendata/bulk/INTL.zip",
+      "citation": "U.S. Energy Information Administration, International Energy Statistics, https://www.eia.gov/international/data/world.",
+      "used_for": "Production of crude oil, natural gas and coal in public/data/production/eia-international.json (npm run data:eia)"
     }
   }
 }

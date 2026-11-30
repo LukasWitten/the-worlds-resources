@@ -58,6 +58,7 @@ Then open the address shown in the terminal (usually `http://localhost:4321`).
 | `npm run check:lighthouse` | Lighthouse budget for the main pages (needs `npm run preview` running and Chrome) |
 | `npm run data:countries` | Rebuilds `public/data/reference/countries.json` (needs the raw data, see below) |
 | `npm run data:trade` | Rebuilds `public/data/trade/` from CEPII BACI (needs the raw data, see below) |
+| `npm run data:eia` | Rebuilds `public/data/production/eia-international.json` from the EIA bulk file (needs the raw data, see below) |
 | `npm run render:story` | Renders story slides (SVG/PNG) from a `*.twr.json` file (needs Natural Earth raw data; optional Chrome for PNG) |
 
 ### Rebuilding the trade data

@@ -1,6 +1,6 @@
 ---
 /**
- * Resource page (SEO plan 5.2): where a resource is mined (USGS), who exports
+ * Resource page (SEO plan 5.2): where a resource is produced (USGS, EIA), who exports
  * and buys it (CEPII BACI), the curated infrastructure and supply chains.
  * Template sentences only state what the figures carry; each names year and source.
  */
@@ -10,8 +10,8 @@ import { editorialFor } from '../../lib/editorial.js';
 import { absoluteUrl } from '../../lib/site.js';
 import { MAP_SIZE } from '../../lib/staticMap.js';
 import { TYPE_GROUPS } from '../../lib/infrastructure.js';
-import { RESOURCES, resourceEntry, resourcePath, pct, usd, tonnes } from '../../lib/resources.js';
-import { countryLink, money } from '../../lib/countries.js';
+import { RESOURCES, resourceEntry, resourcePath, pct, usd, amount } from '../../lib/resources.js';
+import { countryLink, money, inText } from '../../lib/countries.js';
 import { allRoutes } from '../../lib/routes.js';
 import { countryName } from '../../lib/infrastructure.js';
 import CitePage from '../../components/CitePage.astro';
@@ -25,7 +25,8 @@ const r = resourceEntry(slug);
 const { production: prod, trade } = r;
 const path = resourcePath(slug);
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
-const USGS = `USGS Mineral Commodity Summaries 2026`;
+// Source of the production table (USGS for minerals and metals, EIA for oil, gas and coal)
+const PROD = prod ? prod.source.label : null;
 const BACI = `CEPII BACI ${trade.year}`;
 
 const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
@@ -34,13 +35,18 @@ const [e1, e2] = trade.exporters;
 const [i1] = trade.importers;
 const routes = allRoutes().filter(x => x.good === r.good).slice(0, 10);
 const top3Export = trade.exporters.slice(0, 3).reduce((s, e) => s + e.share, 0);
-// Mine production for ores, smelter production for metals such as aluminium (USGS table).
+// Mine production for ores, smelter production for metals such as aluminium (USGS table),
+// plain production for oil, gas and coal (EIA).
 const smelter = prod?.stage === 'smelter';
-const stageLabel = smelter ? 'smelter' : 'mine';
+const stageLabel = { smelter: 'smelter', mine: 'mine' }[prod?.stage] || '';
+const produced = prod?.stage === 'mine' ? 'mined' : 'produced';
+// "the world's mined lithium", "the world's aluminium smelter output", "the world's crude oil"
+const worldOutput = smelter ? `${r.name} smelter output` : prod?.stage === 'mine' ? `mined ${r.name}` : r.name;
+const asOf = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const title = `${r.short || r.Name} supply chain: where ${r.plural ? 'they come' : 'it comes'} from`;
 const description = prod
-  ? `${r.Name}: top producing countries (USGS ${prod.year}), largest exporters and buyers (CEPII BACI ${trade.year}), routes and infrastructure, with sources.`
+  ? `${r.Name}: top producing countries (${prod.source.short} ${prod.year}), largest exporters and buyers (CEPII BACI ${trade.year}), routes and infrastructure, with sources.`
   : `${r.Name}: largest exporters and buyers (CEPII BACI ${trade.year}), the routes in between and the infrastructure on the map, with sources.`;
 
 const groups = TYPE_GROUPS
@@ -56,7 +62,7 @@ const jsonLd = [{
   license: 'https://creativecommons.org/licenses/by/4.0/',
   creator: { '@type': 'Organization', name: "The World's Resources" },
   isBasedOn: [
-    ...(prod ? ['https://doi.org/10.3133/mcs2026'] : []),
+    ...(prod ? [prod.source.url] : []),
     'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37'
   ],
   temporalCoverage: prod ? `${trade.year}/${prod.year}` : String(trade.year),
@@ -78,9 +84,9 @@ const editorial = await editorialFor('resources', slug);
     <h1>Where {r.plural ? 'do' : 'does'} {r.name} come from?</h1>
 
     <p class="lead !mb-6">
-      {prod && p1 && <Fragment>{p1.name} produced {pct(p1.share)} of the world's {smelter ? `${r.name} smelter output` : `mined ${r.name}`} in {prod.year}{p2 && <Fragment>, followed by {p2.name} ({pct(p2.share)}){p3 && <Fragment> and {p3.name} ({pct(p3.share)})</Fragment>}</Fragment>} ({USGS}, estimate). </Fragment>}
-      {e1 && <Fragment>{prod ? 'Measured by exports' : 'Measured by trade'}, the largest supplier in {trade.year} was {e1.name}, with {pct(e1.share)} of world exports{e2 && <Fragment>, ahead of {e2.name} ({pct(e2.share)})</Fragment>} ({BACI}). </Fragment>}
-      {i1 && <Fragment>The largest buyer was {i1.name} ({pct(i1.share)}).</Fragment>}
+      {prod && p1 && <Fragment>{inText(p1.code, true)} produced {pct(p1.share)} of the world's {worldOutput} in {prod.year}{p2 && <Fragment>, followed by {inText(p2.code)} ({pct(p2.share)}){p3 && <Fragment> and {inText(p3.code)} ({pct(p3.share)})</Fragment>}</Fragment>} ({PROD}{prod.estimated && ', estimate'}). </Fragment>}
+      {e1 && <Fragment>{prod ? 'Measured by exports' : 'Measured by trade'}, the largest supplier in {trade.year} was {inText(e1.code)}, with {pct(e1.share)} of world exports{e2 && <Fragment>, ahead of {inText(e2.code)} ({pct(e2.share)})</Fragment>} ({BACI}). </Fragment>}
+      {i1 && <Fragment>The largest buyer was {inText(i1.code)} ({pct(i1.share)}).</Fragment>}
     </p>
 
     <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
@@ -92,22 +98,22 @@ const editorial = await editorialFor('resources', slug);
       <Fragment>
         <h2 id="production">Production</h2>
         <p>
-          World {stageLabel} production was about <strong>{tonnes(prod.world, prod.unit)}</strong> ({prod.basis}) in {prod.year}.
-          {p1 && p2 && p3 && ` The three largest producers ${smelter ? 'produced' : 'mined'} ${pct(p1.share + p2.share + p3.share)} of it.`}
-          {prod.worldReserves && ` Known reserves are about ${tonnes(prod.worldReserves, prod.reservesUnit)}.`}
+          World {stageLabel && `${stageLabel} `}production was about <strong>{amount(prod.world, prod.unit)}</strong> ({prod.basis}) in {prod.year}.
+          {p1 && p2 && p3 && ` The three largest producers ${produced} ${pct(p1.share + p2.share + p3.share)} of it.`}
+          {prod.worldReserves && ` Known reserves are about ${amount(prod.worldReserves, prod.reservesUnit)}.`}
         </p>
         <div class="overflow-x-auto">
           <table>
-            <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">{smelter ? 'Smelter' : 'Mine'} production {prod.year}</th><th scope="col" class="!text-right">Share</th>{prod.hasReserves && <th scope="col" class="!text-right">Reserves</th>}</tr></thead>
+            <thead><tr><th scope="col">Country</th><th scope="col" class="!text-right">{stageLabel ? `${stageLabel.charAt(0).toUpperCase()}${stageLabel.slice(1)} production` : 'Production'} {prod.year}</th><th scope="col" class="!text-right">Share</th>{prod.hasReserves && <th scope="col" class="!text-right">Reserves</th>}</tr></thead>
             <tbody>
               {prod.countries.map(c => (
-                <tr><td>{countryLink(c.code) ? <a href={countryLink(c.code)}>{c.name}</a> : c.name}</td><td class="text-right tabular-nums whitespace-nowrap">{tonnes(c.qty, prod.unit)}</td><td class="text-right tabular-nums">{pct(c.share)}</td>{prod.hasReserves && <td class="text-right tabular-nums whitespace-nowrap">{c.reserves ? tonnes(c.reserves, prod.reservesUnit) : '–'}</td>}</tr>
+                <tr><td>{countryLink(c.code) ? <a href={countryLink(c.code)}>{c.name}</a> : c.name}</td><td class="text-right tabular-nums whitespace-nowrap">{amount(c.qty, prod.unit)}</td><td class="text-right tabular-nums">{pct(c.share)}</td>{prod.hasReserves && <td class="text-right tabular-nums whitespace-nowrap">{c.reserves ? amount(c.reserves, prod.reservesUnit) : '–'}</td>}</tr>
               ))}
-              {prod.other && <tr><td class="text-slate-400">Other countries</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.qty ? tonnes(prod.other.qty, prod.unit) : '–'}</td><td class="text-right tabular-nums">{prod.other.qty ? pct(prod.other.qty / prod.world) : ''}</td>{prod.hasReserves && <td class="text-right tabular-nums whitespace-nowrap">{prod.other.reserves ? tonnes(prod.other.reserves, prod.reservesUnit) : '–'}</td>}</tr>}
+              {prod.other && <tr><td class="text-slate-400">Other countries{prod.other.count > 0 && ` (${prod.other.count})`}</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.qty ? amount(prod.other.qty, prod.unit) : '–'}</td><td class="text-right tabular-nums">{prod.other.qty ? pct(prod.other.qty / prod.world) : ''}</td>{prod.hasReserves && <td class="text-right tabular-nums whitespace-nowrap">{prod.other.reserves ? amount(prod.other.reserves, prod.reservesUnit) : '–'}</td>}</tr>}
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-slate-400">{prod.year} values are estimates. {prod.notes.join(' ')} Source: {USGS}, p. {prod.page} (<a href="https://doi.org/10.3133/mcs2026" {...ext}>doi.org/10.3133/mcs2026</a>).</p>
+        <p class="text-xs text-slate-400">{prod.estimated && `${prod.year} values are estimates. `}{prod.notes.join(' ')} Source: {PROD}{prod.page && `, p. ${prod.page}`}{prod.source.updated && `, data as of ${asOf(prod.source.updated)}`} (<a href={prod.source.url} {...ext}>{prod.source.urlText}</a>).</p>
       </Fragment>
     )}
 
@@ -177,18 +183,18 @@ const editorial = await editorialFor('resources', slug);
 
     <h2 id="method">About these figures</h2>
     <ul>
-      {prod && <li><strong>Production</strong> is {stageLabel} production ({prod.basis}), from the U.S. Geological Survey. The table is transcribed from the report; its sums are checked against the world totals.</li>}
+      {prod && <li><strong>Production</strong> is {stageLabel && `${stageLabel} `}production ({prod.basis}), {prod.source.method}</li>}
       <li><strong>Trade</strong> covers HS {r.hs.rev.replace('HS', '20')} codes {r.hs.codes.join(', ')}{r.hs.precision === 'partial' ? ' and does not capture every form of the resource' : ''}.{r.hs.note && ` ${r.hs.note}`}</li>
       <li>More on how the data is built in the <a href="/methodology">methodology</a>; all datasets on the <a href="/sources">sources</a> page.</li>
     </ul>
 
     <h2 id="sources">Sources</h2>
     <ol class="text-sm">
-      {prod && <li>U.S. Geological Survey, 2026, Mineral commodity summaries 2026, p. {prod.page}: <a href="https://doi.org/10.3133/mcs2026" {...ext}>doi.org/10.3133/mcs2026</a> (public domain).</li>}
+      {prod && <li>{prod.source.reference}{prod.page && `, p. ${prod.page}`}{prod.source.updated && `, data as of ${asOf(prod.source.updated)}`}: <a href={prod.source.url} {...ext}>{prod.source.urlText}</a> ({prod.source.license}).</li>}
       <li>CEPII BACI, version 202601, trade year {trade.year}: <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" {...ext}>cepii.fr</a> (Etalab 2.0).</li>
     </ol>
     <p class="text-sm text-slate-400">Other resources: {RESOURCES.filter(o => o.slug !== slug).map((o, i) => <Fragment>{i > 0 && ' · '}<a href={resourcePath(o.slug)}>{o.name.charAt(0).toUpperCase() + o.name.slice(1)}</a></Fragment>)}</p>
 
-    <CitePage title={title} path={path} data={prod ? `${USGS}, production ${prod.year}; ${BACI}` : BACI} />
+    <CitePage title={title} path={path} data={prod ? `${PROD}, production ${prod.year}; ${BACI}` : BACI} />
   </article>
 </BaseLayout>

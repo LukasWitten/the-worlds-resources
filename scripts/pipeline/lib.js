@@ -6,6 +6,8 @@
  *     https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37
  *   data-raw/naturalearth/ne_50m_admin_0_countries.zip   (unzipped next to it)
  *     https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/
+ *   data-raw/eia/INTL.zip
+ *     https://www.eia.gov/opendata/bulk/INTL.zip
  */
 
 import fs from 'node:fs';

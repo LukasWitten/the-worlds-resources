@@ -58,6 +58,7 @@ Then open the address shown in the terminal (usually `http://localhost:4321`).
 | `npm run check:lighthouse` | Lighthouse budget for the main pages (needs `npm run preview` running and Chrome) |
 | `npm run data:countries` | Rebuilds `public/data/reference/countries.json` (needs the raw data, see below) |
 | `npm run data:trade` | Rebuilds `public/data/trade/` from CEPII BACI (needs the raw data, see below) |
+| `npm run data:eia` | Rebuilds `public/data/production/eia-international.json` from the EIA bulk file (needs the raw data, see below) |
 | `npm run render:story` | Renders story slides (SVG/PNG) from a `*.twr.json` file (needs Natural Earth raw data; optional Chrome for PNG) |
 
 ### Rebuilding the data
@@ -69,9 +70,10 @@ you only need this to update them. Download the raw files into `data-raw/`
 
 - `data-raw/baci/BACI_HS17_V202601.zip` from [CEPII BACI](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37) (about 800 MB, Etalab 2.0)
 - `data-raw/naturalearth/ne_50m_admin_0_countries.zip` from [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), unzipped in the same folder
+- `data-raw/eia/INTL.zip` from the [U.S. EIA bulk download](https://www.eia.gov/opendata/bulk/INTL.zip) (about 25 MB, public domain): production of crude oil, natural gas and coal
 - `data-raw/usgs/mcs2026.pdf`, the [USGS Mineral Commodity Summaries 2026](https://doi.org/10.3133/mcs2026) (public domain). The tables in `public/data/production/usgs-mcs-2026.json` are transcribed from it by hand (page numbers are in the file); `npm run validate:data` checks the sums.
 
-Then run `npm run data:countries`, `npm run data:trade` and `npm run validate:data`.
+Then run `npm run data:countries`, `npm run data:trade`, `npm run data:eia` and `npm run validate:data`.
 Which goods are included comes from the HS codes in `public/data/reference/goods.json`.
 
 ## How it works

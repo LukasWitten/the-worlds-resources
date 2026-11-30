@@ -1,6 +1,6 @@
 ---
 /**
- * The interactive map (Leaflet app). Its state lives in the URL hash, as before:
+ * The interactive map (MapLibre app). Its state lives in the URL hash, as before:
  * /map#map/<feature-id>?view=good&good=lithium&country=CL
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -236,7 +236,7 @@ const description = 'Explore oil fields, mines, wind farms, ports, pipelines and
         </div>
       </div>
 
-      <!-- DEDICATED SIDEBAR TOGGLE BUTTON (Floating above Leaflet at z-[1050]) -->
+      <!-- DEDICATED SIDEBAR TOGGLE BUTTON (Floating above the map at z-[1050]) -->
       <button id="sidebar-toggle-btn"
         class="absolute top-4 left-4 z-[1050] bg-cardbg/95 hover:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-2xl border border-slate-700/80 backdrop-blur-md transition-all duration-300 flex items-center space-x-2 text-xs cursor-pointer group"
         title="Show sidebar">
@@ -246,8 +246,8 @@ const description = 'Explore oil fields, mines, wind farms, ports, pipelines and
 
       <!-- Map Display Container -->
       <div class="flex-grow h-full relative z-0">
-        <!-- Leaflet Map Container -->
-        <div id="leaflet-map" class="w-full h-full"></div>
+        <!-- Map container (MapLibre, src/modules/map.js) -->
+        <div id="map-canvas" class="w-full h-full"></div>
 
         <!-- Map legend (body filled from the goods catalogue by ui.js) -->
         <div id="map-legend" class="absolute top-4 right-4 z-[1040] w-auto max-w-[calc(100%-2rem)] rounded-xl bg-cardbg/95 backdrop-blur-md border border-slate-700/80 shadow-2xl text-xs text-slate-200">

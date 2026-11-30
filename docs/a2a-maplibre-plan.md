@@ -1,6 +1,6 @@
 # A2a: Umstieg von Leaflet auf MapLibre GL
 
-Stand: 30.11.2026 · Status: **Option A entschieden (30.11.2026). Schritte 1–4 umgesetzt** (Kartenseite auf MapLibre); offen: Schritt 5 (Startseiten-Karte) und 6 (Leaflet entfernen). Grundlage: [vision-assessment.md](vision-assessment.md) W2/W3, Entscheidungen F4 (MapLibre vor der Export-Ansicht) und F5 (CARTO bleibt auf der Live-Karte, eigener Basemap zuerst für Export und offline).
+Stand: 30.11.2026 · Status: **✅ Umgesetzt (30.11.2026), Option A.** Beide Karten laufen auf MapLibre, Leaflet ist entfernt. Nächster Schritt laut Roadmap: A2 (Export-Ansicht). Grundlage: [vision-assessment.md](vision-assessment.md) W2/W3, Entscheidungen F4 (MapLibre vor der Export-Ansicht) und F5 (CARTO bleibt auf der Live-Karte, eigener Basemap zuerst für Export und offline).
 
 ## 1. Warum jetzt
 
@@ -56,3 +56,10 @@ Empfehlung: **A** im ersten Schritt, **B** danach als eigener kleiner PR nach ei
 - Orte: HTML-Marker mit dem bisherigen Aussehen. Kettenhervorhebung über `feature-state` (Strecken, Ölfelder) und CSS-Klassen (Marker).
 - CSP: `connect-src` für CARTO und Esri (MapLibre lädt Kacheln per `fetch`), `img-src blob:`, `worker-src 'self' blob:`.
 - Zoomstufen eine niedriger als in Leaflet (512-px-Welt); Ausschnitt beim Start im Bildvergleich gleich.
+
+## 8. Umsetzung Schritte 5–6 (30.11.2026)
+
+- Startseiten-Karte (`src/modules/heroMap.js`) auf MapLibre: alle Features schwach, die gezeigte Kette darüber über Ebenen-Filter, ihre Striche fließen aus der Zeit. MapLibre wird auf der Startseite per dynamischem Import nachgeladen (`src/home.js`), der Text wartet nicht darauf.
+- Gemeinsames Setup in `src/modules/maplibre.js` (CSP-Build, Worker-Datei, CSS).
+- Gefunden: Das MapLibre-CSS setzt `position: relative` auf den Kartencontainer und hob das `lg:absolute` der Startseite auf (Karte 0 px hoch). Der Container steckt jetzt in einem Wrapper mit den Layout-Klassen.
+- Leaflet und sein CSS entfernt; Container der Kartenseite heißt `#map-canvas`. Das Leaflet-CSS lud vorher auf jeder Seite mit, das MapLibre-CSS lädt nur auf Start- und Kartenseite (10 KB gzip).

@@ -54,7 +54,7 @@ By contributing data you agree that it is published under [CC BY 4.0](public/dat
 
 ## Code contributions
 
-The stack is deliberately simple: **Astro** (static site generator, bundling with Vite) for the pages, **Vanilla JavaScript** (ES modules) for the interactive map, **MapLibre GL** for the map page (the homepage map still uses Leaflet until it moves over too) and **Tailwind CSS**. No client-side UI framework.
+The stack is deliberately simple: **Astro** (static site generator, bundling with Vite) for the pages, **Vanilla JavaScript** (ES modules) for the interactive map, **MapLibre GL** for both maps and **Tailwind CSS**. No client-side UI framework.
 
 A few rules that keep the site fast and safe:
 

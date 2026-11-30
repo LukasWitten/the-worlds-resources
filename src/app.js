@@ -20,8 +20,8 @@ async function bootstrap() {
   uiController.init();
   inspector.init('inspector-drawer');
 
-  // 2. Initialize the Leaflet map and open it in its clean fullscreen state
-  mapController.init('leaflet-map');
+  // 2. Initialize the map and open it in its clean fullscreen state
+  mapController.init('map-canvas');
   uiController.enterMap();
 
   // 3. Load the goods catalogue and all datasets (absolute paths from the site root)

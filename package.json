@@ -24,7 +24,7 @@
     "resources",
     "geospatial",
     "geojson",
-    "leaflet",
+    "maplibre",
     "supply-chain",
     "open-source"
   ],
@@ -42,7 +42,6 @@
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
-    "leaflet": "^1.9.4",
     "maplibre-gl": "^5.24.1"
   },
   "engines": {

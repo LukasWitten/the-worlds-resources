@@ -86,10 +86,11 @@
       "maxItems": 3,
       "items": {
         "type": "object",
-        "required": ["good", "score", "leader", "netUsd"],
+        "required": ["good", "valueUsd", "score", "leader", "netUsd"],
         "additionalProperties": false,
         "properties": {
           "good": { "$ref": "#/definitions/good" },
+          "valueUsd": { "$ref": "#/definitions/usd" },
           "score": { "$ref": "#/definitions/share" },
           "leader": { "type": "boolean" },
           "netUsd": { "$ref": "#/definitions/netUsd" }

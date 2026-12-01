@@ -4,7 +4,7 @@
  */
 
 import { mapController } from './modules/map.js';
-import { uiController, mappedGoods } from './modules/ui.js';
+import { uiController, mappedGoods, countryName } from './modules/ui.js';
 import { inspector } from './modules/inspector.js';
 import { dataService } from './modules/dataService.js';
 import { goods } from './modules/goods.js';
@@ -12,7 +12,8 @@ import { mapState } from './modules/mapState.js';
 import { supplyChain } from './modules/supplyChain.js';
 import { DATASETS, GOODS_PATH } from './modules/datasets.js';
 import { loadPageIndex } from './modules/pages.js';
-import { tradeView } from './modules/tradeView.js';
+import { tradeView, usd } from './modules/tradeView.js';
+import { markerList, tradeMarkerItems, placeMarkerItems, TRADE_SOURCES } from './modules/markerList.js';
 import { storyPlayer } from './modules/storyPlayer.js';
 import { projectScene, snapshotScene, sceneBounds } from './modules/storyScene.js';
 import { mapStory, storyPagePath } from './modules/storyList.js';
@@ -98,6 +99,15 @@ async function bootstrap() {
   document.querySelectorAll('[data-export-view]').forEach(btn => {
     btn.addEventListener('click', () => exportView(btn.dataset.exportView));
   });
+
+  // Accessible list of the markers (sidebar "List view"): selecting an entry does what a click on the marker does
+  markerList.init();
+  markerList.color = (good) => (good ? goods.color(good) : '#94a3b8');
+  markerList.select = (item) => {
+    if (item.kind === 'country') mapState.set({ country: item.code, good: null });
+    else mapState.set({ feature: item.featureId });
+  };
+  uiController.onRefresh = renderMarkerList;
 
   // 4. Initial Render
   mapState.normalize = normalizeMapState;
@@ -219,6 +229,7 @@ function onMapStateChange(state, changed) {
     }
   }
 
+  if (changed.includes('feature') && state.view !== 'trade') markerList.setSelected(state.feature);
   if (changed.includes('feature')) {
     const openId = inspector.isOpen ? inspector.currentFeature?.properties?.id : null;
     if (state.feature && state.feature !== openId) {
@@ -232,6 +243,38 @@ function onMapStateChange(state, changed) {
 
   if (filterChanged && !state.feature && state.view !== 'trade') focusView(state);
   if (filterChanged && state.view === 'trade' && !state.country && changed.includes('view')) mapController.focusWorld();
+}
+
+/** Entries of the sidebar list for the current view: the country markers, or the places on the map. */
+function renderMarkerList(state, features) {
+  if (state.view === 'trade') {
+    const direction = state.direction || 'export';
+    const meta = tradeView.meta;
+    const items = tradeMarkerItems(tradeView.world, {
+      direction,
+      year: meta?.year ?? null,
+      rankingYears: meta?.rankingYears || [],
+      source: TRADE_SOURCES[meta?.provenance?.sourceId] || 'CEPII BACI',
+      selected: state.country,
+      anchor: (c) => tradeView.anchor(c),
+      name: (c) => tradeView.name(c),
+      label: (g) => goods.label(g),
+      money: usd
+    });
+    const isExport = direction === 'export';
+    markerList.render(items, {
+      noun: 'countries',
+      label: `Countries by value of their lead ${isExport ? 'export' : 'import'}`,
+      hint: `Each country with the value of its lead resource ${isExport ? 'export' : 'import'}, largest first. Select one to show its ${isExport ? 'buyers' : 'suppliers'}.`
+    });
+    return;
+  }
+  const items = placeMarkerItems(features, { selected: state.feature, label: (g) => goods.label(g), countryName });
+  markerList.render(items, {
+    noun: 'places',
+    label: 'Places on the map',
+    hint: `Places on the map${items.some(i => i.reserves) ? ', oil fields by their reserves first, then' : ''} by country. Select one to open its details and supply chain.`
+  });
 }
 
 /** Story id of the export/import view's auto-story (needs view=trade and a country). */

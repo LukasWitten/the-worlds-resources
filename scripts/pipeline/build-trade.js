@@ -8,7 +8,7 @@
  * Output, public/data/trade/index.json (years with data, latest year) and
  * public/data/trade/<year>/ (year = latest BACI year unless --year is given):
  *   meta.json              source, years, thresholds, goods with world totals
- *   world.json             per country the top 1–3 export and import goods (world map markers, with net balance)
+ *   world.json             per country the top 1–3 export and import goods (world map markers, with value and net balance)
  *   by-good/<good>.json    all bilateral flows of one good (columnar)
  *   by-country/<CC>.json   per good: value, quantity, N, G, rank, score, HHI, top partners
  *
@@ -299,7 +299,7 @@ for (const c of countriesOut) {
     exports: side(exportMetrics, 'export'),
     imports: side(importMetrics, 'import')
   });
-  const marker = (list) => list.map(m => ({ good: m.good, score: m.score, leader: m.leader, netUsd: m.netUsd }));
+  const marker = (list) => list.map(m => ({ good: m.good, valueUsd: m.valueUsd, score: m.score, leader: m.leader, netUsd: m.netUsd }));
   if (exportsTop.length || importsTop.length) {
     world[c] = { export: marker(exportsTop), import: marker(importsTop) };
   }

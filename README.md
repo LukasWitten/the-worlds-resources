@@ -120,6 +120,7 @@ Which goods are included comes from the HS codes in `public/data/reference/goods
 │   │   ├── goods.js                 # Goods catalogue (labels, colours, icons)
 │   │   ├── supplyChain.js           # Graph of nodes and routes, upstream/downstream chains, corridors
 │   │   ├── map.js                   # MapLibre map, markers, routes, chain highlight
+│   │   ├── story*.js                # Stories: timeline, scenes, presentation mode, PNG export
 │   │   ├── heroMap.js               # Non-interactive live preview map on the homepage
 │   │   ├── inspector.js             # Detail drawer, aha moment, supply-chain timeline
 │   │   ├── ui.js                    # Map page UI: sidebar, search, filters, legend, dialogs

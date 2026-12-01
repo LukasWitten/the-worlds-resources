@@ -14,7 +14,7 @@ import { DATASETS, GOODS_PATH } from './modules/datasets.js';
 import { loadPageIndex } from './modules/pages.js';
 import { tradeView } from './modules/tradeView.js';
 import { storyPlayer } from './modules/storyPlayer.js';
-import { projectScene } from './modules/storyScene.js';
+import { projectScene, snapshotScene, sceneBounds } from './modules/storyScene.js';
 import { mapStory, storyPagePath } from './modules/storyList.js';
 import { chainScene } from './modules/chainStory.js';
 import { SUPPLY_CHAINS } from './lib/featured.js';
@@ -78,6 +78,11 @@ async function bootstrap() {
     if (state.story === storyPlayer.storyId && state.step !== step) mapState.set({ step }, { history: 'replace' });
   };
   storyPlayer.onClose = () => mapState.set({ story: null, step: null });
+
+  // Image export of the current view (sidebar, "Save view as image")
+  document.querySelectorAll('[data-export-view]').forEach(btn => {
+    btn.addEventListener('click', () => exportView(btn.dataset.exportView));
+  });
 
   // 4. Initial Render
   mapState.normalize = normalizeMapState;
@@ -247,6 +252,66 @@ async function loadProjectStory(storyId) {
   const scene = projectScene(await res.json(), (good) => goods.color(good));
   scene.pageHref = (step) => `${storyPagePath(entry.id, entry.lang)}#step-${step}`;
   return scene;
+}
+
+/**
+ * The current view as a one-picture scene: the trade view's countries and arcs, or the
+ * visible places, routes and oil fields; names only where a chain or a country is chosen.
+ */
+function viewScene() {
+  const state = mapState.get();
+  const elements = new Map();
+  const map = mapController.map;
+  const b = map.getBounds();
+  const camera = { bounds: [[b.getWest(), Math.max(-80, b.getSouth())], [b.getEast(), Math.min(80, b.getNorth())]] };
+  const title = document.getElementById('map-view-chip-text')?.textContent?.trim() || 'Resource map';
+  if (state.view === 'trade') {
+    for (const f of mapController.tradeData?.features || []) {
+      const p = f.properties;
+      if (p.kind === 'country') {
+        const named = state.country && !p._dim;
+        elements.set(p.id, { kind: 'node', coords: f.geometry.coordinates, color: p._color, name: named ? tradeView.name(p.code) : '', hub: p.code === state.country, dim: Boolean(p._dim) });
+      } else {
+        elements.set(`${p.id}#${elements.size}`, { kind: 'line', coords: f.geometry.coordinates, color: p._color, width: p._width || 3 });
+      }
+    }
+    // The picture of the data, not of wherever the camera happens to be: the country with its arcs, or the world
+    const shown = [...elements.values()].filter(el => el.kind === 'line' || el.hub);
+    const tradeCamera = shown.length
+      ? { bounds: sceneBounds({ elements: new Map(shown.map((el, i) => [i, el])) }) }
+      : { bounds: [[-170, -58], [180, 75]] };
+    return snapshotScene({ elements, camera: tradeCamera, title, text: state.country ? `Trade relations, not transport routes. Values ${tradeView.meta?.year}.` : '', credits: `Data: CEPII BACI ${tradeView.meta?.year || ''}`.trim() });
+  }
+  const chain = mapController.highlight?.ids;
+  for (const f of uiController.visibleFeatures(state)) {
+    const p = f.properties || {};
+    const g = f.geometry;
+    if (!g) continue;
+    const name = chain?.has(p.id) ? p.name : '';
+    if (g.type === 'Point') {
+      elements.set(p.id, { kind: 'node', coords: g.coordinates, color: goods.color(p.resource), name });
+    } else if (g.type === 'Polygon') {
+      elements.set(p.id, { kind: 'area', coords: g.coordinates, color: '#f59e0b', name });
+    } else if (g.type === 'LineString' || g.type === 'MultiLineString') {
+      const parts = g.type === 'MultiLineString' ? g.coordinates : [g.coordinates];
+      parts.forEach((coords, i) => elements.set(i ? `${p.id}~${i}` : p.id, { kind: 'line', coords, color: getEdgeColor(f), width: 3 }));
+    }
+  }
+  return snapshotScene({ elements, camera, title, credits: 'Data: operators and agencies, see theworldsresources.org/sources' });
+}
+
+async function exportView(format) {
+  const status = document.getElementById('export-view-status');
+  if (status) status.textContent = 'Drawing the image …';
+  try {
+    const { exportStory, saveBlob } = await import('./modules/storyExport.js');
+    const file = await exportStory(viewScene(), { steps: [0], format, kicker: "The World's Resources" });
+    saveBlob(file);
+    if (status) status.textContent = `Saved ${file.filename}`;
+  } catch (err) {
+    console.warn('[App] Image export failed', err);
+    if (status) status.textContent = 'The image could not be drawn.';
+  }
 }
 
 /** Wait until the map has its final size after a section switch, then fly to the open feature. */

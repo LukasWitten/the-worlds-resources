@@ -121,6 +121,14 @@ const description = 'Explore oil fields, mines, wind farms, ports, pipelines and
                 <span>🌍 World</span>
               </button>
             </div>
+            <!-- Current view as a PNG (storyExport.js, drawn on Natural Earth outlines) -->
+            <div class="mt-2 flex items-center gap-1.5" role="group" aria-label="Save the view as an image">
+              <span class="text-[11px] text-slate-400 mr-auto">📷 Save view as image</span>
+              <button type="button" data-export-view="16x9" class="px-2 py-1 rounded-md bg-slate-800/90 hover:bg-slate-700 text-[10px] font-semibold text-slate-200 border border-slate-700 transition cursor-pointer" title="Slide, 1920 × 1080">16:9</button>
+              <button type="button" data-export-view="4x5" class="px-2 py-1 rounded-md bg-slate-800/90 hover:bg-slate-700 text-[10px] font-semibold text-slate-200 border border-slate-700 transition cursor-pointer" title="Post, 1080 × 1350">4:5</button>
+              <button type="button" data-export-view="9x16" class="px-2 py-1 rounded-md bg-slate-800/90 hover:bg-slate-700 text-[10px] font-semibold text-slate-200 border border-slate-700 transition cursor-pointer" title="Story, 1080 × 1920">9:16</button>
+            </div>
+            <p id="export-view-status" class="text-[10px] text-slate-500 mt-1" role="status"></p>
           </div>
 
           <!-- Search: name, country, resource -->

@@ -20,6 +20,7 @@ import { escapeHtml } from './html.js';
 import { getEdgeColor, routeColorOrder } from './colors.js';
 import { goods, withAlpha } from './goods.js';
 import { basemap } from './basemap.js';
+import { addStoryLayers, STORY_SOURCE } from './storyLayers.js';
 import { ROUTE_STYLES, ROUTE_TYPES, shiftedDash, dashPhase, featureBounds } from './mapStyle.js';
 
 export { DEFAULT_CARTO_API_KEY } from './basemap.js';
@@ -27,7 +28,7 @@ export { DEFAULT_CARTO_API_KEY } from './basemap.js';
 const GERMANY = { center: [10.4515, 51.1657], zoom: 5 };
 const SOURCE = 'features';
 const TRADE = 'trade';
-const STORY = 'story';
+const STORY = STORY_SOURCE;
 const DIM = ['boolean', ['feature-state', 'dim'], false];
 const IN_CHAIN = ['boolean', ['feature-state', 'inChain'], false];
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -227,39 +228,9 @@ class MapController {
     this.addStoryLayers();
   }
 
-  /** Layers of a playing story: lines with a glow, places as dots, focused waypoints as a ring. */
+  /** Layers of a playing story (storyLayers.js, shared with the image export). */
   addStoryLayers() {
-    const map = this.map;
-    map.addSource(STORY, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    const isLine = ['==', ['get', 'kind'], 'line'];
-    map.addLayer({
-      id: 'story-lines-glow', type: 'line', source: STORY, filter: isLine,
-      layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': ['get', '_color'], 'line-width': ['+', ['get', '_width'], 5], 'line-blur': 4, 'line-opacity': ['*', 0.35, ['get', '_opacity']] }
-    });
-    map.addLayer({
-      id: 'story-lines', type: 'line', source: STORY, filter: isLine,
-      layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': ['get', '_color'], 'line-width': ['get', '_width'], 'line-opacity': ['get', '_opacity'] }
-    });
-    map.addLayer({
-      id: 'story-waypoints', type: 'circle', source: STORY, filter: ['==', ['get', 'kind'], 'waypoint'],
-      paint: {
-        'circle-radius': ['get', '_radius'], 'circle-color': 'rgba(0,0,0,0)',
-        'circle-stroke-color': ['get', '_color'], 'circle-stroke-width': 2, 'circle-stroke-opacity': ['get', '_opacity']
-      }
-    });
-    map.addLayer({
-      id: 'story-nodes', type: 'circle', source: STORY, filter: ['==', ['get', 'kind'], 'node'],
-      paint: {
-        'circle-radius': ['get', '_radius'],
-        'circle-color': ['get', '_color'],
-        'circle-opacity': ['get', '_opacity'],
-        'circle-stroke-color': ['case', ['get', '_focus'], '#fbbf24', '#0b0f19'],
-        'circle-stroke-width': ['case', ['get', '_focus'], 2.5, 1.5],
-        'circle-stroke-opacity': ['get', '_opacity']
-      }
-    });
+    addStoryLayers(this.map, STORY);
   }
 
   /**
@@ -335,6 +306,8 @@ class MapController {
 
   /** Show the export/import view's countries and arcs (a FeatureCollection), or hide them (null). */
   setTrade(collection) {
+    // Kept for the image export of the current view
+    this.tradeData = collection;
     this.ready.then(() => {
       this.map.getSource(TRADE).setData(collection || { type: 'FeatureCollection', features: [] });
     });

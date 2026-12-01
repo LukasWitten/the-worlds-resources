@@ -188,3 +188,86 @@ export function fileName(project) {
   const slug = String(project.meta?.title || 'project').toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
   return `${slug || 'project'}.twr.json`;
 }
+
+// ---------------------------------------------------------------- own goods and processes (C2.2)
+
+export const STAGES = { raw: 'Raw material', intermediate: 'Intermediate product', final: 'Final product' };
+/** Colours offered for new own goods (in turn). */
+export const GOOD_COLORS = ['#f472b6', '#34d399', '#60a5fa', '#fbbf24', '#a78bfa', '#f87171', '#2dd4bf', '#fb923c'];
+
+/** A new own good (id x-<label>). Returns { project, id }. */
+export function addGood(project, { label = 'New good', stage = 'raw', unit = 't', parent, color } = {}) {
+  const goods = project.goods || {};
+  const base = `x-${uniqueId({ nodes: [], edges: [] }, label, 'good')}`;
+  let id = base;
+  for (let n = 2; goods[id]; n++) id = `${base}-${n}`;
+  const good = { label, stage, unit, ...(parent ? { parent } : {}), color: color || GOOD_COLORS[Object.keys(goods).length % GOOD_COLORS.length] };
+  return { project: touch({ ...project, goods: { ...goods, [id]: good } }), id };
+}
+
+/** Change fields of an own good (undefined removes a field). The id stays. */
+export function updateGood(project, id, patch) {
+  const good = { ...project.goods[id], ...patch };
+  for (const [k, v] of Object.entries(patch)) if (v === undefined) delete good[k];
+  return touch({ ...project, goods: { ...project.goods, [id]: good } });
+}
+
+/** Where a good is used: places, routes, processes and other goods (as parent). */
+export function goodUsage(project, id) {
+  const uses = [];
+  for (const n of project.nodes) {
+    if ((n.goods || []).includes(id)) uses.push(n.id);
+    else if ([...(n.process?.inputs || []), ...(n.process?.outputs || [])].some(a => a.good === id)) uses.push(n.id);
+  }
+  for (const e of project.edges) if ((e.goods || []).includes(id)) uses.push(e.id);
+  for (const [gid, g] of Object.entries(project.goods || {})) if (g.parent === id) uses.push(gid);
+  return uses;
+}
+
+/** Delete an own good and every reference to it. */
+export function deleteGood(project, id) {
+  const goods = { ...(project.goods || {}) };
+  delete goods[id];
+  for (const [gid, g] of Object.entries(goods)) {
+    if (g.parent === id) {
+      const { parent, ...rest } = g;
+      goods[gid] = rest;
+    }
+  }
+  const strip = (list) => (list || []).filter(g => g !== id);
+  const nodes = project.nodes.map(n => {
+    if (!(n.goods || []).includes(id) && !n.process) return n;
+    const next = { ...n };
+    if (n.goods) next.goods = strip(n.goods);
+    if (n.process) next.process = cleanProcess({ inputs: (n.process.inputs || []).filter(a => a.good !== id), outputs: (n.process.outputs || []).filter(a => a.good !== id) });
+    if (!next.process) delete next.process;
+    return next;
+  });
+  const edges = project.edges.map(e => ((e.goods || []).includes(id) ? { ...e, goods: strip(e.goods) } : e));
+  const next = { ...project, nodes, edges, goods };
+  if (!Object.keys(goods).length) delete next.goods;
+  return touch(next);
+}
+
+/** Drop empty lists; null when nothing is left. */
+function cleanProcess({ inputs = [], outputs = [] }) {
+  const p = {};
+  if (inputs.length) p.inputs = inputs;
+  if (outputs.length) p.outputs = outputs;
+  return Object.keys(p).length ? p : null;
+}
+
+/** Set what goes into and comes out of a place: { inputs: [{ good, qty, unit }], outputs: […] }. */
+export function setProcess(project, nodeId, process) {
+  return updateElement(project, nodeId, { process: cleanProcess(process) || undefined });
+}
+
+/** Colour of a good: own goods from the project, others from the catalogue (fallback). */
+export function goodColor(project, id, catalogueColor) {
+  return project.goods?.[id]?.color || catalogueColor(id);
+}
+
+/** Label of a good: own goods from the project, others from the catalogue. */
+export function goodLabel(project, id, catalogueLabel) {
+  return project.goods?.[id]?.label || catalogueLabel(id);
+}

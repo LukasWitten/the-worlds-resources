@@ -18,7 +18,8 @@ import { projectScene, frameFeatures } from './modules/storyScene.js';
 import { checkProject } from './modules/projectCheck.js';
 import {
   newProject, readProject, addNode, addEdge, updateElement, moveNode, deleteElement,
-  History, fileName, NODE_TYPES, MODES, roundCoord
+  History, fileName, NODE_TYPES, MODES, roundCoord,
+  STAGES, addGood, updateGood, deleteGood, goodUsage, setProcess, goodColor, goodLabel
 } from './modules/editor/project.js';
 
 const STORAGE_KEY = 'twr-editor:project';
@@ -147,7 +148,7 @@ const empty = () => ({ type: 'FeatureCollection', features: [] });
 function draw() {
   if (!map?.getSource(STORY_SOURCE)) return;
   const p = project();
-  const scene = projectScene(p, (good) => goods.color(good));
+  const scene = projectScene(p, (good) => goodColor(p, good, (g) => goods.color(g)));
   const visible = new Map([...scene.elements.keys()].filter(id => scene.elements.get(id).kind !== 'waypoint').map(id => [id, 1]));
   const focus = new Set(state.selected ? [state.selected] : []);
   const fc = frameFeatures(scene, { visible, focus, progress: 1 });
@@ -436,7 +437,6 @@ function renderPanel() {
     ${issues.length
       ? `<ul class="space-y-1 text-xs">${issues.slice(0, 30).map(x => `<li><button type="button" class="text-left text-rose-300 hover:text-rose-200" ${x.id ? `data-select="${e(x.id)}"` : ''}>⚠ ${e(x.msg)}</button></li>`).join('')}</ul>`
       : '<p class="text-xs text-emerald-300">✓ No problems found.</p>'}
-    <datalist id="editor-goods">${goods.ids().map(id => `<option value="${e(id)}">${e(goods.label(id))}</option>`).join('')}</datalist>
     <datalist id="editor-countries">${Object.entries(state.countries).map(([code, c]) => `<option value="${e(code)}">${e(c.name)}</option>`).join('')}</datalist>`;
   bindPanel(panel, el);
 }
@@ -451,7 +451,8 @@ function projectForm(p) {
     ${field('Author (optional)', input('author', p.meta.author || ''))}
     <p class="text-xs text-slate-400">${places} places · ${p.edges.length} routes · ${waypoints} waypoints</p>
     <p class="text-xs text-slate-500 mt-3 leading-relaxed">Your project is kept in this browser only. Save it as a file to keep it safe or to share it; the file format is open (<a class="underline" href="/data/schemas/project-1.schema.json">schema</a>).</p>
-    ${p.meta.example ? '<p class="text-xs text-amber-300 mt-3">This is example data. It does not describe any real company or supply chain.</p>' : ''}`;
+    ${p.meta.example ? '<p class="text-xs text-amber-300 mt-3">This is example data. It does not describe any real company or supply chain.</p>' : ''}
+    ${ownGoodsHtml(p)}`;
 }
 
 function elementForm(el) {
@@ -465,7 +466,7 @@ function elementForm(el) {
       <h2 class="text-base font-bold text-white mb-1">Route</h2>
       <p class="text-xs text-slate-400 mb-3">${e(name(el.from))} → ${e(name(el.to))}${el.via?.length ? ` · ${el.via.length} bend${el.via.length > 1 ? 's' : ''} or waypoints` : ''}</p>
       ${field('Transport', select('mode', el.mode || 'road', MODES))}
-      ${field('Goods', input('goods', (el.goods || []).join(', '), 'list="editor-goods"'), 'Ids from the goods catalogue, separated by commas (e.g. crude_oil, lithium).')}
+      ${field('Goods', goodsPicker(el.goods), 'What travels on this route.')}
       ${field('Note', `<textarea name="text" rows="3" class="editor-input">${e(el.text || '')}</textarea>`)}
       <p class="text-[11px] text-slate-500">Id: ${e(el.id)}</p>${del}`;
   }
@@ -483,12 +484,76 @@ function elementForm(el) {
     ${field('Kind', select('kind', el.kind, { site: 'Place (where something happens)', transfer: 'Transfer point (port, hub)' }))}
     ${field('Type', select('type', el.type || 'processing_hub', NODE_TYPES))}
     ${field('Country', input('country', el.country || '', 'list="editor-countries" maxlength="2" autocapitalize="characters"'), 'Two-letter code, e.g. DE, CL.')}
-    ${field('Goods', input('goods', (el.goods || []).join(', '), 'list="editor-goods"'), 'What is produced, handled or used here: ids from the goods catalogue.')}
+    ${field('Goods', goodsPicker(el.goods), 'What is produced, handled or sold here.')}
+    ${el.kind === 'site' ? processEditor(el) : ''}
     ${field('Description', `<textarea name="text" rows="3" class="editor-input">${e(el.text || '')}</textarea>`)}
     <p class="text-[11px] text-slate-500">${el.coord.join(', ')} · ${routes} route${routes === 1 ? '' : 's'} · id ${e(el.id)}</p>${del}`;
 }
 
-const list = (v) => v.split(',').map(s => s.trim()).filter(Boolean);
+const labelOf = (id) => goodLabel(project(), id, (g) => goods.label(g));
+const colorOf = (id) => goodColor(project(), id, (g) => goods.color(g));
+const dot = (id) => `<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${e(colorOf(id))}"></span>`;
+
+/** Options of every good: own goods first, then the catalogue. */
+function goodOptions(selected = '') {
+  const own = Object.entries(project().goods || {});
+  const opt = (id, label) => `<option value="${e(id)}"${id === selected ? ' selected' : ''}>${e(label)}</option>`;
+  return `<option value="">${selected ? '' : 'Choose a good…'}</option>
+    ${own.length ? `<optgroup label="Own goods">${own.map(([id, g]) => opt(id, g.label)).join('')}</optgroup>` : ''}
+    <optgroup label="Catalogue">${goods.ids().map(id => opt(id, goods.label(id))).join('')}</optgroup>`;
+}
+
+/** Chips of the goods on a place or route, plus a picker to add one. */
+function goodsPicker(list = []) {
+  return `<div class="flex flex-wrap gap-1.5 mb-1.5">${list.map(id => `
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 pl-2 pr-1 py-0.5 text-xs">${dot(id)}${e(labelOf(id))}
+        <button type="button" data-good-remove="${e(id)}" class="w-4 h-4 rounded-full text-slate-400 hover:text-white" aria-label="Remove ${e(labelOf(id))}">✕</button></span>`).join('')}</div>
+    <select data-good-add class="editor-input">${goodOptions()}</select>`;
+}
+
+/** Inputs and outputs of a place (process): good, quantity, unit per row. */
+function processEditor(el) {
+  const rows = (side) => (el.process?.[side] || []).map((a, i) => `
+      <div class="grid grid-cols-[1fr_4.5rem_4rem_1.5rem] gap-1.5 mb-1.5 items-center" data-process-row="${side}:${i}">
+        <select data-process-field="good" class="editor-input !px-1.5">${goodOptions(a.good)}</select>
+        <input data-process-field="qty" type="number" min="0" step="any" value="${e(a.qty)}" class="editor-input !px-1.5" aria-label="Quantity">
+        <input data-process-field="unit" value="${e(a.unit)}" class="editor-input !px-1.5" aria-label="Unit">
+        <button type="button" data-process-remove="${side}:${i}" class="text-slate-400 hover:text-white" aria-label="Remove">✕</button>
+      </div>`).join('');
+  const block = (side, label) => `
+    <p class="text-[11px] text-slate-400 mb-1">${label}</p>
+    ${rows(side)}
+    <button type="button" data-process-add="${side}" class="text-xs text-indigo-300 hover:text-indigo-200 mb-2">+ ${side === 'inputs' ? 'input' : 'output'}</button>`;
+  return `
+    <h3 class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mt-4 mb-2">What happens here</h3>
+    ${block('inputs', 'Goes in')}
+    ${block('outputs', 'Comes out')}
+    <p class="text-[11px] text-slate-500 mb-3">E.g. 1.25 t cocoa beans in, 1 t cocoa mass out. Units are free text (t, m3, pcs, t/yr).</p>`;
+}
+
+/** Own goods of the project: label, stage, unit, made from (parent), colour. */
+function ownGoodsHtml(p) {
+  const own = Object.entries(p.goods || {});
+  const parentOptions = (id, parent) => `<option value="">–</option>${[...own.filter(([g]) => g !== id).map(([g, x]) => [g, x.label]), ...goods.ids().map(g => [g, goods.label(g)])]
+    .map(([g, label]) => `<option value="${e(g)}"${g === parent ? ' selected' : ''}>${e(label)}</option>`).join('')}`;
+  return `
+    <h3 class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mt-5 mb-2">Own goods</h3>
+    <p class="text-[11px] text-slate-500 mb-2">Goods that are not in the catalogue, e.g. cotton yarn or a dining table.</p>
+    ${own.map(([id, g]) => `
+      <div class="rounded-lg border border-slate-800 p-2 mb-2" data-own-good="${e(id)}">
+        <div class="flex items-center gap-2 mb-1.5">
+          <input type="color" data-good-field="color" value="${e(g.color || '#e2e8f0')}" class="w-7 h-7 bg-transparent border-0 p-0 cursor-pointer" aria-label="Colour">
+          <input data-good-field="label" value="${e(g.label)}" class="editor-input" aria-label="Name">
+          <button type="button" data-good-delete="${e(id)}" class="text-slate-400 hover:text-rose-300 px-1" aria-label="Delete ${e(g.label)}">✕</button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <select data-good-field="stage" class="editor-input !px-1.5" aria-label="Stage">${Object.entries(STAGES).map(([v, l]) => `<option value="${v}"${v === g.stage ? ' selected' : ''}>${l}</option>`).join('')}</select>
+          <input data-good-field="unit" value="${e(g.unit || '')}" class="editor-input !px-1.5" aria-label="Unit" placeholder="Unit (t, m3, pcs)">
+          <label class="col-span-2 text-[11px] text-slate-400">Made from <select data-good-field="parent" class="editor-input !px-1.5 mt-0.5">${parentOptions(id, g.parent)}</select></label>
+        </div>
+      </div>`).join('')}
+    <button type="button" data-good-new class="text-xs text-indigo-300 hover:text-indigo-200">+ Add own good</button>`;
+}
 
 function bindPanel(panel, el) {
   panel.querySelectorAll('[data-select]').forEach(b => b.addEventListener('click', () => {
@@ -497,8 +562,10 @@ function bindPanel(panel, el) {
     renderPanel();
   }));
   panel.querySelector('[data-delete]')?.addEventListener('click', () => commit(deleteElement(project(), el.id), { select: null }));
+  bindGoods(panel, el);
   // Fields: one undo step per change (on blur or Enter), not per key
   panel.querySelectorAll('input[name], select[name], textarea[name]').forEach(input => {
+    if (input.closest('[data-own-good], [data-process-row]')) return;
     input.addEventListener('change', () => {
       const v = input.value.trim();
       const key = input.name;
@@ -509,11 +576,60 @@ function bindPanel(panel, el) {
         return commit({ ...project(), meta });
       }
       let value = v || undefined;
-      if (key === 'goods') value = list(v);
       if (key === 'country') value = v ? v.toUpperCase() : undefined;
       if (key === 'name' && !v && el.kind !== 'waypoint') value = el.name;
       commit(updateElement(project(), el.id, { [key]: value }), { select: el.id });
     });
+  });
+}
+
+/** Goods chips, the process rows and the own goods list. */
+function bindGoods(panel, el) {
+  const on = (sel, type, fn) => panel.querySelectorAll(sel).forEach(x => x.addEventListener(type, () => fn(x)));
+  if (el) {
+    on('[data-good-remove]', 'click', (b) => commit(updateElement(project(), el.id, { goods: (el.goods || []).filter(g => g !== b.dataset.goodRemove) }), { select: el.id }));
+    on('[data-good-add]', 'change', (sel) => {
+      if (!sel.value || (el.goods || []).includes(sel.value)) return;
+      commit(updateElement(project(), el.id, { goods: [...(el.goods || []), sel.value] }), { select: el.id });
+    });
+    const proc = () => ({ inputs: [...(el.process?.inputs || [])], outputs: [...(el.process?.outputs || [])] });
+    on('[data-process-add]', 'click', (b) => {
+      const next = proc();
+      const side = b.dataset.processAdd;
+      next[side].push({ good: el.goods?.[0] || Object.keys(project().goods || {})[0] || goods.ids()[0], qty: 1, unit: 't' });
+      commit(setProcess(project(), el.id, next), { select: el.id });
+    });
+    on('[data-process-remove]', 'click', (b) => {
+      const [side, i] = b.dataset.processRemove.split(':');
+      const next = proc();
+      next[side].splice(Number(i), 1);
+      commit(setProcess(project(), el.id, next), { select: el.id });
+    });
+    on('[data-process-field]', 'change', (input) => {
+      const [side, i] = input.closest('[data-process-row]').dataset.processRow.split(':');
+      const next = proc();
+      const key = input.dataset.processField;
+      const value = key === 'qty' ? Math.max(0, Number(input.value) || 0) : input.value.trim();
+      if (!value && key !== 'qty') return renderPanel();
+      next[side][Number(i)] = { ...next[side][Number(i)], [key]: value };
+      commit(setProcess(project(), el.id, next), { select: el.id });
+    });
+    return;
+  }
+  on('[data-good-new]', 'click', () => commit(addGood(project()).project));
+  on('[data-good-delete]', 'click', (b) => {
+    const id = b.dataset.goodDelete;
+    const uses = goodUsage(project(), id).length;
+    if (uses && !confirm(`"${labelOf(id)}" is used ${uses} time${uses === 1 ? '' : 's'}. Delete it everywhere?`)) return;
+    commit(deleteGood(project(), id));
+  });
+  on('[data-good-field]', 'change', (input) => {
+    const id = input.closest('[data-own-good]').dataset.ownGood;
+    const key = input.dataset.goodField;
+    const v = input.value.trim();
+    // Name and unit are required by the format
+    if ((key === 'label' || key === 'unit') && !v) return renderPanel();
+    commit(updateGood(project(), id, { [key]: v || undefined }));
   });
 }
 
@@ -529,6 +645,9 @@ async function start() {
   const stored = loadStored();
   state.history = new History(stored || newProject());
   bindToolbar();
+  // The panel works before the map has loaded (slow connections)
+  renderPanel();
+  syncToolbar();
   await initMap();
   setMode('select');
   refresh();

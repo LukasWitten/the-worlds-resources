@@ -1,0 +1,39 @@
+---
+/** Übersicht aller Handelsrouten mit Seite, nach Gut (deutsche Fassung von /routes). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { loadData } from '../../../lib/data.js';
+import { allRoutes, routeHref, ROUTE_YEAR } from '../../../lib/routes.js';
+import { resourceForGood } from '../../../lib/resources.js';
+import { countryNameDe, money } from '../../../lib/i18n.js';
+
+const { goods } = loadData();
+const routes = allRoutes();
+const byGood = [...goods.goods.keys()]
+  .map(good => ({ good, label: resourceForGood(good)?.de.name || goods.label(good, 'de'), color: goods.color(good), items: routes.filter(r => r.good === good) }))
+  .filter(g => g.items.length);
+---
+<BaseLayout
+  lang="de"
+  title="Handelsrouten"
+  description={`Die ${routes.length} wichtigsten Handelsrouten für Rohstoffe zwischen Ländern im Jahr ${ROUTE_YEAR}: Rohöl, Gas, Kohle, Metalle und mehr, nach Wert und Anteil (CEPII BACI).`}
+  breadcrumbs={[{ name: 'Handelsrouten', path: '/de/routen' }]}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Handelsrouten</h1>
+    <p class="lead">Die Handelsströme, die am meisten zählen: Jede Route hier war {ROUTE_YEAR} mindestens 1 Mrd. $ wert und machte mindestens 10 % des Handels des Export- oder des Importlands in diesem Rohstoff aus. Auch kleinere Routen stehen hier, wenn sie als Korridor auf der Karte erfasst sind.</p>
+    <nav aria-label="Auf dieser Seite" class="mb-10 rounded-xl border border-slate-800 bg-cardbg/60 p-5 text-sm">
+      <ul class="!list-none !pl-0 flex flex-wrap gap-x-4 gap-y-1 !space-y-0">
+        {byGood.map(g => <li><a href={`#${g.good}`}>{g.label}</a> <span class="text-slate-400">({g.items.length})</span></li>)}
+      </ul>
+    </nav>
+    {byGood.map(g => (
+      <section aria-labelledby={g.good}>
+        <h2 id={g.good}><span class="story-dot" style={`background:${g.color}`} aria-hidden="true"></span>{g.label}</h2>
+        <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+          {g.items.map(r => <li><a href={routeHref(r, 'de')}>{`${countryNameDe(r.from)} → ${countryNameDe(r.to)}`}</a> <span class="text-slate-400 tabular-nums">{`${money(r.value, 'de')}${r.corridor ? ' · auf der Karte' : ''}`}</span></li>)}
+        </ul>
+      </section>
+    ))}
+    <p class="mt-10 text-sm text-slate-400">Quelle: CEPII BACI, Version 202601, Handelsjahr {ROUTE_YEAR}. Siehe auch <a href="/de/laender">Länder</a> und <a href="/de/rohstoffe">Rohstoffe</a>.</p>
+  </div>
+</BaseLayout>

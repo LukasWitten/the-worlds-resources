@@ -5,6 +5,7 @@ import { money, share, countryNameDe, deCountry, deFrom, deTo, deIn, dePlural, s
 import { countriesWithPages, countryPath, countrySlug } from '../src/lib/countries.js';
 import { ALTERNATES } from '../src/lib/alternates.js';
 import { RESOURCES, resourcePath, resourceEntry, amount } from '../src/lib/resources.js';
+import { allRoutes, routeHref, routeEntry } from '../src/lib/routes.js';
 
 const NBSP = ' ';
 
@@ -80,7 +81,7 @@ test('hreflang groups are reciprocal and contain one page per language', () => {
 
 test('sections without a German version fall back to the English page', () => {
   assert.equal(localPath('/countries', 'de'), '/de/laender');
-  assert.equal(localPath('/routes', 'de'), '/routes');
+  assert.equal(localPath('/supply-chains', 'de'), '/supply-chains');
   assert.equal(localPath('/countries', 'en'), '/countries');
 });
 
@@ -123,4 +124,21 @@ test('German production quantities', () => {
   assert.equal(amount(240000, 't', 'de'), `240.000${NBSP}t`);
   assert.equal(amount(10900, 'kb/d'), '10.9 million b/d');
   assert.equal(amount(240000, 't'), '240,000 t');
+});
+
+test('every route has a unique German page and an hreflang pair', () => {
+  const routes = allRoutes();
+  const slugs = routes.map(r => r.slugDe);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const r of routes) {
+    assert.match(r.slugDe, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+    assert.deepEqual(ALTERNATES[routeHref(r)].map(a => a.path), [routeHref(r), routeHref(r, 'de')]);
+  }
+  const r = routes.find(x => x.from === 'NO' && x.to === 'DE' && x.good === 'natural_gas');
+  assert.equal(routeHref(r, 'de'), '/de/routen/norwegen-deutschland-erdgas');
+  assert.equal(localPath('/routes', 'de'), '/de/routen');
+  const e = routeEntry(r.slug, 'de');
+  assert.equal(e.toName, 'Deutschland');
+  assert.equal(e.toPath, '/de/laender/deutschland');
+  assert.ok(e.otherSuppliers.every(x => !x.routePath || x.routePath.startsWith('/de/routen/')));
 });

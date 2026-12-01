@@ -7,7 +7,7 @@ Stand: 01.12.2026. Grundlage: [vision-assessment.md](vision-assessment.md) 1.2 u
 | # | Inhalt | Status |
 |---|---|---|
 | C1.1 | **Abspieler auf der Karte** für kuratierte Stories (Lebkuchen): Bedienfeld mit Titel, Text, Quellen, vor/zurück, Abspielen; Tastatur (← → Esc); Schritt in der URL (`/map#map?story=lebkuchen&step=3`, deutsche Fassung `story=lebkuchen-de`); Knopf „Auf der Karte abspielen“ auf den Story-Seiten | ✅ 01.12.2026 |
-| C1.2 | **Auto-Stories abspielen:** Export- und Import-Ansicht (`tradeStory.js`) und die kuratierten Lieferketten (`/supply-chains/*`), jeweils mit Knopf „Als Story abspielen“ | offen |
+| C1.2 | **Auto-Stories abspielen:** Export- und Import-Ansicht (`tradeStory.js`) und die kuratierten Lieferketten (`/supply-chains/*`), jeweils mit Knopf „Als Story abspielen“ | ✅ 01.12.2026: `story=trade` (Knopf „Play as a story“ im Länderpanel der Export- und Import-Ansicht, `tradeScene()` in `tradeStory.js`), `story=chain-<slug>` (Knopf „Play the chain step by step“ auf `/supply-chains/*`, `chainScene()` in `chainStory.js`: je Stufe die Orte mit ihren ausgehenden Routen, Titel und Text aus Namen und Zusammenfassungen der Daten, Quellen aus den Features, zum Schluss die ganze Kette) |
 | C1.3 | **PNG-Export** pro Schritt und für die aktuelle Kartenansicht: unsichtbare Karte in fester Größe (16:9, 4:5, 9:16), Natural-Earth-Umrisse statt CARTO (E9, 1.3 Punkt 6), Text, Quelle und `theworldsresources.org` im Bild | offen |
 | C1.4 | Abschluss: Doku (CONTRIBUTING, README), Roadmap-Eintrag | offen |
 

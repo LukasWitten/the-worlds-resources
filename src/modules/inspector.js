@@ -462,7 +462,8 @@ class Inspector {
     this.onVisibilityChange?.(this.isOpen);
   }
 
-  hide() {
+  /** Close the drawer. notify: false skips the close callbacks (a story takes over the map for a while). */
+  hide({ notify = true } = {}) {
     if (!this.container) return;
     this.container.classList.remove('translate-x-0');
     this.container.classList.add('translate-x-full');
@@ -473,10 +474,10 @@ class Inspector {
       const onClose = this.panelOnClose;
       this.panelKind = null;
       this.panelOnClose = null;
-      if (wasOpen) onClose?.();
+      if (wasOpen && notify) onClose?.();
       return;
     }
-    if (wasOpen) this.onFeatureChange?.(null);
+    if (wasOpen && notify) this.onFeatureChange?.(null);
   }
 }
 

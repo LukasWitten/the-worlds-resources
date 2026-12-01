@@ -16,7 +16,7 @@ import { bundledArcs, arcWidth } from './mapStyle.js';
 import { supplyChain } from './supplyChain.js';
 import { dataService } from './dataService.js';
 import { getEdgeColor } from './colors.js';
-import { tradeStory, countryId, arcId } from './tradeStory.js';
+import { tradeStory, tradeScene, countryId, arcId } from './tradeStory.js';
 import { pageFor, routePageFor } from './pages.js';
 
 const COUNTRIES_PATH = '/data/reference/countries.json';
@@ -113,6 +113,24 @@ class TradeView {
       if (this.inspector.panelKind === 'trade') this.inspector.hide();
       this.story = null;
     }
+  }
+
+  /** Scene of the auto-story of a state (country, direction) for the presentation mode; null without a country. */
+  async storyScene(state) {
+    if (state.view !== 'trade' || !this.isCountry(state.country)) return null;
+    const direction = state.direction || 'export';
+    const profile = await trade.country(state.country);
+    if (!profile) return null;
+    const scene = tradeScene(profile, {
+      direction,
+      anchor: c => this.anchor(c),
+      name: c => this.name(c),
+      label: g => goods.label(g),
+      color: g => goods.color(g)
+    });
+    const page = pageFor({ view: 'trade', country: state.country, direction }, this.pageIndex);
+    if (scene && page) scene.pageHref = () => page.path;
+    return scene;
   }
 
   /** One marker per country with a lead good in this direction. */
@@ -361,6 +379,7 @@ class TradeView {
       <div class="flex-1 overflow-y-auto px-6 py-5 text-slate-200">
         <h2 class="text-2xl font-bold text-white">${e(this.name(code))}</h2>
         <p class="text-sm text-slate-400 mt-1">${isExport ? 'Exports' : 'Imports'} of all goods: ${usd(total)} in ${profile.meta.year}</p>
+        ${lead.length ? `<button type="button" data-play-story class="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 border border-indigo-500 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-600/30 transition cursor-pointer"><span aria-hidden="true">▶</span> Play as a story</button>` : ''}
         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-6 mb-2">Lead resources</h3>
         ${lead.length ? `<div class="space-y-2">${lead.map(goodButton).join('')}</div>` : '<p class="text-sm text-slate-400">No resource above the thresholds (≥ $100 million and ≥ 2% of the country\'s trade or ≥ 5% of world trade).</p>'}
         ${others.length ? `<details class="mt-3"><summary class="text-xs text-slate-400 cursor-pointer">More resources (${others.length})</summary><div class="space-y-2 mt-2">${others.map(goodButton).join('')}</div></details>` : ''}
@@ -372,9 +391,12 @@ class TradeView {
     this.inspector.showPanel(html, {
       kind: 'trade',
       onClose: () => this.setState({ country: null }),
-      bind: (el) => el.querySelectorAll('[data-trade-good]').forEach(btn => {
-        btn.addEventListener('click', () => this.setState({ good: btn.dataset.tradeGood }));
-      })
+      bind: (el) => {
+        el.querySelectorAll('[data-trade-good]').forEach(btn => {
+          btn.addEventListener('click', () => this.setState({ good: btn.dataset.tradeGood }));
+        });
+        el.querySelector('[data-play-story]')?.addEventListener('click', () => this.setState({ story: 'trade', step: 1 }));
+      }
     });
   }
 }

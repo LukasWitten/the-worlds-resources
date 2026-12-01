@@ -7,6 +7,8 @@
  * Element ids: "country:CL" for a country marker, "arc:copper:CL:CN" for an arc.
  */
 
+import { bundledArcs, arcWidth } from './mapStyle.js';
+
 export const countryId = (code) => `country:${code}`;
 export const arcId = (good, from, to) => `arc:${good}:${from}:${to}`;
 
@@ -88,3 +90,58 @@ export const exportStory = (profile, ctx) => tradeStory(profile, { ...ctx, direc
 
 /** Import view: country → its lead imports → their largest suppliers. */
 export const importStory = (profile, ctx) => tradeStory(profile, { ...ctx, direction: 'import' });
+
+const BACI = {
+  id: 'baci',
+  publisher: 'CEPII BACI',
+  title: 'BACI – International Trade Database at the Product-Level',
+  url: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37'
+};
+
+/**
+ * The auto-story as a scene for the presentation mode (storyScene.js): the
+ * story plus a dot for every country it names and an arc for every trade
+ * relation, bundled at the country like in the export and import view.
+ * Arcs have no `ends`: they light up only in the step that tells them.
+ *
+ * ctx: as tradeStory, plus color (good id → colour)
+ */
+export function tradeScene(profile, ctx) {
+  const { anchor, name, color = () => '#e2e8f0', buyers = 3, direction = 'export' } = ctx;
+  const story = tradeStory(profile, { ...ctx, buyers, direction });
+  if (!story) return null;
+  const isExport = direction === 'export';
+  const code = profile.meta.country;
+  const home = anchor(code);
+  const elements = new Map([[countryId(code), { kind: 'node', coords: home, name: name(code), color: '#f8fafc', hub: true }]]);
+  const list = profile[isExport ? 'exports' : 'imports'] || [];
+  const byGood = new Map(list.map(r => [r.good, r]));
+  const lead = (ctx.goods || profile.top[direction]).map(g => byGood.get(g)).filter(Boolean);
+  for (const row of lead) {
+    const partners = row.partners.filter(([c]) => c !== 'ZZ' && anchor(c)).slice(0, buyers);
+    const lines = bundledArcs(home, partners.map(([c]) => anchor(c)));
+    partners.forEach(([other, , share], i) => {
+      const [from, to] = isExport ? [code, other] : [other, code];
+      if (!elements.has(countryId(other))) {
+        elements.set(countryId(other), { kind: 'node', coords: anchor(other), name: name(other), color: color(row.good) });
+      }
+      elements.set(arcId(row.good, from, to), {
+        kind: 'line',
+        coords: isExport ? lines[i] : [...lines[i]].reverse(),
+        color: color(row.good),
+        width: Math.min(7, 0.8 * arcWidth(share))
+      });
+    });
+  }
+  for (const step of story.steps) step.sourceIds = ['baci'];
+  return {
+    story,
+    elements,
+    sources: new Map([['baci', BACI]]),
+    meta: {
+      title: isExport ? `What ${name(code)} exports` : `What ${name(code)} imports`,
+      language: 'en',
+      dataYear: profile.meta.year
+    }
+  };
+}

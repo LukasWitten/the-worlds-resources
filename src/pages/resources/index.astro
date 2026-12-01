@@ -5,6 +5,10 @@ import { MAP_SIZE } from '../../lib/staticMap.js';
 import { RESOURCES, resourceEntry, resourcePath, pct, usd } from '../../lib/resources.js';
 
 const entries = RESOURCES.map(r => resourceEntry(r.slug));
+// Which source gives the production figures, from the data (USGS for metals and minerals, EIA for oil, gas and coal)
+const eia = entries.filter(r => r.production?.source.short === 'EIA');
+const without = entries.filter(r => !r.production);
+const join = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 ---
 <BaseLayout
   title="Resources"
@@ -30,6 +34,6 @@ const entries = RESOURCES.map(r => resourceEntry(r.slug));
         </li>
       ))}
     </ul>
-    <p class="mt-10">Production figures are from the USGS Mineral Commodity Summaries 2026 (2025 estimates): mine production, and smelter production for aluminium and silicon metal. Crude oil, natural gas, coal and uranium are not covered by USGS, so their pages show trade only. Trade values are from CEPII BACI for 2024. See the <a href="/sources">data sources</a>.</p>
+    <p class="mt-10">Production figures for metals and minerals are from the USGS Mineral Commodity Summaries 2026 (2025 estimates): mine production, and smelter production for aluminium and silicon metal.{eia.length > 0 && ` For ${join(eia.map(r => r.name))} they are from the U.S. EIA International Energy Statistics (${eia[0].production.year}).`}{without.length > 0 && ` ${join(without.map(r => r.Name))} ${without.length > 1 ? 'have' : 'has'} no production table, so ${without.length > 1 ? 'their pages show' : 'its page shows'} trade only.`} Trade values are from CEPII BACI for 2024. See the <a href="/sources">data sources</a>.</p>
   </div>
 </BaseLayout>

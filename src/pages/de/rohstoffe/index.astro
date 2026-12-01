@@ -1,0 +1,49 @@
+---
+/** Übersicht der Rohstoffe mit eigener Seite (deutsche Fassung von /resources). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { MAP_SIZE } from '../../../lib/staticMap.js';
+import { RESOURCES, resourceEntry, resourcePath } from '../../../lib/resources.js';
+import { money, share } from '../../../lib/i18n.js';
+
+const entries = RESOURCES.map(r => resourceEntry(r.slug, 'de'));
+// Welche Quelle die Förderzahlen liefert, aus den Daten (USGS für Metalle und Mineralien, EIA für Öl, Gas und Kohle)
+const bySource = (short) => entries.filter(r => r.production?.source.short === short);
+const usgs = bySource('USGS'), eia = bySource('EIA');
+const without = entries.filter(r => !r.production);
+const names = (list) => list.map(r => r.de.name);
+const join = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} und ${items.at(-1)}`;
+const tradeYear = entries[0].trade.year;
+---
+<BaseLayout
+  lang="de"
+  title="Rohstoffe"
+  description="Öl, Gas, Kohle, Uran und 15 Metalle und Mineralien von Lithium bis Gold: wer sie fördert, wer sie exportiert und kauft, und die Routen dazwischen."
+  breadcrumbs={[{ name: 'Rohstoffe', path: '/de/rohstoffe' }]}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Rohstoffe</h1>
+    <p class="lead">Wer fördert die Rohstoffe, von denen die Weltwirtschaft lebt, wer verkauft sie und wer kauft sie? Jede Seite verbindet Förderzahlen des U.S. Geological Survey und der U.S. Energy Information Administration, den Handel zwischen Ländern aus CEPII BACI und die auf der Karte erfassten Anlagen und Routen.</p>
+    <ul class="!list-none !pl-0 !space-y-0 grid gap-6 sm:grid-cols-2">
+      {entries.map(r => (
+        <li class="rounded-xl border border-slate-800 bg-cardbg/60 overflow-hidden">
+          <a href={resourcePath(r.slug, 'de')} class="block !no-underline group">
+            <img src={`/images/resources/${r.slug}.svg`} alt="" width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" loading="lazy" decoding="async">
+            <span class="block p-4">
+              <span class="flex items-center text-lg font-semibold text-white group-hover:text-indigo-300"><span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>{r.de.name}</span>
+              <span class="block text-sm text-slate-400 mt-1">
+                {r.production?.countries[0] && `${r.production.stage === 'smelter' ? 'Größter Produzent' : 'Größtes Förderland'}: ${r.production.countries[0].name} (${share(r.production.countries[0].share, 'de')}). `}
+                Größter Exporteur: {r.trade.exporters[0].name} ({share(r.trade.exporters[0].share, 'de')}). Weltexporte {r.trade.year}: {money(r.trade.world, 'de')}.
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10">
+      Die Förderzahlen für {join(names(usgs))} stammen aus den USGS Mineral Commodity Summaries 2026 ({usgs[0].production.year}, Schätzungen): Bergwerksförderung, für Aluminium und Siliziummetall Hüttenproduktion.
+      {eia.length > 0 && ` Für ${join(names(eia))} stammen sie aus den International Energy Statistics der U.S. EIA (${eia[0].production.year}).`}
+      {without.length > 0 && ` Für ${join(names(without))} zeigt die Seite nur den Handel.`}{' '}
+      Die Handelswerte stammen aus CEPII BACI für {tradeYear}. Alle Datensätze stehen auf der Seite <a href="/sources" hreflang="en">Quellen</a> (auf Englisch).
+    </p>
+  </div>
+</BaseLayout>

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { money, share, countryNameDe, deCountry, deFrom, deTo, deIn, dePlural, slugDe, localPath } from '../src/lib/i18n.js';
 import { countriesWithPages, countryPath, countrySlug } from '../src/lib/countries.js';
 import { ALTERNATES } from '../src/lib/alternates.js';
+import { RESOURCES, resourcePath, resourceEntry, amount } from '../src/lib/resources.js';
 
 const NBSP = ' ';
 
@@ -86,4 +87,40 @@ test('sections without a German version fall back to the English page', () => {
 test('every good in the catalogue has a German label', () => {
   const { goods } = JSON.parse(readFileSync(new URL('../public/data/reference/goods.json', import.meta.url), 'utf-8'));
   for (const [id, good] of Object.entries(goods)) assert.ok(good.label_de, `${id} has no label_de`);
+});
+
+test('every resource has a unique German page and an hreflang pair', () => {
+  const slugs = RESOURCES.map(r => r.de.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const r of RESOURCES) {
+    assert.match(r.de.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+    assert.equal(r.de.slug, slugDe(r.de.name), `${r.slug}: slug does not follow the German name`);
+    assert.deepEqual(ALTERNATES[resourcePath(r.slug)].map(a => a.path), [resourcePath(r.slug), resourcePath(r.slug, 'de')]);
+  }
+  assert.equal(resourcePath('crude-oil', 'de'), '/de/rohstoffe/rohoel');
+  assert.equal(localPath('/resources', 'de'), '/de/rohstoffe');
+});
+
+test('German resource pages have German notes for every data note they print', () => {
+  for (const file of ['usgs-mcs-2026.json', 'eia-international.json']) {
+    const { goods } = JSON.parse(readFileSync(new URL(`../public/data/production/${file}`, import.meta.url), 'utf-8'));
+    for (const [id, t] of Object.entries(goods)) {
+      assert.ok(t.basis_de, `${file} ${id}: no basis_de`);
+      assert.equal((t.notes_de || []).length, (t.notes || []).length, `${file} ${id}: notes_de does not match notes`);
+    }
+  }
+  const { goods } = JSON.parse(readFileSync(new URL('../public/data/reference/goods.json', import.meta.url), 'utf-8'));
+  for (const [id, good] of Object.entries(goods)) if (good.hs?.note) assert.ok(good.hs.note_de, `${id} has no hs.note_de`);
+  const de = resourceEntry('copper', 'de');
+  assert.equal(de.production.basis, 'Kupferinhalt');
+  assert.equal(de.trade.exporters[0].name, countryNameDe(de.trade.exporters[0].code));
+});
+
+test('German production quantities', () => {
+  assert.equal(amount(10900, 'kb/d', 'de'), `10,9${NBSP}Mio.${NBSP}Barrel/Tag`);
+  assert.equal(amount(4123, 'bcm', 'de'), `4.123${NBSP}Mrd.${NBSP}m³`);
+  assert.equal(amount(24000, 'kt', 'de'), `24${NBSP}Mio.${NBSP}t`);
+  assert.equal(amount(240000, 't', 'de'), `240.000${NBSP}t`);
+  assert.equal(amount(10900, 'kb/d'), '10.9 million b/d');
+  assert.equal(amount(240000, 't'), '240,000 t');
 });

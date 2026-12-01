@@ -1,0 +1,214 @@
+---
+/**
+ * Rohstoffseite auf Deutsch (/de/rohstoffe/<slug>, docs/b4-de-plan.md DE.2): dieselben
+ * Zahlen wie /resources/<slug> (Förderung nach USGS oder EIA, Handel nach CEPII BACI),
+ * mit deutschen Vorlagensätzen. Länder stehen nur im Nominativ oder in den Formen aus
+ * src/lib/i18n.js (vor den USA), nie im Genitiv. Jede Zahl nennt Jahr und Quelle.
+ *
+ * Routen, Infrastruktur und Karte verlinken vorerst auf die englischen Seiten
+ * (hreflang="en"); die Lieferketten folgen mit DE.4.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Editorial from '../../../components/Editorial.astro';
+import CitePage from '../../../components/CitePage.astro';
+import Downloads from '../../../components/Downloads.astro';
+import { editorialFor } from '../../../lib/editorial.js';
+import { SITE, absoluteUrl } from '../../../lib/site.js';
+import { MAP_SIZE } from '../../../lib/staticMap.js';
+import { TYPE_GROUPS, TYPE_GROUPS_DE } from '../../../lib/infrastructure.js';
+import { RESOURCES, resourceEntry, resourcePath, amount } from '../../../lib/resources.js';
+import { countryLink } from '../../../lib/countries.js';
+import { allRoutes } from '../../../lib/routes.js';
+import { resourceDownload } from '../../../lib/downloads.js';
+import { ogPath } from '../../../lib/ogImage.js';
+import { countryNameDe, deCountry, dePlural, money as moneyIn, share as shareIn } from '../../../lib/i18n.js';
+
+export function getStaticPaths() {
+  return RESOURCES.map(r => ({ params: { slug: r.de.slug }, props: { slug: r.slug } }));
+}
+
+const { slug } = Astro.props;
+const r = resourceEntry(slug, 'de');
+const { production: prod, trade } = r;
+const path = resourcePath(slug, 'de');
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const money = (v) => moneyIn(v, 'de');
+const share = (s) => shareIn(s, 'de');
+const qty = (q, unit) => amount(q, unit, 'de');
+const Name = r.de.name;
+const PROD = prod ? prod.source.label : null;
+const BACI = `CEPII BACI ${trade.year}`;
+
+const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} und ${items.at(-1)}`;
+const [p1, p2, p3] = prod?.countries || [];
+const [e1, e2] = trade.exporters;
+const [i1] = trade.importers;
+const war = (code) => (dePlural(code) ? 'waren' : 'war');
+const routes = allRoutes().filter(x => x.good === r.good).slice(0, 10);
+const top3Export = trade.exporters.slice(0, 3).reduce((s, e) => s + e.share, 0);
+// Bergwerksförderung für Erze, Hüttenproduktion für Metalle wie Aluminium (USGS),
+// Förderung für Öl, Gas und Kohle (EIA)
+const smelter = prod?.stage === 'smelter';
+const stageNoun = smelter ? 'Hüttenproduktion' : prod?.stage === 'mine' ? 'Bergwerksförderung' : 'Förderung';
+const prodHeading = smelter ? 'Produktion' : 'Förderung';
+const asOf = (iso) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const title = `${Name}: ${prod ? `${smelter ? 'Produzenten' : 'Förderländer'} und Handel` : 'Exporteure und Abnehmer'}`;
+const description = prod
+  ? `${Name}: größte ${smelter ? 'Produzenten' : 'Förderländer'} (${prod.source.short} ${prod.year}), Exporteure und Abnehmer (${BACI}), Routen und Infrastruktur, mit Quellen.`
+  : `${Name}: größte Exporteure und Abnehmer (${BACI}), Handelsrouten und Infrastruktur auf der Karte, mit Quellen.`;
+
+// Einleitung als fertige Sätze (Astro lässt Leerzeichen zwischen zwei Ausdrücken weg)
+const lead = [
+  prod && p1 && `${smelter ? 'Größter Produzent' : 'Größtes Förderland'} im Jahr ${prod.year} ${war(p1.code)} ${deCountry(p1.code)} mit ${share(p1.share)} der weltweiten ${stageNoun}${p2 ? `, vor ${deCountry(p2.code, 'dat')} (${share(p2.share)})${p3 ? ` und ${deCountry(p3.code, 'dat')} (${share(p3.share)})` : ''}` : ''} (${PROD}${prod.estimated ? ', Schätzung' : ''}).`,
+  e1 && `${prod ? 'Nach Exportwert' : 'Nach Handelswert'} ${war(e1.code)} ${deCountry(e1.code)} ${trade.year} der größte Lieferant, mit ${share(e1.share)} der Weltexporte${e2 ? `, vor ${deCountry(e2.code, 'dat')} (${share(e2.share)})` : ''} (${BACI}).`,
+  i1 && `Größter Abnehmer ${war(i1.code)} ${deCountry(i1.code)} (${share(i1.share)}).`
+].filter(Boolean);
+
+const groups = TYPE_GROUPS
+  .map(([type]) => ({ heading: TYPE_GROUPS_DE[type], items: r.infrastructure.filter(i => i.typeKey === type) }))
+  .filter(g => g.items.length);
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${Name}: ${prodHeading} und Handel nach Ländern`,
+  description,
+  inLanguage: 'de',
+  url: absoluteUrl(path),
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE.url}/#organization` },
+  isBasedOn: [
+    ...(prod ? [prod.source.url] : []),
+    'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37'
+  ],
+  temporalCoverage: prod ? `${trade.year}/${prod.year}` : String(trade.year),
+  spatialCoverage: 'World'
+}];
+// Geprüfte deutsche Fassung des Hintergrundtexts (src/content/editorial/de/resources/<englischer-slug>.md)
+const editorial = await editorialFor('resources', slug, 'de');
+const download = resourceDownload(slug);
+---
+<BaseLayout
+  lang="de"
+  image={ogPath('resources', slug)}
+  imageAlt={`Weltkarte der größten Handelsströme: ${Name}.`}
+  title={title}
+  description={description}
+  breadcrumbs={[{ name: 'Rohstoffe', path: '/de/rohstoffe' }, { name: Name, path }]}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
+      <span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>Rohstoff
+    </p>
+    <h1>Woher {r.de.plural ? 'kommen' : 'kommt'} {Name}?</h1>
+
+    <p class="lead !mb-6">{lead.join(' ')}</p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={`/images/resources/${slug}.svg`} alt={`Weltkarte der größten Handelsströme im Jahr ${trade.year}: ${Name} ${list(trade.exporters.slice(0, 3).map(e => `aus ${deCountry(e.code, 'dat')}`))} an die Abnehmer.`} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">Die 30 größten Handelsströme zwischen Ländern im Jahr {trade.year}; Linienbreite nach Wert. Gefüllte Punkte sind Exporteure, Ringe Abnehmer. Blasse Linien sind die auf der Karte erfassten Routen. Quellen: {BACI}; Karte: Natural Earth.</p>
+
+    {prod && (
+      <Fragment>
+        <h2 id="foerderung">{prodHeading}</h2>
+        <p>
+          Die weltweite {stageNoun} lag {prod.year} bei etwa <strong>{qty(prod.world, prod.unit)}</strong> ({prod.basis}).
+          {p1 && p2 && p3 && ` Die drei größten ${smelter ? 'Produzenten' : 'Förderländer'} kamen zusammen auf ${share(p1.share + p2.share + p3.share)}.`}
+          {prod.worldReserves && ` Die bekannten Reserven betragen etwa ${qty(prod.worldReserves, prod.reservesUnit)}.`}
+        </p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead><tr><th scope="col">Land</th><th scope="col" class="!text-right">{stageNoun} {prod.year}</th><th scope="col" class="!text-right">Anteil</th>{prod.hasReserves && <th scope="col" class="!text-right">Reserven</th>}</tr></thead>
+            <tbody>
+              {prod.countries.map(c => (
+                <tr><td>{countryLink(c.code, 'de') ? <a href={countryLink(c.code, 'de')}>{c.name}</a> : c.name}</td><td class="text-right tabular-nums whitespace-nowrap">{qty(c.qty, prod.unit)}</td><td class="text-right tabular-nums whitespace-nowrap">{share(c.share)}</td>{prod.hasReserves && <td class="text-right tabular-nums whitespace-nowrap">{c.reserves ? qty(c.reserves, prod.reservesUnit) : '–'}</td>}</tr>
+              ))}
+              {prod.other && <tr><td class="text-slate-400">Übrige Länder{prod.other.count > 0 && ` (${prod.other.count})`}</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.qty ? qty(prod.other.qty, prod.unit) : '–'}</td><td class="text-right tabular-nums whitespace-nowrap">{prod.other.qty ? share(prod.other.qty / prod.world) : ''}</td>{prod.hasReserves && <td class="text-right tabular-nums whitespace-nowrap">{prod.other.reserves ? qty(prod.other.reserves, prod.reservesUnit) : '–'}</td>}</tr>}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400">{prod.estimated && `Die Werte für ${prod.year} sind Schätzungen. `}{prod.notes.join(' ')} Quelle: {PROD}{prod.page && `, S. ${prod.page}`}{prod.source.updated && `, Datenstand ${asOf(prod.source.updated)}`} (<a href={prod.source.url} {...ext}>{prod.source.urlText}</a>).</p>
+      </Fragment>
+    )}
+
+    <h2 id="exporteure">Größte Exporteure</h2>
+    <p>
+      Im Jahr {trade.year} exportierten {trade.exporterCount} Länder {Name} im Wert von <strong>{money(trade.world)}</strong>.
+      {top3Export >= 0.5 && ` Allein die drei größten Exporteure lieferten ${share(top3Export)}.`}
+      {prod && p1 && e1 && p1.code !== e1.code && ` ${smelter ? 'Der größte Produzent' : 'Das größte Förderland'} (${p1.name}) ist nicht der größte Exporteur${r.hs.precision === 'partial' ? '; ein Teil des Handels läuft in Formen, die die Warencodes nicht erfassen (siehe unten)' : ''}.`}
+    </p>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr><th scope="col">Land</th><th scope="col" class="!text-right">Exporte {trade.year}</th><th scope="col" class="!text-right">Weltanteil</th><th scope="col">Hauptabnehmer</th></tr></thead>
+        <tbody>
+          {trade.exporters.map(e => (
+            <tr><td>{countryLink(e.code, 'de') ? <a href={countryLink(e.code, 'de')}>{e.name}</a> : e.name}</td><td class="text-right tabular-nums whitespace-nowrap">{money(e.value)}</td><td class="text-right tabular-nums whitespace-nowrap">{share(e.share)}</td><td>{e.buyer ? `${e.buyer} (${share(e.buyerShare)})` : '–'}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="abnehmer">Größte Abnehmer</h2>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr><th scope="col">Land</th><th scope="col" class="!text-right">Importe {trade.year}</th><th scope="col" class="!text-right">Weltanteil</th></tr></thead>
+        <tbody>
+          {trade.importers.map(i => (
+            <tr><td>{countryLink(i.code, 'de') ? <a href={countryLink(i.code, 'de')}>{i.name}</a> : i.name}</td><td class="text-right tabular-nums whitespace-nowrap">{money(i.value)}</td><td class="text-right tabular-nums whitespace-nowrap">{share(i.share)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-400">Werte in US-Dollar nach dem Land, aus dem die Ware verschifft wurde; Reexporte zählen für das Versandland. Die Importsummen umfassen Handelsströme ab {Math.round(trade.minFlowUsd / 1e6)} Mio. $. Quelle: {BACI} (HS {r.hs.rev.replace('HS', '20')}, Codes {r.hs.codes.join(', ')}).</p>
+
+    {routes.length > 0 && (
+      <Fragment>
+        <h2 id="routen">Größte Handelsrouten</h2>
+        <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+          {routes.map(x => <li><a href={`/routes/${x.slug}`} hreflang="en">{countryNameDe(x.from)} → {countryNameDe(x.to)}</a> <span class="text-slate-400 tabular-nums whitespace-nowrap">{money(x.value)}</span></li>)}
+        </ul>
+        <p class="text-sm"><a href={`/routes#${r.good}`} hreflang="en">Alle Routen für {Name} →</a></p>
+        <p class="text-xs text-slate-400">Die Routenseiten gibt es bisher nur auf Englisch.</p>
+      </Fragment>
+    )}
+
+    {r.infrastructure.length > 0 && (
+      <Fragment>
+        <h2 id="infrastruktur">Infrastruktur auf der Karte</h2>
+        <p>{r.infrastructure.length} {r.infrastructure.length === 1 ? 'Ort oder Route' : 'Orte und Routen'} für {Name}, jeweils mit eigener Seite und Quelle. <a href={`/map#map?view=good&good=${r.good}`} hreflang="en">Auf der Karte zeigen →</a></p>
+        {groups.map(g => (
+          <Fragment>
+            <h3>{g.heading}</h3>
+            <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+              {g.items.map(i => <li><a href={i.path} hreflang="en">{i.name}</a>{i.country && <span class="text-slate-400 ml-1.5">{i.country}</span>}</li>)}
+            </ul>
+          </Fragment>
+        ))}
+        <p class="text-xs text-slate-400">Die Seiten zu Orten und Leitungen und die Karte gibt es bisher nur auf Englisch.</p>
+      </Fragment>
+    )}
+
+    {editorial && <Editorial entry={editorial} lang="de" />}
+
+    <h2 id="methode">Zu diesen Zahlen</h2>
+    <ul class="text-sm">
+      {prod && <li><strong>{prodHeading}</strong> ist die {stageNoun} ({prod.basis}). {prod.source.method_de}</li>}
+      <li><strong>Handel</strong> umfasst die Codes {r.hs.codes.join(', ')} des Harmonisierten Systems (HS {r.hs.rev.replace('HS', '20')}){r.hs.precision === 'partial' ? ' und erfasst nicht jede Form des Rohstoffs' : ''}.{r.hs.note && ` ${r.hs.note}`}</li>
+      <li>Wie die Daten aufbereitet sind, steht in der <a href="/methodology" hreflang="en">Methodik</a>, alle Datensätze auf der Seite <a href="/sources" hreflang="en">Quellen</a> (beide auf Englisch).</li>
+    </ul>
+
+    <h2 id="quellen">Quellen</h2>
+    <ol class="text-sm">
+      {prod && <li>{prod.source.reference}{prod.page && `, S. ${prod.page}`}{prod.source.updated && `, Datenstand ${asOf(prod.source.updated)}`}: <a href={prod.source.url} {...ext}>{prod.source.urlText}</a> ({prod.source.license_de}).</li>}
+      <li>CEPII BACI, Version 202601, Handelsjahr {trade.year}: <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" {...ext}>cepii.fr</a> (Etalab 2.0).</li>
+    </ol>
+    <p class="text-sm text-slate-400">Weitere Rohstoffe: {RESOURCES.filter(o => o.slug !== slug).map((o, i) => <Fragment>{i > 0 && ' · '}<a href={resourcePath(o.slug, 'de')}>{o.de.name}</a></Fragment>)}</p>
+
+    <Downloads kind="resources" slug={slug} download={download} lang="de" />
+
+    <CitePage title={title} path={path} data={prod ? `${PROD}, ${prodHeading} ${prod.year}; ${BACI}` : BACI} lang="de" />
+  </article>
+</BaseLayout>

@@ -8,6 +8,7 @@
  */
 import { STORIES, storyAlternates } from './stories.js';
 import { countriesWithPages, countryPath } from './countries.js';
+import { RESOURCES, resourcePath } from './resources.js';
 
 const pair = (en, de) => [{ lang: 'en', path: en }, { lang: 'de', path: de }];
 
@@ -17,7 +18,9 @@ const groups = [
   storyAlternates(null),
   ...STORIES.map(s => storyAlternates(s.id)),
   pair('/countries', '/de/laender'),
-  ...countriesWithPages().map(c => pair(countryPath(c.code), countryPath(c.code, 'de')))
+  ...countriesWithPages().map(c => pair(countryPath(c.code), countryPath(c.code, 'de'))),
+  pair('/resources', '/de/rohstoffe'),
+  ...RESOURCES.map(r => pair(resourcePath(r.slug), resourcePath(r.slug, 'de')))
 ];
 
 /** path → [{ lang, path }] of every language version, including the page itself. */

@@ -64,6 +64,22 @@ export const TYPE_GROUPS = [
   ['power_line', 'Power lines']
 ];
 
+/** The same headings in German (/de/rohstoffe). */
+export const TYPE_GROUPS_DE = {
+  oil_field: 'Ölfelder',
+  extraction_site: 'Bergwerke und Abbaustätten',
+  power_plant: 'Kraftwerke',
+  import_hub: 'Häfen und Importterminals',
+  processing_hub: 'Raffinerien und Verarbeitungsanlagen',
+  storage_hub: 'Speicher',
+  transit_point: 'Schifffahrtswege',
+  pipeline: 'Pipelines',
+  shipping_route: 'Seewege',
+  rail_corridor: 'Bahnkorridore',
+  road_corridor: 'Straßenkorridore',
+  power_line: 'Stromleitungen'
+};
+
 const STATUS_LABELS = { operational: 'In operation', under_expansion: 'Being expanded', planned: 'Planned / under construction' };
 export const STAGE_LABELS = {
   extraction: 'Extraction', export: 'Export', transport: 'Transport', import: 'Import',

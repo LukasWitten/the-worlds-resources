@@ -21,6 +21,7 @@ const NBSP = ' ';
  */
 const DE_PATHS = {
   '/countries': '/de/laender',
+  '/resources': '/de/rohstoffe',
   '/stories': '/de/geschichten',
   '/legal': '/de/impressum',
   '/privacy': '/de/datenschutz'

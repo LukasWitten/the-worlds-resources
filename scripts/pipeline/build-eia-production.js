@@ -30,9 +30,9 @@ const OUT = 'public/data/production/eia-international.json';
 const SOURCE_ID = 'eia-international';
 
 const SERIES = {
-  crude_oil: { product: 57, unit: 'TBPD', tableUnit: 'kb/d', basis: 'crude oil including lease condensate' },
-  natural_gas: { product: 26, unit: 'BCM', tableUnit: 'bcm', basis: 'dry natural gas' },
-  coal: { product: 7, unit: 'MT', tableUnit: 'kt', basis: 'all coal ranks, gross weight' }
+  crude_oil: { product: 57, unit: 'TBPD', tableUnit: 'kb/d', basis: 'crude oil including lease condensate', basis_de: 'Rohöl einschließlich Lease-Kondensat' },
+  natural_gas: { product: 26, unit: 'BCM', tableUnit: 'bcm', basis: 'dry natural gas', basis_de: 'trockenes Erdgas' },
+  coal: { product: 7, unit: 'MT', tableUnit: 'kt', basis: 'all coal ranks, gross weight', basis_de: 'alle Kohlesorten, Bruttogewicht' }
 };
 // Aggregates that are not countries (the world total is read separately)
 const WORLD = 'WORL';
@@ -85,6 +85,7 @@ for (const [good, { world, areas }] of raw) {
   rows.sort((a, b) => (a[0] === REST_OF_WORLD) - (b[0] === REST_OF_WORLD) || (b.at(-1) ?? 0) - (a.at(-1) ?? 0));
   goods[good] = {
     basis: spec.basis,
+    basis_de: spec.basis_de,
     unit: spec.tableUnit,
     stage: 'production',
     columns,

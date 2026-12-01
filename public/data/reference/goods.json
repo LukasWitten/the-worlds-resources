@@ -47,7 +47,8 @@
         "rev": "HS17",
         "codes": ["283691", "282520"],
         "precision": "partial",
-        "note": "Lithium carbonate and lithium hydroxide. Spodumene concentrate is traded under the residual heading 253090 together with other minerals and is not included."
+        "note": "Lithium carbonate and lithium hydroxide. Spodumene concentrate is traded under the residual heading 253090 together with other minerals and is not included.",
+        "note_de": "Lithiumcarbonat und Lithiumhydroxid. Spodumenkonzentrat wird unter der Sammelposition 253090 zusammen mit anderen Mineralien gehandelt und ist nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -64,7 +65,8 @@
         "rev": "HS17",
         "codes": ["2603", "7402", "7403"],
         "precision": "exact",
-        "note": "Ores and concentrates (2603), unrefined copper (7402) and refined copper (7403). Quantities are gross weight, not copper content: a tonne of concentrate holds roughly a quarter tonne of copper. Scrap (7404) is not included."
+        "note": "Ores and concentrates (2603), unrefined copper (7402) and refined copper (7403). Quantities are gross weight, not copper content: a tonne of concentrate holds roughly a quarter tonne of copper. Scrap (7404) is not included.",
+        "note_de": "Erze und Konzentrate (2603), unraffiniertes Kupfer (7402) und raffiniertes Kupfer (7403). Mengen sind Bruttogewicht, nicht Kupferinhalt: Eine Tonne Konzentrat enthält etwa eine Vierteltonne Kupfer. Schrott (7404) ist nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -81,7 +83,8 @@
         "rev": "HS17",
         "codes": ["2716"],
         "precision": "exact",
-        "note": "Electrical energy (2716). Trade values only: BACI records no quantities for electricity. The map shows the German transmission grid (wind farms, converter stations, high-voltage direct-current lines); the trade data covers cross-border flows between grids."
+        "note": "Electrical energy (2716). Trade values only: BACI records no quantities for electricity. The map shows the German transmission grid (wind farms, converter stations, high-voltage direct-current lines); the trade data covers cross-border flows between grids.",
+        "note_de": "Elektrische Energie (2716). Nur Handelswerte: BACI erfasst für Strom keine Mengen. Die Karte zeigt das deutsche Übertragungsnetz (Windparks, Konverterstationen, Hochspannungs-Gleichstromleitungen); die Handelsdaten erfassen grenzüberschreitende Flüsse zwischen Netzen."
       },
       "unit": "MWh",
       "style": {
@@ -99,7 +102,8 @@
         "rev": "HS17",
         "codes": ["2601"],
         "precision": "exact",
-        "note": "Iron ores and concentrates, including roasted iron pyrites. Pig iron and steel are not included."
+        "note": "Iron ores and concentrates, including roasted iron pyrites. Pig iron and steel are not included.",
+        "note_de": "Eisenerze und -konzentrate, einschließlich gerösteter Schwefelkiese. Roheisen und Stahl sind nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -116,7 +120,8 @@
         "rev": "HS17",
         "codes": ["2701"],
         "precision": "exact",
-        "note": "Hard coal (thermal and coking coal) and briquettes. Lignite (2702) and coke (2704) are not included."
+        "note": "Hard coal (thermal and coking coal) and briquettes. Lignite (2702) and coke (2704) are not included.",
+        "note_de": "Steinkohle (Kraftwerks- und Kokskohle) und Briketts. Braunkohle (2702) und Koks (2704) sind nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -133,7 +138,8 @@
         "rev": "HS17",
         "codes": ["2604", "7501", "7502"],
         "precision": "partial",
-        "note": "Ores and concentrates (2604), mattes, oxide sinters and other intermediates of nickel metallurgy such as mixed hydroxide precipitate (7501), unwrought nickel (7502). Quantities are gross weight. Nickel pig iron itself is traded as ferro-alloy (7202) and is not included."
+        "note": "Ores and concentrates (2604), mattes, oxide sinters and other intermediates of nickel metallurgy such as mixed hydroxide precipitate (7501), unwrought nickel (7502). Quantities are gross weight. Nickel pig iron itself is traded as ferro-alloy (7202) and is not included.",
+        "note_de": "Erze und Konzentrate (2604), Nickelmatte, Nickeloxidsinter und andere Zwischenprodukte der Nickelmetallurgie wie Mixed Hydroxide Precipitate (7501), Nickel in Rohform (7502). Mengen sind Bruttogewicht. Nickelroheisen wird als Ferrolegierung (7202) gehandelt und ist nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -150,7 +156,8 @@
         "rev": "HS17",
         "codes": ["1801"],
         "precision": "exact",
-        "note": "Whole or broken cocoa beans, raw or roasted. Cocoa paste, butter and powder (1803–1805) and chocolate (1806) are not included."
+        "note": "Whole or broken cocoa beans, raw or roasted. Cocoa paste, butter and powder (1803–1805) and chocolate (1806) are not included.",
+        "note_de": "Kakaobohnen, ganz oder gebrochen, roh oder geröstet. Kakaomasse, -butter und -pulver (1803–1805) sowie Schokolade (1806) sind nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -167,7 +174,8 @@
         "rev": "HS17",
         "codes": ["0409"],
         "precision": "exact",
-        "note": "Natural honey."
+        "note": "Natural honey.",
+        "note_de": "Natürlicher Honig."
       },
       "unit": "t",
       "style": {
@@ -184,7 +192,8 @@
         "rev": "HS17",
         "codes": ["080211", "080212"],
         "precision": "exact",
-        "note": "Almonds in shell and shelled. Almond paste and marzipan are not included."
+        "note": "Almonds in shell and shelled. Almond paste and marzipan are not included.",
+        "note_de": "Mandeln, in der Schale und geschält. Mandelpaste und Marzipan sind nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -201,7 +210,8 @@
         "rev": "HS17",
         "codes": ["080221", "080222"],
         "precision": "exact",
-        "note": "Hazelnuts in shell and shelled."
+        "note": "Hazelnuts in shell and shelled.",
+        "note_de": "Haselnüsse, in der Schale und geschält."
       },
       "unit": "t",
       "style": {
@@ -218,7 +228,8 @@
         "rev": "HS17",
         "codes": ["0906"],
         "precision": "exact",
-        "note": "Cinnamon and cinnamon-tree flowers, whole, crushed or ground."
+        "note": "Cinnamon and cinnamon-tree flowers, whole, crushed or ground.",
+        "note_de": "Zimt und Zimtblüten, ganz, zerkleinert oder gemahlen."
       },
       "unit": "t",
       "style": {
@@ -235,7 +246,8 @@
         "rev": "HS17",
         "codes": ["0907"],
         "precision": "exact",
-        "note": "Cloves (whole fruit, cloves and stems)."
+        "note": "Cloves (whole fruit, cloves and stems).",
+        "note_de": "Gewürznelken (ganze Früchte, Nelken und Stiele)."
       },
       "unit": "t",
       "style": {
@@ -252,7 +264,8 @@
         "rev": "HS17",
         "codes": ["090811", "090812", "090821", "090822"],
         "precision": "exact",
-        "note": "Nutmeg and mace, whole, crushed or ground."
+        "note": "Nutmeg and mace, whole, crushed or ground.",
+        "note_de": "Muskatnuss und Macis, ganz, zerkleinert oder gemahlen."
       },
       "unit": "t",
       "style": {
@@ -269,7 +282,8 @@
         "rev": "HS17",
         "codes": ["090831", "090832"],
         "precision": "exact",
-        "note": "Cardamom, whole, crushed or ground."
+        "note": "Cardamom, whole, crushed or ground.",
+        "note_de": "Kardamom, ganz, zerkleinert oder gemahlen."
       },
       "unit": "t",
       "style": {
@@ -286,7 +300,8 @@
         "rev": "HS17",
         "codes": ["091011", "091012"],
         "precision": "exact",
-        "note": "Ginger, whole, crushed or ground. Preserved or candied ginger (2006, 2008) is not included."
+        "note": "Ginger, whole, crushed or ground. Preserved or candied ginger (2006, 2008) is not included.",
+        "note_de": "Ingwer, ganz, zerkleinert oder gemahlen. Konservierter oder kandierter Ingwer (2006, 2008) ist nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -303,7 +318,8 @@
         "rev": "HS17",
         "codes": ["2605", "282200", "810520"],
         "precision": "partial",
-        "note": "Ores and concentrates (2605), commercial cobalt oxides and hydroxides (282200), and mattes and other intermediates of cobalt metallurgy, unwrought cobalt and powders (810520). The cobalt hydroxide exported from the DR Congo is declared under 282200 or 810520. Quantities are gross weight. Cobalt contained in copper concentrates or nickel intermediates (mixed hydroxide precipitate, 7501) is not included."
+        "note": "Ores and concentrates (2605), commercial cobalt oxides and hydroxides (282200), and mattes and other intermediates of cobalt metallurgy, unwrought cobalt and powders (810520). The cobalt hydroxide exported from the DR Congo is declared under 282200 or 810520. Quantities are gross weight. Cobalt contained in copper concentrates or nickel intermediates (mixed hydroxide precipitate, 7501) is not included.",
+        "note_de": "Erze und Konzentrate (2605), handelsübliche Kobaltoxide und -hydroxide (282200) sowie Kobaltmatte und andere Zwischenprodukte der Kobaltmetallurgie, Kobalt in Rohform und Pulver (810520). Das aus der DR Kongo exportierte Kobalthydroxid wird unter 282200 oder 810520 angemeldet. Mengen sind Bruttogewicht. Kobalt in Kupferkonzentraten oder Nickel-Zwischenprodukten (Mixed Hydroxide Precipitate, 7501) ist nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -320,7 +336,8 @@
         "rev": "HS17",
         "codes": ["2504"],
         "precision": "partial",
-        "note": "Natural graphite in flakes, powder and other forms (2504). Synthetic graphite (3801), the larger share of battery anode material, is not included."
+        "note": "Natural graphite in flakes, powder and other forms (2504). Synthetic graphite (3801), the larger share of battery anode material, is not included.",
+        "note_de": "Naturgraphit in Flocken, Pulver und anderen Formen (2504). Synthetischer Graphit (3801), der größere Teil des Anodenmaterials für Batterien, ist nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -337,7 +354,8 @@
         "rev": "HS17",
         "codes": ["2602"],
         "precision": "partial",
-        "note": "Manganese ores and concentrates with at least 20 % manganese (2602). Quantities are gross weight of ore. Ferro-manganese and silico-manganese (7202) are not included."
+        "note": "Manganese ores and concentrates with at least 20 % manganese (2602). Quantities are gross weight of ore. Ferro-manganese and silico-manganese (7202) are not included.",
+        "note_de": "Manganerze und -konzentrate mit mindestens 20 % Mangan (2602). Mengen sind Bruttogewicht des Erzes. Ferromangan und Silikomangan (7202) sind nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -354,7 +372,8 @@
         "rev": "HS17",
         "codes": ["280530", "2846"],
         "precision": "partial",
-        "note": "Rare-earth metals, scandium and yttrium (280530) and rare-earth compounds such as oxides and carbonates (2846). Rare-earth ores and concentrates have no HS code of their own and are not included, nor are permanent magnets (8505)."
+        "note": "Rare-earth metals, scandium and yttrium (280530) and rare-earth compounds such as oxides and carbonates (2846). Rare-earth ores and concentrates have no HS code of their own and are not included, nor are permanent magnets (8505).",
+        "note_de": "Seltenerdmetalle, Scandium und Yttrium (280530) sowie Seltenerdverbindungen wie Oxide und Carbonate (2846). Seltenerderze und -konzentrate haben keinen eigenen HS-Code und sind nicht enthalten, ebenso wenig Permanentmagnete (8505)."
       },
       "unit": "t",
       "style": {
@@ -372,7 +391,8 @@
         "rev": "HS17",
         "codes": ["2606"],
         "precision": "exact",
-        "note": "Aluminium ores and concentrates (2606), almost entirely bauxite. Alumina (281820) is not included."
+        "note": "Aluminium ores and concentrates (2606), almost entirely bauxite. Alumina (281820) is not included.",
+        "note_de": "Aluminiumerze und -konzentrate (2606), fast ausschließlich Bauxit. Tonerde (281820) ist nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -389,7 +409,8 @@
         "rev": "HS17",
         "codes": ["7601"],
         "precision": "exact",
-        "note": "Unwrought aluminium, not alloyed and alloys (7601). Bauxite (2606) is a separate good; alumina (281820), scrap and semi-finished products are not included."
+        "note": "Unwrought aluminium, not alloyed and alloys (7601). Bauxite (2606) is a separate good; alumina (281820), scrap and semi-finished products are not included.",
+        "note_de": "Aluminium in Rohform, nicht legiert und legiert (7601). Bauxit (2606) ist ein eigenes Gut; Tonerde (281820), Schrott und Halbzeug sind nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -406,7 +427,8 @@
         "rev": "HS17",
         "codes": ["261210", "284410"],
         "precision": "partial",
-        "note": "Uranium ores and concentrates (261210) and natural uranium and its compounds such as uranium oxide concentrate, \"yellowcake\" (284410). Enriched uranium and fuel elements are not included. Several countries report uranium trade only in part or as confidential."
+        "note": "Uranium ores and concentrates (261210) and natural uranium and its compounds such as uranium oxide concentrate, \"yellowcake\" (284410). Enriched uranium and fuel elements are not included. Several countries report uranium trade only in part or as confidential.",
+        "note_de": "Uranerze und -konzentrate (261210) sowie Natururan und seine Verbindungen wie Uranoxidkonzentrat, „Yellowcake“ (284410). Angereichertes Uran und Brennelemente sind nicht enthalten. Mehrere Länder melden Uranhandel nur teilweise oder als vertraulich."
       },
       "unit": "t",
       "style": {
@@ -423,7 +445,8 @@
         "rev": "HS17",
         "codes": ["710811", "710812", "710813"],
         "precision": "partial",
-        "note": "Non-monetary gold as powder, unwrought and semi-manufactured (710811–710813). Monetary gold (710820), gold ores and jewellery are not included. Much of the trade is refining and storage (Switzerland, the United Kingdom, the United Arab Emirates, Hong Kong), not mining."
+        "note": "Non-monetary gold as powder, unwrought and semi-manufactured (710811–710813). Monetary gold (710820), gold ores and jewellery are not included. Much of the trade is refining and storage (Switzerland, the United Kingdom, the United Arab Emirates, Hong Kong), not mining.",
+        "note_de": "Nicht monetäres Gold als Pulver, in Rohform und als Halbzeug (710811–710813). Währungsgold (710820), Golderze und Schmuck sind nicht enthalten. Ein großer Teil des Handels ist Raffination und Lagerung (Schweiz, Vereinigtes Königreich, Vereinigte Arabische Emirate, Hongkong), nicht Bergbau."
       },
       "unit": "t",
       "style": {
@@ -440,7 +463,8 @@
         "rev": "HS17",
         "codes": ["280461", "280469"],
         "precision": "partial",
-        "note": "Silicon metal, including high-purity polysilicon (280461, at least 99.99 %) and metallurgical silicon (280469). Ferrosilicon (7202), the larger part of silicon production by weight, is not included."
+        "note": "Silicon metal, including high-purity polysilicon (280461, at least 99.99 %) and metallurgical silicon (280469). Ferrosilicon (7202), the larger part of silicon production by weight, is not included.",
+        "note_de": "Siliziummetall, einschließlich hochreinem Polysilizium (280461, mindestens 99,99 %) und metallurgischem Silizium (280469). Ferrosilizium (7202), nach Gewicht der größere Teil der Siliziumproduktion, ist nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -457,7 +481,8 @@
         "rev": "HS17",
         "codes": ["711011", "711019"],
         "precision": "exact",
-        "note": "Platinum, unwrought, powder and semi-manufactured (711011, 711019). Palladium, rhodium and the other platinum-group metals are not included."
+        "note": "Platinum, unwrought, powder and semi-manufactured (711011, 711019). Palladium, rhodium and the other platinum-group metals are not included.",
+        "note_de": "Platin in Rohform, als Pulver und als Halbzeug (711011, 711019). Palladium, Rhodium und die übrigen Platinmetalle sind nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -474,7 +499,8 @@
         "rev": "HS17",
         "codes": ["2609", "8001"],
         "precision": "partial",
-        "note": "Ores and concentrates (2609) and unwrought tin (8001). Quantities are gross weight. Scrap and tin products are not included."
+        "note": "Ores and concentrates (2609) and unwrought tin (8001). Quantities are gross weight. Scrap and tin products are not included.",
+        "note_de": "Erze und Konzentrate (2609) und Zinn in Rohform (8001). Mengen sind Bruttogewicht. Schrott und Zinnprodukte sind nicht enthalten."
       },
       "unit": "t",
       "style": {
@@ -491,7 +517,8 @@
         "rev": "HS17",
         "codes": ["2608", "7901"],
         "precision": "partial",
-        "note": "Ores and concentrates (2608) and unwrought zinc (7901). Quantities are gross weight. Scrap and zinc products are not included."
+        "note": "Ores and concentrates (2608) and unwrought zinc (7901). Quantities are gross weight. Scrap and zinc products are not included.",
+        "note_de": "Erze und Konzentrate (2608) und Zink in Rohform (7901). Mengen sind Bruttogewicht. Schrott und Zinkprodukte sind nicht enthalten."
       },
       "unit": "t",
       "style": {

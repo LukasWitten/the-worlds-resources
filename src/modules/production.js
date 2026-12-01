@@ -43,26 +43,37 @@ export function productionTable(table, year = null) {
   return { year: y, stage, unit: table.unit, basis: table.basis, world, rows };
 }
 
-/** Production quantity in its table unit: barrels per day (kb/d), cubic metres (bcm) or tonnes. */
-export function amount(qty, unit) {
+const NBSP = '\u00a0';
+/** Number with at most `digits` decimals: 1.5 / 1,5, 12,345 / 12.345. */
+const num = (n, digits, lang) => n.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US', { maximumFractionDigits: digits });
+/** "1.5 million t" / "1,5 Mio. t" */
+const big = (n, digits, en, de, unit, lang) => (lang === 'de' ? `${num(n, digits, lang)}${NBSP}${de}${NBSP}${unit.de ?? unit}` : `${num(n, digits, lang)} ${en} ${unit.en ?? unit}`);
+
+/**
+ * Production quantity in its table unit: barrels per day (kb/d), cubic metres (bcm) or tonnes.
+ * lang 'de' gives German number formats and units (1,5 Mio. t, 10,9 Mio. Barrel/Tag).
+ */
+export function amount(qty, unit, lang = 'en') {
   if (unit === 'kb/d') {
-    if (qty >= 1000) return `${(qty / 1000).toFixed(qty >= 10000 ? 1 : 2).replace(/\.?0+$/, '')} million b/d`;
-    return `${Math.round(qty).toLocaleString('en-US')} thousand b/d`;
+    const bpd = { en: 'b/d', de: 'Barrel/Tag' };
+    if (qty >= 1000) return big(Number((qty / 1000).toFixed(qty >= 10000 ? 1 : 2)), 2, 'million', 'Mio.', bpd, lang);
+    return big(Math.round(qty), 0, 'thousand', 'Tsd.', bpd, lang);
   }
   if (unit === 'bcm') {
-    if (qty >= 1) return `${qty >= 100 ? Math.round(qty).toLocaleString('en-US') : qty.toFixed(1).replace(/\.0$/, '')} billion m³`;
-    return `${Math.round(qty * 1000).toLocaleString('en-US')} million m³`;
+    if (qty >= 1) return big(qty >= 100 ? Math.round(qty) : Number(qty.toFixed(1)), 1, 'billion', 'Mrd.', 'm³', lang);
+    return big(Math.round(qty * 1000), 0, 'million', 'Mio.', 'm³', lang);
   }
-  return tonnes(qty, unit);
+  return tonnes(qty, unit, lang);
 }
 
 /** Quantity in t, kt, Mt or kg as readable tonnes. */
-export function tonnes(qty, unit) {
+export function tonnes(qty, unit, lang = 'en') {
   const t = unit === 'kt' ? qty * 1e3 : unit === 'Mt' ? qty * 1e6 : unit === 'kg' ? qty / 1e3 : qty;
-  if (t >= 1e9) return `${(t / 1e9).toFixed(1).replace(/\.0$/, '')} billion t`;
-  if (t >= 1e6) return `${(t / 1e6).toFixed(t >= 1e7 ? 0 : 1).replace(/\.0$/, '')} million t`;
-  if (t < 10 && !Number.isInteger(t)) return `${t.toFixed(1)} t`;
-  return `${Math.round(t).toLocaleString('en-US')} t`;
+  if (t >= 1e9) return big(Number((t / 1e9).toFixed(1)), 1, 'billion', 'Mrd.', 't', lang);
+  if (t >= 1e6) return big(Number((t / 1e6).toFixed(t >= 1e7 ? 0 : 1)), 1, 'million', 'Mio.', 't', lang);
+  const space = lang === 'de' ? NBSP : ' ';
+  if (t < 10 && !Number.isInteger(t)) return `${t.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${space}t`;
+  return `${num(Math.round(t), 0, lang)}${space}t`;
 }
 
 /** Loader for the map: both files, fetched once on first use. */

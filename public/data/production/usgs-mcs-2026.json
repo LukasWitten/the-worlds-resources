@@ -16,6 +16,7 @@
   "copper": {
    "page": 73,
    "basis": "copper content",
+   "basis_de": "Kupferinhalt",
    "unit": "kt",
    "reservesUnit": "kt",
    "columns": [
@@ -181,11 +182,15 @@
    },
    "notes": [
     "Australia: reserves compliant with the Joint Ore Reserves Committee (JORC) code or equivalent were 27 million tons."
+   ],
+   "notes_de": [
+    "Australien: Reserven nach dem JORC-Code (Joint Ore Reserves Committee) oder gleichwertig: 27 Mio. t."
    ]
   },
   "iron_ore": {
    "page": 109,
    "basis": "usable ore",
+   "basis_de": "verwertbares Erz",
    "unit": "kt",
    "reservesUnit": "Mt",
    "columns": [
@@ -371,11 +376,15 @@
    },
    "notes": [
     "Reserves are crude ore in million tons. 2024 values for Chile, Iran, Russia, South Africa, Sweden and Turkey are USGS estimates."
+   ],
+   "notes_de": [
+    "Reserven sind Roherz in Mio. t. Die Werte 2024 für Chile, Iran, Russland, Südafrika, Schweden und die Türkei sind Schätzungen des USGS."
    ]
   },
   "lithium": {
    "page": 119,
    "basis": "lithium content",
+   "basis_de": "Lithiuminhalt",
    "unit": "t",
    "reservesUnit": "t",
    "columns": [
@@ -460,11 +469,16 @@
    "notes": [
     "United States: production withheld by USGS to avoid disclosing company proprietary data (W); world totals exclude it.",
     "All mine production figures are USGS estimates."
+   ],
+   "notes_de": [
+    "USA: Förderung vom USGS nicht veröffentlicht, um Betriebsgeheimnisse zu schützen (W); die Weltsummen enthalten sie nicht.",
+    "Alle Förderzahlen sind Schätzungen des USGS."
    ]
   },
   "nickel": {
    "page": 133,
    "basis": "nickel content",
+   "basis_de": "Nickelinhalt",
    "unit": "t",
    "reservesUnit": "t",
    "columns": [
@@ -542,11 +556,15 @@
    },
    "notes": [
     "Reserves for other countries and the world are given as 'more than' (>9.1 and >140 million tons)."
+   ],
+   "notes_de": [
+    "Die Reserven der übrigen Länder und der Welt sind als „mehr als“ angegeben (>9,1 und >140 Mio. t)."
    ]
   },
   "cobalt": {
    "page": 71,
    "basis": "cobalt content",
+   "basis_de": "Kobaltinhalt",
    "unit": "t",
    "reservesUnit": "t",
    "columns": [
@@ -643,11 +661,16 @@
    "notes": [
     "All mine production figures are USGS estimates.",
     "Australia: reserves compliant with the Joint Ore Reserves Committee (JORC) code or equivalent were 680,000 tons."
+   ],
+   "notes_de": [
+    "Alle Förderzahlen sind Schätzungen des USGS.",
+    "Australien: JORC-konforme oder gleichwertige Reserven: 680.000 t."
    ]
   },
   "graphite": {
    "page": 93,
    "basis": "natural graphite",
+   "basis_de": "Naturgraphit",
    "unit": "t",
    "reservesUnit": "t",
    "columns": [
@@ -782,11 +805,15 @@
    ],
    "notes": [
     "Reserves of Austria, Germany, Ukraine and the United States are not listed separately but are included in the world total."
+   ],
+   "notes_de": [
+    "Die Reserven von Österreich, Deutschland, der Ukraine und den USA sind nicht einzeln aufgeführt, aber in der Weltsumme enthalten."
    ]
   },
   "manganese": {
    "page": 125,
    "basis": "manganese content",
+   "basis_de": "Mangangehalt",
    "unit": "kt",
    "reservesUnit": "kt",
    "columns": [
@@ -865,11 +892,16 @@
    "notes": [
     "Production and reserves are manganese content; trade values cover the gross weight of ore.",
     "Australia: JORC-compliant or equivalent reserves were 110 million tons. Reserves of other countries are given as small."
+   ],
+   "notes_de": [
+    "Förderung und Reserven sind Mangangehalt; die Handelswerte beziehen sich auf das Bruttogewicht des Erzes.",
+    "Australien: JORC-konforme oder gleichwertige Reserven: 110 Mio. t. Die Reserven anderer Länder sind als gering angegeben."
    ]
   },
   "rare_earths": {
    "page": 153,
    "basis": "rare-earth-oxide (REO) equivalent",
+   "basis_de": "Seltenerdoxid-Äquivalent, REO",
    "unit": "t",
    "reservesUnit": "t",
    "columns": [
@@ -990,11 +1022,16 @@
    "notes": [
     "Mine production figures are USGS estimates, except the reported 2024 value for the United States. Burma, Madagascar, Malaysia, Thailand and Vietnam are estimated from reported imports of China.",
     "World reserves are given as more than 75 million tons. Australia: JORC-compliant or equivalent reserves were 3.3 million tons."
+   ],
+   "notes_de": [
+    "Die Förderzahlen sind Schätzungen des USGS, außer dem gemeldeten Wert 2024 für die USA. Myanmar, Madagaskar, Malaysia, Thailand und Vietnam sind aus den gemeldeten Importen Chinas geschätzt.",
+    "Die Weltreserven sind mit mehr als 75 Mio. t angegeben. Australien: JORC-konforme oder gleichwertige Reserven: 3,3 Mio. t."
    ]
   },
   "bauxite": {
    "page": 51,
    "basis": "dry bauxite",
+   "basis_de": "trockener Bauxit",
    "unit": "kt",
    "reservesUnit": "kt",
    "columns": [
@@ -1103,12 +1140,17 @@
    "notes": [
     "United States: production withheld by USGS to avoid disclosing company proprietary data (W); world totals exclude it.",
     "Australia: JORC-compliant or equivalent reserves were 1.7 billion tons."
+   ],
+   "notes_de": [
+    "USA: Förderung vom USGS nicht veröffentlicht, um Betriebsgeheimnisse zu schützen (W); die Weltsummen enthalten sie nicht.",
+    "Australien: JORC-konforme oder gleichwertige Reserven: 1,7 Mrd. t."
    ]
   },
   "aluminium": {
    "page": 41,
    "stage": "smelter",
    "basis": "primary aluminium",
+   "basis_de": "Primäraluminium",
    "unit": "kt",
    "columns": [
     "country",
@@ -1188,11 +1230,15 @@
    },
    "notes": [
     "Bauxite, the ore of aluminium, has its own page."
+   ],
+   "notes_de": [
+    "Bauxit, das Erz des Aluminiums, hat eine eigene Seite."
    ]
   },
   "gold": {
    "page": 91,
    "basis": "gold content",
+   "basis_de": "Goldinhalt",
    "unit": "t",
    "reservesUnit": "t",
    "columns": [
@@ -1294,12 +1340,16 @@
    },
    "notes": [
     "Australia: JORC-compliant or equivalent reserves were 4,500 tons."
+   ],
+   "notes_de": [
+    "Australien: JORC-konforme oder gleichwertige Reserven: 4.500 t."
    ]
   },
   "silicon": {
    "page": 171,
    "stage": "smelter",
    "basis": "metallurgical-grade silicon metal",
+   "basis_de": "metallurgisches Siliziummetall",
    "unit": "kt",
    "columns": [
     "country",
@@ -1385,11 +1435,16 @@
    "notes": [
     "All figures are USGS estimates. United States: production withheld (W); world totals exclude it.",
     "Silicon metal only, as in the trade codes; ferrosilicon (about 4.6 million tons of silicon content in 2024) is not included."
+   ],
+   "notes_de": [
+    "Alle Zahlen sind Schätzungen des USGS. USA: Produktion nicht veröffentlicht (W); die Weltsummen enthalten sie nicht.",
+    "Nur Siliziummetall wie in den Warencodes; Ferrosilizium (2024 etwa 4,6 Mio. t Siliziuminhalt) ist nicht enthalten."
    ]
   },
   "platinum": {
    "page": 145,
    "basis": "platinum content",
+   "basis_de": "Platininhalt",
    "unit": "kg",
    "columns": [
     "country",
@@ -1435,11 +1490,16 @@
    "notes": [
     "Russia: USGS estimates.",
     "USGS gives reserves only for all platinum-group metals together: more than 76,000 tons worldwide, of which South Africa holds 63,000 tons."
+   ],
+   "notes_de": [
+    "Russland: Schätzungen des USGS.",
+    "Der USGS nennt Reserven nur für alle Platinmetalle zusammen: weltweit mehr als 76.000 t, davon 63.000 t in Südafrika."
    ]
   },
   "tin": {
    "page": 195,
    "basis": "tin content",
+   "basis_de": "Zinninhalt",
    "unit": "t",
    "reservesUnit": "t",
    "columns": [
@@ -1553,11 +1613,15 @@
    },
    "notes": [
     "World reserves are given as more than 6 million tons. Australia: JORC-compliant or equivalent reserves were 220,000 tons."
+   ],
+   "notes_de": [
+    "Die Weltreserven sind mit mehr als 6 Mio. t angegeben. Australien: JORC-konforme oder gleichwertige Reserven: 220.000 t."
    ]
   },
   "zinc": {
    "page": 213,
    "basis": "zinc content of concentrates",
+   "basis_de": "Zinkinhalt der Konzentrate",
    "unit": "kt",
    "reservesUnit": "kt",
    "columns": [
@@ -1641,6 +1705,9 @@
    },
    "notes": [
     "Australia: JORC-compliant or equivalent reserves were 19 million tons."
+   ],
+   "notes_de": [
+    "Australien: JORC-konforme oder gleichwertige Reserven: 19 Mio. t."
    ]
   }
  }

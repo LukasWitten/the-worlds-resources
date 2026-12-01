@@ -33,7 +33,8 @@
               "uniqueItems": true
             },
             "precision": { "enum": ["exact", "partial", "none"] },
-            "note": { "type": "string" }
+            "note": { "type": "string" },
+            "note_de": { "type": "string", "description": "German version of note, shown on the German resource pages (/de/rohstoffe)" }
           }
         },
         "unit": { "type": "string", "minLength": 1 },

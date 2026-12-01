@@ -13,7 +13,8 @@
  *    (reciprocal) and has an x-default; the sitemap carries the same pairs
  *  - vercel.json redirects point to built pages; every country page has its
  *    ISO-code redirect (/countries/de → /countries/germany) and no other
- *    /countries/<xx> redirect exists (npm run data:redirects)
+ *    /countries/<xx> redirect exists (npm run data:redirects); the same for
+ *    the German pages (/de/laender/de → /de/laender/deutschland)
  *
  * Usage: npm run build && npm run check:seo
  */
@@ -199,8 +200,8 @@ const redirects = JSON.parse(readFileSync('vercel.json', 'utf-8')).redirects || 
 for (const r of redirects) {
   if (!resolves(r.destination)) error('vercel.json', `redirect ${r.source} → ${r.destination}: target page does not exist`);
 }
-const isoRedirects = new Set(redirects.filter(r => /^\/countries\/[a-z]{2}$/.test(r.source)).map(r => r.destination));
-const countryPages = pages.map(p => p.where).filter(w => /^\/countries\/[^/]+$/.test(w));
+const isoRedirects = new Set(redirects.filter(r => /^(\/de\/laender|\/countries)\/[a-z]{2}$/.test(r.source)).map(r => r.destination));
+const countryPages = pages.map(p => p.where).filter(w => /^(\/de\/laender|\/countries)\/[^/]+$/.test(w));
 for (const where of countryPages) {
   if (!isoRedirects.has(where)) error('vercel.json', `no ISO-code redirect to ${where} (run npm run data:redirects)`);
 }

@@ -1,0 +1,10 @@
+---
+/** Embed card of a German page (/embed/de/<laender|rohstoffe|routen>/<slug>, docs/b4-de-plan.md DE.6). */
+import EmbedCard from '../../../../components/EmbedCard.astro';
+import { allEmbedsDe } from '../../../../lib/embeds.js';
+
+export function getStaticPaths() {
+  return allEmbedsDe().map(e => ({ params: { kind: e.kind, slug: e.slug }, props: { build: e.build } }));
+}
+---
+<EmbedCard e={Astro.props.build()} lang="de" />

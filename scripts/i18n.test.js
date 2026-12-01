@@ -142,3 +142,19 @@ test('every route has a unique German page and an hreflang pair', () => {
   assert.equal(e.toPath, '/de/laender/deutschland');
   assert.ok(e.otherSuppliers.every(x => !x.routePath || x.routePath.startsWith('/de/routen/')));
 });
+
+test('German embeds follow the German page paths; ISO redirects cannot hit a page', async () => {
+  const { allEmbedsDe, embedPath } = await import('../src/lib/embeds.js');
+  const { ogPath } = await import('../src/lib/ogImage.js');
+  const embeds = allEmbedsDe();
+  assert.equal(embeds.length, countriesWithPages().length + RESOURCES.length + allRoutes().length);
+  for (const e of embeds.slice(0, 5).concat(embeds.slice(-5))) {
+    const card = e.build();
+    assert.equal(embedPath(card.path), `/embed/de/${e.kind}/${e.slug}`);
+  }
+  assert.equal(ogPath('countries', 'germany', 'de'), '/og/de/countries/germany.png');
+  // /de/laender/<xx> is an ISO redirect, so no German country slug may have two letters
+  for (const c of countriesWithPages()) assert.ok(countrySlug(c.code, 'de').length > 2, c.code);
+  const { redirects } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf-8'));
+  assert.ok(redirects.some(r => r.source === '/de/laender/de' && r.destination === '/de/laender/deutschland'));
+});

@@ -16,8 +16,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/al",
+      "destination": "/de/laender/albanien",
+      "permanent": true
+    },
+    {
       "source": "/countries/dz",
       "destination": "/countries/algeria",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/dz",
+      "destination": "/de/laender/algerien",
       "permanent": true
     },
     {
@@ -26,8 +36,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ao",
+      "destination": "/de/laender/angola",
+      "permanent": true
+    },
+    {
       "source": "/countries/ar",
       "destination": "/countries/argentina",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ar",
+      "destination": "/de/laender/argentinien",
       "permanent": true
     },
     {
@@ -36,8 +56,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/am",
+      "destination": "/de/laender/armenien",
+      "permanent": true
+    },
+    {
       "source": "/countries/au",
       "destination": "/countries/australia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/au",
+      "destination": "/de/laender/australien",
       "permanent": true
     },
     {
@@ -46,8 +76,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/at",
+      "destination": "/de/laender/oesterreich",
+      "permanent": true
+    },
+    {
       "source": "/countries/az",
       "destination": "/countries/azerbaijan",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/az",
+      "destination": "/de/laender/aserbaidschan",
       "permanent": true
     },
     {
@@ -56,8 +96,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/bs",
+      "destination": "/de/laender/bahamas",
+      "permanent": true
+    },
+    {
       "source": "/countries/bh",
       "destination": "/countries/bahrain",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/bh",
+      "destination": "/de/laender/bahrain",
       "permanent": true
     },
     {
@@ -66,8 +116,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/bd",
+      "destination": "/de/laender/bangladesch",
+      "permanent": true
+    },
+    {
       "source": "/countries/bb",
       "destination": "/countries/barbados",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/bb",
+      "destination": "/de/laender/barbados",
       "permanent": true
     },
     {
@@ -76,8 +136,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/be",
+      "destination": "/de/laender/belgien",
+      "permanent": true
+    },
+    {
       "source": "/countries/bo",
       "destination": "/countries/bolivia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/bo",
+      "destination": "/de/laender/bolivien",
       "permanent": true
     },
     {
@@ -86,8 +156,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ba",
+      "destination": "/de/laender/bosnien-und-herzegowina",
+      "permanent": true
+    },
+    {
       "source": "/countries/bw",
       "destination": "/countries/botswana",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/bw",
+      "destination": "/de/laender/botsuana",
       "permanent": true
     },
     {
@@ -96,8 +176,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/br",
+      "destination": "/de/laender/brasilien",
+      "permanent": true
+    },
+    {
       "source": "/countries/bn",
       "destination": "/countries/brunei",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/bn",
+      "destination": "/de/laender/brunei",
       "permanent": true
     },
     {
@@ -106,8 +196,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/bg",
+      "destination": "/de/laender/bulgarien",
+      "permanent": true
+    },
+    {
       "source": "/countries/bf",
       "destination": "/countries/burkina-faso",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/bf",
+      "destination": "/de/laender/burkina-faso",
       "permanent": true
     },
     {
@@ -116,8 +216,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/kh",
+      "destination": "/de/laender/kambodscha",
+      "permanent": true
+    },
+    {
       "source": "/countries/cm",
       "destination": "/countries/cameroon",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/cm",
+      "destination": "/de/laender/kamerun",
       "permanent": true
     },
     {
@@ -126,8 +236,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ca",
+      "destination": "/de/laender/kanada",
+      "permanent": true
+    },
+    {
       "source": "/countries/td",
       "destination": "/countries/chad",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/td",
+      "destination": "/de/laender/tschad",
       "permanent": true
     },
     {
@@ -136,8 +256,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/cl",
+      "destination": "/de/laender/chile",
+      "permanent": true
+    },
+    {
       "source": "/countries/cn",
       "destination": "/countries/china",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/cn",
+      "destination": "/de/laender/china",
       "permanent": true
     },
     {
@@ -146,8 +276,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/co",
+      "destination": "/de/laender/kolumbien",
+      "permanent": true
+    },
+    {
       "source": "/countries/ci",
       "destination": "/countries/cote-divoire",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ci",
+      "destination": "/de/laender/elfenbeinkueste",
       "permanent": true
     },
     {
@@ -156,8 +296,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/hr",
+      "destination": "/de/laender/kroatien",
+      "permanent": true
+    },
+    {
       "source": "/countries/cu",
       "destination": "/countries/cuba",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/cu",
+      "destination": "/de/laender/kuba",
       "permanent": true
     },
     {
@@ -166,8 +316,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/cd",
+      "destination": "/de/laender/dr-kongo",
+      "permanent": true
+    },
+    {
       "source": "/countries/dk",
       "destination": "/countries/denmark",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/dk",
+      "destination": "/de/laender/daenemark",
       "permanent": true
     },
     {
@@ -176,8 +336,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/do",
+      "destination": "/de/laender/dominikanische-republik",
+      "permanent": true
+    },
+    {
       "source": "/countries/ec",
       "destination": "/countries/ecuador",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ec",
+      "destination": "/de/laender/ecuador",
       "permanent": true
     },
     {
@@ -186,8 +356,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/eg",
+      "destination": "/de/laender/aegypten",
+      "permanent": true
+    },
+    {
       "source": "/countries/gq",
       "destination": "/countries/equatorial-guinea",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/gq",
+      "destination": "/de/laender/aequatorialguinea",
       "permanent": true
     },
     {
@@ -196,8 +376,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/er",
+      "destination": "/de/laender/eritrea",
+      "permanent": true
+    },
+    {
       "source": "/countries/ee",
       "destination": "/countries/estonia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ee",
+      "destination": "/de/laender/estland",
       "permanent": true
     },
     {
@@ -206,8 +396,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/fi",
+      "destination": "/de/laender/finnland",
+      "permanent": true
+    },
+    {
       "source": "/countries/fr",
       "destination": "/countries/france",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/fr",
+      "destination": "/de/laender/frankreich",
       "permanent": true
     },
     {
@@ -216,8 +416,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ga",
+      "destination": "/de/laender/gabun",
+      "permanent": true
+    },
+    {
       "source": "/countries/ge",
       "destination": "/countries/georgia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ge",
+      "destination": "/de/laender/georgien",
       "permanent": true
     },
     {
@@ -226,8 +436,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/de",
+      "destination": "/de/laender/deutschland",
+      "permanent": true
+    },
+    {
       "source": "/countries/gh",
       "destination": "/countries/ghana",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/gh",
+      "destination": "/de/laender/ghana",
       "permanent": true
     },
     {
@@ -236,8 +456,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/gi",
+      "destination": "/de/laender/gibraltar",
+      "permanent": true
+    },
+    {
       "source": "/countries/gr",
       "destination": "/countries/greece",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/gr",
+      "destination": "/de/laender/griechenland",
       "permanent": true
     },
     {
@@ -246,8 +476,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/gt",
+      "destination": "/de/laender/guatemala",
+      "permanent": true
+    },
+    {
       "source": "/countries/gn",
       "destination": "/countries/guinea",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/gn",
+      "destination": "/de/laender/guinea",
       "permanent": true
     },
     {
@@ -256,8 +496,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/gy",
+      "destination": "/de/laender/guyana",
+      "permanent": true
+    },
+    {
       "source": "/countries/hk",
       "destination": "/countries/hong-kong",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/hk",
+      "destination": "/de/laender/hongkong",
       "permanent": true
     },
     {
@@ -266,8 +516,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/hu",
+      "destination": "/de/laender/ungarn",
+      "permanent": true
+    },
+    {
       "source": "/countries/is",
       "destination": "/countries/iceland",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/is",
+      "destination": "/de/laender/island",
       "permanent": true
     },
     {
@@ -276,8 +536,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/in",
+      "destination": "/de/laender/indien",
+      "permanent": true
+    },
+    {
       "source": "/countries/id",
       "destination": "/countries/indonesia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/id",
+      "destination": "/de/laender/indonesien",
       "permanent": true
     },
     {
@@ -286,8 +556,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ir",
+      "destination": "/de/laender/iran",
+      "permanent": true
+    },
+    {
       "source": "/countries/iq",
       "destination": "/countries/iraq",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/iq",
+      "destination": "/de/laender/irak",
       "permanent": true
     },
     {
@@ -296,8 +576,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/il",
+      "destination": "/de/laender/israel",
+      "permanent": true
+    },
+    {
       "source": "/countries/it",
       "destination": "/countries/italy",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/it",
+      "destination": "/de/laender/italien",
       "permanent": true
     },
     {
@@ -306,8 +596,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/jm",
+      "destination": "/de/laender/jamaika",
+      "permanent": true
+    },
+    {
       "source": "/countries/jp",
       "destination": "/countries/japan",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/jp",
+      "destination": "/de/laender/japan",
       "permanent": true
     },
     {
@@ -316,8 +616,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/kz",
+      "destination": "/de/laender/kasachstan",
+      "permanent": true
+    },
+    {
       "source": "/countries/sz",
       "destination": "/countries/eswatini",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/sz",
+      "destination": "/de/laender/eswatini",
       "permanent": true
     },
     {
@@ -326,8 +636,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/kw",
+      "destination": "/de/laender/kuwait",
+      "permanent": true
+    },
+    {
       "source": "/countries/kg",
       "destination": "/countries/kyrgyzstan",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/kg",
+      "destination": "/de/laender/kirgisistan",
       "permanent": true
     },
     {
@@ -336,8 +656,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/la",
+      "destination": "/de/laender/laos",
+      "permanent": true
+    },
+    {
       "source": "/countries/lb",
       "destination": "/countries/lebanon",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/lb",
+      "destination": "/de/laender/libanon",
       "permanent": true
     },
     {
@@ -346,8 +676,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/lr",
+      "destination": "/de/laender/liberia",
+      "permanent": true
+    },
+    {
       "source": "/countries/ly",
       "destination": "/countries/libya",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ly",
+      "destination": "/de/laender/libyen",
       "permanent": true
     },
     {
@@ -356,8 +696,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/lt",
+      "destination": "/de/laender/litauen",
+      "permanent": true
+    },
+    {
       "source": "/countries/mo",
       "destination": "/countries/macao",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/mo",
+      "destination": "/de/laender/macau",
       "permanent": true
     },
     {
@@ -366,8 +716,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/mg",
+      "destination": "/de/laender/madagaskar",
+      "permanent": true
+    },
+    {
       "source": "/countries/my",
       "destination": "/countries/malaysia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/my",
+      "destination": "/de/laender/malaysia",
       "permanent": true
     },
     {
@@ -376,8 +736,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ml",
+      "destination": "/de/laender/mali",
+      "permanent": true
+    },
+    {
       "source": "/countries/mr",
       "destination": "/countries/mauritania",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/mr",
+      "destination": "/de/laender/mauretanien",
       "permanent": true
     },
     {
@@ -386,8 +756,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/mu",
+      "destination": "/de/laender/mauritius",
+      "permanent": true
+    },
+    {
       "source": "/countries/mx",
       "destination": "/countries/mexico",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/mx",
+      "destination": "/de/laender/mexiko",
       "permanent": true
     },
     {
@@ -396,8 +776,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/md",
+      "destination": "/de/laender/moldau",
+      "permanent": true
+    },
+    {
       "source": "/countries/mn",
       "destination": "/countries/mongolia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/mn",
+      "destination": "/de/laender/mongolei",
       "permanent": true
     },
     {
@@ -406,8 +796,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/me",
+      "destination": "/de/laender/montenegro",
+      "permanent": true
+    },
+    {
       "source": "/countries/mz",
       "destination": "/countries/mozambique",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/mz",
+      "destination": "/de/laender/mosambik",
       "permanent": true
     },
     {
@@ -416,8 +816,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/mm",
+      "destination": "/de/laender/myanmar",
+      "permanent": true
+    },
+    {
       "source": "/countries/na",
       "destination": "/countries/namibia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/na",
+      "destination": "/de/laender/namibia",
       "permanent": true
     },
     {
@@ -426,8 +836,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/nl",
+      "destination": "/de/laender/niederlande",
+      "permanent": true
+    },
+    {
       "source": "/countries/nc",
       "destination": "/countries/new-caledonia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/nc",
+      "destination": "/de/laender/neukaledonien",
       "permanent": true
     },
     {
@@ -436,8 +856,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/nz",
+      "destination": "/de/laender/neuseeland",
+      "permanent": true
+    },
+    {
       "source": "/countries/ni",
       "destination": "/countries/nicaragua",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ni",
+      "destination": "/de/laender/nicaragua",
       "permanent": true
     },
     {
@@ -446,8 +876,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ne",
+      "destination": "/de/laender/niger",
+      "permanent": true
+    },
+    {
       "source": "/countries/ng",
       "destination": "/countries/nigeria",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ng",
+      "destination": "/de/laender/nigeria",
       "permanent": true
     },
     {
@@ -456,8 +896,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/mk",
+      "destination": "/de/laender/nordmazedonien",
+      "permanent": true
+    },
+    {
       "source": "/countries/no",
       "destination": "/countries/norway",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/no",
+      "destination": "/de/laender/norwegen",
       "permanent": true
     },
     {
@@ -466,8 +916,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/om",
+      "destination": "/de/laender/oman",
+      "permanent": true
+    },
+    {
       "source": "/countries/pk",
       "destination": "/countries/pakistan",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/pk",
+      "destination": "/de/laender/pakistan",
       "permanent": true
     },
     {
@@ -476,8 +936,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/pa",
+      "destination": "/de/laender/panama",
+      "permanent": true
+    },
+    {
       "source": "/countries/pg",
       "destination": "/countries/papua-new-guinea",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/pg",
+      "destination": "/de/laender/papua-neuguinea",
       "permanent": true
     },
     {
@@ -486,8 +956,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/py",
+      "destination": "/de/laender/paraguay",
+      "permanent": true
+    },
+    {
       "source": "/countries/pe",
       "destination": "/countries/peru",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/pe",
+      "destination": "/de/laender/peru",
       "permanent": true
     },
     {
@@ -496,8 +976,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ph",
+      "destination": "/de/laender/philippinen",
+      "permanent": true
+    },
+    {
       "source": "/countries/pl",
       "destination": "/countries/poland",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/pl",
+      "destination": "/de/laender/polen",
       "permanent": true
     },
     {
@@ -506,8 +996,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/pt",
+      "destination": "/de/laender/portugal",
+      "permanent": true
+    },
+    {
       "source": "/countries/qa",
       "destination": "/countries/qatar",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/qa",
+      "destination": "/de/laender/katar",
       "permanent": true
     },
     {
@@ -516,8 +1016,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/kr",
+      "destination": "/de/laender/suedkorea",
+      "permanent": true
+    },
+    {
       "source": "/countries/cg",
       "destination": "/countries/republic-of-the-congo",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/cg",
+      "destination": "/de/laender/republik-kongo",
       "permanent": true
     },
     {
@@ -526,8 +1036,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ro",
+      "destination": "/de/laender/rumaenien",
+      "permanent": true
+    },
+    {
       "source": "/countries/ru",
       "destination": "/countries/russia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ru",
+      "destination": "/de/laender/russland",
       "permanent": true
     },
     {
@@ -536,8 +1056,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/rw",
+      "destination": "/de/laender/ruanda",
+      "permanent": true
+    },
+    {
       "source": "/countries/lc",
       "destination": "/countries/saint-lucia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/lc",
+      "destination": "/de/laender/st-lucia",
       "permanent": true
     },
     {
@@ -546,8 +1076,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/sa",
+      "destination": "/de/laender/saudi-arabien",
+      "permanent": true
+    },
+    {
       "source": "/countries/sn",
       "destination": "/countries/senegal",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/sn",
+      "destination": "/de/laender/senegal",
       "permanent": true
     },
     {
@@ -556,8 +1096,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/rs",
+      "destination": "/de/laender/serbien",
+      "permanent": true
+    },
+    {
       "source": "/countries/sl",
       "destination": "/countries/sierra-leone",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/sl",
+      "destination": "/de/laender/sierra-leone",
       "permanent": true
     },
     {
@@ -566,8 +1116,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/sg",
+      "destination": "/de/laender/singapur",
+      "permanent": true
+    },
+    {
       "source": "/countries/sk",
       "destination": "/countries/slovakia",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/sk",
+      "destination": "/de/laender/slowakei",
       "permanent": true
     },
     {
@@ -576,8 +1136,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/za",
+      "destination": "/de/laender/suedafrika",
+      "permanent": true
+    },
+    {
       "source": "/countries/ss",
       "destination": "/countries/south-sudan",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ss",
+      "destination": "/de/laender/suedsudan",
       "permanent": true
     },
     {
@@ -586,8 +1156,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/es",
+      "destination": "/de/laender/spanien",
+      "permanent": true
+    },
+    {
       "source": "/countries/lk",
       "destination": "/countries/sri-lanka",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/lk",
+      "destination": "/de/laender/sri-lanka",
       "permanent": true
     },
     {
@@ -596,8 +1176,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/sd",
+      "destination": "/de/laender/sudan",
+      "permanent": true
+    },
+    {
       "source": "/countries/sr",
       "destination": "/countries/suriname",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/sr",
+      "destination": "/de/laender/suriname",
       "permanent": true
     },
     {
@@ -606,8 +1196,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/se",
+      "destination": "/de/laender/schweden",
+      "permanent": true
+    },
+    {
       "source": "/countries/ch",
       "destination": "/countries/switzerland",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ch",
+      "destination": "/de/laender/schweiz",
       "permanent": true
     },
     {
@@ -616,8 +1216,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/tw",
+      "destination": "/de/laender/taiwan",
+      "permanent": true
+    },
+    {
       "source": "/countries/tj",
       "destination": "/countries/tajikistan",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/tj",
+      "destination": "/de/laender/tadschikistan",
       "permanent": true
     },
     {
@@ -626,8 +1236,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/tz",
+      "destination": "/de/laender/tansania",
+      "permanent": true
+    },
+    {
       "source": "/countries/th",
       "destination": "/countries/thailand",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/th",
+      "destination": "/de/laender/thailand",
       "permanent": true
     },
     {
@@ -636,8 +1256,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/tg",
+      "destination": "/de/laender/togo",
+      "permanent": true
+    },
+    {
       "source": "/countries/tt",
       "destination": "/countries/trinidad-and-tobago",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/tt",
+      "destination": "/de/laender/trinidad-und-tobago",
       "permanent": true
     },
     {
@@ -646,8 +1276,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/tn",
+      "destination": "/de/laender/tunesien",
+      "permanent": true
+    },
+    {
       "source": "/countries/tr",
       "destination": "/countries/turkey",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/tr",
+      "destination": "/de/laender/tuerkei",
       "permanent": true
     },
     {
@@ -656,8 +1296,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/tm",
+      "destination": "/de/laender/turkmenistan",
+      "permanent": true
+    },
+    {
       "source": "/countries/ug",
       "destination": "/countries/uganda",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ug",
+      "destination": "/de/laender/uganda",
       "permanent": true
     },
     {
@@ -666,8 +1316,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ua",
+      "destination": "/de/laender/ukraine",
+      "permanent": true
+    },
+    {
       "source": "/countries/ae",
       "destination": "/countries/united-arab-emirates",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/ae",
+      "destination": "/de/laender/vereinigte-arabische-emirate",
       "permanent": true
     },
     {
@@ -676,8 +1336,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/gb",
+      "destination": "/de/laender/vereinigtes-koenigreich",
+      "permanent": true
+    },
+    {
       "source": "/countries/us",
       "destination": "/countries/united-states",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/us",
+      "destination": "/de/laender/usa",
       "permanent": true
     },
     {
@@ -686,8 +1356,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/uy",
+      "destination": "/de/laender/uruguay",
+      "permanent": true
+    },
+    {
       "source": "/countries/uz",
       "destination": "/countries/uzbekistan",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/uz",
+      "destination": "/de/laender/usbekistan",
       "permanent": true
     },
     {
@@ -696,8 +1376,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/ve",
+      "destination": "/de/laender/venezuela",
+      "permanent": true
+    },
+    {
       "source": "/countries/vn",
       "destination": "/countries/vietnam",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/vn",
+      "destination": "/de/laender/vietnam",
       "permanent": true
     },
     {
@@ -706,8 +1396,18 @@
       "permanent": true
     },
     {
+      "source": "/de/laender/zm",
+      "destination": "/de/laender/sambia",
+      "permanent": true
+    },
+    {
       "source": "/countries/zw",
       "destination": "/countries/zimbabwe",
+      "permanent": true
+    },
+    {
+      "source": "/de/laender/zw",
+      "destination": "/de/laender/simbabwe",
       "permanent": true
     }
   ],

@@ -8,7 +8,7 @@ import ShareLinks from './ShareLinks.astro';
 import EmbedSnippet from './EmbedSnippet.astro';
 import { ui } from '../lib/i18n.js';
 
-// lang 'de': German labels; the embed code is left out until the embed cards exist in German (docs/b4-de-plan.md, DE.6)
+// lang 'de': German labels and the German embed card (/embed/de/…)
 const { title, path, data, dataLabel, lang = 'en' } = Astro.props;
 const t = ui(lang);
 const c = citation({ title, path, data, dataLabel: dataLabel || t.dataLabel, lang });
@@ -30,6 +30,6 @@ const id = 'cite';
   </details>
 </div>
 
-{lang === 'en' && <EmbedSnippet title={title} path={path} />}
+<EmbedSnippet title={title} path={path} lang={lang} />
 
 <ShareLinks title={title} path={path} lang={lang} />

@@ -184,7 +184,7 @@ Spalte „Herkunft“: EP = Kartenerweiterung, SEO = SEO/GEO-Plan, NEU = aus die
 | **A2** | Export-Ansicht. ✏️ auf MapLibre, ✏️ liefert eine Auto-Story mit (ohne Abspiel-UI) | EP 2 | ✅ erledigt 30.11.2026 (Ansicht, Auto-Story, echte Routen, Bottom-Sheet, Bündelung, Legende; offen nur eine zugängliche Markerliste) | ca. 1 Woche | A2a |
 | **B1** | Astro-Fundament, App auf `/map` | SEO 1 | unverändert, **parallel** zu A2a/A2 möglich (andere Dateien) | 6–8 PT | Absprache zu `index.html`/`app.js` |
 | **A3** | Import-Ansicht | EP 3 | ✅ erledigt 30.11.2026 (Lieferanten, HHI mit Einordnung, echte Routen, Auto-Story) | 3–4 Tage | A2 |
-| **C1** | 🆕 **Story-Engine + Präsentationsmodus** (Website-Ansichten und kuratierte Ketten), **PNG-Export** pro Schritt (vereint mit SEO 3 „Ansicht als Bild“) | NEU + SEO 3 | 🆕 / ↪️ (Bild-Export vorgezogen) | ca. 1,5 Wochen | A2, W3 |
+| **C1** | 🆕 **Story-Engine + Präsentationsmodus** (Website-Ansichten und kuratierte Ketten), **PNG-Export** pro Schritt (vereint mit SEO 3 „Ansicht als Bild“) | NEU + SEO 3 | ⏳ in Arbeit ([c1-story-plan.md](c1-story-plan.md)): ✅ C1.1 Abspieler auf der Karte (01.12.2026); offen: Auto-Stories, PNG-Export | ca. 1,5 Wochen | A2, W3 |
 | **A4** | Länderprofil, Produktion (USGS vorgezogen laut SEO E5), Abhängigkeit Tiefe 1 | EP 4 | unverändert | ca. 1 Woche | A3 |
 | **B2** | Entitätsseiten 2a/2b | SEO 2 | ✏️ Seiten können eine Story einbetten | 10–13 PT | B1, A3 |
 | **C2** | 🆕 **Editor-MVP** (ersetzt MINI_EDITOR_PLAN): leere Karte oder „In Editor öffnen“; Knoten, Wegpunkte, Kanten, eigene Güter, `process` (Inputs/Outputs); Quellen und Verlässlichkeit pro Element; Story-Schritte; Datei speichern/laden, Autosave; PNG- und **PPTX-Export** | NEU | 🆕 | L (3–4 Wochen) | C1, W1 |

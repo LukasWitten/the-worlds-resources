@@ -4,18 +4,18 @@
  *
  * Every step is printed as text with a map image, so the page is complete without
  * JavaScript. The images come from `npm run render:story -- --project … --web`
- * (public/images/stories/<file name>/), the playable version follows with stage C1.
+ * (public/images/stories/<file name>/). The playable version runs on the map
+ * (src/modules/storyPlayer.js, stage C1).
  */
 
 import { readPublicJson } from './data.js';
 import { GOODS_PATH } from '../modules/datasets.js';
+import { STORIES, storyPagePath } from '../modules/storyList.js';
 
-/** Published stories. `files` maps the page language to the project file. */
-export const STORIES = [
-  { id: 'lebkuchen', files: { en: 'lebkuchen.twr.json', de: 'lebkuchen.de.twr.json' } }
-];
+/** Published stories (shared with the story player on the map). */
+export { STORIES };
 
-export const storyPath = (id, lang = 'en') => (lang === 'de' ? `/de/geschichten/${id}` : `/stories/${id}`);
+export const storyPath = storyPagePath;
 export const storiesIndexPath = (lang = 'en') => (lang === 'de' ? '/de/geschichten' : '/stories');
 
 /** hreflang alternates of one story page, or of the stories index (id = null). */

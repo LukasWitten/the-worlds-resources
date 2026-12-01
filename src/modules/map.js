@@ -27,6 +27,7 @@ export { DEFAULT_CARTO_API_KEY } from './basemap.js';
 const GERMANY = { center: [10.4515, 51.1657], zoom: 5 };
 const SOURCE = 'features';
 const TRADE = 'trade';
+const STORY = 'story';
 const DIM = ['boolean', ['feature-state', 'dim'], false];
 const IN_CHAIN = ['boolean', ['feature-state', 'inChain'], false];
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -220,6 +221,116 @@ class MapController {
         'circle-stroke-opacity': ['case', ['get', '_dim'], 0.3, 1]
       }
     });
+
+    // Story playback (storyPlayer.js): its own source on top of everything else
+    this.baseLayers = map.getStyle().layers.map(l => l.id).filter(id => id !== 'background' && id !== 'basemap');
+    this.addStoryLayers();
+  }
+
+  /** Layers of a playing story: lines with a glow, places as dots, focused waypoints as a ring. */
+  addStoryLayers() {
+    const map = this.map;
+    map.addSource(STORY, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    const isLine = ['==', ['get', 'kind'], 'line'];
+    map.addLayer({
+      id: 'story-lines-glow', type: 'line', source: STORY, filter: isLine,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', '_color'], 'line-width': ['+', ['get', '_width'], 5], 'line-blur': 4, 'line-opacity': ['*', 0.35, ['get', '_opacity']] }
+    });
+    map.addLayer({
+      id: 'story-lines', type: 'line', source: STORY, filter: isLine,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', '_color'], 'line-width': ['get', '_width'], 'line-opacity': ['get', '_opacity'] }
+    });
+    map.addLayer({
+      id: 'story-waypoints', type: 'circle', source: STORY, filter: ['==', ['get', 'kind'], 'waypoint'],
+      paint: {
+        'circle-radius': ['get', '_radius'], 'circle-color': 'rgba(0,0,0,0)',
+        'circle-stroke-color': ['get', '_color'], 'circle-stroke-width': 2, 'circle-stroke-opacity': ['get', '_opacity']
+      }
+    });
+    map.addLayer({
+      id: 'story-nodes', type: 'circle', source: STORY, filter: ['==', ['get', 'kind'], 'node'],
+      paint: {
+        'circle-radius': ['get', '_radius'],
+        'circle-color': ['get', '_color'],
+        'circle-opacity': ['get', '_opacity'],
+        'circle-stroke-color': ['case', ['get', '_focus'], '#fbbf24', '#0b0f19'],
+        'circle-stroke-width': ['case', ['get', '_focus'], 2.5, 1.5],
+        'circle-stroke-opacity': ['get', '_opacity']
+      }
+    });
+  }
+
+  /**
+   * Story mode: the story's own layers replace everything else on the map
+   * (infrastructure, trade view, place markers), so the picture is the one the
+   * image export draws. The basemap stays.
+   */
+  setStoryMode(on) {
+    this.storyMode = on;
+    // Hides place markers, legend and view chip (main.css)
+    document.body.classList.toggle('story-playing', on);
+    this.popup?.remove();
+    // The story panel covers part of the map: let the world move into the free part (as with the bottom sheet)
+    this.setLoose(on);
+    this.ready?.then(() => {
+      for (const id of this.baseLayers) this.map.setLayoutProperty(id, 'visibility', on ? 'none' : 'visible');
+      if (!on) this.setStoryFrame(null);
+    });
+  }
+
+  /**
+   * Draw one frame of a story: GeoJSON from frameFeatures() and the names of its places
+   * (HTML labels, MapLibre has no font source here). null clears the story layers.
+   */
+  setStoryFrame(collection) {
+    if (!this.map?.getSource(STORY)) return;
+    this.map.getSource(STORY).setData(collection || { type: 'FeatureCollection', features: [] });
+    this.setStoryLabels((collection?.features || []).filter(f => f.geometry.type === 'Point' && f.properties.name));
+  }
+
+  setStoryLabels(points) {
+    this.storyLabels ||= new Map();
+    const keep = new Set();
+    for (const f of points) {
+      const p = f.properties;
+      keep.add(p.id);
+      let label = this.storyLabels.get(p.id);
+      if (!label) {
+        const element = document.createElement('div');
+        element.className = 'story-label';
+        element.textContent = p.name;
+        label = { element, marker: new maplibregl.Marker({ element, anchor: 'left', offset: [9, 0] }).setLngLat(f.geometry.coordinates).addTo(this.map) };
+        this.storyLabels.set(p.id, label);
+      }
+      label.element.style.opacity = String(Math.max(0, Math.min(1, p._opacity)));
+      label.element.classList.toggle('is-focus', Boolean(p._focus));
+    }
+    for (const [id, { marker }] of this.storyLabels) {
+      if (keep.has(id)) continue;
+      marker.remove();
+      this.storyLabels.delete(id);
+    }
+  }
+
+  /**
+   * Set the camera of a story frame at once (the timeline does the interpolation, W7).
+   * camera: { bounds, padding } or { center, zoom }; padding: the part the story panel covers.
+   */
+  jumpToStoryCamera(camera, padding) {
+    const el = this.map?.getContainer();
+    if (!camera || !el?.clientWidth || !el.clientHeight) return;
+    if (camera.bounds) {
+      const view = this.map.cameraForBounds(camera.bounds, { padding });
+      if (view) this.map.jumpTo({ center: view.center, zoom: view.zoom });
+    } else if (camera.center) {
+      // Centre in the part of the map the panel leaves free
+      const dx = ((padding?.left || 0) - (padding?.right || 0)) / 2;
+      const dy = ((padding?.top || 0) - (padding?.bottom || 0)) / 2;
+      this.map.jumpTo({ center: camera.center, zoom: camera.zoom ?? 2 });
+      if (dx || dy) this.map.jumpTo({ center: this.map.unproject([el.clientWidth / 2 - dx, el.clientHeight / 2 - dy]) });
+    }
   }
 
   /** Show the export/import view's countries and arcs (a FeatureCollection), or hide them (null). */

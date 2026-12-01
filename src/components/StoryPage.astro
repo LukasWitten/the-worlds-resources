@@ -6,6 +6,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, absoluteUrl } from '../lib/site.js';
+import { mapStoryHref } from '../modules/storyList.js';
 import { loadStory, storyAlternates, storyPath, storiesIndexPath, storyText, formatUsd, formatShare } from '../lib/stories.js';
 
 const { id, lang = 'en' } = Astro.props;
@@ -32,6 +33,8 @@ const L = de ? {
   license: 'Text, Karten und Daten stehen unter',
   download: 'Projektdatei herunterladen (JSON)',
   map: 'Zur interaktiven Karte',
+  play: 'Auf der Karte abspielen',
+  playNote: 'Schritt für Schritt, mit wachsenden Routen',
   otherLang: 'English version:',
   accessed: 'abgerufen am'
 } : {
@@ -47,6 +50,8 @@ const L = de ? {
   license: 'Text, maps and data are licensed under',
   download: 'Download the project file (JSON)',
   map: 'Explore the interactive map',
+  play: 'Play on the map',
+  playNote: 'step by step, with growing routes',
   otherLang: 'Deutsche Fassung:',
   accessed: 'accessed'
 };
@@ -91,6 +96,12 @@ const jsonLd = [{
     <h1>{meta.title}</h1>
     <p class="lead !mb-3">{meta.subtitle}.</p>
     <p class="text-sm text-slate-400 mb-2">{L.facts}</p>
+    <p class="mb-4 !no-underline">
+      <a href={mapStoryHref(id, lang)} class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-sm font-semibold !text-white !no-underline shadow-lg shadow-indigo-600/30">
+        <span aria-hidden="true">▶</span> {L.play}
+      </a>
+      <span class="ml-2 text-xs text-slate-400">{L.playNote}</span>
+    </p>
     {other && (
       <p class="text-sm text-slate-400 mb-10">{L.otherLang} <a href={other.path} hreflang={other.lang} lang={other.lang}>{otherTitle}</a></p>
     )}
@@ -152,7 +163,7 @@ const jsonLd = [{
     <p>{L.license} <a href={licenseUrl} {...ext}>CC BY 4.0</a> ({meta.author}, {meta.modified}).</p>
     <ul>
       <li><a href={story.projectFile} download>{L.download}</a></li>
-      <li><a href="/map">{L.map}</a></li>
+      <li><a href={mapStoryHref(id, lang)}>{L.play}</a> · <a href="/map">{L.map}</a></li>
     </ul>
 
     <h2 id={L.sourcesId}>{t.sources}</h2>

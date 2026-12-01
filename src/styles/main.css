@@ -299,3 +299,98 @@ body.inspector-fullscreen #map-legend {
 .glass-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: rgba(15, 23, 42, 0.95); }
 .glass-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: rgba(15, 23, 42, 0.95); }
 .glass-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: rgba(15, 23, 42, 0.95); }
+
+/* Presentation mode (storyPlayer.js): the story's own layers replace the map content */
+.story-playing .custom-node-icon,
+.story-playing #map-legend,
+.story-playing #map-view-chip {
+  display: none !important;
+}
+
+.story-panel {
+  position: absolute;
+  z-index: 1065;
+  left: 1rem;
+  bottom: 1.75rem;
+  width: min(26rem, calc(100% - 2rem));
+  max-height: calc(100% - 5rem);
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(17, 24, 39, 0.95);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 899px) {
+  .story-panel {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 1.5rem;
+    width: auto;
+    max-height: 48%;
+  }
+}
+
+.story-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  border: 1px solid #334155;
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.story-btn:hover:not(:disabled) {
+  background: #334155;
+  border-color: #475569;
+}
+
+.story-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.story-btn-primary {
+  background: #4f46e5;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.story-btn-primary:hover:not(:disabled) {
+  background: #6366f1;
+  border-color: #818cf8;
+}
+
+.story-progress {
+  height: 3px;
+  border-radius: 9999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+
+.story-progress > div {
+  height: 100%;
+  width: 0;
+  background: #fbbf24;
+}
+
+/* Names of the story's places (HTML labels next to the dots) */
+.story-label {
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-shadow: 0 0 3px #0b0f19, 0 0 6px #0b0f19;
+}
+
+.story-label.is-focus {
+  color: #fde68a;
+  font-size: 12.5px;
+}

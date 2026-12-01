@@ -42,7 +42,8 @@
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
-    "maplibre-gl": "^5.24.1"
+    "maplibre-gl": "^5.24.1",
+    "pptxgenjs": "^4.0.1"
   },
   "engines": {
     "node": ">=22.23"

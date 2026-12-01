@@ -14,6 +14,10 @@ import { allRoutes, routeHref } from './routes.js';
 const pair = (en, de) => [{ lang: 'en', path: en }, { lang: 'de', path: de }];
 
 const groups = [
+  pair('/', '/de'),
+  pair('/methodology', '/de/methodik'),
+  pair('/sources', '/de/quellen'),
+  pair('/about', '/de/ueber-uns'),
   pair('/legal', '/de/impressum'),
   pair('/privacy', '/de/datenschutz'),
   storyAlternates(null),

@@ -196,7 +196,7 @@ const download = resourceDownload(slug);
     <ul class="text-sm">
       {prod && <li><strong>{prodHeading}</strong> ist die {stageNoun} ({prod.basis}). {prod.source.method_de}</li>}
       <li><strong>Handel</strong> umfasst die Codes {r.hs.codes.join(', ')} des Harmonisierten Systems (HS {r.hs.rev.replace('HS', '20')}){r.hs.precision === 'partial' ? ' und erfasst nicht jede Form des Rohstoffs' : ''}.{r.hs.note && ` ${r.hs.note}`}</li>
-      <li>Wie die Daten aufbereitet sind, steht in der <a href="/methodology" hreflang="en">Methodik</a>, alle Datensätze auf der Seite <a href="/sources" hreflang="en">Quellen</a> (beide auf Englisch).</li>
+      <li>Wie die Daten aufbereitet sind, steht in der <a href="/de/methodik#handelsdaten">Methodik</a>, alle Datensätze auf der Seite <a href="/de/quellen#datensaetze">Datenquellen</a>.</li>
     </ul>
 
     <h2 id="quellen">Quellen</h2>

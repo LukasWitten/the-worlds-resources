@@ -1,0 +1,44 @@
+---
+/**
+ * Über uns auf Deutsch (/de/ueber-uns, docs/b4-de-plan.md DE.5): inhaltlich wie /about.
+ * Entwurf von Claude, vom Eigentümer vor dem Merge freizugeben.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../lib/site.js';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<BaseLayout
+  lang="de"
+  title="Über uns"
+  description="The World's Resources ist ein unabhängiges Open-Source-Projekt, das zeigt, woher Öl, Gas, Lithium und Kupfer kommen. Kontakt und wie Sie mitmachen können."
+  breadcrumbs={[{ name: 'Über uns', path: '/de/ueber-uns' }]}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Über The World's Resources</h1>
+    <p class="lead">Treibstoff, Heizgas, das Lithium in einer Autobatterie und das Kupfer in einem Stromkabel legen Tausende Kilometer zurück, bevor sie bei uns ankommen: über Ölfelder, Bergwerke, Tanker, Pipelines und Raffinerien, die wir nie sehen. Dieses Projekt bringt diese Ketten auf eine offene Karte.</p>
+
+    <h2 id="was">Was es ist</h2>
+    <p>Eine interaktive Karte, die zeigt, woher Rohstoffe kommen und wie sie zu den Orten gelangen, an denen aus ihnen Alltagsprodukte werden. Ein Klick auf einen Ort zeigt die ganze Lieferkette dahinter, Schritt für Schritt. Jeder Eintrag verlinkt die öffentliche Quelle, auf der er beruht. Dazu kommen Seiten mit Handelsdaten zu <a href="/de/laender">Ländern</a>, <a href="/de/rohstoffe">Rohstoffen</a> und <a href="/de/routen">Handelsrouten</a>.</p>
+
+    <h2 id="grundsaetze">Grundsätze</h2>
+    <ul>
+      <li><strong>Offen:</strong> Der Code steht unter der MIT-Lizenz, die Daten sind unter CC BY 4.0 frei nutzbar.</li>
+      <li><strong>Belegt:</strong> kein Ort, keine Route und keine Zahl ohne öffentliche Quelle, und Schätzungen sind als Schätzungen gekennzeichnet. Mehr dazu in der <a href="/de/methodik">Methodik</a>.</li>
+      <li><strong>Unabhängig und nicht kommerziell:</strong> keine Werbung, keine Cookies, kein seitenübergreifendes Tracking, keine bezahlten Inhalte.</li>
+    </ul>
+
+    <h2 id="wer">Wer dahintersteht</h2>
+    <p>The World's Resources ist ein unabhängiges Open-Source-Projekt aus Karlsruhe, aufgebaut und gepflegt von seinen Mitwirkenden. Die nach deutschem Recht verantwortliche Person steht im <a href="/de/impressum">Impressum</a>.</p>
+
+    <h2 id="mitmachen">Mitmachen</h2>
+    <p>Sie kennen eine Pipeline, einen Hafen oder ein Bergwerk besser als die Karte? Orte und Routen sind einfache Datendateien; um einen Eintrag zu ergänzen oder zu korrigieren, müssen Sie nicht programmieren. Ein guter Einstieg ist die <a href={`${SITE.github}/blob/main/CONTRIBUTING.md`} {...ext} hreflang="en">Anleitung für Mitwirkende ↗</a> (auf Englisch) oder ein <a href={`${SITE.github}/issues`} {...ext}>Issue auf GitHub ↗</a>.</p>
+
+    <h2 id="kontakt">Kontakt</h2>
+    <ul>
+      <li>E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+      <li>GitHub: <a href={SITE.github} {...ext}>Repository, Issues und Pull Requests ↗</a></li>
+    </ul>
+    <p>Journalistinnen und Journalisten, Lehrkräfte und Forschende können die Karte und die Daten gern nutzen. Bitte nennen Sie „The World's Resources“ und verlinken Sie die verwendete Seite. Ein Zitiervorschlag steht auf der Seite <a href="/de/quellen#nachnutzung">Datenquellen</a>.</p>
+  </article>
+</BaseLayout>

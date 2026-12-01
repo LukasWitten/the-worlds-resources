@@ -20,9 +20,13 @@ const NBSP = ' ';
  * A section joins this list in the step that builds it (docs/b4-de-plan.md).
  */
 const DE_PATHS = {
+  '/': '/de',
   '/countries': '/de/laender',
   '/resources': '/de/rohstoffe',
   '/routes': '/de/routen',
+  '/methodology': '/de/methodik',
+  '/sources': '/de/quellen',
+  '/about': '/de/ueber-uns',
   '/stories': '/de/geschichten',
   '/legal': '/de/impressum',
   '/privacy': '/de/datenschutz'
@@ -31,8 +35,8 @@ const DE_PATHS = {
 /** The page for an English path in the given language (the English page if there is no German one yet). */
 export const localPath = (path, lang = 'en') => (lang === 'de' && DE_PATHS[path]) || path;
 
-/** Homepage of a language; /de follows with step DE.5. */
-export const homePath = () => '/';
+/** Homepage of a language. */
+export const homePath = (lang = 'en') => (lang === 'de' ? '/de' : '/');
 
 /* ---------- Numbers ---------- */
 

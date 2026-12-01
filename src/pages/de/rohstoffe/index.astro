@@ -43,7 +43,7 @@ const tradeYear = entries[0].trade.year;
       Die Förderzahlen für {join(names(usgs))} stammen aus den USGS Mineral Commodity Summaries 2026 ({usgs[0].production.year}, Schätzungen): Bergwerksförderung, für Aluminium und Siliziummetall Hüttenproduktion.
       {eia.length > 0 && ` Für ${join(names(eia))} stammen sie aus den International Energy Statistics der U.S. EIA (${eia[0].production.year}).`}
       {without.length > 0 && ` Für ${join(names(without))} zeigt die Seite nur den Handel.`}{' '}
-      Die Handelswerte stammen aus CEPII BACI für {tradeYear}. Alle Datensätze stehen auf der Seite <a href="/sources" hreflang="en">Quellen</a> (auf Englisch).
+      Die Handelswerte stammen aus CEPII BACI für {tradeYear}. Alle Datensätze stehen auf der Seite <a href="/de/quellen#datensaetze">Datenquellen</a>.
     </p>
   </div>
 </BaseLayout>

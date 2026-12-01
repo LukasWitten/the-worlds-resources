@@ -11,11 +11,13 @@
       "version": "202601",
       "updated": "2026-01-30",
       "coverage": "HS 2017 nomenclature, years 2017–2024, about 200 countries",
+      "coverage_de": "HS-Nomenklatur 2017, Jahre 2017–2024, rund 200 Länder",
       "license": "Etalab-2.0",
       "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
       "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
       "citation": "Gaulier, G. and Zignago, S. (2010) BACI: International Trade Database at the Product-Level. The 1994-2007 Version. CEPII Working Paper, N°2010-23.",
-      "used_for": "Bilateral trade flows (value in USD, quantity in tonnes) in public/data/trade/"
+      "used_for": "Bilateral trade flows (value in USD, quantity in tonnes) in public/data/trade/",
+      "used_for_de": "Bilaterale Handelsströme (Wert in US-Dollar, Menge in Tonnen) in public/data/trade/"
     },
     "naturalearth-5.1.1": {
       "name": "Natural Earth – Admin 0 Countries, 1:50m",
@@ -24,18 +26,21 @@
       "license": "Public-Domain",
       "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
       "url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/",
-      "used_for": "Country codes, regions and label points in public/data/reference/countries.json"
+      "used_for": "Country codes, regions and label points in public/data/reference/countries.json",
+      "used_for_de": "Ländercodes, Regionen und Beschriftungspunkte in public/data/reference/countries.json"
     },
     "usgs-mcs-2026": {
       "name": "USGS Mineral Commodity Summaries 2026",
       "publisher": "U.S. Geological Survey",
       "version": "2026",
       "coverage": "World mine production 2024–2025 (2025 estimated) and reserves by country, about 90 mineral commodities",
+      "coverage_de": "Weltweite Bergwerksförderung 2024–2025 (2025 geschätzt) und Reserven nach Ländern, rund 90 mineralische Rohstoffe",
       "license": "Public-Domain",
       "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
       "url": "https://doi.org/10.3133/mcs2026",
       "citation": "U.S. Geological Survey, 2026, Mineral commodity summaries 2026: U.S. Geological Survey, https://doi.org/10.3133/mcs2026.",
-      "used_for": "Mine production and reserves of copper, iron ore, lithium and nickel in public/data/production/usgs-mcs-2026.json (transcribed from the report)"
+      "used_for": "Mine and smelter production and reserves of 15 metals and minerals in public/data/production/usgs-mcs-2026.json (transcribed from the report)",
+      "used_for_de": "Bergwerks- und Hüttenproduktion und Reserven von 15 Metallen und Mineralien in public/data/production/usgs-mcs-2026.json (aus dem Bericht übertragen)"
     },
     "eia-international": {
       "name": "U.S. EIA International Energy Statistics",
@@ -43,11 +48,13 @@
       "version": "bulk file INTL.zip",
       "updated": "2026-11-19",
       "coverage": "Annual production of crude oil (incl. lease condensate), dry natural gas and coal by country, 2023–2024",
+      "coverage_de": "Jährliche Förderung von Rohöl (einschließlich Lease-Kondensat), trockenem Erdgas und Kohle nach Ländern, 2023–2024",
       "license": "Public-Domain",
       "license_url": "https://www.eia.gov/about/copyrights_reuse.php",
       "url": "https://www.eia.gov/opendata/bulk/INTL.zip",
       "citation": "U.S. Energy Information Administration, International Energy Statistics, https://www.eia.gov/international/data/world.",
-      "used_for": "Production of crude oil, natural gas and coal in public/data/production/eia-international.json (npm run data:eia)"
+      "used_for": "Production of crude oil, natural gas and coal in public/data/production/eia-international.json (npm run data:eia)",
+      "used_for_de": "Förderung von Rohöl, Erdgas und Kohle in public/data/production/eia-international.json (npm run data:eia)"
     }
   }
 }

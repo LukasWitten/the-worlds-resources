@@ -5,7 +5,8 @@
  * A scene is { story, elements, sources, meta }:
  *   story     the step list (project-1.schema.json, src/modules/story.js)
  *   elements  Map id → { kind: 'node' | 'line' | 'waypoint', coords, color, width, name, ends }
- *             ends: ids of a line's start and end node (a focused node also highlights its lines)
+ *             ends: ids of a line's start and end node (a focused node also highlights its lines;
+ *             lines without ends are only bright when the step focuses them)
  *   sources   Map id → { title, publisher, url }
  *   meta      title, subtitle, language, dataYear … of the project file
  *

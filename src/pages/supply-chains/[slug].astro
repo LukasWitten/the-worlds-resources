@@ -78,6 +78,11 @@ const jsonLd = [{
       {c.route}. Routes are schematic. Map: Natural Earth.
       <a href={chainHref(c.id)} class="ml-1 font-semibold">Open on the interactive map →</a>
     </p>
+    <p class="mb-8 -mt-5">
+      <a href={`/map#map?story=chain-${slug}&step=1`} class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-sm font-semibold !text-white !no-underline shadow-lg shadow-indigo-600/30">
+        <span aria-hidden="true">▶</span> Play the chain step by step
+      </a>
+    </p>
 
     <h2 id="overview">Overview</h2>
     <p>The chain has <strong>{c.steps.length} steps</strong> across <strong>{plural(c.countries.length, 'country', 'countries')}</strong>: {c.countryCodes.map((code, i) => <Fragment>{i === 0 ? '' : i === c.countryCodes.length - 1 ? ' and ' : ', '}{countryLink(code) ? <a href={countryLink(code)}>{countryName(code)}</a> : countryName(code)}</Fragment>)}. It starts at {list(c.starts.map(p => short(p.name)))} and leads to <a href={infrastructurePath(c.end.id)}>{c.end.name}</a>{c.beyond.length > 0 && <Fragment>, and from there on to {c.beyond.map((p, i) => <Fragment>{i > 0 && ', '}<a href={infrastructurePath(p.id)}>{short(p.name)}</a></Fragment>)}</Fragment>}.</p>

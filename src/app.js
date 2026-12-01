@@ -16,6 +16,9 @@ import { tradeView } from './modules/tradeView.js';
 import { storyPlayer } from './modules/storyPlayer.js';
 import { projectScene } from './modules/storyScene.js';
 import { mapStory, storyPagePath } from './modules/storyList.js';
+import { chainScene } from './modules/chainStory.js';
+import { SUPPLY_CHAINS } from './lib/featured.js';
+import { getEdgeColor } from './modules/colors.js';
 
 async function bootstrap() {
   console.log('[App] Initializing "The World\'s Resources" WebApp...');
@@ -68,6 +71,8 @@ async function bootstrap() {
   // Presentation mode (C1): curated stories from their project files
   storyPlayer.map = mapController;
   storyPlayer.addLoader(loadProjectStory);
+  storyPlayer.addLoader((id) => (id === TRADE_STORY ? tradeView.storyScene(mapState.get()) : null));
+  storyPlayer.addLoader(loadChainStory);
   storyPlayer.onStepChange = (step) => {
     const state = mapState.get();
     if (state.story === storyPlayer.storyId && state.step !== step) mapState.set({ step }, { history: 'replace' });
@@ -144,7 +149,7 @@ function normalizeMapState(state) {
   next.depth = null;
   next.year = null;
   // Story playback (C1): a known story, from step 1; it takes over the map, so no place is open
-  if (next.story && !isKnownStory(next.story)) next.story = null;
+  if (next.story && !isKnownStory(next.story, next)) next.story = null;
   if (next.story) {
     next.step = Number.isInteger(next.step) && next.step >= 1 ? next.step : 1;
     next.feature = null;
@@ -162,12 +167,16 @@ function onMapStateChange(state, changed) {
   // Story playback: open, step or close; choosing another view ends the story
   if (changed.includes('story')) {
     if (state.story) {
-      inspector.hide();
+      // Silent: closing the export panel would otherwise end the view it belongs to
+      inspector.hide({ notify: false });
+      mapController.highlightChain(null);
       storyPlayer.open(state.story, state.step).then(ok => {
         if (!ok && mapState.get().story === state.story) mapState.set({ story: null, step: null }, { history: 'replace' });
       });
     } else {
       storyPlayer.close({ notify: false });
+      // Back to the view the story was started from (the export/import panel was hidden)
+      if (state.view === 'trade' && state.country) tradeView.render(state);
     }
   } else if (state.story && filterChanged) {
     mapState.set({ story: null, step: null }, { history: 'replace' });
@@ -205,9 +214,28 @@ function onMapStateChange(state, changed) {
   if (filterChanged && state.view === 'trade' && !state.country && changed.includes('view')) mapController.focusWorld();
 }
 
-/** Stories the map can play: curated project files (storyList.js). */
-function isKnownStory(id) {
+/** Story id of the export/import view's auto-story (needs view=trade and a country). */
+const TRADE_STORY = 'trade';
+/** Story ids of the curated supply chains: chain-<slug of /supply-chains/<slug>>. */
+const chainOf = (id) => (id?.startsWith('chain-') ? SUPPLY_CHAINS.find(c => `chain-${c.slug}` === id) : null);
+
+/** Stories the map can play: curated project files (storyList.js), the trade view's auto-story, supply chains. */
+function isKnownStory(id, state) {
+  if (id === TRADE_STORY) return state.view === 'trade' && Boolean(state.country);
+  if (chainOf(id)) return Boolean(dataService.getFeatureById(chainOf(id).id));
   return Boolean(mapStory(id));
+}
+
+/** Scene of a curated supply chain, told from its sources to the place it ends at. */
+function loadChainStory(storyId) {
+  const entry = chainOf(storyId);
+  if (!entry) return null;
+  const scene = chainScene(supplyChain.getChain(entry.id), {
+    title: entry.title,
+    colorOf: (f) => (f.geometry?.type === 'Point' ? goods.color(f.properties.resource) : getEdgeColor(f))
+  });
+  if (scene) scene.pageHref = () => `/supply-chains/${entry.slug}`;
+  return scene;
 }
 
 /** Scene of a curated story: its project file, coloured from the goods catalogue. */

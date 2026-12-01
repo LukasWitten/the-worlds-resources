@@ -80,3 +80,47 @@ test('every curated story file exists and is known on the map in each language',
   }
   assert.equal(mapStory('unknown'), null);
 });
+
+import { tradeScene, countryId, arcId } from '../src/modules/tradeStory.js';
+import { chainScene } from '../src/modules/chainStory.js';
+
+test('the auto-story of the export view becomes a scene with countries and bundled arcs', () => {
+  const profile = {
+    meta: { country: 'CL', year: 2024 },
+    totals: { exportUsd: 9e10 },
+    top: { export: ['copper'] },
+    exports: [{ good: 'copper', N: 0.5, G: 0.3, rank: 1, partners: [['CN', 5e9, 0.5], ['ZZ', 1e9, 0.1], ['US', 2e9, 0.2]] }]
+  };
+  const anchors = { CL: [-71, -33], CN: [116, 40], US: [-77, 39] };
+  const scene = tradeScene(profile, { anchor: c => anchors[c], name: c => c, label: g => g, color: () => '#f97316' });
+  assert.ok(scene.elements.has(countryId('CN')));
+  assert.equal(scene.elements.has(countryId('ZZ')), false, 'rest of the world is not a country');
+  const arc = scene.elements.get(arcId('copper', 'CL', 'CN'));
+  assert.equal(arc.kind, 'line');
+  assert.deepEqual(arc.coords[0], [-71, -33]);
+  assert.equal(arc.ends, undefined, 'arcs light up only in their own step');
+  for (const step of scene.story.steps) {
+    assert.deepEqual(step.sourceIds, ['baci']);
+    for (const id of step.reveal) assert.ok(scene.elements.has(id), id);
+  }
+  assert.equal(scene.meta.title, 'What CL exports');
+});
+
+test('a supply chain becomes a story from its sources to its end, then the whole chain', () => {
+  const pt = (id, c, extra = {}) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: c }, properties: { id, name: id.toUpperCase(), summary: `About ${id}`, ...extra } });
+  const ln = (id, a, b, coords) => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { id, name: id, from_node_id: a, to_node_id: b, source: { name: 'Operator', url: 'https://example.org/a' } } });
+  const chain = {
+    upstream: [[ln('r2', 'b', 'c', [[5, 0], [10, 0]])], [pt('b', [5, 0])], [ln('r1', 'a', 'b', [[0, 0], [5, 0]])], [pt('a', [0, 0])]],
+    selected: pt('c', [10, 0]),
+    downstream: []
+  };
+  const scene = chainScene(chain, { title: 'Test chain' });
+  const steps = scene.story.steps;
+  assert.deepEqual(steps.map(s => s.reveal), [['a', 'r1'], ['b', 'r2'], ['c'], []]);
+  assert.equal(steps[0].title, 'A');
+  assert.equal(steps[0].text, 'About a');
+  assert.deepEqual(steps[0].sourceIds, ['https://example.org/a']);
+  assert.equal(scene.sources.get('https://example.org/a').publisher, 'Operator');
+  assert.equal(steps.at(-1).title, 'Test chain');
+  assert.match(steps.at(-1).text, /3 places and 2 routes/);
+});

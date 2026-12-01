@@ -20,3 +20,10 @@ test('a source label replaces "data"', () => {
   assert.match(c.text, /\(source: Operator, 2024; CC BY 4\.0\)\.$/);
   assert.match(c.bibtex, /note {9}= \{Source: Operator, 2024\./);
 });
+
+test('a named author without data (insights)', () => {
+  const c = citation({ title: 'An article', path: '/insights/an-article', author: 'Jane Doe', year: 2026 });
+  assert.equal(c.text, "Jane Doe (2026). An article. The World's Resources. https://www.theworldsresources.org/insights/an-article (CC BY 4.0).");
+  assert.match(c.bibtex, /author {7}= \{Jane Doe\},/);
+  assert.match(c.bibtex, /note {9}= \{License: CC BY 4\.0\}/);
+});

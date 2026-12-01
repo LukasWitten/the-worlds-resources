@@ -98,3 +98,16 @@ function chainEmbed(slug) {
     path: supplyChainPath(slug)
   };
 }
+
+/**
+ * The embed card of a page path (/countries/germany, /resources/lithium …), for
+ * <MapView> in insights. Throws for a path without an embed, so a typo fails the build.
+ */
+export function embedForPage(path) {
+  const clean = decodeURIComponent(path).replace(/\/$/, '');
+  const match = allEmbeds().find(e => `/${e.kind}/${e.slug}` === clean);
+  if (!match) {
+    throw new Error(`<MapView page="${path}">: no map for this page. Use the path of a country, resource, route, infrastructure or supply chain page, e.g. /countries/germany.`);
+  }
+  return match.build();
+}

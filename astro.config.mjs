@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import mdx from '@astrojs/mdx';
 import { ALTERNATES } from './src/lib/site.js';
 import { DATASETS } from './src/modules/datasets.js';
 import { STORIES, storyPath } from './src/lib/stories.js';
 import { noindexInfrastructurePaths } from './src/lib/infrastructure.js';
+import { publishedInsightPages } from './src/lib/insightRules.js';
 
 // Reuse the production security headers from vercel.json for `astro preview`, so the Content-Security-Policy is tested locally before deploying.
 // Only the site-wide rule: the preview server cannot match paths, and rules for single paths
@@ -29,6 +31,9 @@ const STORY_MODIFIED = Object.fromEntries(STORIES.flatMap(({ id, files }) => Obj
   JSON.parse(readFileSync(new URL(`./public/data/stories/${file}`, import.meta.url), 'utf-8')).meta.modified
 ])));
 
+// Published insights (src/content/insights): last change and language versions
+const INSIGHTS = publishedInsightPages(new URL('./src/content/insights/', import.meta.url));
+
 export default defineConfig({
   site: 'https://www.theworldsresources.org',
   // /map, /sources … without trailing slash; Vercel serves map.html as /map (cleanUrls)
@@ -37,13 +42,15 @@ export default defineConfig({
     format: 'file'
   },
   integrations: [
+    mdx(),
     sitemap({
       filter: (page) => !page.endsWith('/404') && !new URL(page).pathname.startsWith('/embed/') && !NOINDEX.has(new URL(page).pathname.replace(/\/$/, '')),
       serialize(item) {
         const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
         if ((DATA_PAGES.has(path) || path.startsWith('/infrastructure/')) && dataUpdated) item.lastmod = dataUpdated;
         if (STORY_MODIFIED[path]) item.lastmod = STORY_MODIFIED[path];
-        const alternates = ALTERNATES[path];
+        if (INSIGHTS[path]?.lastmod) item.lastmod = INSIGHTS[path].lastmod;
+        const alternates = ALTERNATES[path] || (INSIGHTS[path]?.alternates.length ? INSIGHTS[path].alternates : null);
         if (alternates) {
           item.links = alternates.map(({ lang, path: altPath }) => ({
             lang,

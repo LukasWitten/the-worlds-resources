@@ -21,18 +21,20 @@ const bib = (s) => s.replace(/[\\{}]/g, '').replace(/([&%$#_])/g, '\\$1');
  * @param {string} page.data   the data behind the page, e.g. "CEPII BACI 2024"
  * @param {string} [page.dataLabel] word before the data: 'data' (default) or 'source'
  * @param {number} [page.year] citation year (default: build year)
+ * @param {string} [page.author] named author (insights); default: the site's contributors
  */
-export function citation({ title, path, data, dataLabel = 'data', year = new Date().getFullYear() }) {
+export function citation({ title, path, data, dataLabel = 'data', year = new Date().getFullYear(), author = AUTHOR }) {
   const url = absoluteUrl(path);
-  const text = `${AUTHOR} (${year}). ${title}. ${SITE.name}. ${url} (${dataLabel}: ${data}; CC BY 4.0).`;
+  const label = dataLabel.charAt(0).toUpperCase() + dataLabel.slice(1);
+  const text = `${author} (${year}). ${title}. ${SITE.name}. ${url} (${data ? `${dataLabel}: ${data}; ` : ''}CC BY 4.0).`;
   const bibtex = [
     `@misc{${bibKey(path)},`,
-    `  author       = {{${bib(AUTHOR)}}},`,
+    `  author       = {${author === AUTHOR ? `{${bib(author)}}` : bib(author)}},`,
     `  title        = {${bib(title)}},`,
     `  year         = {${year}},`,
     `  howpublished = {${bib(SITE.name)}},`,
     `  url          = {${url}},`,
-    `  note         = {${dataLabel.charAt(0).toUpperCase() + dataLabel.slice(1)}: ${bib(data)}. License: CC BY 4.0}`,
+    `  note         = {${data ? `${label}: ${bib(data)}. ` : ''}License: CC BY 4.0}`,
     '}'
   ].join('\n');
   return { text, bibtex, url };

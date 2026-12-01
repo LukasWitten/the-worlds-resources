@@ -7,12 +7,13 @@
  */
 import { absoluteUrl } from '../lib/site.js';
 
-const { title, path } = Astro.props;
+const { title, path, lang = 'en' } = Astro.props;
+const de = lang === 'de';
 const url = absoluteUrl(path);
 const u = encodeURIComponent(url);
 const t = encodeURIComponent(title);
 const links = [
-  { label: 'E-mail', href: `mailto:?subject=${t}&body=${u}` },
+  { label: de ? 'E-Mail' : 'E-mail', href: `mailto:?subject=${t}&body=${u}` },
   { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
   { label: 'Bluesky', href: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${title} ${url}`)}` },
   { label: 'X', href: `https://x.com/intent/post?text=${t}&url=${u}` },
@@ -20,9 +21,9 @@ const links = [
 ];
 const button = 'inline-block rounded-lg border border-slate-700 px-3 py-1.5 !text-slate-200 !no-underline hover:border-slate-500 hover:!text-white';
 ---
-<h2 id="share">Share this page</h2>
+<h2 id="share">{de ? 'Diese Seite teilen' : 'Share this page'}</h2>
 <ul class="!list-none !pl-0 flex flex-wrap gap-2 text-sm">
-  <li class="hidden" data-web-share-item><button type="button" class={button} data-web-share data-share-title={title} data-share-url={url}>Share…</button></li>
+  <li class="hidden" data-web-share-item><button type="button" class={button} data-web-share data-share-title={title} data-share-url={url}>{de ? 'Teilen…' : 'Share…'}</button></li>
   {links.map(l => <li><a href={l.href} target="_blank" rel="noopener noreferrer" class={button}>{l.label}</a></li>)}
-  <li class="hidden" data-copy-item><button type="button" class={button} data-copy-text={url}>Copy link</button></li>
+  <li class="hidden" data-copy-item><button type="button" class={button} data-copy-text={url}>{de ? 'Link kopieren' : 'Copy link'}</button></li>
 </ul>

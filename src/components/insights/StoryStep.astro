@@ -1,0 +1,28 @@
+---
+/**
+ * <StoryStep story="lebkuchen" step={3} /> in an insight: one step of a curated
+ * story (map image, text, legend, sources) as on the story page, with a link to
+ * the step there. `step` is the number (1-based) or the step id from the project file.
+ * German articles (/de/…) use the German version of the story when there is one.
+ */
+import StoryStepBody from '../StoryStepBody.astro';
+import { STORIES, loadStory, storyPath, storyText } from '../../lib/stories.js';
+
+const { story: id, step: which } = Astro.props;
+const known = STORIES.find(s => s.id === id);
+if (!known) throw new Error(`<StoryStep story="${id}">: no such story. Known: ${STORIES.map(s => s.id).join(', ')}`);
+const wanted = Astro.url.pathname.startsWith('/de/') ? 'de' : 'en';
+const lang = known.files[wanted] ? wanted : 'en';
+const story = loadStory(id, lang);
+const step = story.steps.find(s => s.id === which || s.number === Number(which));
+if (!step) throw new Error(`<StoryStep story="${id}" step="${which}">: no such step (1–${story.steps.length} or a step id)`);
+const t = storyText(lang);
+const path = storyPath(id, lang);
+---
+<aside class="my-8 rounded-xl border border-slate-800 bg-cardbg/40 p-4 sm:p-5" aria-label={`${t.step} ${step.number}: ${step.title}`} lang={lang === wanted ? undefined : lang}>
+  <p class="!mb-3 text-sm">
+    <span class="block text-xs uppercase tracking-wider font-semibold text-amber-300 mb-1">{story.meta.title} · {t.step} {step.number}/{story.steps.length}</span>
+    <a href={`${path}#${step.anchor}`} class="text-base font-semibold">{step.title}</a>
+  </p>
+  <StoryStepBody step={step} t={t} sourceBase={path} />
+</aside>

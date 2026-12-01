@@ -13,6 +13,9 @@ import { supplyChain } from './modules/supplyChain.js';
 import { DATASETS, GOODS_PATH } from './modules/datasets.js';
 import { loadPageIndex } from './modules/pages.js';
 import { tradeView } from './modules/tradeView.js';
+import { storyPlayer } from './modules/storyPlayer.js';
+import { projectScene } from './modules/storyScene.js';
+import { mapStory, storyPagePath } from './modules/storyList.js';
 
 async function bootstrap() {
   console.log('[App] Initializing "The World\'s Resources" WebApp...');
@@ -61,6 +64,15 @@ async function bootstrap() {
   inspector.onSheetChange = () => setTimeout(() => {
     if (mapState.get().view === 'trade') tradeView.refocus();
   }, 320);
+
+  // Presentation mode (C1): curated stories from their project files
+  storyPlayer.map = mapController;
+  storyPlayer.addLoader(loadProjectStory);
+  storyPlayer.onStepChange = (step) => {
+    const state = mapState.get();
+    if (state.story === storyPlayer.storyId && state.step !== step) mapState.set({ step }, { history: 'replace' });
+  };
+  storyPlayer.onClose = () => mapState.set({ story: null, step: null });
 
   // 4. Initial Render
   mapState.normalize = normalizeMapState;
@@ -128,11 +140,17 @@ function normalizeMapState(state) {
     }
     next.direction = null;
   }
-  // Reserved for the product view and for story playback (stage C1)
+  // Reserved for the product view
   next.depth = null;
   next.year = null;
-  next.story = null;
-  next.step = null;
+  // Story playback (C1): a known story, from step 1; it takes over the map, so no place is open
+  if (next.story && !isKnownStory(next.story)) next.story = null;
+  if (next.story) {
+    next.step = Number.isInteger(next.step) && next.step >= 1 ? next.step : 1;
+    next.feature = null;
+  } else {
+    next.step = null;
+  }
   if (next.feature && !dataService.getFeatureById(next.feature)) next.feature = null;
   return next;
 }
@@ -140,6 +158,22 @@ function normalizeMapState(state) {
 /** Single place where a change of the map state reaches map, sidebar and inspector. */
 function onMapStateChange(state, changed) {
   const filterChanged = changed.some(key => key === 'view' || key === 'good' || key === 'country' || key === 'direction');
+
+  // Story playback: open, step or close; choosing another view ends the story
+  if (changed.includes('story')) {
+    if (state.story) {
+      inspector.hide();
+      storyPlayer.open(state.story, state.step).then(ok => {
+        if (!ok && mapState.get().story === state.story) mapState.set({ story: null, step: null }, { history: 'replace' });
+      });
+    } else {
+      storyPlayer.close({ notify: false });
+    }
+  } else if (state.story && filterChanged) {
+    mapState.set({ story: null, step: null }, { history: 'replace' });
+  } else if (state.story && changed.includes('step') && storyPlayer.isOpen && state.step !== storyPlayer.index + 1) {
+    storyPlayer.goTo(state.step - 1);
+  }
 
   // Export view: markers, arcs and country panel come from tradeView; it also clears them when left
   if (filterChanged) tradeView.render(state);
@@ -169,6 +203,22 @@ function onMapStateChange(state, changed) {
 
   if (filterChanged && !state.feature && state.view !== 'trade') focusView(state);
   if (filterChanged && state.view === 'trade' && !state.country && changed.includes('view')) mapController.focusWorld();
+}
+
+/** Stories the map can play: curated project files (storyList.js). */
+function isKnownStory(id) {
+  return Boolean(mapStory(id));
+}
+
+/** Scene of a curated story: its project file, coloured from the goods catalogue. */
+async function loadProjectStory(storyId) {
+  const entry = mapStory(storyId);
+  if (!entry) return null;
+  const res = await fetch(entry.path);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const scene = projectScene(await res.json(), (good) => goods.color(good));
+  scene.pageHref = (step) => `${storyPagePath(entry.id, entry.lang)}#step-${step}`;
+  return scene;
 }
 
 /** Wait until the map has its final size after a section switch, then fly to the open feature. */

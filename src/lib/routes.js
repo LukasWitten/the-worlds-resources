@@ -8,11 +8,11 @@
  */
 
 import { loadData, readPublicJson } from './data.js';
-import { countryName, infrastructurePath, TYPE_GROUPS, TYPE_GROUPS_DE } from './infrastructure.js';
+import { countryName, infrastructurePath, chainLink, nameDe, TYPE_GROUPS, TYPE_GROUPS_DE } from './infrastructure.js';
 import { countryNameDe, slugDe } from './i18n.js';
 import { countrySlug, countryLink } from './countries.js';
 import { resourceForGood, resourcePath } from './resources.js';
-import { SUPPLY_CHAINS, supplyChainPath } from './featured.js';
+import { SUPPLY_CHAINS } from './featured.js';
 
 export const ROUTE_YEAR = 2024;
 const MIN_VALUE = 1e9;
@@ -115,10 +115,10 @@ export function routeEntry(slug, lang = 'en') {
   if (route.corridor) {
     const features = [...route.corridor.ids].map(id => dataService.getFeatureById(id)).filter(Boolean).map(f => f.properties);
     corridor = {
-      groups: TYPE_GROUPS.map(([type, heading]) => ({ heading: de ? TYPE_GROUPS_DE[type] : heading, items: features.filter(p => p.type === type).map(p => ({ name: p.name, path: infrastructurePath(p.id) })) })).filter(g => g.items.length),
+      groups: TYPE_GROUPS.map(([type, heading]) => ({ heading: de ? TYPE_GROUPS_DE[type] : heading, items: features.filter(p => p.type === type).map(p => ({ name: de ? nameDe(p) : p.name, path: infrastructurePath(p.id, lang) })) })).filter(g => g.items.length),
       count: features.length,
       ids: [...route.corridor.ids],
-      chains: SUPPLY_CHAINS.filter(c => route.corridor.ids.has(c.id)).map(c => ({ title: c.title, path: supplyChainPath(c.slug) }))
+      chains: SUPPLY_CHAINS.filter(c => route.corridor.ids.has(c.id)).map(c => chainLink(c, lang))
     };
   }
 

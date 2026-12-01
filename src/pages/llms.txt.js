@@ -44,6 +44,8 @@ German versions of the data pages, with the same figures and sources, written fr
 ${link('Länder', '/de/laender', `German country pages at /de/laender/<German name>, e.g. ${absoluteUrl(countryPath('DE', 'de'))}; the ISO code also works: /de/laender/de`)}
 ${link('Rohstoffe', '/de/rohstoffe', 'German resource pages: ' + RESOURCES.map(r => absoluteUrl(resourcePath(r.slug, 'de'))).join(', '))}
 ${link('Handelsrouten', '/de/routen', 'German trade route pages at /de/routen/<origin>-<destination>-<resource>, e.g. /de/routen/norwegen-deutschland-erdgas')}
+${link('Infrastruktur', '/de/infrastruktur', 'German pages of every place and route at /de/infrastruktur/<place-id> (same id as in English); facts and supply chain in German, descriptions only where a reviewed German text exists')}
+${link('Lieferketten', '/de/lieferketten', 'the curated supply chains in German at /de/lieferketten/<slug> (same slug as in English)')}
 ${link('Geschichten', '/de/geschichten', 'the stories in German')}
 
 ## Supply chains

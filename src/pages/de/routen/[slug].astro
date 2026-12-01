@@ -6,9 +6,6 @@
  * (aus den USA, in die Schweiz, für den Iran), nie im Genitiv. Sätze mit mehreren
  * Ausdrücken entstehen als fertige Zeichenketten (Astro lässt Leerzeichen zwischen
  * zwei Ausdrücken weg).
- *
- * Orte und Leitungen des Korridors verlinken vorerst auf die englischen Seiten;
- * die Lieferketten folgen mit DE.4.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CitePage from '../../../components/CitePage.astro';
@@ -107,14 +104,13 @@ const download = routeDownload(r.slug);
     {r.corridor && (
       <Fragment>
         <h2 id="karte">Auf der Karte</h2>
-        <p>{`Diese Route ist auf der Karte über ${r.corridor.count} ${r.corridor.count === 1 ? 'Ort oder Leitung' : 'Orte und Leitungen'} erfasst, jeweils mit eigener Seite und Quelle.`}</p>
+        <p>{`Diese Route ist auf der Karte über ${r.corridor.count} ${r.corridor.count === 1 ? 'Ort oder Leitung' : 'Orte und Leitungen'} erfasst, jeweils mit eigener Seite und Quelle.`}{r.corridor.chains.length > 0 && <Fragment>{r.corridor.chains.length === 1 ? ' Kuratierte Lieferkette auf diesem Weg: ' : ' Kuratierte Lieferketten auf diesem Weg: '}{r.corridor.chains.map((c, i) => <Fragment>{i > 0 && ', '}<a href={c.path}>{c.title}</a></Fragment>)}.</Fragment>}</p>
         {r.corridor.groups.map(g => (
           <Fragment>
             <h3>{g.heading}</h3>
-            <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">{g.items.map(i => <li><a href={i.path} hreflang="en">{i.name}</a></li>)}</ul>
+            <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">{g.items.map(i => <li><a href={i.path}>{i.name}</a></li>)}</ul>
           </Fragment>
         ))}
-        <p class="text-xs text-slate-400">Die Seiten zu Orten und Leitungen gibt es bisher nur auf Englisch.</p>
       </Fragment>
     )}
 

@@ -10,6 +10,8 @@ import { STORIES, storyAlternates } from './stories.js';
 import { countriesWithPages, countryPath } from './countries.js';
 import { RESOURCES, resourcePath } from './resources.js';
 import { allRoutes, routeHref } from './routes.js';
+import { allInfrastructure, infrastructurePath, isIndexable } from './infrastructure.js';
+import { SUPPLY_CHAINS, supplyChainPath, hasGermanText } from './featured.js';
 
 const pair = (en, de) => [{ lang: 'en', path: en }, { lang: 'de', path: de }];
 
@@ -27,7 +29,13 @@ const groups = [
   pair('/resources', '/de/rohstoffe'),
   ...RESOURCES.map(r => pair(resourcePath(r.slug), resourcePath(r.slug, 'de'))),
   pair('/routes', '/de/routen'),
-  ...allRoutes().map(r => pair(routeHref(r), routeHref(r, 'de')))
+  ...allRoutes().map(r => pair(routeHref(r), routeHref(r, 'de'))),
+  pair('/infrastructure', '/de/infrastruktur'),
+  pair('/supply-chains', '/de/lieferketten'),
+  // Place and chain pages pair up only once both are indexed (the German one needs the owner's German text)
+  ...allInfrastructure().map(f => f.properties).filter(p => isIndexable(p) && isIndexable(p, 'de'))
+    .map(p => pair(infrastructurePath(p.id), infrastructurePath(p.id, 'de'))),
+  ...SUPPLY_CHAINS.filter(hasGermanText).map(c => pair(supplyChainPath(c.slug), supplyChainPath(c.slug, 'de')))
 ];
 
 /** path → [{ lang, path }] of every language version, including the page itself. */

@@ -5,8 +5,7 @@
  * mit deutschen Vorlagensätzen. Länder stehen nur im Nominativ oder in den Formen aus
  * src/lib/i18n.js (vor den USA), nie im Genitiv. Jede Zahl nennt Jahr und Quelle.
  *
- * Infrastruktur und Karte verlinken vorerst auf die englischen Seiten
- * (hreflang="en"); die Lieferketten folgen mit DE.4.
+ * Die interaktive Karte verlinkt vorerst auf Englisch (hreflang="en").
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Editorial from '../../../components/Editorial.astro';
@@ -174,6 +173,13 @@ const download = resourceDownload(slug);
       </Fragment>
     )}
 
+    {r.chains.length > 0 && (
+      <Fragment>
+        <h2 id="lieferketten">Lieferketten</h2>
+        <ul>{r.chains.map(ch => <li><a href={ch.path}>{ch.title}</a>{ch.route && <span class="text-slate-400">{` (${ch.route})`}</span>}</li>)}</ul>
+      </Fragment>
+    )}
+
     {r.infrastructure.length > 0 && (
       <Fragment>
         <h2 id="infrastruktur">Infrastruktur auf der Karte</h2>
@@ -182,11 +188,11 @@ const download = resourceDownload(slug);
           <Fragment>
             <h3>{g.heading}</h3>
             <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
-              {g.items.map(i => <li><a href={i.path} hreflang="en">{i.name}</a>{i.country && <span class="text-slate-400 ml-1.5">{i.country}</span>}</li>)}
+              {g.items.map(i => <li><a href={i.path}>{i.name}</a>{i.country && <span class="text-slate-400 ml-1.5">{i.country}</span>}</li>)}
             </ul>
           </Fragment>
         ))}
-        <p class="text-xs text-slate-400">Die Seiten zu Orten und Leitungen und die Karte gibt es bisher nur auf Englisch.</p>
+        <p class="text-xs text-slate-400">Die interaktive Karte gibt es bisher nur auf Englisch.</p>
       </Fragment>
     )}
 

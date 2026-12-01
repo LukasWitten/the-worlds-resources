@@ -34,3 +34,22 @@ Die deutschen Seiten (`/de/laender/…`, später `/de/rohstoffe/…`) zeigen den
 - Datei: `de/countries/<englischer-slug>.md` bzw. `de/resources/<englischer-slug>.md`, also mit dem **englischen** Slug (z. B. `de/countries/germany.md` für `/de/laender/deutschland`).
 - Gleiche Pflichtfelder wie oben; veröffentlicht wird ebenfalls erst mit `reviewed_by` und `reviewed_at`.
 - Ohne deutsche Datei fehlt der Abschnitt auf der deutschen Seite, auch wenn es den englischen Text gibt.
+
+## Deutsche Texte für Orte und Lieferketten
+
+Die Seiten `/de/infrastruktur/<id>` und `/de/lieferketten/<slug>` (DE.4) bauen Eckdaten, Lieferkette, Karte und Quellen aus den Daten. Die Texte kommen nicht aus Markdown-Dateien, sondern aus optionalen deutschen Feldern direkt neben den englischen. Sie sind geprüfter Text des Eigentümers, keine Maschinenübersetzung.
+
+**Orte und Routen** (GeoJSON unter `public/data/geojson/…`, Liste in `GERMAN_FIELDS` in `src/lib/infrastructure.js`):
+
+| Feld | Deutsche Fassung von | Auf der Seite |
+|---|---|---|
+| `name_de` | `name` | Überschrift, Links (sonst der englische oder örtliche Name) |
+| `summary_de` | `summary` | Einleitung, Beschreibung im Suchergebnis, Einbettung |
+| `description_de` | `description` | Abschnitt „Beschreibung“ |
+| `aha_moment_de` (`title`, `explanation`, `everyday_impact`) | `aha_moment` | eigener Abschnitt, „Im Alltag:“ |
+| `consumer_products_de` | `consumer_products` | „Was daraus wird“ |
+| `capacity_de`, `region_de`, `flow_direction_de` | `capacity`, `region`, `flow_direction` | Eckdaten |
+
+Fehlt ein Feld, fehlt der Abschnitt bzw. die Zeile. Die Seite wird erst indexiert (und mit der englischen Seite per hreflang verbunden), wenn `summary_de`, `description_de` und `aha_moment_de` zusammen mindestens 40 Wörter haben, wie auf Englisch. Bis dahin verweist sie auf die englische Seite.
+
+**Kuratierte Lieferketten** (`src/lib/featured.js`): `title_de`, `question_de` und `route_de`. Ohne `title_de` steht ein Titel aus den Daten da („Lieferkette Rohöl: Shell Rheinland“); erst mit `title_de` und `question_de` wird die Seite indexiert. Die Kurzbeschreibung jedes Schritts ist `summary_de` des jeweiligen Orts.

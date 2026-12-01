@@ -11,9 +11,9 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadData, readPublicJson } from './data.js';
-import { countryName, infrastructurePath, TYPE_LABELS, TYPE_LABELS_DE } from './infrastructure.js';
+import { countryName, infrastructurePath, chainLink, nameDe, TYPE_LABELS, TYPE_LABELS_DE } from './infrastructure.js';
 import { resourceForGood, resourcePath } from './resources.js';
-import { SUPPLY_CHAINS, supplyChainPath } from './featured.js';
+import { SUPPLY_CHAINS } from './featured.js';
 import { countryNameDe, slugDe } from './i18n.js';
 
 export const TRADE_YEAR = 2024;
@@ -100,13 +100,13 @@ export function countryEntry(code, lang = 'en') {
   const infrastructure = dataService.getAllFeatures()
     .map(f => f.properties)
     .filter(p => p.country === code)
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map(p => ({ name: p.name, path: infrastructurePath(p.id), type: (de ? TYPE_LABELS_DE : TYPE_LABELS)[p.type] || p.type, good: goods.label(p.resource, lang) }));
+    .sort((a, b) => (de ? nameDe(a).localeCompare(nameDe(b), 'de') : a.name.localeCompare(b.name)))
+    .map(p => ({ name: de ? nameDe(p) : p.name, path: infrastructurePath(p.id, lang), type: (de ? TYPE_LABELS_DE : TYPE_LABELS)[p.type] || p.type, good: goods.label(p.resource, lang) }));
 
   const chains = SUPPLY_CHAINS.filter(c => {
     const chain = supplyChain.getChain(c.id);
     return chain && supplyChain.features(chain).some(f => f.properties.country === code);
-  }).map(c => ({ title: c.title, route: c.route, path: supplyChainPath(c.slug) }));
+  }).map(c => chainLink(c, lang));
 
   return {
     code,

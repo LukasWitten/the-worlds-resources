@@ -24,6 +24,8 @@ const DE_PATHS = {
   '/countries': '/de/laender',
   '/resources': '/de/rohstoffe',
   '/routes': '/de/routen',
+  '/infrastructure': '/de/infrastruktur',
+  '/supply-chains': '/de/lieferketten',
   '/methodology': '/de/methodik',
   '/sources': '/de/quellen',
   '/about': '/de/ueber-uns',

@@ -7,6 +7,7 @@
 ## Offene Punkte
 
 ### Daten & Ressourcen
+- [ ] **Deutsche Texte für Orte und Lieferketten (Eigentümer):** Die Seiten `/de/infrastruktur/<id>` und `/de/lieferketten/<slug>` (DE.4) sind gebaut, aber `noindex`, bis die deutschen Felder gefüllt sind: `summary_de`, `description_de`, `aha_moment_de` (zusammen ≥ 40 Wörter) und optional `name_de`, `consumer_products_de`, `capacity_de`, `region_de`, `flow_direction_de` an den 132 Orten und Routen; `title_de` und `question_de` (optional `route_de`) an den 5 kuratierten Lieferketten in `src/lib/featured.js`. Anleitung: `src/content/editorial/README.md`.
 
 ### Rechtliches & Datenschutz
 

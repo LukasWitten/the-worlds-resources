@@ -8,7 +8,7 @@
 import { countriesWithPages, countryEntry, countryPath, money, share, inText, lowerLabel } from './countries.js';
 import { RESOURCES, resourceEntry, resourcePath, resourceForGood, pct } from './resources.js';
 import { allRoutes, routeEntry, routeHref } from './routes.js';
-import { deCountry, deFrom, deTo, dePlural, money as moneyIn, share as shareIn } from './i18n.js';
+import { deCountry, deFrom, deTo, deIn, dePlural, money as moneyIn, share as shareIn } from './i18n.js';
 import { allInfrastructure, infrastructureEntry, infrastructurePath, infrastructureImage } from './infrastructure.js';
 import { SUPPLY_CHAINS, supplyChainPath } from './featured.js';
 import { supplyChainEntry } from './infrastructure.js';
@@ -21,7 +21,7 @@ const lower = lowerLabel;
 const poss = (name) => (name.endsWith('s') ? `${name}'` : `${name}'s`);
 
 /**
- * German embeds (/embed/de/<laender|rohstoffe|routen>/<German slug>, docs/b4-de-plan.md DE.6):
+ * German embeds (/embed/de/<laender|rohstoffe|routen|infrastruktur|lieferketten>/<German slug>, DE.6 and DE.4):
  * the path follows the German page, so embedPath(page path) works for both languages.
  */
 export function allEmbedsDe() {
@@ -30,8 +30,40 @@ export function allEmbedsDe() {
   return [
     ...countriesWithPages().map(c => entry(countryPath(c.code, 'de'), () => countryEmbedDe(c.code))),
     ...RESOURCES.map(r => entry(resourcePath(r.slug, 'de'), () => resourceEmbedDe(r.slug))),
-    ...allRoutes().map(r => entry(routeHref(r, 'de'), () => routeEmbedDe(r.slug)))
+    ...allRoutes().map(r => entry(routeHref(r, 'de'), () => routeEmbedDe(r.slug))),
+    ...allInfrastructure().map(f => entry(infrastructurePath(f.properties.id, 'de'), () => infrastructureEmbedDe(f.properties.id))),
+    ...SUPPLY_CHAINS.map(c => entry(supplyChainPath(c.slug, 'de'), () => chainEmbedDe(c.slug)))
   ];
+}
+
+const stepsDe = (steps, countries) => `${steps} Schritte über ${countries} ${countries === 1 ? 'Land' : 'Länder'}`;
+
+/** German text only from the German fields; otherwise a sentence from the data. */
+function infrastructureEmbedDe(id) {
+  const e = infrastructureEntry(id, 'de');
+  const { p } = e;
+  const good = resourceForGood(p.resource)?.de.name || e.resourceLabel;
+  const what = `${e.typeLabel} für ${good}${p.country ? ` ${deIn(p.country)}` : ''}.`;
+  return {
+    title: e.name,
+    text: e.text.summary || `${what}${e.chainSize > 1 ? ` Lieferkette: ${stepsDe(e.steps.length, e.countries.length)}.` : ''}`,
+    image: infrastructureImage(id),
+    alt: `Karte: ${e.name} und die Lieferkette.`,
+    source: p.source?.name ? `${p.source.name}${p.source.year ? `, ${p.source.year}` : ''}` : 'kuratiert',
+    path: infrastructurePath(id, 'de')
+  };
+}
+
+function chainEmbedDe(slug) {
+  const c = supplyChainEntry(slug, 'de');
+  return {
+    title: c.title,
+    text: `${c.question ? `${c.question} ` : ''}${stepsDe(c.steps.length, c.countries.length)}${c.route ? `: ${c.route}` : ''}.`,
+    image: `/images/supply-chains/${slug}.svg`,
+    alt: c.route ? `Karte der Lieferkette: ${c.route}.` : `Karte der Lieferkette: ${c.title}.`,
+    source: `${c.sources.length} öffentliche Quellen`,
+    path: supplyChainPath(slug, 'de')
+  };
 }
 
 const moneyDe = (v) => moneyIn(v, 'de');

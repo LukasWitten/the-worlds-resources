@@ -1,0 +1,47 @@
+---
+/** Übersicht aller Orte und Routen der Karte, nach Art (deutsche Fassung von /infrastructure). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allInfrastructure, infrastructurePath, nameDe, TYPE_GROUPS, TYPE_GROUPS_DE } from '../../../lib/infrastructure.js';
+import { loadData, siteStats } from '../../../lib/data.js';
+import { countryNameDe, share } from '../../../lib/i18n.js';
+
+const { goods } = loadData();
+const stats = siteStats();
+const all = allInfrastructure().map(f => f.properties).sort((a, b) => nameDe(a).localeCompare(nameDe(b), 'de'));
+const groups = TYPE_GROUPS
+  .map(([type]) => ({ type, heading: TYPE_GROUPS_DE[type], items: all.filter(p => p.type === type) }))
+  .filter(g => g.items.length);
+---
+<BaseLayout
+  lang="de"
+  title="Infrastruktur"
+  description={`Alle ${stats.places} Orte und ${stats.routes} Routen der Karte: Ölfelder, Bergwerke, Häfen, Raffinerien, Pipelines, See-, Bahn- und Straßenwege, jeweils mit Eckdaten und Lieferkette.`}
+  breadcrumbs={[{ name: 'Infrastruktur', path: '/de/infrastruktur' }]}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Infrastruktur</h1>
+    <p class="lead">{`Jeder Ort und jede Route der Karte hat eine eigene Seite: was es ist, wer es betreibt, wie viel es umschlägt, woher der Rohstoff kommt und wohin er als Nächstes geht. ${stats.places} Orte und ${stats.routes} Routen; ${share(stats.sourcedPercent / 100, 'de')} davon nennen eine öffentliche Quelle.`}</p>
+
+    <nav aria-label="Auf dieser Seite" class="mb-10 rounded-xl border border-slate-800 bg-cardbg/60 p-5 text-sm">
+      <ul class="!list-none !pl-0 flex flex-wrap gap-x-4 gap-y-1 !space-y-0">
+        {groups.map(g => <li><a href={`#${g.type}`}>{g.heading}</a> <span class="text-slate-400">({g.items.length})</span></li>)}
+      </ul>
+    </nav>
+
+    {groups.map(g => (
+      <section aria-labelledby={g.type}>
+        <h2 id={g.type}>{g.heading}</h2>
+        <ul class="!list-none !pl-0 grid sm:grid-cols-2 gap-x-6 !space-y-0 gap-y-1.5 text-sm">
+          {g.items.map(p => (
+            <li>
+              <span class="story-dot" style={`background:${goods.color(p.resource)}`} aria-hidden="true"></span><a href={infrastructurePath(p.id, 'de')}>{nameDe(p)}</a>
+              <span class="text-slate-400 ml-1.5">{[goods.label(p.resource, 'de'), p.country && p.country !== 'INT' ? countryNameDe(p.country) : null].filter(Boolean).join(', ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p class="mt-10 text-sm text-slate-400">Orte ohne deutschen Namen stehen unter ihrem englischen oder örtlichen Namen. Ausführliche Beschreibungen gibt es bisher vor allem auf den englischen Seiten. Siehe auch <a href="/de/lieferketten">Lieferketten</a>, <a href="/de/rohstoffe">Rohstoffe</a> und <a href="/de/laender">Länder</a>.</p>
+  </div>
+</BaseLayout>

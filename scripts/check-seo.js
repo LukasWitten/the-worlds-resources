@@ -15,6 +15,10 @@
  *    ISO-code redirect (/countries/de → /countries/germany) and no other
  *    /countries/<xx> redirect exists (npm run data:redirects); the same for
  *    the German pages (/de/laender/de → /de/laender/deutschland)
+ *  - German versions (DE.4): every place and supply chain page has a German page
+ *    with a German preview image and embed; German pages link places and chains
+ *    in German (an English link must say hreflang="en"); a German place or chain
+ *    page without its own German text is noindex
  *
  * Usage: npm run build && npm run check:seo
  */
@@ -140,7 +144,15 @@ const pages = listHtml(DIST).map(file => {
     .map(([tag]) => ({ lang: attr(tag, 'hreflang'), href: attr(tag, 'href') }))
     .filter(a => a.lang);
 
-  return { where, noindex, alternates };
+  // Links from German pages to English place and chain pages (only allowed with hreflang="en")
+  const enEntityLinks = where.startsWith('/de/') || where === '/de'
+    ? [...html.matchAll(/<a\s[^>]*>/gi)].map(([tag]) => tag)
+      .filter(tag => /^\/(infrastructure|supply-chains)(\/|$)/.test(attr(tag, 'href') ?? '') && attr(tag, 'hreflang') !== 'en')
+      .map(tag => attr(tag, 'href'))
+    : [];
+  // German place and chain pages mark the note shown while their German text is missing
+  const noGermanText = /data-no-german-text/.test(html);
+  return { where, noindex, alternates, ogImage: metaContent('og:image'), enEntityLinks, noGermanText };
 });
 
 // 1b. hreflang --------------------------------------------------------------
@@ -159,6 +171,25 @@ for (const { where, noindex, alternates } of pages) {
     if (target.noindex) error(where, `hreflang ${a.lang} → ${a.href} is noindex`);
     if (!target.alternates.some(b => b.href === self)) error(where, `hreflang ${a.lang} → ${a.href} does not point back`);
   }
+}
+
+// 1c. German place and supply chain pages (docs/b4-de-plan.md DE.4) ----------
+const GERMAN_OF = [[/^\/infrastructure\/([^/]+)$/, '/de/infrastruktur/'], [/^\/supply-chains\/([^/]+)$/, '/de/lieferketten/']];
+for (const { where } of pages) {
+  for (const [pattern, dePrefix] of GERMAN_OF) {
+    const id = where.match(pattern)?.[1];
+    if (!id) continue;
+    const de = byPath.get(dePrefix + id);
+    if (!de) { error(where, `no German page ${dePrefix}${id}`); continue; }
+    const image = de.ogImage && new URL(de.ogImage).pathname;
+    if (!image?.startsWith('/og/de/') || !resolves(image)) error(de.where, `German preview image missing or not under /og/de/: ${image}`);
+    if (!resolves(`/embed${de.where}`)) error(de.where, `German embed /embed${de.where} is not built`);
+    // Without the owner's German text the page must not be indexed (same minimum content rule as English)
+    if (de.noGermanText && !de.noindex) error(de.where, 'indexed without German text (summary_de … or title_de and question_de)');
+  }
+}
+for (const { where, enEntityLinks } of pages) {
+  for (const href of enEntityLinks) error(where, `links the English page ${href}; link the German page or mark it hreflang="en"`);
 }
 
 // 2. Sitemap ----------------------------------------------------------------

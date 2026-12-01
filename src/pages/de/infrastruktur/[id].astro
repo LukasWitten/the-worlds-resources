@@ -1,0 +1,163 @@
+---
+/**
+ * Seite eines Orts oder einer Route auf Deutsch (/de/infrastruktur/<id>,
+ * docs/b4-de-plan.md DE.4): Eckdaten, Lieferkette und Karte wie auf
+ * /infrastructure/<id>, mit deutschen Vorlagen.
+ *
+ * Die Texte (Kurzbeschreibung, Beschreibung, „Warum es zählt“, Produkte,
+ * Kapazität, Region, Fließrichtung) kommen nur aus den deutschen Feldern der
+ * Daten (summary_de, description_de … in src/lib/infrastructure.js, GERMAN_FIELDS).
+ * Fehlt ein Feld, fehlt der Abschnitt; ohne genug deutschen Text ist die Seite
+ * noindex (gleiche Schwelle wie Englisch) und hat kein hreflang-Paar.
+ * Sätze mit mehreren Ausdrücken entstehen als fertige Zeichenketten.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CitePage from '../../../components/CitePage.astro';
+import Downloads from '../../../components/Downloads.astro';
+import { SITE, absoluteUrl } from '../../../lib/site.js';
+import { safeHttpUrl } from '../../../modules/html.js';
+import { allInfrastructure, curatedChainsWith, infrastructureEntry, infrastructurePath, infrastructureImage, mapHref } from '../../../lib/infrastructure.js';
+import { MAP_SIZE } from '../../../lib/staticMap.js';
+import { resourceForGood, resourcePath } from '../../../lib/resources.js';
+import { countryLink } from '../../../lib/countries.js';
+import { ogPath } from '../../../lib/ogImage.js';
+import { deIn } from '../../../lib/i18n.js';
+
+export function getStaticPaths() {
+  return allInfrastructure().map(f => ({ params: { id: f.properties.id } }));
+}
+
+const { id } = Astro.params;
+const e = infrastructureEntry(id, 'de');
+const { p, text } = e;
+const path = infrastructurePath(id, 'de');
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const sourceUrl = safeHttpUrl(p.source?.url);
+const partOf = curatedChainsWith(id, 'de');
+const resource = resourceForGood(p.resource);
+const countryHref = countryLink(p.country, 'de');
+const where = e.countryLabel;
+const Good = resource?.de.name || e.resourceLabel;
+
+// Wie auf Englisch: lange Namen ohne „(…)“ oder „– …“ am Ende, damit der Titel bei etwa 60 Zeichen bleibt
+const title = e.name.length > 40 ? e.name.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+–\s+[^–]+$/, '') : e.name;
+const countries = e.countries.length === 1 ? e.countries[0] : `${e.countries.length} Länder`;
+const chainText = e.chainSize > 1 ? `${e.steps.length} Schritte über ${countries}` : '';
+// Aus den Daten: „Raffinerie für Rohöl in Deutschland, Teil einer Lieferkette mit 7 Schritten über 4 Länder.“
+const what = `${e.typeLabel} für ${Good}${p.country ? ` ${deIn(p.country)}` : ''}`;
+const dataLead = `${what}${e.chainSize > 1 ? `, Teil einer Lieferkette mit ${e.steps.length} Schritten über ${countries}` : ''}.`;
+const description = (() => {
+  const full = text.summary ? `${what}. ${text.summary}` : dataLead;
+  return full.length <= 155 ? full : full.slice(0, 154).replace(/\s+\S*$/, '') + '…';
+})();
+const alt = `Karte: ${e.name}${e.chainSize > 1 ? ` und die Lieferkette (${chainText})` : ''}.`;
+
+const point = allInfrastructure().find(f => f.properties.id === id)?.geometry;
+const jsonLd = point?.type === 'Point' ? [{
+  '@context': 'https://schema.org',
+  '@type': 'Place',
+  name: e.name,
+  description: text.summary || dataLead,
+  url: absoluteUrl(path),
+  geo: { '@type': 'GeoCoordinates', longitude: point.coordinates[0], latitude: point.coordinates[1] },
+  ...(where ? { address: { '@type': 'PostalAddress', addressCountry: p.country } } : {}),
+  image: absoluteUrl(infrastructureImage(id))
+}] : [];
+const hasText = Boolean(text.summary || text.description || text.aha);
+---
+<BaseLayout
+  lang="de"
+  image={ogPath('infrastructure', id, 'de')}
+  imageAlt={alt}
+  title={title}
+  description={description}
+  breadcrumbs={[{ name: 'Infrastruktur', path: '/de/infrastruktur' }, { name: e.name, path }]}
+  noindex={!e.indexable}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
+      <span class="story-dot" style={`background:${e.resourceColor}`} aria-hidden="true"></span>{e.typeLabel} · {resource ? <a href={resourcePath(resource.slug, 'de')} class="!text-slate-300 hover:!text-white">{Good}</a> : Good}{where && ` · ${where}`}
+    </p>
+    <h1>{e.name}</h1>
+    <p class="lead !mb-6">{text.summary || dataLead}</p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={infrastructureImage(id)} alt={alt} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">
+      {`${chainText ? `Lieferkette: ${chainText}. ` : ''}Routen sind schematisch. Karte: Natural Earth.`}
+      <a href={mapHref(id)} hreflang="en" class="ml-1 font-semibold">Auf der interaktiven Karte öffnen (englisch) →</a>
+    </p>
+
+    <h2 id="eckdaten">Eckdaten</h2>
+    <dl class="grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-2 mb-6 text-sm">
+      {e.facts.map(([key, k, v]) => (
+        <Fragment><dt class="text-slate-400">{k}</dt><dd class="text-slate-100 mb-2 sm:mb-0">{key === 'country' && countryHref ? <a href={countryHref}>{v}</a> : v}</dd></Fragment>
+      ))}
+      {e.from && e.to && (
+        <Fragment>
+          <dt class="text-slate-400">Von → nach</dt>
+          <dd class="text-slate-100"><a href={e.from.path}>{e.from.name}</a> → <a href={e.to.path}>{e.to.name}</a></dd>
+        </Fragment>
+      )}
+    </dl>
+
+    {text.description && (
+      <Fragment>
+        <h2 id="beschreibung">Beschreibung</h2>
+        <p>{text.description}</p>
+      </Fragment>
+    )}
+
+    {text.aha && (
+      <Fragment>
+        <h2 id="warum-es-zaehlt">{text.aha.title}</h2>
+        {text.aha.explanation && <p>{text.aha.explanation}</p>}
+        {text.aha.everyday_impact && <p><strong>Im Alltag:</strong> {text.aha.everyday_impact}</p>}
+      </Fragment>
+    )}
+
+    {text.products && (
+      <Fragment>
+        <h2 id="produkte">Was daraus wird</h2>
+        <ul>{text.products.map(item => <li>{item}</li>)}</ul>
+      </Fragment>
+    )}
+
+    {!hasText && <p class="text-sm text-slate-400" data-no-german-text>Eine deutsche Beschreibung dieses Orts gibt es noch nicht. Die <a href={infrastructurePath(id)} hreflang="en" lang="en">englische Seite</a> beschreibt ihn ausführlicher.</p>}
+
+    {e.chainSize > 1 && (
+      <Fragment>
+        <h2 id="lieferkette">Lieferkette</h2>
+        <p>{`Jeder Schritt von der Quelle bis zum Ziel, wie er auf der Karte erfasst ist (${chainText}). `}<a href="/de/methodik#lieferketten">Wie Lieferketten ermittelt werden</a>.</p>
+        {partOf.length > 0 && <p>{partOf.length === 1 ? 'Kuratierte Lieferkette mit diesem Ort: ' : 'Kuratierte Lieferketten mit diesem Ort: '}{partOf.map((c, i) => <Fragment>{i > 0 && ', '}<a href={c.path}>{c.title}</a></Fragment>)}.</p>}
+        <ol class="infra-chain">
+          {e.steps.map(step => (
+            <li class:list={[step.current && 'is-current']}>
+              {step.items.map((item, i) => (
+                <Fragment>
+                  {i > 0 && <span class="text-slate-400"> · </span>}
+                  {step.current
+                    ? <strong aria-current="page">{item.name}</strong>
+                    : <a href={item.path}>{item.name}</a>}
+                  <span class="text-xs text-slate-400">{` (${item.type})`}</span>
+                </Fragment>
+              ))}
+            </li>
+          ))}
+        </ol>
+      </Fragment>
+    )}
+
+    <h2 id="quelle">Quelle</h2>
+    {sourceUrl
+      ? <p><a href={sourceUrl} {...ext}>{p.source.name}</a>{p.source.year && `, ${p.source.year}`}.</p>
+      : <p>{p.source?.name || 'Noch keine Quelle erfasst.'}</p>}
+    <p class="text-sm text-slate-400">Alle Quellen stehen auf der Seite <a href="/de/quellen">Datenquellen</a>. Fehler gefunden? <a href={`${SITE.github}/issues`} {...ext}>Auf GitHub melden</a>. Daten unter CC BY 4.0. <a href="/de/infrastruktur">Alle Orte und Routen</a></p>
+
+    <Downloads links={[{ label: 'Dieser Ort und seine Lieferkette (GeoJSON)', href: `/downloads/infrastructure/${id}.geojson` }]} lang="de" />
+
+    <CitePage title={title} path={path} dataLabel="Quelle" data={`${p.source?.name || 'noch keine Quelle erfasst'}${p.source?.year ? `, ${p.source.year}` : ''}`} lang="de" />
+  </article>
+</BaseLayout>

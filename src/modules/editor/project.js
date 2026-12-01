@@ -8,6 +8,8 @@
 
 export const FORMAT = 'twr-project';
 export const FORMAT_VERSION = '1.0.0';
+/** Where the map page leaves a project for the editor ("Open in editor"). */
+export const EDITOR_IMPORT_KEY = 'twr-editor:import';
 
 /** Node types the schema allows, with a label for the editor. */
 export const NODE_TYPES = {
@@ -20,7 +22,7 @@ export const NODE_TYPES = {
   region: 'Region or country'
 };
 /** Means of transport of a route (W5). */
-export const MODES = { sea: 'Ship', pipeline: 'Pipeline', rail: 'Rail', road: 'Road', inland_waterway: 'Inland waterway', air: 'Air' };
+export const MODES = { sea: 'Ship', pipeline: 'Pipeline', rail: 'Rail', road: 'Road', inland_waterway: 'Inland waterway', air: 'Air', grid: 'Power line', mixed: 'Mixed' };
 
 export const today = () => new Date().toISOString().slice(0, 10);
 

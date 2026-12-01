@@ -176,3 +176,34 @@ test('story steps reveal what was drawn since the last step', () => {
   assert.equal(p.story, undefined);
   assert.deepEqual(unrevealed(p), [a, b, r]);
 });
+
+import { projectFromFeatures } from '../src/modules/editor/fromWebsite.js';
+import { DATASETS } from '../src/modules/datasets.js';
+
+test('website data becomes a valid project: every place, route and oil field of the map', () => {
+  const features = DATASETS.flatMap(({ path }) => JSON.parse(fs.readFileSync(`public${path}`, 'utf8')).features);
+  const byId = new Map(features.map(f => [f.properties.id, f]));
+  const countryCodes = new Set(Object.keys(JSON.parse(fs.readFileSync('public/data/reference/countries.json', 'utf8')).countries));
+  const p = projectFromFeatures(features, { byId: (id) => byId.get(id), title: 'Everything', version: '2026-12-01' });
+  assert.deepEqual(checkProject(p, { goodIds, countryCodes }), []);
+  const routes = features.filter(f => f.properties.from_node_id);
+  assert.equal(p.edges.length, routes.length);
+  assert.equal(p.nodes.length, features.length - routes.length);
+  assert.ok(p.edges.every(e => (e.via || []).length <= 40));
+  assert.ok(p.sources.length > 20 && p.sources.every(s => /^https?:\/\//.test(s.url)));
+  const route = p.edges.find(e => e.id === 'route-transatlantic-lithium');
+  assert.equal(route.mode, 'sea');
+  assert.deepEqual(route.ref, { dataset: 'twr', id: 'route-transatlantic-lithium', version: '2026-12-01' });
+  assert.equal(route.claims[0].confidence, 'documented');
+});
+
+test('a single route brings the places at both ends along', () => {
+  const pt = (id, c) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: c }, properties: { id, name: id, type: 'import_hub', resource: 'lithium' } });
+  const route = { type: 'Feature', geometry: { type: 'LineString', coordinates: [[0, 0], [1, 1], [2, 2]] }, properties: { id: 'r', from_node_id: 'a', to_node_id: 'b', type: 'pipeline', resource: 'lithium', source: { name: 'X', url: 'https://example.org' } } };
+  const ends = { a: pt('a', [0, 0]), b: pt('b', [2, 2]) };
+  const p = projectFromFeatures([route], { byId: (id) => ends[id] });
+  assert.deepEqual(p.nodes.map(n => [n.id, n.kind]), [['a', 'transfer'], ['b', 'transfer']]);
+  assert.deepEqual(p.edges[0].via, [[1, 1]]);
+  assert.equal(p.edges[0].mode, 'pipeline');
+  assert.equal(p.nodes[0].claims[0].confidence, 'plausible', 'no link, no "documented"');
+});

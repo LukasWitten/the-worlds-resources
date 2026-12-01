@@ -143,6 +143,22 @@
             "everyday_impact": { "type": "string" }
           }
         },
+        "name_de": { "description": "German pages (/de/infrastruktur): reviewed German name, where one is common (otherwise the page shows name). Never machine-translated.", "type": "string", "minLength": 1 },
+        "summary_de": { "description": "German pages: reviewed German version of summary. Missing German text fields leave their section out; the page is indexed only with enough German text (same minimum as English).", "type": "string", "minLength": 1 },
+        "description_de": { "description": "German pages: reviewed German version of description.", "type": "string", "minLength": 1 },
+        "aha_moment_de": {
+          "description": "German pages: reviewed German version of aha_moment.",
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "explanation": { "type": "string" },
+            "everyday_impact": { "type": "string" }
+          }
+        },
+        "consumer_products_de": { "description": "German pages: reviewed German version of consumer_products.", "type": "array", "items": { "type": "string" } },
+        "capacity_de": { "description": "German pages: reviewed German version of capacity.", "type": "string", "minLength": 1 },
+        "region_de": { "description": "German pages: reviewed German version of region.", "type": "string", "minLength": 1 },
+        "flow_direction_de": { "description": "German pages: reviewed German version of flow_direction.", "type": "string", "minLength": 1 },
         "confidence": {
           "description": "Reliability of the entry (same scale as the project format): documented = a primary source or two independent reliable sources state exactly this; plausible = one reliable source or clear indirect evidence; estimated = own derivation or assumption, explained in the description.",
           "enum": ["documented", "plausible", "estimated"]

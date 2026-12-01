@@ -1,0 +1,149 @@
+---
+/**
+ * Kuratierte Lieferkette auf Deutsch (/de/lieferketten/<slug>, docs/b4-de-plan.md DE.4):
+ * dieselben Schritte, Karte und Quellen wie /supply-chains/<slug>, mit deutschen Vorlagen.
+ *
+ * Titel, Leitfrage und Weg sind Redaktionstext: Sie kommen nur aus title_de,
+ * question_de und route_de in src/lib/featured.js, die Kurzbeschreibung jedes
+ * Schritts nur aus summary_de der Daten. Solange Titel oder Leitfrage fehlen,
+ * steht ein Titel aus den Daten da und die Seite ist noindex (ohne hreflang-Paar).
+ * Sätze mit mehreren Ausdrücken entstehen als fertige Zeichenketten.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CitePage from '../../../components/CitePage.astro';
+import Downloads from '../../../components/Downloads.astro';
+import { absoluteUrl } from '../../../lib/site.js';
+import { SUPPLY_CHAINS, supplyChainPath, chainHref } from '../../../lib/featured.js';
+import { supplyChainEntry, chainLink, shortName } from '../../../lib/infrastructure.js';
+import { MAP_SIZE } from '../../../lib/staticMap.js';
+import { resourceForGood, resourcePath } from '../../../lib/resources.js';
+import { countryLink } from '../../../lib/countries.js';
+import { allRoutes, routeHref, ROUTE_YEAR } from '../../../lib/routes.js';
+import { countryNameDe } from '../../../lib/i18n.js';
+import { ogPath } from '../../../lib/ogImage.js';
+
+export function getStaticPaths() {
+  return SUPPLY_CHAINS.map(c => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const c = supplyChainEntry(slug, 'de');
+const path = supplyChainPath(slug, 'de');
+const image = `/images/supply-chains/${slug}.svg`;
+const resource = resourceForGood(c.end.resource);
+const Good = resource?.de.name || c.resourceLabel;
+const tradeRoutes = allRoutes().filter(x => x.corridor?.ids.has(c.id));
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+
+const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} und ${items.at(-1)}`;
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const transport = [
+  c.counts.seaRoutes && count(c.counts.seaRoutes, 'Seeweg', 'Seewege'),
+  c.counts.pipelines && count(c.counts.pipelines, 'Pipeline', 'Pipelines'),
+  c.counts.land && count(c.counts.land, 'Bahn- oder Straßenkorridor', 'Bahn- oder Straßenkorridore')
+].filter(Boolean);
+const starts = list(c.startPlaces.map(p => shortName(p.name)));
+const end = shortName(c.endPlace.name);
+const span = `${c.steps.length} Schritte über ${count(c.countries.length, 'Land', 'Länder')}`;
+// Aus den Daten, solange es keine geprüfte Leitfrage gibt
+const dataLead = `Von ${starts} bis ${end}: ${span}.`;
+const lead = c.question || dataLead;
+const description = (() => {
+  const full = c.question ? `${c.question} ${span}, von ${starts} bis ${end}.` : `${dataLead} Jeder Schritt mit Eckdaten und Quelle.`;
+  return full.length <= 155 ? full : full.slice(0, 154).replace(/\s+\S*$/, '') + '…';
+})();
+const alt = c.route ? `Karte der Lieferkette: ${c.route}.` : `Karte der Lieferkette von ${starts} bis ${end}.`;
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: c.title,
+  description: lead,
+  inLanguage: 'de',
+  url: absoluteUrl(path),
+  numberOfItems: c.steps.length,
+  itemListElement: c.steps.map(step => ({
+    '@type': 'ListItem',
+    position: step.number,
+    name: step.items.map(i => i.name).join(' / '),
+    url: absoluteUrl(step.items[0].path)
+  }))
+}];
+const others = SUPPLY_CHAINS.filter(o => o.slug !== slug).map(o => chainLink(o, 'de'));
+---
+<BaseLayout
+  lang="de"
+  image={ogPath('supply-chains', slug, 'de')}
+  imageAlt={alt}
+  title={c.title}
+  description={description}
+  breadcrumbs={[{ name: 'Lieferketten', path: '/de/lieferketten' }, { name: c.title, path }]}
+  noindex={!c.indexable}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
+      <span class="story-dot" style={`background:${c.resourceColor}`} aria-hidden="true"></span>Lieferkette · {resource ? <a href={resourcePath(resource.slug, 'de')} class="!text-slate-300 hover:!text-white">{Good}</a> : Good}
+    </p>
+    <h1>{c.title}</h1>
+    <p class="lead !mb-6">{lead}</p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={image} alt={alt} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">
+      {`${c.route ? `${c.route}. ` : ''}Routen sind schematisch. Karte: Natural Earth.`}
+      <a href={chainHref(c.id)} hreflang="en" class="ml-1 font-semibold">Auf der interaktiven Karte öffnen (englisch) →</a>
+    </p>
+
+    {!c.indexable && <p class="text-sm text-slate-400" data-no-german-text>Titel und Leitfrage dieser Lieferkette gibt es bisher nur auf der <a href={supplyChainPath(slug)} hreflang="en" lang="en">englischen Seite</a>; Schritte, Länder und Quellen stehen hier aus denselben Daten.</p>}
+
+    <h2 id="ueberblick">Überblick</h2>
+    <p>{`Die Lieferkette hat ${span}: `}{c.countryCodes.map((code, i) => <Fragment>{i === 0 ? '' : i === c.countryCodes.length - 1 ? ' und ' : ', '}{countryLink(code, 'de') ? <a href={countryLink(code, 'de')}>{countryNameDe(code)}</a> : countryNameDe(code)}</Fragment>)}{`. Sie beginnt bei ${starts} und führt zu `}<a href={c.endPlace.path}>{c.endPlace.name}</a>{c.beyondPlaces.length > 0 && <Fragment>{', von dort weiter zu '}{c.beyondPlaces.map((p, i) => <Fragment>{i > 0 && ', '}<a href={p.path}>{shortName(p.name)}</a></Fragment>)}</Fragment>}.</p>
+    {transport.length > 0 && <p>{`Auf dem Weg: ${list(transport)}, insgesamt ${count(c.counts.places, 'Ort', 'Orte')}.`}</p>}
+    <p class="text-sm text-slate-400">Die Lieferkette folgt dem Netz aus Orten und Routen der Karte, jeweils mit öffentlicher Quelle. Sie zeigt, wie der Rohstoff sein Ziel erreichen kann, nicht den genauen Anteil jedes Lieferanten. <a href="/de/methodik#lieferketten">Wie Lieferketten ermittelt werden</a>.</p>
+
+    <h2 id="schritte">Schritt für Schritt</h2>
+    <ol class="infra-chain chain-steps">
+      {c.steps.map(step => (
+        <li class:list={[step.isEnd && 'is-current']}>
+          <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 !mb-1">{`Schritt ${step.number}${step.stage ? ` · ${step.stage}` : ''}`}</p>
+          {step.items.map(item => (
+            <div class="mb-3">
+              <a href={item.path} class="font-semibold">{item.name}</a>
+              <span class="text-xs text-slate-400">{` ${item.type}${item.country ? `, ${item.country}` : ''}`}</span>
+              {(item.summary || item.capacity) && <p class="text-sm !mb-0">{item.summary}{item.capacity && <span class="text-slate-400">{`${item.summary ? ' ' : ''}${item.capacityLabel}: ${item.capacity}.`}</span>}</p>}
+            </div>
+          ))}
+        </li>
+      ))}
+    </ol>
+
+    {c.products.length > 0 && (
+      <Fragment>
+        <h2 id="produkte">Was daraus wird</h2>
+        <p>{`Produkte aus ${end}:`}</p>
+        <ul>{c.products.map(p => <li>{p}</li>)}</ul>
+      </Fragment>
+    )}
+
+    {resource && <p>{`Wer ${Good} fördert, exportiert und kauft: `}<a href={resourcePath(resource.slug, 'de')}>{Good}</a>.</p>}
+
+    {tradeRoutes.length > 0 && <p>{'Handel hinter dieser Lieferkette: '}{tradeRoutes.map((x, i) => <Fragment>{i > 0 && ', '}<a href={routeHref(x, 'de')}>{`${countryNameDe(x.from)} → ${countryNameDe(x.to)}`}</a></Fragment>)}{` (CEPII BACI ${ROUTE_YEAR}).`}</p>}
+
+    <h2 id="quellen">Quellen</h2>
+    <p>Jeder Schritt auf dieser Seite nennt eine dieser Quellen. Alle Daten unter CC BY 4.0.</p>
+    <ol class="text-sm">
+      {c.sources.map(s => <li><a href={s.url} {...ext}>{s.name}</a>{s.year && `, ${s.year}`}</li>)}
+    </ol>
+
+    <h2 id="weitere">Weitere Lieferketten</h2>
+    <ul>
+      {others.map(o => <li><a href={o.path}>{o.title}</a>{o.route && <span class="text-slate-400">{` (${o.route})`}</span>}</li>)}
+    </ul>
+
+    <Downloads links={[{ label: 'Diese Lieferkette (GeoJSON)', href: `/downloads/supply-chains/${slug}.geojson` }]} lang="de" />
+
+    <CitePage title={c.title} path={path} data={`${count(c.sources.length, 'öffentliche Quelle', 'öffentliche Quellen')}, auf der Seite genannt${tradeRoutes.length ? `; CEPII BACI ${ROUTE_YEAR}` : ''}`} lang="de" />
+  </article>
+</BaseLayout>

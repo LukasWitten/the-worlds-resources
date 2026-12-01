@@ -73,5 +73,5 @@ export function ogPng(options) {
   return resvg.render().asPng();
 }
 
-/** Preview image of a page; lang 'de' gives the German image (/og/de/…) of the country, resource and route pages. */
+/** Preview image of a page; lang 'de' gives the German image (/og/de/<English kind>/<English slug or id>.png). */
 export const ogPath = (kind, slug, lang = 'en') => (lang === 'de' ? `/og/de/${kind}/${slug}.png` : `/og/${kind}/${slug}.png`);

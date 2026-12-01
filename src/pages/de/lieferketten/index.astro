@@ -1,0 +1,36 @@
+---
+/** Übersicht der kuratierten Lieferketten (deutsche Fassung von /supply-chains). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPLY_CHAINS, supplyChainPath } from '../../../lib/featured.js';
+import { supplyChainEntry, shortName } from '../../../lib/infrastructure.js';
+import { MAP_SIZE } from '../../../lib/staticMap.js';
+
+const chains = SUPPLY_CHAINS.map(c => supplyChainEntry(c.slug, 'de'));
+const way = (c) => c.route || `${c.startPlaces.map(p => shortName(p.name)).join(', ')} → ${shortName(c.endPlace.name)}`;
+---
+<BaseLayout
+  lang="de"
+  title="Lieferketten"
+  description="Rohöl, Lithium und Kupfer Schritt für Schritt vom Ölfeld oder Bergwerk bis zur Raffinerie oder Fabrik, mit jedem Ort, jeder Route und jeder Quelle."
+  breadcrumbs={[{ name: 'Lieferketten', path: '/de/lieferketten' }]}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Lieferketten</h1>
+    <p class="lead">Wie gelangt ein Rohstoff aus dem Boden an den Ort, an dem etwas daraus wird, das wir täglich nutzen? Jede Lieferkette folgt einem Weg durch die Karte, Schritt für Schritt, mit Betreiber, Kapazität und Quelle jedes Orts und jeder Route.</p>
+    <ul class="!list-none !pl-0 !space-y-0 grid gap-6 sm:grid-cols-2">
+      {chains.map(c => (
+        <li class="rounded-xl border border-slate-800 bg-cardbg/60 overflow-hidden">
+          <a href={supplyChainPath(c.slug, 'de')} class="block !no-underline group">
+            <img src={`/images/supply-chains/${c.slug}.svg`} alt="" width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" loading="lazy" decoding="async">
+            <span class="block p-4">
+              <span class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-1"><span class="story-dot !mr-0" style={`background:${c.resourceColor}`} aria-hidden="true"></span>{`${c.resourceLabel} · ${c.steps.length} Schritte · ${c.countries.length} ${c.countries.length === 1 ? 'Land' : 'Länder'}`}</span>
+              <span class="block text-lg font-semibold text-white group-hover:text-indigo-300">{c.title}</span>
+              <span class="block text-sm text-slate-400 mt-1">{way(c)}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10">Jeder Ort und jede Route der Karte hat auch eine eigene Seite: siehe die <a href="/de/infrastruktur">Übersicht der Infrastruktur</a>. Wie Lieferketten ermittelt werden, steht in der <a href="/de/methodik#lieferketten">Methodik</a>.</p>
+  </div>
+</BaseLayout>

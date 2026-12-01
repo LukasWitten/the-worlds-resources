@@ -4,9 +4,6 @@
  * Zahlen wie /countries/<slug>, mit deutschen Vorlagensätzen. Die Sätze nennen
  * Länder nur im Nominativ oder über die Formen aus src/lib/i18n.js (aus den USA,
  * in die Schweiz), nie im Genitiv. Jede Zahl nennt Jahr und Quelle.
- *
- * Bereiche ohne deutsche Fassung (Infrastruktur) verlinken
- * vorerst auf die englische Seite (hreflang="en").
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Editorial from '../../../components/Editorial.astro';
@@ -156,13 +153,19 @@ const download = countryDownload(code);
       </Fragment>
     )}
 
+    {c.chains.length > 0 && (
+      <Fragment>
+        <h2 id="lieferketten">{`Lieferketten durch ${deCountry(code, 'acc')}`}</h2>
+        <ul>{c.chains.map(ch => <li><a href={ch.path}>{ch.title}</a>{ch.route && <span class="text-slate-400">{` (${ch.route})`}</span>}</li>)}</ul>
+      </Fragment>
+    )}
+
     {c.infrastructure.length > 0 && (
       <Fragment>
         <h2 id="infrastruktur">Infrastruktur auf der Karte</h2>
         <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
-          {c.infrastructure.map(i => <li><a href={i.path} hreflang="en">{i.name}</a> <span class="text-slate-400">{i.type}, {i.good}</span></li>)}
+          {c.infrastructure.map(i => <li><a href={i.path}>{i.name}</a> <span class="text-slate-400">{`${i.type}, ${i.good}`}</span></li>)}
         </ul>
-        <p class="text-xs text-slate-400">Die Seiten zu Orten und Leitungen gibt es bisher nur auf Englisch.</p>
       </Fragment>
     )}
 

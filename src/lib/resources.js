@@ -6,9 +6,9 @@
  */
 
 import { loadData, readPublicJson } from './data.js';
-import { countryName, infrastructurePath, TYPE_LABELS, TYPE_LABELS_DE } from './infrastructure.js';
+import { countryName, infrastructurePath, chainLink, nameDe, TYPE_LABELS, TYPE_LABELS_DE } from './infrastructure.js';
 import { countryNameDe } from './i18n.js';
-import { SUPPLY_CHAINS, supplyChainPath } from './featured.js';
+import { SUPPLY_CHAINS } from './featured.js';
 
 /**
  * Goods with a resource page, in this order. `name` is used in running text, `short` in the page title if `name` is too long; `plural` for names such as rare earths.
@@ -170,11 +170,11 @@ export function resourceEntry(slug, lang = 'en') {
   const infrastructure = dataService.getAllFeatures()
     .filter(f => f.properties.resource === r.good)
     .map(f => f.properties)
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map(p => ({ id: p.id, name: p.name, type: (de ? TYPE_LABELS_DE : TYPE_LABELS)[p.type] || p.type, typeKey: p.type, country: p.country && p.country !== 'INT' ? nameOf(p.country) : '', path: infrastructurePath(p.id) }));
+    .sort((a, b) => (de ? nameDe(a).localeCompare(nameDe(b), 'de') : a.name.localeCompare(b.name)))
+    .map(p => ({ id: p.id, name: de ? nameDe(p) : p.name, type: (de ? TYPE_LABELS_DE : TYPE_LABELS)[p.type] || p.type, typeKey: p.type, country: p.country && p.country !== 'INT' ? nameOf(p.country) : '', path: infrastructurePath(p.id, lang) }));
   const chains = SUPPLY_CHAINS
     .filter(c => dataService.getFeatureById(c.id)?.properties.resource === r.good)
-    .map(c => ({ title: c.title, route: c.route, path: supplyChainPath(c.slug) }));
+    .map(c => chainLink(c, lang));
 
   return {
     ...r,

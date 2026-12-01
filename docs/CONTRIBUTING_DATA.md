@@ -233,6 +233,7 @@ Keep bends minimal (usually 1–3) so routes stay readable.
 - [ ] Coordinates are `[lon, lat]` (not lat, lon) with at most 4 decimal places  
 - [ ] If you created a new `.geojson` file, it is registered in `src/modules/datasets.js`  
 - [ ] Texts are in **English** (project UI language)  
+- [ ] Optional German versions (`summary_de`, `description_de`, `aha_moment_de` …, see `src/content/editorial/README.md`) are reviewed German text, never machine-translated  
 - [ ] File is valid JSON (trailing commas break the map)  
 - [ ] `npm run validate:data && npm run build && npm run check:seo` passes  
 

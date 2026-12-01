@@ -18,6 +18,7 @@ import { dataService } from './dataService.js';
 import { getEdgeColor } from './colors.js';
 import { tradeStory, tradeScene, countryId, arcId } from './tradeStory.js';
 import { pageFor, routePageFor } from './pages.js';
+import { production, amount } from './production.js';
 
 const COUNTRIES_PATH = '/data/reference/countries.json';
 const ARC_BUYERS = 10;
@@ -107,6 +108,8 @@ class TradeView {
       ]
     });
     if (selected && profile) {
+      await production.load();
+      if (token !== this.token) return;
       this.showPanel(profile, row, direction);
       this.story = tradeStory(profile, { direction, anchor: c => this.anchor(c), name: c => this.name(c), label: g => goods.label(g) });
       this.focusArcs(selected, row, direction);
@@ -334,6 +337,56 @@ class TradeView {
         <p class="text-xs text-slate-500 mt-2 leading-relaxed">Solid lines show how the ${e(goods.label(row.good).toLowerCase())} actually travels: pipelines, sea routes and terminals we have mapped from operator and agency sources.</p>`;
   }
 
+  /**
+   * Country profile (A4, EP item 16): every resource with its exports, imports,
+   * balance and the country's own production side by side. Production keeps its
+   * unit and year (USGS, EIA); it is not converted or added to trade.
+   */
+  profileHtml(profile) {
+    const exportsBy = new Map((profile.exports || []).map(r => [r.good, r]));
+    const importsBy = new Map((profile.imports || []).map(r => [r.good, r]));
+    const ids = [...new Set([...exportsBy.keys(), ...importsBy.keys()])];
+    const code = profile.meta.country;
+    const rows = ids.map(good => {
+      const ex = exportsBy.get(good)?.valueUsd || 0;
+      const im = importsBy.get(good)?.valueUsd || 0;
+      return { good, ex, im, prod: production.of(good, code, profile.meta.year) };
+    }).filter(r => r.ex >= 1e8 || r.im >= 1e8 || r.prod)
+      .sort((a, b) => Math.max(b.ex, b.im) - Math.max(a.ex, a.im));
+    if (!rows.length) return '';
+    const money = (v) => (v ? usd(v) : '–');
+    const line = (r) => {
+      const net = r.ex - r.im;
+      const prod = r.prod
+        ? `<span class="block">${e(amount(r.prod.qty, r.prod.unit))}</span><span class="block text-[10px] text-slate-500">#${r.prod.rank} · ${r.prod.year} · ${e(r.prod.source.short)}</span>`
+        : '<span class="text-slate-600">–</span>';
+      return `<tr class="border-t border-slate-800 align-top">
+        <th scope="row" class="py-1.5 pr-2 text-left font-normal"><span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background:${goods.color(r.good)}"></span>${e(goods.label(r.good))}</th>
+        <td class="py-1.5 px-1 text-right tabular-nums">${money(r.ex)}</td>
+        <td class="py-1.5 px-1 text-right tabular-nums">${money(r.im)}</td>
+        <td class="py-1.5 px-1 text-right tabular-nums ${net >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${net >= 0 ? '+' : '−'}${usd(Math.abs(net))}</td>
+        <td class="py-1.5 pl-1 text-right tabular-nums">${prod}</td>
+      </tr>`;
+    };
+    const table = (list) => `<table class="w-full text-xs text-slate-300">
+        <thead><tr class="text-[10px] uppercase tracking-wider text-slate-500">
+          <th scope="col" class="pb-1 text-left font-semibold">Resource</th>
+          <th scope="col" class="pb-1 px-1 text-right font-semibold">Exports</th>
+          <th scope="col" class="pb-1 px-1 text-right font-semibold">Imports</th>
+          <th scope="col" class="pb-1 px-1 text-right font-semibold">Balance</th>
+          <th scope="col" class="pb-1 pl-1 text-right font-semibold">Production</th>
+        </tr></thead>
+        <tbody>${list.map(line).join('')}</tbody>
+      </table>`;
+    const shown = rows.slice(0, 8);
+    const rest = rows.slice(8);
+    return `
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-6 mb-2">Country profile</h3>
+        ${table(shown)}
+        ${rest.length ? `<details class="mt-2"><summary class="text-xs text-slate-400 cursor-pointer">Profile: ${rest.length} more resources</summary><div class="mt-2">${table(rest)}</div></details>` : ''}
+        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Trade in US dollars, ${profile.meta.year} (CEPII BACI). Production in its own unit, with the country's world rank (USGS Mineral Commodity Summaries 2026: metal content, usable ore or smelter output; U.S. EIA: crude oil in barrels per day, natural gas in m³, coal in tonnes of all ranks including lignite, which the trade figures leave out).</p>`;
+  }
+
   showPanel(profile, row, direction) {
     const code = profile.meta.country;
     const isExport = direction === 'export';
@@ -382,7 +435,10 @@ class TradeView {
 
     const html = `
       <div class="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-cardbg/95 backdrop-blur-md border-b border-slate-800 shrink-0">
-        <span class="px-2.5 py-1 text-xs rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800">${isExport ? '📤 Exports' : '📥 Imports'} · ${profile.meta.year}</span>
+        <div class="inline-flex rounded-full border border-slate-700 bg-slate-900/60 p-0.5 text-xs" role="group" aria-label="Direction">
+          ${[['export', '📤 Exports'], ['import', '📥 Imports']].map(([d, label]) => `<button type="button" data-trade-direction="${d}" aria-pressed="${d === direction}" class="px-2.5 py-1 rounded-full transition cursor-pointer ${d === direction ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'}">${label}</button>`).join('')}
+          <span class="px-2 py-1 text-slate-500">${profile.meta.year}</span>
+        </div>
         <button type="button" data-close-panel class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 border border-transparent hover:border-slate-700 transition cursor-pointer" title="Close" aria-label="Close">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
@@ -395,6 +451,7 @@ class TradeView {
         ${lead.length ? `<div class="space-y-2">${lead.map(goodButton).join('')}</div>` : '<p class="text-sm text-slate-400">No resource above the thresholds (≥ $100 million and ≥ 2% of the country\'s trade or ≥ 5% of world trade).</p>'}
         ${others.length ? `<details class="mt-3"><summary class="text-xs text-slate-400 cursor-pointer">More resources (${others.length})</summary><div class="space-y-2 mt-2">${others.map(goodButton).join('')}</div></details>` : ''}
         ${partnersHtml}
+        ${this.profileHtml(profile)}
         <p class="text-xs text-slate-500 mt-6 leading-relaxed">Arcs show trade relations between countries, not transport routes. Values in US dollars, ${profile.meta.year}. Source: CEPII BACI 202601 (Etalab 2.0); goods are counted for the country they were shipped from.</p>
         ${page ? `<a href="${e(page.path)}" class="mt-4 flex items-center justify-between rounded-xl border border-slate-700 hover:border-slate-500 hover:bg-slate-800/60 px-4 py-3 text-sm text-slate-200 transition"><span>All figures for ${e(this.name(code))}</span><span aria-hidden="true">→</span></a>` : ''}
       </div>`;
@@ -405,6 +462,12 @@ class TradeView {
       bind: (el) => {
         el.querySelectorAll('[data-trade-good]').forEach(btn => {
           btn.addEventListener('click', () => this.setState({ good: btn.dataset.tradeGood }));
+        });
+        // Exports ⇄ imports of the same country; the good stays if it is traded in the other direction too
+        el.querySelectorAll('[data-trade-direction]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.tradeDirection !== direction) this.setState({ direction: btn.dataset.tradeDirection });
+          });
         });
         el.querySelector('[data-play-story]')?.addEventListener('click', () => this.setState({ story: 'trade', step: 1 }));
       }

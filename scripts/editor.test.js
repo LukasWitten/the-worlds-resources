@@ -107,3 +107,37 @@ test('own goods: added with an x- id, used in a process and on routes, deleted e
   assert.deepEqual(q.edges[0].goods, []);
   assert.equal(setProcess(q, b, { inputs: [], outputs: [] }).nodes[1].process, undefined, 'an empty process is removed');
 });
+
+import { addSource, updateSource, deleteSource, sourceUsage, setMainClaim, mainClaim, unsupported } from '../src/modules/editor/project.js';
+
+test('sources and the main claim of each element', () => {
+  let p = newProject();
+  let a, s1, s2;
+  ({ project: p, id: a } = addNode(p, [0, 0], { name: 'Mine' }));
+  assert.deepEqual(unsupported(p).map(x => x.id), [a], 'a new place has no source yet');
+  ({ project: p, id: s1 } = addSource(p, { title: 'Operator report', url: 'https://example.org/r' }));
+  ({ project: p, id: s2 } = addSource(p));
+  assert.deepEqual([s1, s2], ['s1', 's2']);
+  assert.match(p.sources[0].accessed, /^\d{4}-\d{2}-\d{2}$/);
+
+  p = setMainClaim(p, a, { confidence: 'documented', sourceIds: [s1, s2], note: 'Annual report 2025' });
+  assert.deepEqual(mainClaim(p.nodes[0]), { confidence: 'documented', sourceIds: [s1, s2], note: 'Annual report 2025' });
+  assert.deepEqual(unsupported(p), []);
+  assert.deepEqual(sourceUsage(p, s1), [a]);
+  assert.deepEqual(checkProject(p, { goodIds }), []);
+
+  p = updateSource(p, s2, { publisher: 'Agency', url: undefined });
+  assert.equal(p.sources[1].publisher, 'Agency');
+
+  // Without its last source, a documented claim falls back to plausible (a documented claim needs a source)
+  p = deleteSource(deleteSource(p, s1), s2);
+  assert.deepEqual(mainClaim(p.nodes[0]).sourceIds, []);
+  assert.equal(mainClaim(p.nodes[0]).confidence, 'plausible');
+  assert.deepEqual(checkProject(p, { goodIds }), []);
+
+  // A claim about a quantity is not the main claim and stays untouched
+  p = updateElement(p, a, { claims: [{ about: 'qty', confidence: 'estimated', sourceIds: [] }] });
+  p = setMainClaim(p, a, { confidence: 'plausible' });
+  assert.equal(p.nodes[0].claims.length, 2);
+  assert.equal(p.nodes[0].claims[0].confidence, 'plausible');
+});

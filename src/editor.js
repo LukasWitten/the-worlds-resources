@@ -19,7 +19,8 @@ import { checkProject } from './modules/projectCheck.js';
 import {
   newProject, readProject, addNode, addEdge, updateElement, moveNode, deleteElement,
   History, fileName, NODE_TYPES, MODES, roundCoord,
-  STAGES, addGood, updateGood, deleteGood, goodUsage, setProcess, goodColor, goodLabel
+  STAGES, addGood, updateGood, deleteGood, goodUsage, setProcess, goodColor, goodLabel,
+  SOURCE_TYPES, CONFIDENCE, addSource, updateSource, deleteSource, sourceUsage, setMainClaim, mainClaim, unsupported
 } from './modules/editor/project.js';
 
 const STORAGE_KEY = 'twr-editor:project';
@@ -452,7 +453,8 @@ function projectForm(p) {
     <p class="text-xs text-slate-400">${places} places · ${p.edges.length} routes · ${waypoints} waypoints</p>
     <p class="text-xs text-slate-500 mt-3 leading-relaxed">Your project is kept in this browser only. Save it as a file to keep it safe or to share it; the file format is open (<a class="underline" href="/data/schemas/project-1.schema.json">schema</a>).</p>
     ${p.meta.example ? '<p class="text-xs text-amber-300 mt-3">This is example data. It does not describe any real company or supply chain.</p>' : ''}
-    ${ownGoodsHtml(p)}`;
+    ${ownGoodsHtml(p)}
+    ${sourcesHtml(p)}`;
 }
 
 function elementForm(el) {
@@ -468,6 +470,7 @@ function elementForm(el) {
       ${field('Transport', select('mode', el.mode || 'road', MODES))}
       ${field('Goods', goodsPicker(el.goods), 'What travels on this route.')}
       ${field('Note', `<textarea name="text" rows="3" class="editor-input">${e(el.text || '')}</textarea>`)}
+      ${evidenceEditor(el)}
       <p class="text-[11px] text-slate-500">Id: ${e(el.id)}</p>${del}`;
   }
   if (el.kind === 'waypoint') {
@@ -487,6 +490,7 @@ function elementForm(el) {
     ${field('Goods', goodsPicker(el.goods), 'What is produced, handled or sold here.')}
     ${el.kind === 'site' ? processEditor(el) : ''}
     ${field('Description', `<textarea name="text" rows="3" class="editor-input">${e(el.text || '')}</textarea>`)}
+    ${evidenceEditor(el)}
     <p class="text-[11px] text-slate-500">${el.coord.join(', ')} · ${routes} route${routes === 1 ? '' : 's'} · id ${e(el.id)}</p>${del}`;
 }
 
@@ -531,6 +535,48 @@ function processEditor(el) {
     <p class="text-[11px] text-slate-500 mb-3">E.g. 1.25 t cocoa beans in, 1 t cocoa mass out. Units are free text (t, m3, pcs, t/yr).</p>`;
 }
 
+/** Evidence of a place or route: how sure, which sources, a note (the main claim). */
+function evidenceEditor(el) {
+  const claim = mainClaim(el);
+  const sources = project().sources;
+  return `
+    <h3 class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mt-4 mb-2">Evidence</h3>
+    <div data-evidence>
+      ${field('How sure is this?', `<select data-claim="confidence" class="editor-input">${Object.entries(CONFIDENCE).map(([v, l]) => `<option value="${v}"${v === claim.confidence ? ' selected' : ''}>${l}</option>`).join('')}</select>`)}
+      <p class="text-[11px] text-slate-400 mb-1">Sources</p>
+      ${sources.length ? `<div class="space-y-1 mb-1.5">${sources.map(src => `
+        <label class="flex items-start gap-2 text-xs"><input type="checkbox" data-claim-source="${e(src.id)}"${(claim.sourceIds || []).includes(src.id) ? ' checked' : ''} class="mt-0.5">
+          <span>${e(src.title)}${src.publisher ? ` <span class="text-slate-500">· ${e(src.publisher)}</span>` : ''}</span></label>`).join('')}</div>` : '<p class="text-xs text-slate-500 mb-1.5">No sources in the project yet.</p>'}
+      <button type="button" data-claim-new-source class="text-xs text-indigo-300 hover:text-indigo-200 mb-3">+ New source</button>
+      ${field('Note (optional)', `<input data-claim="note" value="${e(claim.note || '')}" class="editor-input" placeholder="e.g. page 12, or why this is an estimate">`)}
+    </div>`;
+}
+
+/** Sources of the project (title, link, publisher, kind, date accessed) and the elements without any. */
+function sourcesHtml(p) {
+  const missing = unsupported(p);
+  return `
+    <h3 class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mt-5 mb-2">Sources</h3>
+    ${p.sources.map(src => `
+      <div class="rounded-lg border border-slate-800 p-2 mb-2" data-source="${e(src.id)}">
+        <div class="flex items-center gap-2 mb-1.5">
+          <input data-source-field="title" value="${e(src.title)}" class="editor-input" aria-label="Title">
+          <button type="button" data-source-delete="${e(src.id)}" class="text-slate-400 hover:text-rose-300 px-1" aria-label="Delete ${e(src.title)}">✕</button>
+        </div>
+        <input data-source-field="url" value="${e(src.url || '')}" class="editor-input !px-1.5 mb-1.5" placeholder="https://…" aria-label="Link">
+        <div class="grid grid-cols-2 gap-1.5">
+          <input data-source-field="publisher" value="${e(src.publisher || '')}" class="editor-input !px-1.5" placeholder="Publisher" aria-label="Publisher">
+          <input data-source-field="accessed" value="${e(src.accessed || '')}" class="editor-input !px-1.5" placeholder="YYYY-MM-DD" aria-label="Accessed">
+          <select data-source-field="type" class="editor-input !px-1.5 col-span-2" aria-label="Kind">${Object.entries(SOURCE_TYPES).map(([v, l]) => `<option value="${v}"${v === src.type ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        </div>
+      </div>`).join('')}
+    <button type="button" data-source-new class="text-xs text-indigo-300 hover:text-indigo-200">+ Add source</button>
+    <h3 class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mt-5 mb-2">Without a source (${missing.length})</h3>
+    ${missing.length
+      ? `<ul class="space-y-1 text-xs">${missing.map(x => `<li><button type="button" data-select="${e(x.id)}" class="text-left text-amber-300 hover:text-amber-200">${e(x.name || ('from' in x ? `${nodeById(x.from)?.name || x.from} → ${nodeById(x.to)?.name || x.to}` : x.id))}</button></li>`).join('')}</ul>`
+      : '<p class="text-xs text-emerald-300">✓ Every place and route has a source.</p>'}`;
+}
+
 /** Own goods of the project: label, stage, unit, made from (parent), colour. */
 function ownGoodsHtml(p) {
   const own = Object.entries(p.goods || {});
@@ -563,9 +609,10 @@ function bindPanel(panel, el) {
   }));
   panel.querySelector('[data-delete]')?.addEventListener('click', () => commit(deleteElement(project(), el.id), { select: null }));
   bindGoods(panel, el);
+  bindSources(panel, el);
   // Fields: one undo step per change (on blur or Enter), not per key
   panel.querySelectorAll('input[name], select[name], textarea[name]').forEach(input => {
-    if (input.closest('[data-own-good], [data-process-row]')) return;
+    if (input.closest('[data-own-good], [data-process-row], [data-evidence], [data-source]')) return;
     input.addEventListener('change', () => {
       const v = input.value.trim();
       const key = input.name;
@@ -630,6 +677,47 @@ function bindGoods(panel, el) {
     // Name and unit are required by the format
     if ((key === 'label' || key === 'unit') && !v) return renderPanel();
     commit(updateGood(project(), id, { [key]: v || undefined }));
+  });
+}
+
+/** Evidence of the selected element, and the project's source list. */
+function bindSources(panel, el) {
+  const on = (sel, type, fn) => panel.querySelectorAll(sel).forEach(x => x.addEventListener(type, () => fn(x)));
+  if (el) {
+    const claimNow = () => mainClaim(nodeById(el.id) || project().edges.find(x => x.id === el.id));
+    on('[data-claim="confidence"]', 'change', (sel) => commit(setMainClaim(project(), el.id, { confidence: sel.value }), { select: el.id }));
+    on('[data-claim="note"]', 'change', (input) => commit(setMainClaim(project(), el.id, { note: input.value.trim() }), { select: el.id }));
+    on('[data-claim-source]', 'change', (box) => {
+      const ids = new Set(claimNow().sourceIds || []);
+      if (box.checked) ids.add(box.dataset.claimSource);
+      else ids.delete(box.dataset.claimSource);
+      // Keep the order of the project's source list
+      const sourceIds = project().sources.map(x => x.id).filter(id => ids.has(id));
+      commit(setMainClaim(project(), el.id, { sourceIds }), { select: el.id });
+    });
+    on('[data-claim-new-source]', 'click', () => {
+      const { project: next, id } = addSource(project());
+      commit(setMainClaim(next, el.id, { sourceIds: [...(claimNow().sourceIds || []), id] }), { select: null });
+      status('New source added: give it a title and a link under Project → Sources.');
+    });
+    return;
+  }
+  on('[data-source-new]', 'click', () => commit(addSource(project()).project));
+  on('[data-source-delete]', 'click', (b) => {
+    const id = b.dataset.sourceDelete;
+    const uses = sourceUsage(project(), id).length;
+    if (uses && !confirm(`This source is cited ${uses} time${uses === 1 ? '' : 's'}. Delete it and remove it everywhere?`)) return;
+    commit(deleteSource(project(), id));
+  });
+  on('[data-source-field]', 'change', (input) => {
+    const id = input.closest('[data-source]').dataset.source;
+    const key = input.dataset.sourceField;
+    const v = input.value.trim();
+    // Title and date are required; a link must start with http(s)://
+    if ((key === 'title' || key === 'accessed') && !v) return renderPanel();
+    if (key === 'accessed' && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(v)) return status('Use the date format YYYY-MM-DD.');
+    if (key === 'url' && v && !/^https?:\/\//.test(v)) return status('A link starts with https:// or http://');
+    commit(updateSource(project(), id, { [key]: v || undefined }));
   });
 }
 

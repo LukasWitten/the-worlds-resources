@@ -28,12 +28,12 @@ const T = {
   en: {
     story: 'Story', of: 'of', prev: 'Previous step', next: 'Next step', play: 'Play', pause: 'Pause',
     replay: 'Play again', close: 'Close the story', sources: 'Sources', page: 'Read as a page', keys: '← → step through, Esc closes',
-    image: 'Save as image', thisStep: 'This step', allSteps: 'All steps (ZIP)', rendering: 'Drawing', failed: 'The image could not be drawn.'
+    image: 'Save as image', thisStep: 'This step', allSteps: 'All steps (ZIP)', pptx: 'PowerPoint (all steps)', rendering: 'Drawing', failed: 'The image could not be drawn.'
   },
   de: {
     story: 'Geschichte', of: 'von', prev: 'Vorheriger Schritt', next: 'Nächster Schritt', play: 'Abspielen', pause: 'Anhalten',
     replay: 'Noch einmal', close: 'Geschichte schließen', sources: 'Quellen', page: 'Als Seite lesen', keys: '← → blättern, Esc schließt',
-    image: 'Als Bild speichern', thisStep: 'Dieser Schritt', allSteps: 'Alle Schritte (ZIP)', rendering: 'Zeichne', failed: 'Das Bild konnte nicht gezeichnet werden.'
+    image: 'Als Bild speichern', thisStep: 'Dieser Schritt', allSteps: 'Alle Schritte (ZIP)', pptx: 'PowerPoint (alle Schritte)', rendering: 'Zeichne', failed: 'Das Bild konnte nicht gezeichnet werden.'
   }
 };
 
@@ -253,6 +253,7 @@ class StoryPlayer {
           </select>
           <button type="button" data-story="png-step" class="story-btn h-8 px-3 text-[11px]">${e(t.thisStep)}</button>
           <button type="button" data-story="png-all" class="story-btn h-8 px-3 text-[11px]">${e(t.allSteps)}</button>
+          <button type="button" data-story="pptx" class="story-btn h-8 px-3 text-[11px]">${e(t.pptx)}</button>
         </div>
         <p data-story-export-status class="text-[10px] text-slate-400 mt-1.5" role="status"></p>
       </details>
@@ -265,6 +266,7 @@ class StoryPlayer {
       else if (action === 'play') (this.playing ? this.pause() : this.play());
       else if (action === 'png-step') this.exportImages([this.index]);
       else if (action === 'png-all') this.exportImages(this.steps.map((_, i) => i));
+      else if (action === 'pptx') this.exportImages(null, 'pptx');
     });
     const host = this.host || document.getElementById('map-canvas')?.parentElement || document.body;
     host.appendChild(panel);
@@ -297,21 +299,21 @@ class StoryPlayer {
     this.updateControls();
   }
 
-  /** Draw steps as PNG (one step) or a ZIP of PNGs (several) and save it. */
-  async exportImages(steps) {
+  /** Draw steps as PNG (one step), a ZIP of PNGs (several) or a PowerPoint file (kind 'pptx') and save it. */
+  async exportImages(steps, kind = 'png') {
     if (this.exporting || !this.panel) return;
     const t = T[this.lang];
     const status = this.panel.querySelector('[data-story-export-status]');
     const format = this.panel.querySelector('[data-story-format]').value;
     this.exporting = true;
-    this.panel.querySelectorAll('[data-story^="png"]').forEach(b => { b.disabled = true; });
+    const buttons = this.panel.querySelectorAll('[data-story^="png"], [data-story="pptx"]');
+    buttons.forEach(b => { b.disabled = true; });
     try {
       const { exportStory, saveBlob } = await import('./storyExport.js');
-      const file = await exportStory(this.scene, {
-        steps,
-        format,
-        onProgress: (n, total) => { status.textContent = `${t.rendering} ${n + 1} / ${total} …`; }
-      });
+      const onProgress = (n, total) => { status.textContent = `${t.rendering} ${n + 1} / ${total} …`; };
+      const file = kind === 'pptx'
+        ? await (await import('./pptxExport.js')).exportPptx(this.scene, { onProgress })
+        : await exportStory(this.scene, { steps, format, onProgress });
       saveBlob(file);
       status.textContent = file.filename;
     } catch (err) {
@@ -319,7 +321,7 @@ class StoryPlayer {
       status.textContent = t.failed;
     } finally {
       this.exporting = false;
-      this.panel?.querySelectorAll('[data-story^="png"]').forEach(b => { b.disabled = false; });
+      buttons.forEach(b => { b.disabled = false; });
     }
   }
 

@@ -193,7 +193,7 @@ function drawLabels(ctx, map, offset, features) {
  * Render one frame of a scene to a PNG blob.
  * frame: frameAt(scene.story, t); kicker: small line above the title.
  */
-async function renderFrame(handle, scene, frame, fmt, { kicker, credits }) {
+async function renderFrame(handle, scene, frame, fmt, { kicker, credits, bare = false }) {
   const L = layout(fmt);
   const { map } = handle;
   const features = frameFeatures(scene, frame);
@@ -217,7 +217,8 @@ async function renderFrame(handle, scene, frame, fmt, { kicker, credits }) {
   drawLabels(ctx, map, L.map, features.features);
 
   const sources = (frame.step.sourceIds || []).map(id => scene.sources.get(id)).filter(Boolean).map(s => s.publisher || s.title);
-  drawText(ctx, L.text, { kicker, title: frame.title || '', text: frame.text || '', sources: sources.length ? `Sources: ${sources.join('; ')}` : '' }, fmt.w > fmt.h);
+  // bare: the map only, for slides that carry title and text as editable text (PowerPoint)
+  if (!bare) drawText(ctx, L.text, { kicker, title: frame.title || '', text: frame.text || '', sources: sources.length ? `Sources: ${sources.join('; ')}` : '' }, fmt.w > fmt.h);
 
   // Footer: site, licence, map credit
   ctx.textBaseline = 'alphabetic';
@@ -237,21 +238,20 @@ async function renderFrame(handle, scene, frame, fmt, { kicker, credits }) {
 /** The moment a step is shown in the export: its transition is over, everything has grown in. */
 const holdTime = (story, i) => stepStart(story, i) + stepDuration(story.steps[i]) * TRANSITION_SHARE + 1;
 
-const slug = (s) => String(s || 'map').toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'map';
+export const slug = (s) => String(s || 'map').toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'map';
 
 /** Data credit for the footer: the scene's own or its sources' publishers. */
-function creditsOf(scene) {
+export function creditsOf(scene) {
   if (scene.credits) return scene.credits;
   const pubs = [...new Set([...scene.sources.values()].map(s => s.publisher).filter(Boolean))];
   return pubs.length > 1 ? `Data: ${pubs[0]} and others` : pubs.length ? `Data: ${pubs[0]}` : 'Data: see the sources on the site';
 }
 
 /**
- * Export story steps as PNG.
- * steps: list of 0-based step indices; one step → one PNG, several → one ZIP.
- * Returns { blob, filename }.
+ * Draw story steps as PNG blobs (0-based indices). bare: without title and text.
+ * Returns [{ index, name, blob }].
  */
-export async function exportStory(scene, { steps, format = '16x9', onProgress, kicker = null } = {}) {
+export async function renderSteps(scene, { steps, format = '16x9', onProgress, kicker = null, bare = false } = {}) {
   const fmt = FORMATS[format] || FORMATS['16x9'];
   const story = scene.story;
   const title = scene.meta?.title || 'Story';
@@ -264,14 +264,25 @@ export async function exportStory(scene, { steps, format = '16x9', onProgress, k
     for (const [n, i] of steps.entries()) {
       onProgress?.(n, steps.length);
       const frame = frameAt(story, holdTime(story, i));
-      const blob = await renderFrame(handle, scene, frame, fmt, { kicker: kicker || `${title} · ${i + 1} / ${story.steps.length}`, credits });
-      files.push({ name: `${String(i + 1).padStart(2, '0')}-${slug(story.steps[i].title)}.png`, blob });
+      const blob = await renderFrame(handle, scene, frame, fmt, { kicker: kicker || `${title} · ${i + 1} / ${story.steps.length}`, credits, bare });
+      files.push({ index: i, name: `${String(i + 1).padStart(2, '0')}-${slug(story.steps[i].title)}.png`, blob });
     }
-    if (files.length === 1) return { blob: files[0].blob, filename: story.steps.length === 1 ? `${slug(title)}-${format}.png` : `${slug(title)}-${files[0].name}` };
-    return { blob: await zipFiles(files), filename: `${slug(title)}-${format}.zip` };
+    return files;
   } finally {
     handle.remove();
   }
+}
+
+/**
+ * Export story steps as PNG.
+ * steps: list of 0-based step indices; one step → one PNG, several → one ZIP.
+ * Returns { blob, filename }.
+ */
+export async function exportStory(scene, { steps, format = '16x9', onProgress, kicker = null } = {}) {
+  const title = scene.meta?.title || 'Story';
+  const files = await renderSteps(scene, { steps, format, onProgress, kicker });
+  if (files.length === 1) return { blob: files[0].blob, filename: scene.story.steps.length === 1 ? `${slug(title)}-${format}.png` : `${slug(title)}-${files[0].name}` };
+  return { blob: await zipFiles(files), filename: `${slug(title)}-${format}.zip` };
 }
 
 /** Save a blob under a file name (download link). */

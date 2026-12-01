@@ -220,8 +220,9 @@ const nodeById = (id) => project().nodes.find(n => n.id === id);
 function bindMapEvents() {
   let drag = null;
 
-  map.on('mousedown', (ev) => {
-    if (state.playing || state.mode !== 'select' || ev.originalEvent.button !== 0) return;
+  // Dragging a place: with the mouse, or with one finger on a touch screen
+  const startDrag = (ev) => {
+    if (state.playing || state.mode !== 'select') return;
     const id = hit(ev.point);
     const node = id && nodeById(id);
     if (!node) return;
@@ -229,18 +230,15 @@ function bindMapEvents() {
     map.dragPan.disable();
     drag = { id, start: project(), moved: false };
     state.selected = id;
-  });
-  map.on('mousemove', (ev) => {
-    if (drag) {
-      drag.moved = true;
-      state.history.replace(moveNode(project(), drag.id, [ev.lngLat.lng, ev.lngLat.lat]));
-      draw();
-      return;
-    }
-    if (state.route) drawDraft([ev.lngLat.lng, ev.lngLat.lat]);
-    map.getCanvas().style.cursor = state.mode === 'select' ? (hit(ev.point) ? 'pointer' : '') : 'crosshair';
-  });
-  map.on('mouseup', () => {
+  };
+  const moveDrag = (ev) => {
+    if (!drag) return false;
+    drag.moved = true;
+    state.history.replace(moveNode(project(), drag.id, [ev.lngLat.lng, ev.lngLat.lat]));
+    draw();
+    return true;
+  };
+  const endDrag = () => {
     if (!drag) return;
     map.dragPan.enable();
     const { start, moved, id } = drag;
@@ -253,7 +251,19 @@ function bindMapEvents() {
     } else {
       refresh();
     }
+  };
+
+  map.on('mousedown', (ev) => { if (ev.originalEvent.button === 0) startDrag(ev); });
+  map.on('touchstart', (ev) => { if (ev.points?.length === 1) startDrag(ev); });
+  map.on('mousemove', (ev) => {
+    if (moveDrag(ev)) return;
+    if (state.route) drawDraft([ev.lngLat.lng, ev.lngLat.lat]);
+    map.getCanvas().style.cursor = state.mode === 'select' ? (hit(ev.point) ? 'pointer' : '') : 'crosshair';
   });
+  map.on('touchmove', (ev) => { if (drag) { ev.preventDefault(); moveDrag(ev); } });
+  map.on('mouseup', endDrag);
+  map.on('touchend', endDrag);
+  map.on('touchcancel', endDrag);
 
   map.on('click', (ev) => {
     if (state.playing) return;

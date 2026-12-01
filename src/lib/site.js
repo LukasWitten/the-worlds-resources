@@ -23,6 +23,7 @@ export const NAV = [
   { href: '/countries', label: 'Countries', footerOnly: true },
   { href: '/routes', label: 'Trade Routes', footerOnly: true },
   { href: '/infrastructure', label: 'Infrastructure', footerOnly: true },
+  { href: '/editor', label: 'Editor (beta)', footerOnly: true },
   { href: '/methodology', label: 'Methodology' },
   { href: '/sources', label: 'Data Sources' },
   { href: '/about', label: 'About' }

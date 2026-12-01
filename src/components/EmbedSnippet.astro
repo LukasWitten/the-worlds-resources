@@ -1,18 +1,20 @@
 ---
 /**
  * "Embed this map": iframe code for the page's embed card (/embed/…,
- * src/pages/embed/[kind]/[slug].astro), with a copy button (src/scripts/site.js).
+ * src/components/EmbedCard.astro), with a copy button (src/scripts/site.js).
+ * lang 'de': German text; the card itself is German too (/embed/de/…).
  */
 import { absoluteUrl, SITE } from '../lib/site.js';
 import { embedPath, EMBED_HEIGHT } from '../lib/embeds.js';
 
-const { title, path } = Astro.props;
+const { title, path, lang = 'en' } = Astro.props;
+const de = lang === 'de';
 const src = absoluteUrl(embedPath(path));
 const code = `<iframe src="${src}" title="${title.replace(/"/g, '&quot;')} – ${SITE.name.replace(/'/g, '&#39;')}" width="100%" height="${EMBED_HEIGHT}" style="border:0;max-width:720px" loading="lazy"></iframe>`;
 ---
-<h2 id="embed">Embed this map</h2>
-<p class="text-sm">Copy this code into your website or article. It shows the map with its key figure, the source and a link to this page; it loads no scripts and sets no cookies. <a href={embedPath(path)} target="_blank" rel="noopener">Preview</a></p>
+<h2 id={de ? 'einbetten' : 'embed'}>{de ? 'Karte einbetten' : 'Embed this map'}</h2>
+<p class="text-sm">{de ? 'Kopieren Sie diesen Code in Ihre Website oder Ihren Artikel. Er zeigt die Karte mit der wichtigsten Zahl, der Quelle und einem Link auf diese Seite; er lädt keine Skripte und setzt keine Cookies.' : 'Copy this code into your website or article. It shows the map with its key figure, the source and a link to this page; it loads no scripts and sets no cookies.'} <a href={embedPath(path)} target="_blank" rel="noopener">{de ? 'Vorschau' : 'Preview'}</a></p>
 <div class="flex items-start gap-2 text-sm">
   <pre id="embed-code" class="flex-1 overflow-x-auto rounded-lg border border-slate-800 bg-cardbg/60 p-3 text-xs !my-0 whitespace-pre-wrap break-all"><code>{code}</code></pre>
-  <button type="button" data-copy="embed-code" class="hidden shrink-0 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-slate-500 hover:text-white">Copy</button>
+  <button type="button" data-copy="embed-code" class="hidden shrink-0 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-slate-500 hover:text-white">{de ? 'Kopieren' : 'Copy'}</button>
 </div>

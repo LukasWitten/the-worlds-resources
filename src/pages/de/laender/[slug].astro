@@ -88,7 +88,7 @@ const download = countryDownload(code);
 ---
 <BaseLayout
   lang="de"
-  image={ogPath('countries', c.slug)}
+  image={ogPath('countries', c.slug, 'de')}
   imageAlt={`Karte der größten Rohstofflieferanten und -abnehmer: ${c.name}.`}
   title={title}
   description={description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…'}

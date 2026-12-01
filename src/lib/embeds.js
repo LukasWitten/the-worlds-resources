@@ -6,8 +6,9 @@
  * The interactive map is not embeddable yet; that follows the switch to MapLibre.
  */
 import { countriesWithPages, countryEntry, countryPath, money, share, inText, lowerLabel } from './countries.js';
-import { RESOURCES, resourceEntry, resourcePath, pct } from './resources.js';
-import { allRoutes, routeEntry } from './routes.js';
+import { RESOURCES, resourceEntry, resourcePath, resourceForGood, pct } from './resources.js';
+import { allRoutes, routeEntry, routeHref } from './routes.js';
+import { deCountry, deFrom, deTo, dePlural, money as moneyIn, share as shareIn } from './i18n.js';
 import { allInfrastructure, infrastructureEntry, infrastructurePath, infrastructureImage } from './infrastructure.js';
 import { SUPPLY_CHAINS, supplyChainPath } from './featured.js';
 import { supplyChainEntry } from './infrastructure.js';
@@ -18,6 +19,71 @@ export const embedPath = (path) => `/embed${path}`;
 const lower = lowerLabel;
 /** "Germany's", "the United States'" */
 const poss = (name) => (name.endsWith('s') ? `${name}'` : `${name}'s`);
+
+/**
+ * German embeds (/embed/de/<laender|rohstoffe|routen>/<German slug>, docs/b4-de-plan.md DE.6):
+ * the path follows the German page, so embedPath(page path) works for both languages.
+ */
+export function allEmbedsDe() {
+  const at = (path) => path.replace(/^\/de\/([^/]+)\/(.+)$/, '$1|$2').split('|');
+  const entry = (path, build) => { const [kind, slug] = at(path); return { kind, slug, build }; };
+  return [
+    ...countriesWithPages().map(c => entry(countryPath(c.code, 'de'), () => countryEmbedDe(c.code))),
+    ...RESOURCES.map(r => entry(resourcePath(r.slug, 'de'), () => resourceEmbedDe(r.slug))),
+    ...allRoutes().map(r => entry(routeHref(r, 'de'), () => routeEmbedDe(r.slug)))
+  ];
+}
+
+const moneyDe = (v) => moneyIn(v, 'de');
+const shareDe = (s) => shareIn(s, 'de');
+
+function countryEmbedDe(code) {
+  const c = countryEntry(code, 'de');
+  const [e1] = c.exports, [i1] = c.imports;
+  const parts = [];
+  if (e1) parts.push(`Wichtigster Rohstoffexport ${c.year}: ${e1.label} (${moneyDe(e1.value)}, ${shareDe(e1.G)} der Weltexporte).`);
+  if (i1) parts.push(`Wichtigster Rohstoffimport: ${i1.label} (${moneyDe(i1.value)}).`);
+  return {
+    title: `${c.name}: Rohstoffimporte und -exporte`,
+    text: parts.join(' '),
+    image: `/images/countries/${c.slug}.svg`,
+    alt: `Weltkarte: größte Rohstofflieferanten und -abnehmer von ${deCountry(code, 'dat')} im Jahr ${c.year}.`,
+    source: `CEPII BACI ${c.year}`,
+    path: countryPath(code, 'de')
+  };
+}
+
+function resourceEmbedDe(slug) {
+  const r = resourceEntry(slug, 'de');
+  const { production: prod, trade } = r;
+  const [p1] = prod?.countries || [], [e1] = trade.exporters;
+  const smelter = prod?.stage === 'smelter';
+  const stageNoun = smelter ? 'Hüttenproduktion' : prod?.stage === 'mine' ? 'Bergwerksförderung' : 'Förderung';
+  const parts = [];
+  if (p1) parts.push(`${smelter ? 'Größter Produzent' : 'Größtes Förderland'} ${prod.year}: ${p1.name} (${shareDe(p1.share)} der weltweiten ${stageNoun}).`);
+  if (e1) parts.push(`Größter Exporteur ${trade.year}: ${e1.name} (${shareDe(e1.share)} der Weltexporte).`);
+  return {
+    title: `Woher ${r.de.plural ? 'kommen' : 'kommt'} ${r.de.name}?`,
+    text: parts.join(' '),
+    image: `/images/resources/${slug}.svg`,
+    alt: `Weltkarte der größten Handelsströme im Jahr ${trade.year}: ${r.de.name}.`,
+    source: prod ? `${prod.source.short} ${prod.year}, CEPII BACI ${trade.year}` : `CEPII BACI ${trade.year}`,
+    path: resourcePath(slug, 'de')
+  };
+}
+
+function routeEmbedDe(slug) {
+  const r = routeEntry(slug, 'de');
+  const good = resourceForGood(r.good)?.de.name || r.label;
+  return {
+    title: `${good}: ${r.fromName} → ${r.toName}`,
+    text: `${deCountry(r.from, 'nom', true)} ${dePlural(r.from) ? 'exportierten' : 'exportierte'} 2024 ${good} im Wert von ${moneyDe(r.value)} ${deTo(r.to)}: ${shareDe(r.shareOfExports)} aller Exporte von ${good} ${deFrom(r.from)} und ${shareDe(r.shareOfImports)} aller Importe von ${good} ${deTo(r.to)}.`,
+    image: `/images/routes/${slug}.svg`,
+    alt: `Karte der Handelsroute: ${good} ${deFrom(r.from)} ${deTo(r.to)}.`,
+    source: 'CEPII BACI 2024',
+    path: routeHref(r, 'de')
+  };
+}
 
 /** All embeds: [{ kind, slug, build }] */
 export function allEmbeds() {

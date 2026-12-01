@@ -75,7 +75,7 @@ const download = routeDownload(r.slug);
 ---
 <BaseLayout
   lang="de"
-  image={ogPath('routes', r.slug)}
+  image={ogPath('routes', r.slug, 'de')}
   imageAlt={`Karte der Handelsroute: ${title}.`}
   title={pageTitle}
   description={description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…'}

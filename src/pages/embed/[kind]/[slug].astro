@@ -1,44 +1,10 @@
 ---
-/**
- * Embed card (src/lib/embeds.js): static map, key figure, source and a link to
- * the full page. For iframes on other sites; noindex (no canonical, the link goes to the page),
- * no scripts. Its own CSP allows framing (vercel.json, /embed/*).
- */
-import '../../../styles/main.css';
+/** Embed card of an English page (src/components/EmbedCard.astro, src/lib/embeds.js). */
+import EmbedCard from '../../../components/EmbedCard.astro';
 import { allEmbeds } from '../../../lib/embeds.js';
-import { SITE, absoluteUrl } from '../../../lib/site.js';
-import { MAP_SIZE } from '../../../lib/staticMap.js';
 
 export function getStaticPaths() {
   return allEmbeds().map(e => ({ params: { kind: e.kind, slug: e.slug }, props: { build: e.build } }));
 }
-
-const e = Astro.props.build();
-const page = absoluteUrl(e.path);
 ---
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{e.title} – {SITE.name}</title>
-  <meta name="description" content={(e.text || e.title).slice(0, 155)}>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-</head>
-<body class="bg-darkbg text-slate-100 antialiased m-0">
-  <figure class="m-0 p-3 sm:p-4 flex flex-col gap-2 min-h-screen">
-    <a href={page} target="_blank" rel="noopener" class="block no-underline text-slate-100 hover:text-white">
-      <h1 class="text-base sm:text-lg font-semibold leading-snug m-0">{e.title}</h1>
-    </a>
-    <a href={page} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-slate-800 bg-[#0f172a]">
-      <img src={e.image} alt={e.alt} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto">
-    </a>
-    {e.text && <p class="text-sm text-slate-300 m-0 leading-relaxed">{e.text}</p>}
-    <figcaption class="text-xs text-slate-400 flex flex-wrap justify-between gap-x-3 gap-y-1 mt-auto">
-      <span>Source: {e.source} · Map: Natural Earth · CC BY 4.0</span>
-      <a href={page} target="_blank" rel="noopener" class="text-indigo-300 hover:text-indigo-200">{SITE.name} →</a>
-    </figcaption>
-  </figure>
-</body>
-</html>
+<EmbedCard e={Astro.props.build()} />

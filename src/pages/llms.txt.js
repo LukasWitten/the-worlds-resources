@@ -8,6 +8,7 @@ import { SUPPLY_CHAINS, chainHref, supplyChainPath } from '../lib/featured.js';
 import { DATASETS, GOODS_PATH } from '../modules/datasets.js';
 import { STORIES, loadStory, storyPath } from '../lib/stories.js';
 import { RESOURCES, resourcePath } from '../lib/resources.js';
+import { countryPath } from '../lib/countries.js';
 
 export function GET() {
   const stats = siteStats();
@@ -35,6 +36,15 @@ ${link('Infrastructure', '/infrastructure', 'index of every place and route; eac
 ${link('Methodology', '/methodology', 'data model, how supply chains are traced, checks, limitations')}
 ${link('Data sources', '/sources', 'every source cited by a place or route, statistical datasets, citation format')}
 ${link('About', '/about', 'project, principles, contact')}
+
+## German (Deutsch)
+
+German versions of the data pages, with the same figures and sources, written from German templates (no machine translation). Each page links its English counterpart with hreflang. Downloads are the same English files.
+
+${link('Länder', '/de/laender', `German country pages at /de/laender/<German name>, e.g. ${absoluteUrl(countryPath('DE', 'de'))}; the ISO code also works: /de/laender/de`)}
+${link('Rohstoffe', '/de/rohstoffe', 'German resource pages: ' + RESOURCES.map(r => absoluteUrl(resourcePath(r.slug, 'de'))).join(', '))}
+${link('Handelsrouten', '/de/routen', 'German trade route pages at /de/routen/<origin>-<destination>-<resource>, e.g. /de/routen/norwegen-deutschland-erdgas')}
+${link('Geschichten', '/de/geschichten', 'the stories in German')}
 
 ## Supply chains
 

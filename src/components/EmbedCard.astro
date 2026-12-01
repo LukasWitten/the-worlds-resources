@@ -1,0 +1,42 @@
+---
+/**
+ * Embed card (src/lib/embeds.js): static map, key figure, source and a link to
+ * the full page. For iframes on other sites; noindex (no canonical, the link goes to the page),
+ * no scripts. Its own CSP allows framing (vercel.json, /embed/*).
+ * Used by /embed/<kind>/<slug> and the German cards /embed/de/<kind>/<slug>.
+ */
+import '../styles/main.css';
+import { SITE, absoluteUrl } from '../lib/site.js';
+import { MAP_SIZE } from '../lib/staticMap.js';
+
+const { e, lang = 'en' } = Astro.props;
+const page = absoluteUrl(e.path);
+const sourceLabel = lang === 'de' ? 'Quelle' : 'Source';
+const mapLabel = lang === 'de' ? 'Karte' : 'Map';
+---
+<!DOCTYPE html>
+<html lang={lang} class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{e.title} – {SITE.name}</title>
+  <meta name="description" content={(e.text || e.title).slice(0, 155)}>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="bg-darkbg text-slate-100 antialiased m-0">
+  <figure class="m-0 p-3 sm:p-4 flex flex-col gap-2 min-h-screen">
+    <a href={page} target="_blank" rel="noopener" class="block no-underline text-slate-100 hover:text-white">
+      <h1 class="text-base sm:text-lg font-semibold leading-snug m-0">{e.title}</h1>
+    </a>
+    <a href={page} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-slate-800 bg-[#0f172a]">
+      <img src={e.image} alt={e.alt} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto">
+    </a>
+    {e.text && <p class="text-sm text-slate-300 m-0 leading-relaxed">{e.text}</p>}
+    <figcaption class="text-xs text-slate-400 flex flex-wrap justify-between gap-x-3 gap-y-1 mt-auto">
+      <span>{`${sourceLabel}: ${e.source} · ${mapLabel}: Natural Earth · CC BY 4.0`}</span>
+      <a href={page} target="_blank" rel="noopener" class="text-indigo-300 hover:text-indigo-200">{SITE.name} →</a>
+    </figcaption>
+  </figure>
+</body>
+</html>

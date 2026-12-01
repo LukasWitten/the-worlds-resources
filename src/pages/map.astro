@@ -96,6 +96,19 @@ const description = 'Explore oil fields, mines, wind farms, ports, pipelines and
             </a>
           </div>
 
+          <!-- List view: every marker of the current view as a button, for keyboard and screen readers (markerList.js) -->
+          <details id="marker-list" class="mb-4 rounded-xl border border-slate-800 bg-slate-900/40">
+            <summary class="flex items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-slate-200 cursor-pointer rounded-xl hover:bg-slate-800/60">
+              <span>List view</span>
+              <span id="marker-list-count" class="text-[10px] font-normal text-slate-400"></span>
+            </summary>
+            <div class="px-2 pb-2">
+              <p id="marker-list-hint" class="px-1 pb-1.5 text-[10px] text-slate-400 leading-relaxed"></p>
+              <ol id="marker-list-items" class="max-h-80 overflow-y-auto space-y-0.5" aria-label="Markers on the map"></ol>
+            </div>
+          </details>
+          <p id="marker-list-status" class="sr-only" role="status" aria-live="polite"></p>
+
           <!-- Country filter: places in the country plus every supply chain that touches it -->
           <div id="panel-country" class="mb-4">
             <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
@@ -254,7 +267,7 @@ const description = 'Explore oil fields, mines, wind farms, ports, pipelines and
       </div>
 
       <!-- DEDICATED SIDEBAR TOGGLE BUTTON (Floating above the map at z-[1050]) -->
-      <button id="sidebar-toggle-btn"
+      <button id="sidebar-toggle-btn" type="button" aria-controls="map-sidebar" aria-expanded="false"
         class="absolute top-4 left-4 z-[1050] bg-cardbg/95 hover:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-2xl border border-slate-700/80 backdrop-blur-md transition-all duration-300 flex items-center space-x-2 text-xs cursor-pointer group"
         title="Show sidebar">
         <span id="sidebar-toggle-icon" class="text-sm font-bold text-indigo-400 group-hover:text-indigo-300 transition">▶</span>

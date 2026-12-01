@@ -73,6 +73,7 @@ class UIController {
       sidebarToggleBtn.classList.remove('left-[20.5rem]');
       sidebarToggleBtn.classList.add('left-4');
       sidebarToggleBtn.setAttribute('title', 'Show sidebar');
+      sidebarToggleBtn.setAttribute('aria-expanded', 'false');
     }
     if (sidebarToggleIcon) {
       sidebarToggleIcon.innerText = '▶';
@@ -106,8 +107,14 @@ class UIController {
         if (toggleIcon) toggleIcon.innerText = '▶';
         toggleBtn.setAttribute('title', 'Show sidebar');
       }
+      toggleBtn.setAttribute('aria-expanded', String(this.sidebarOpen));
 
       mapController.invalidateSize();
+    });
+
+    // Keyboard focus moving into the collapsed sidebar (e.g. to the list view) opens it, so the focus stays visible
+    sidebar.addEventListener('focusin', () => {
+      if (!this.sidebarOpen) toggleBtn.click();
     });
   }
 
@@ -573,6 +580,7 @@ class UIController {
     const filtered = this.visibleFeatures(state);
     mapController.renderFeatures(filtered);
     this.updateViewChip(state, filtered.length);
+    this.onRefresh?.(state, filtered);
 
     const counter = document.getElementById('active-elements-count');
     if (counter) {

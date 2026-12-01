@@ -1,0 +1,53 @@
+---
+/**
+ * List of the insights in one language (/insights, /de/einblicke). The page is
+ * only built when at least one insight in that language is published (or, in
+ * `npm run dev`, exists as a draft).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { insightsIn, insightPath, insightsIndexPath, indexAlternates, isReviewed, publishedDate } from '../lib/insights.js';
+
+const { lang = 'en' } = Astro.props;
+const de = lang === 'de';
+const items = await insightsIn(lang);
+const path = insightsIndexPath(lang);
+const alternates = (await indexAlternates()).map(l => ({ lang: l, path: insightsIndexPath(l) }));
+const title = de ? 'Einblicke' : 'Insights';
+const iso = (date) => date.toISOString().slice(0, 10);
+const day = (date) => date.toLocaleDateString(de ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={de
+    ? 'Artikel zu Rohstoffen und Lieferketten, mit Karten, Handelsdaten und Quellen. Jeder Text ist namentlich gezeichnet und geprüft.'
+    : 'Articles on resources and supply chains, with maps, trade data and sources. Every article names its author and is reviewed before it is published.'}
+  breadcrumbs={[{ name: title, path }]}
+  alternates={alternates}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>{title}</h1>
+    <p class="lead">{de
+      ? 'Hintergründe zu Rohstoffen und Lieferketten. Die Karten und Zahlen in den Artikeln kommen aus denselben Daten wie die übrige Website, jede Aussage nennt ihre Quelle.'
+      : 'Background on resources and supply chains. The maps and figures in these articles come from the same data as the rest of the site, and every claim names its source.'}</p>
+    <ul class="!list-none !pl-0 !space-y-0 grid gap-4">
+      {items.map(({ entry, slug }) => {
+        const published = publishedDate(entry.data);
+        return (
+          <li class="rounded-xl border border-slate-800 bg-cardbg/60 p-5">
+            <a href={insightPath(slug, lang)} class="text-lg font-semibold !no-underline !text-white hover:!text-indigo-300">{entry.data.title}</a>
+            <p class="!mb-1 mt-1 text-sm text-slate-300">{entry.data.description}</p>
+            <p class="!mb-0 text-xs text-slate-400">
+              {entry.data.author}{published && <Fragment> · <time datetime={iso(published)}>{day(published)}</time></Fragment>}
+              {!isReviewed(entry.data) && <span data-draft class="ml-2 text-amber-300">{de ? 'Entwurf' : 'Draft'}</span>}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+    <h2>{de ? 'Wie die Artikel entstehen' : 'How these articles are made'}</h2>
+    <p>{de
+      ? 'Jeder Artikel nennt seinen Autor und seine Quellen und wird vor der Veröffentlichung von einer zweiten Person geprüft. Zahlen auf Karten und in Tabellen stammen aus den Datensätzen der Website und nennen Jahr und Quelle. Texte stehen unter CC BY 4.0.'
+      : 'Every article names its author and its sources, and a second person reviews it before it is published. Figures on maps and in tables come from the datasets of this site and name their year and source. Texts are licensed under CC BY 4.0.'}</p>
+  </div>
+</BaseLayout>

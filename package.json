@@ -31,6 +31,7 @@
   "author": "The World's Resources Contributors",
   "license": "MIT",
   "devDependencies": {
+    "@astrojs/mdx": "8.1.6",
     "@astrojs/sitemap": "3.7.4",
     "@resvg/resvg-js": "^2.6.2",
     "ajv": "^8.20.0",

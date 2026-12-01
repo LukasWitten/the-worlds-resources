@@ -5,6 +5,7 @@
  * Used by /stories/[id] (English) and /de/geschichten/[id] (German).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import StoryStepBody from './StoryStepBody.astro';
 import { SITE, absoluteUrl } from '../lib/site.js';
 import { mapStoryHref } from '../modules/storyList.js';
 import { loadStory, storyAlternates, storyPath, storiesIndexPath, storyText, formatUsd, formatShare } from '../lib/stories.js';
@@ -120,23 +121,7 @@ const jsonLd = [{
           <span class="block text-xs uppercase tracking-wider font-semibold text-amber-300 mb-1">{t.step} {step.number}/{story.steps.length}</span>
           {step.title}
         </h2>
-        <figure class="mb-5 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
-          <img src={step.image} alt={step.alt} width="1000" height="640" class="block w-full h-auto"
-            loading={step.number === 1 ? 'eager' : 'lazy'} decoding="async" fetchpriority={step.number === 1 ? 'high' : undefined}>
-        </figure>
-        <p class="text-lg text-slate-200">{step.text}</p>
-        {step.goods.length > 0 && (
-          <ul class="story-legend" aria-label={t.newRoutes}>
-            {step.goods.map(g => (
-              <li><span class="story-dot" style={`background:${g.color}`} aria-hidden="true"></span>{g.label}</li>
-            ))}
-          </ul>
-        )}
-        {step.sources.length > 0 && (
-          <p class="text-xs text-slate-400">{t.sources}: {step.sources.map((s, i) => (
-            <Fragment>{i > 0 && '; '}<a href={`#source-${s.n}`}>{s.publisher || s.title} [{s.n}]</a></Fragment>
-          ))}</p>
-        )}
+        <StoryStepBody step={step} t={t} eager={step.number === 1} />
       </section>
     ))}
 

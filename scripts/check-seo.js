@@ -5,6 +5,9 @@
  *
  *  - every page: title, description, canonical, one <h1>, lang, readable text in <main>
  *  - no inline scripts (the CSP only allows script-src 'self'); JSON-LD parses
+ *  - Article JSON-LD (stories, insights): headline, author, dates, image, url = canonical,
+ *    inLanguage = <html lang>; every insight page has one; no draft is built
+ *  - hreflang alternates point to built pages and link back
  *  - internal links and images point to files that exist
  *  - sitemap lists every indexable page (and nothing else), robots.txt and llms.txt
  *  - /data/pages.json (the map's links to the pages): every state that pageFor()
@@ -91,6 +94,9 @@ const pages = listHtml(DIST).map(file => {
     }
   }
 
+  // Drafts (insights, editorial texts) are only shown by the dev server
+  if (/\sdata-draft[\s>=]/.test(html)) error(where, 'contains a draft (data-draft) – only `npm run dev` may show it');
+
   const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
   if (h1Count !== 1) error(where, `${h1Count} <h1> elements (expected exactly 1)`);
 
@@ -100,12 +106,16 @@ const pages = listHtml(DIST).map(file => {
   if (where !== '/map' && !noindex && words < 80) error(where, `only ${words} words of text in <main> without JavaScript`);
 
   // Scripts: external files or JSON-LD only (CSP script-src 'self')
+  const types = [];
+  const lang = html.match(/<html[^>]+lang="([a-z-]+)"/i)?.[1];
   for (const [, tag, body] of html.matchAll(/(<script[^>]*>)([\s\S]*?)<\/script>/gi)) {
     const type = attr(tag, 'type');
     if (type === 'application/ld+json') {
       try {
         const data = JSON.parse(body);
         if (!data['@context'] || !data['@type']) error(where, 'JSON-LD without @context or @type');
+        types.push(data['@type']);
+        if (data['@type'] === 'Article') checkArticle(where, data, { canonical, lang });
         if (data['@type'] === 'BreadcrumbList') {
           data.itemListElement.forEach((item, i) => {
             if (item.position !== i + 1) error(where, 'BreadcrumbList positions are not 1, 2, 3 …');
@@ -122,6 +132,11 @@ const pages = listHtml(DIST).map(file => {
     }
   }
 
+  if (/^\/(insights|de\/einblicke)\/[^/]+$/.test(where) && !types.includes('Article')) error(where, 'insight page without Article JSON-LD');
+
+  const alternates = [...html.matchAll(/<link[^>]+rel="alternate"[^>]+hreflang="[^"]+"[^>]*>/gi)]
+    .map(([tag]) => ({ hreflang: attr(tag, 'hreflang'), href: attr(tag, 'href') }));
+
   // Internal links and images
   for (const [, href] of html.matchAll(/<a\s[^>]*href="([^"]+)"/gi)) {
     if (href.startsWith('/') && !href.startsWith('//') && !resolves(href)) error(where, `broken link ${href}`);
@@ -132,8 +147,41 @@ const pages = listHtml(DIST).map(file => {
     if (src?.startsWith('/') && !resolves(src)) error(where, `missing image ${src}`);
   }
 
-  return { where, noindex };
+  return { where, noindex, alternates };
 });
+
+/** schema.org Article (SEO plan 5.4): what Google's article rich results need, and consistent with the page. */
+function checkArticle(where, a, { canonical, lang }) {
+  for (const key of ['headline', 'description', 'image', 'datePublished', 'dateModified', 'author', 'publisher', 'inLanguage', 'url']) {
+    if (!a[key]) error(where, `Article without ${key}`);
+  }
+  if (a.headline?.length > 110) error(where, `Article headline is ${a.headline.length} characters (max 110)`);
+  if (a.author && !(a.author.name || a.author['@id'])) error(where, 'Article author has neither name nor @id');
+  for (const key of ['datePublished', 'dateModified']) {
+    if (a[key] && !/^\d{4}-\d{2}-\d{2}/.test(a[key])) error(where, `Article ${key} is not an ISO date: ${a[key]}`);
+  }
+  if (a.datePublished && a.dateModified && a.dateModified < a.datePublished) error(where, 'Article dateModified is before datePublished');
+  if (canonical && a.url !== canonical) error(where, `Article url ${a.url} is not the canonical ${canonical}`);
+  if (canonical && a.mainEntityOfPage && a.mainEntityOfPage !== canonical) error(where, 'Article mainEntityOfPage is not the canonical URL');
+  if (lang && a.inLanguage && a.inLanguage !== lang) error(where, `Article inLanguage ${a.inLanguage} differs from <html lang="${lang}">`);
+  if (typeof a.image === 'string' && a.image.startsWith(SITE) && !resolves(new URL(a.image).pathname)) error(where, `Article image ${a.image} does not exist`);
+  for (const url of [].concat(a.citation || [])) {
+    if (typeof url !== 'string' || !/^https?:\/\//.test(url)) error(where, `Article citation is not a URL: ${url}`);
+  }
+}
+
+// 1b. hreflang: every alternate is built, indexable and links back ---------------
+const byPath = new Map(pages.map(p => [p.where, p]));
+for (const { where, alternates } of pages) {
+  for (const { hreflang, href } of alternates) {
+    if (!href?.startsWith(SITE)) { error(where, `hreflang ${hreflang} outside the site: ${href}`); continue; }
+    const target = byPath.get(new URL(href).pathname.replace(/\/$/, '') || '/');
+    if (!target) { error(where, `hreflang ${hreflang} → ${href} is not built`); continue; }
+    if (target.noindex) error(where, `hreflang ${hreflang} → ${href} is noindex`);
+    const self = SITE + (where === '/' ? '/' : where);
+    if (!target.alternates.some(a => a.href === self)) error(where, `hreflang ${hreflang} → ${href} does not link back`);
+  }
+}
 
 // 2. Sitemap ----------------------------------------------------------------
 const indexFile = path.join(DIST, 'sitemap-index.xml');

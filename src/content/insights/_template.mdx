@@ -1,0 +1,23 @@
+---
+# Copy to <slug>.mdx (English) or <slug>.de.mdx (German). The file name becomes the URL:
+# /insights/<slug>, /de/einblicke/<slug>. Guide: src/content/insights/README.md
+title: "Title of the article"
+description: "One or two sentences for search results and the index page, 50 to 155 characters."
+author: Your Name
+# Both fields publish the article; without them only `npm run dev` shows it.
+# reviewed_by: Reviewer Name
+# reviewed_at: 2026-12-01
+# published_at: 2026-12-01   # optional, default: reviewed_at
+# updated_at: 2026-12-15     # optional, only for substantial changes
+# image: /images/insights/<slug>.png   # optional, 1200 × 630 PNG or JPEG under public/
+# image_alt: "What the preview image shows"
+sources:
+  - title: "Publisher: title of the source"
+    url: https://example.org/
+---
+
+Text goes here.
+
+<MapView page="/countries/germany" />
+
+<StoryStep story="lebkuchen" step={1} />

@@ -1,0 +1,10 @@
+---
+/** /insights: built only when at least one English insight is shown in this build. */
+import InsightsIndex from '../../components/InsightsIndex.astro';
+import { insightsIn } from '../../lib/insights.js';
+
+export async function getStaticPaths() {
+  return (await insightsIn('en')).length ? [{ params: { index: undefined } }] : [];
+}
+---
+<InsightsIndex lang="en" />

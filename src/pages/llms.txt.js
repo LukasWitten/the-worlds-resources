@@ -8,10 +8,21 @@ import { SUPPLY_CHAINS, chainHref, supplyChainPath } from '../lib/featured.js';
 import { DATASETS, GOODS_PATH } from '../modules/datasets.js';
 import { STORIES, loadStory, storyPath } from '../lib/stories.js';
 import { RESOURCES, resourcePath } from '../lib/resources.js';
+import { insightsIn, insightPath, insightsIndexPath, isReviewed } from '../lib/insights.js';
 
-export function GET() {
+export async function GET() {
   const stats = siteStats();
   const link = (title, path, note) => `- [${title}](${absoluteUrl(path)})${note ? `: ${note}` : ''}`;
+
+  // Only reviewed insights, also on the dev server
+  const insights = (await insightsIn('en')).filter(({ entry }) => isReviewed(entry.data));
+  const insightsSection = insights.length ? `
+## Insights
+
+Articles with a named author, reviewed before publication; every claim names its source. Index: ${absoluteUrl(insightsIndexPath())}
+
+${insights.map(({ entry, slug }) => link(entry.data.title, insightPath(slug), entry.data.description)).join('\n')}
+` : '';
 
   const text = `# ${SITE.name}
 
@@ -48,7 +59,7 @@ ${STORIES.map(({ id }) => {
     const story = loadStory(id, 'en');
     return link(story.meta.title, storyPath(id), `${story.meta.subtitle} (${story.steps.length} steps, trade data ${story.meta.dataYear}; German: ${storyPath(id, 'de')})`);
   }).join('\n')}
-
+${insightsSection}
 ## Data
 
 ${DATASETS.map(({ id, path }) => link(id, path, 'GeoJSON')).join('\n')}

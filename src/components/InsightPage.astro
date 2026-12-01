@@ -1,0 +1,87 @@
+---
+/**
+ * One insight (src/content/insights/<slug>[.de].mdx) as a page: title, byline,
+ * the MDX text with its embedded map views and story steps, sources, then
+ * "Cite this page" and "Share this page". Article JSON-LD (SEO plan 5.4).
+ * Used by /insights/[slug] (English) and /de/einblicke/[slug] (German).
+ */
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CitePage from './CitePage.astro';
+import MapView from './insights/MapView.astro';
+import StoryStep from './insights/StoryStep.astro';
+import { SITE } from '../lib/site.js';
+import {
+  isReviewed, insightPath, insightsIndexPath, publishedDate, modifiedDate, articleJsonLd, alternatesOf
+} from '../lib/insights.js';
+
+const { entry, slug, lang = 'en' } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const de = lang === 'de';
+const reviewed = isReviewed(d);
+const path = insightPath(slug, lang);
+const alternates = await alternatesOf(slug);
+const other = alternates.find(a => a.lang !== lang);
+const image = d.image || SITE.ogImage;
+const published = publishedDate(d);
+const modified = modifiedDate(d);
+const iso = (date) => date.toISOString().slice(0, 10);
+const day = (date) => date.toLocaleDateString(de ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+
+const L = de ? {
+  section: 'Einblicke', by: 'Von', reviewedBy: 'geprüft von', updated: 'aktualisiert am', sources: 'Quellen',
+  draft: 'Entwurf, nicht geprüft: Diese Seite zeigt nur der Dev-Server. Mit reviewed_by und reviewed_at wird sie veröffentlicht.',
+  otherLang: 'English version:'
+} : {
+  section: 'Insights', by: 'By', reviewedBy: 'reviewed by', updated: 'updated', sources: 'Sources',
+  draft: 'Draft, not reviewed: this page is only shown by the dev server. Add reviewed_by and reviewed_at to publish it.',
+  otherLang: 'Deutsche Fassung:'
+};
+
+const jsonLd = [articleJsonLd({
+  data: d, slug, lang, site: SITE.url, image,
+  original: lang !== 'en' && alternates.some(a => a.lang === 'en') ? 'en' : null
+})];
+---
+<BaseLayout
+  lang={lang}
+  title={d.title}
+  description={d.description}
+  ogType="article"
+  image={image}
+  imageAlt={d.image_alt || SITE.ogImageAlt}
+  breadcrumbs={[{ name: L.section, path: insightsIndexPath(lang) }, { name: d.title, path }]}
+  alternates={alternates}
+  noindex={!reviewed}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page insight-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-amber-300 mb-3">{L.section}</p>
+    <h1>{d.title}</h1>
+    <p class="lead !mb-3">{d.description}</p>
+    <p class="text-sm text-slate-400 mb-2">
+      {L.by} {d.author}{reviewed && <Fragment>, {L.reviewedBy} {d.reviewed_by}</Fragment>}
+      {published && <Fragment> · <time datetime={iso(published)}>{day(published)}</time></Fragment>}
+      {published && modified && iso(modified) !== iso(published) && <Fragment> · {L.updated} <time datetime={iso(modified)}>{day(modified)}</time></Fragment>}
+    </p>
+    {other && (
+      <p class="text-sm text-slate-400">{L.otherLang} <a href={other.path} hreflang={other.lang} lang={other.lang}>{other.lang === 'de' ? 'Deutsch' : 'English'}</a></p>
+    )}
+    {!reviewed && (
+      <p data-draft class="rounded-lg border border-amber-700 bg-amber-950/60 px-3 py-2 text-sm text-amber-200">{L.draft}</p>
+    )}
+
+    <div class="mt-10">
+      <Content components={{ MapView, StoryStep }} />
+    </div>
+
+    <h2 id={de ? 'quellen' : 'sources'}>{L.sources}</h2>
+    <ol class="text-sm">
+      {d.sources.map(s => <li><a href={s.url} {...ext}>{s.title}</a></li>)}
+    </ol>
+
+    <CitePage title={d.title} path={path} author={d.author} year={(published || new Date()).getUTCFullYear()} embed={false} lang={lang} />
+  </article>
+</BaseLayout>

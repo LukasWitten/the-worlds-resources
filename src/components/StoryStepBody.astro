@@ -1,0 +1,28 @@
+---
+/**
+ * One story step without its heading: map image, text, legend of the new routes
+ * and the step's sources. Used by the story pages (StoryPage.astro) and by the
+ * <StoryStep> embed in insights (insights/StoryStep.astro).
+ *
+ * sourceBase: prefix of the source links, '' on the story page itself, the story
+ * path elsewhere (the numbered list lives on the story page).
+ */
+const { step, t, sourceBase = '', eager = false } = Astro.props;
+---
+<figure class="mb-5 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+  <img src={step.image} alt={step.alt} width="1000" height="640" class="block w-full h-auto"
+    loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}>
+</figure>
+<p class="text-lg text-slate-200">{step.text}</p>
+{step.goods.length > 0 && (
+  <ul class="story-legend" aria-label={t.newRoutes}>
+    {step.goods.map(g => (
+      <li><span class="story-dot" style={`background:${g.color}`} aria-hidden="true"></span>{g.label}</li>
+    ))}
+  </ul>
+)}
+{step.sources.length > 0 && (
+  <p class="text-xs text-slate-400">{t.sources}: {step.sources.map((s, i) => (
+    <Fragment>{i > 0 && '; '}<a href={`${sourceBase}#source-${s.n}`}>{s.publisher || s.title} [{s.n}]</a></Fragment>
+  ))}</p>
+)}

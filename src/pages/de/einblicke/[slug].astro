@@ -1,0 +1,10 @@
+---
+/** /de/einblicke/<slug>: only for a German version (<slug>.de.mdx) that is reviewed. */
+import InsightPage from '../../../components/InsightPage.astro';
+import { insightsIn } from '../../../lib/insights.js';
+
+export async function getStaticPaths() {
+  return (await insightsIn('de')).map(({ entry, slug }) => ({ params: { slug }, props: { entry } }));
+}
+---
+<InsightPage entry={Astro.props.entry} slug={Astro.params.slug} lang="de" />

@@ -1,0 +1,29 @@
+---
+/**
+ * <MapView page="/countries/germany" /> in an insight: the static map of an
+ * existing page (the same card as /embed/…, src/lib/embeds.js) with its key
+ * figure, source and a link to the page. No scripts.
+ *
+ * Props:
+ *   page     path of a country, resource, route, infrastructure or supply chain page
+ *   caption  optional text instead of the page's key sentence (e.g. in German articles,
+ *            whose cards otherwise carry the English data sentence)
+ */
+import { embedForPage } from '../../lib/embeds.js';
+import { MAP_SIZE } from '../../lib/staticMap.js';
+
+const { page, caption } = Astro.props;
+const e = embedForPage(page);
+const de = Astro.url.pathname.startsWith('/de/');
+const text = caption ?? e.text;
+---
+<figure class="my-8 overflow-hidden rounded-xl border border-slate-800 bg-cardbg/60">
+  <a href={e.path} class="block bg-[#0f172a]">
+    <img src={e.image} alt={e.alt} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" loading="lazy" decoding="async">
+  </a>
+  <figcaption class="p-4 text-sm">
+    <a href={e.path} class="font-semibold">{e.title}</a>
+    {text && <span class="block mt-1 text-slate-300">{text}</span>}
+    <span class="block mt-2 text-xs text-slate-400">{de ? 'Quelle' : 'Source'}: {e.source} · {de ? 'Karte' : 'Map'}: Natural Earth</span>
+  </figcaption>
+</figure>

@@ -61,9 +61,14 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     <p>The project separates three kinds of data:</p>
     <ul>
       <li><strong>Curated:</strong> researched by hand from reports and operator data. All places and routes on the map today are curated.</li>
-      <li><strong>Observed:</strong> taken from official statistics, for example bilateral trade flows from CEPII BACI. These are prepared for the upcoming export and import views.</li>
-      <li><strong>Modelled:</strong> estimates derived from observed data under stated assumptions. Such numbers will always be marked as estimates, with their method and a range instead of a single value.</li>
+      <li><strong>Observed:</strong> taken from official statistics, for example bilateral trade flows from CEPII BACI (shown in the export and import views) and production by country from USGS and the U.S. EIA.</li>
+      <li><strong>Modelled:</strong> estimates derived from observed data under stated assumptions. They are marked as estimates and link to their method. Estimates over several stages of a supply chain will be given as a range instead of a single value.</li>
     </ul>
+
+    <h3 id="supply-mix">Where a resource comes from (supply mix)</h3>
+    <p>In the import view, the panel estimates how much of a resource a country produces itself and how much it gets from each supplier. Supply is production plus imports in tonnes, both for the trade year. Each supplier's share of the imports is its share of their value, which assumes similar prices from all suppliers. <strong>Import reliance</strong> is net imports (imports minus exports) divided by production plus net imports; a country that exports more than it imports relies on no imports. Stocks and the refining of imports for re-export are not counted.</p>
+    <p>The estimate is only shown where production and trade count the same thing: crude oil (production converted at 7.33 barrels per tonne), natural gas (0.73 million tonnes per billion cubic metres), iron ore, bauxite, primary aluminium, silicon metal and natural graphite. For metals such as copper, nickel or lithium, production is counted as metal content while trade is counted as the gross weight of ores, concentrates and intermediates, so the two cannot be added. Coal production includes lignite, which the trade figures leave out. Pipeline gas is incompletely recorded in the trade data, so gas imports can be too low.</p>
+    <p>A country is marked as a <strong>trading hub</strong> for a resource when it exports more than a billion US dollars of it, its imports are at least a quarter of its exports, and its own production is less than a quarter of its exports.</p>
 
     <h2 id="limitations">6. What the map does not show</h2>
     <ul>

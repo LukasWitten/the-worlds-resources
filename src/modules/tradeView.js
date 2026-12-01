@@ -18,7 +18,8 @@ import { dataService } from './dataService.js';
 import { getEdgeColor } from './colors.js';
 import { tradeStory, tradeScene, countryId, arcId } from './tradeStory.js';
 import { pageFor, routePageFor } from './pages.js';
-import { production, amount } from './production.js';
+import { production, amount, tonnes } from './production.js';
+import { supplyMix, hubRatio } from './supply.js';
 
 const COUNTRIES_PATH = '/data/reference/countries.json';
 const ARC_BUYERS = 10;
@@ -338,6 +339,51 @@ class TradeView {
   }
 
   /**
+   * Supply mix, depth 1 (A4, EP item 18): own production plus imports by supplier,
+   * and the import reliance; only for goods whose production and trade count the
+   * same thing (supply.js). In the export view a trading hub gets a short note.
+   */
+  supplyHtml(profile, row, direction) {
+    if (!row) return '';
+    const code = profile.meta.country;
+    const find = (list) => (profile[list] || []).find(r => r.good === row.good) || null;
+    const imports = find('imports');
+    const exports = find('exports');
+    const prod = production.of(row.good, code, profile.meta.year);
+    const m = supplyMix({ good: row.good, country: code, production: prod, imports, exports });
+    if (!m) return '';
+    const label = goods.label(row.good).toLowerCase();
+    const how = '<a href="/methodology#supply-mix" class="underline hover:text-slate-300">How it is calculated</a>';
+    if (direction === 'export') {
+      const ratio = hubRatio({ ...m, exportsUsd: exports?.valueUsd || 0 });
+      if (ratio === null) return '';
+      return `
+        <div class="mt-4 rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
+          <p class="text-sm font-semibold text-white">Trading hub for ${e(label)}</p>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">${e(this.name(code))} exported ${e(tonnes(m.exportsT, 't'))} and imported ${e(tonnes(m.importsT, 't'))} in ${profile.meta.year}, but produced ${m.productionT ? e(tonnes(m.productionT, 't')) : 'none'}${ratio !== Infinity && ratio >= 2 ? `: exports were ${Math.round(ratio)} times its production` : ''}. Much of what it exports was imported first. ${how}.</p>
+        </div>`;
+    }
+    const color = goods.color(row.good);
+    const shown = m.mix.filter(x => x.code !== REST_OF_WORLD).slice(0, 5);
+    const rest = 1 - m.domestic - shown.reduce((sum, x) => sum + x.share, 0);
+    const bar = [
+      m.domestic > 0 ? `<span style="width:${(m.domestic * 100).toFixed(2)}%;background:#e2e8f0" class="h-full" title="Own production"></span>` : '',
+      ...shown.map((x, i) => `<span style="width:${(x.share * 100).toFixed(2)}%;background:${color};opacity:${1 - i * 0.15}" class="h-full"></span>`)
+    ].join('');
+    const item = (name, share, swatch) => `<li class="flex items-baseline gap-2"><span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${swatch}"></span><span class="text-slate-200">${name}</span><span class="ml-auto w-12 text-right tabular-nums text-slate-300">${pct(share)}</span></li>`;
+    return `
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-6 mb-2 flex items-center gap-2">Where the ${e(label)} comes from <span class="normal-case tracking-normal font-semibold text-[10px] px-1.5 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-800/60">estimated</span></h3>
+        <div class="flex h-2.5 rounded-full overflow-hidden bg-slate-800 mb-3">${bar}</div>
+        <ul class="space-y-1.5 text-sm">
+          ${item(`Own production${prod ? '' : ' (none listed)'}`, m.domestic, '#e2e8f0')}
+          ${shown.map(x => item(e(this.name(x.code)), x.share, color)).join('')}
+          ${rest > 0.001 ? `<li class="flex items-baseline gap-2 text-slate-500"><span class="w-2"></span><span>Other suppliers</span><span class="ml-auto w-12 text-right tabular-nums">${pct(rest)}</span></li>` : ''}
+        </ul>
+        <p class="text-sm text-slate-200 mt-3"><strong class="text-white">Import reliance: ${pct(m.reliance)}</strong> <span class="text-slate-400">of what it uses (net imports ÷ production plus net imports)</span></p>
+        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Production plus imports in tonnes, ${profile.meta.year}${m.note ? `; ${e(m.note)}` : ''}. Imports are split by supplier according to their value. Stocks are not counted. Sources: ${prod ? `${e(prod.source.label)}, ` : ''}CEPII BACI. ${how}.</p>`;
+  }
+
+  /**
    * Country profile (A4, EP item 16): every resource with its exports, imports,
    * balance and the country's own production side by side. Production keeps its
    * unit and year (USGS, EIA); it is not converted or added to trade.
@@ -429,6 +475,7 @@ class TradeView {
           }).join('')}
           ${rest > 0.001 ? `<li class="flex items-baseline gap-2 text-slate-500"><span>Rest of the world (${row.partnerCount - shown.length} countries)</span><span class="ml-auto w-12 text-right tabular-nums">${pct(rest)}</span></li>` : ''}
         </ol>
+        ${this.supplyHtml(profile, row, direction)}
         ${this.routesHtml(code, row, direction)}
         ${!isExport && row.hhi != null ? this.concentrationHtml(row) : ''}`;
     }

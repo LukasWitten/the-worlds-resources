@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { arcLine, arcWidth } from '../src/modules/mapStyle.js';
 import { exportStory, arcId, countryId } from '../src/modules/tradeStory.js';
+import { netOpposite } from '../src/modules/trade.js';
 import { frameAt, timeline } from '../src/modules/story.js';
 
 test('an arc starts and ends at its countries and bends', () => {
@@ -93,4 +94,28 @@ test('the import story walks country → imports → suppliers with arcs into th
   assert.match(story.steps[0].text, /imported goods worth \$1300 billion/);
   assert.match(story.steps[2].text, /Norway supplied 50% of it/);
   assert.deepEqual(story.steps[2].reveal, [countryId('NO'), arcId('natural_gas', 'NO', 'DE')]);
+});
+
+test('netOpposite flags a good that runs the other way on balance, ignoring noise', () => {
+  assert.equal(netOpposite({ netUsd: -2.6e9 }, 'export'), 2.6e9);
+  assert.equal(netOpposite({ netUsd: -2.6e9 }, 'import'), 0);
+  assert.equal(netOpposite({ netUsd: 5e9 }, 'import'), 5e9);
+  assert.equal(netOpposite({ netUsd: -5e5 }, 'export'), 0, 'below $1 million');
+  assert.equal(netOpposite({}, 'export'), 0, 'older data without netUsd');
+});
+
+test('the story says when a lead export is imported more on balance', () => {
+  const de = {
+    meta: { country: 'DE', year: 2024 },
+    totals: { exportUsd: 1.5e12 },
+    top: { export: ['electricity'] },
+    exports: [{ good: 'electricity', N: 0.003, G: 0.073, rank: 2, netUsd: -2.62e9, partners: [['AT', 0.9e9, 0.2]] }]
+  };
+  const story = exportStory(de, {
+    anchor: c => ({ DE: [10, 51], AT: [14, 47] })[c],
+    name: c => ({ DE: 'Germany', AT: 'Austria' })[c],
+    label: () => 'Electricity'
+  });
+  assert.match(story.steps[1].text, /On balance it imports more: \$2\.6 billion net in 2024\./);
+  assert.doesNotMatch(exportStory(profile, ctx).steps[1].text, /On balance/);
 });

@@ -11,6 +11,7 @@
     "qty": { "type": ["number", "null"], "minimum": 0 },
     "year": { "type": "integer", "minimum": 1995, "maximum": 2100 },
     "rank": { "type": ["integer", "null"], "minimum": 1 },
+    "netUsd": { "type": "integer", "description": "Exports minus imports of the good by the country in the latest year, USD; negative = net importer" },
     "provenance": {
       "type": "object",
       "required": ["kind", "sourceId"],
@@ -85,12 +86,13 @@
       "maxItems": 3,
       "items": {
         "type": "object",
-        "required": ["good", "score", "leader"],
+        "required": ["good", "score", "leader", "netUsd"],
         "additionalProperties": false,
         "properties": {
           "good": { "$ref": "#/definitions/good" },
           "score": { "$ref": "#/definitions/share" },
-          "leader": { "type": "boolean" }
+          "leader": { "type": "boolean" },
+          "netUsd": { "$ref": "#/definitions/netUsd" }
         }
       }
     },
@@ -165,11 +167,12 @@
     },
     "goodProfile": {
       "type": "object",
-      "required": ["good", "valueUsd", "N", "G", "rank", "avg", "score", "leader", "qty", "partnerCount", "hhi", "partners"],
+      "required": ["good", "valueUsd", "netUsd", "N", "G", "rank", "avg", "score", "leader", "qty", "partnerCount", "hhi", "partners"],
       "additionalProperties": false,
       "properties": {
         "good": { "$ref": "#/definitions/good" },
         "valueUsd": { "$ref": "#/definitions/usd" },
+        "netUsd": { "$ref": "#/definitions/netUsd" },
         "N": { "$ref": "#/definitions/share" },
         "G": { "$ref": "#/definitions/share" },
         "rank": { "$ref": "#/definitions/rank" },

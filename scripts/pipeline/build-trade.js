@@ -8,7 +8,7 @@
  * Output, public/data/trade/index.json (years with data, latest year) and
  * public/data/trade/<year>/ (year = latest BACI year unless --year is given):
  *   meta.json              source, years, thresholds, goods with world totals
- *   world.json             per country the top 1–3 export and import goods (world map markers)
+ *   world.json             per country the top 1–3 export and import goods (world map markers, with net balance)
  *   by-good/<good>.json    all bilateral flows of one good (columnar)
  *   by-country/<CC>.json   per good: value, quantity, N, G, rank, score, HHI, top partners
  *
@@ -16,6 +16,8 @@
  *   N = value of the good / value of all goods the country exports (imports)
  *   G = value of the good / world exports of the good
  *   score = √(N·G)
+ *   netUsd = exports − imports of the good by the country (latest year),
+ *   the same figure in both directions; negative = net importer
  *   Ranking, thresholds and the global-leader flag use the average of the
  *   last RANKING_YEARS years (prices of oil and gas swing a lot); the values
  *   shown are those of the latest year.
@@ -184,6 +186,7 @@ function metrics(side, countryTotalKey) {
     const avgRanks = ranks(avgValues);
     const worldLatest = totals.get(year).get(good).world;
     const worldAvg = avg(y => totals.get(y).get(good).world);
+    const { byFrom, byTo } = totals.get(year).get(good);
 
     for (const [c, avgValue] of avgValues) {
       if (c === REST_OF_WORLD || !avgValue) continue;
@@ -195,6 +198,7 @@ function metrics(side, countryTotalKey) {
       const m = {
         good,
         valueUsd: usd(value),
+        netUsd: usd((byFrom.get(c) || 0) - (byTo.get(c) || 0)),
         N: countryLatest ? r4(value / countryLatest) : 0,
         G: worldLatest ? r4(value / worldLatest) : 0,
         rank: latestRanks.get(c) || null,
@@ -295,7 +299,7 @@ for (const c of countriesOut) {
     exports: side(exportMetrics, 'export'),
     imports: side(importMetrics, 'import')
   });
-  const marker = (list) => list.map(m => ({ good: m.good, score: m.score, leader: m.leader }));
+  const marker = (list) => list.map(m => ({ good: m.good, score: m.score, leader: m.leader, netUsd: m.netUsd }));
   if (exportsTop.length || importsTop.length) {
     world[c] = { export: marker(exportsTop), import: marker(importsTop) };
   }

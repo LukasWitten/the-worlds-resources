@@ -77,3 +77,33 @@ test('only project files of format version 1 are opened', () => {
   assert.match(readProject({ type: 'FeatureCollection' }).error, /not a project file/);
   assert.equal(uniqueId({ nodes: [], edges: [] }, 'Hafen Köln'), 'hafen-koln');
 });
+
+import { addGood, updateGood, deleteGood, goodUsage, setProcess } from '../src/modules/editor/project.js';
+
+test('own goods: added with an x- id, used in a process and on routes, deleted everywhere', () => {
+  let p = newProject();
+  let beans, mass, a, b;
+  ({ project: p, id: beans } = addGood(p, { label: 'Cocoa beans' }));
+  ({ project: p, id: mass } = addGood(p, { label: 'Cocoa mass', stage: 'intermediate', parent: beans }));
+  assert.deepEqual([beans, mass], ['x-cocoa-beans', 'x-cocoa-mass']);
+  assert.notEqual(p.goods[beans].color, p.goods[mass].color, 'colours alternate');
+  ({ project: p, id: a } = addNode(p, [0, 0], { name: 'Farm', type: 'extraction_site' }));
+  ({ project: p, id: b } = addNode(p, [5, 5], { name: 'Grinder' }));
+  p = updateElement(p, a, { goods: [beans] });
+  p = setProcess(p, b, { inputs: [{ good: beans, qty: 1.25, unit: 't' }], outputs: [{ good: mass, qty: 1, unit: 't' }] });
+  ({ project: p } = addEdge(p, a, b, { goods: [beans] }));
+  assert.deepEqual(checkProject(p, { goodIds }), []);
+  assert.deepEqual(goodUsage(p, beans).sort(), [a, b, 'farm-grinder', mass].sort());
+
+  p = updateGood(p, beans, { label: 'Cacao', unit: undefined });
+  assert.equal(p.goods[beans].label, 'Cacao');
+  assert.equal('unit' in p.goods[beans], false);
+
+  const q = deleteGood(p, beans);
+  assert.equal(q.goods[beans], undefined);
+  assert.equal(q.goods[mass].parent, undefined);
+  assert.deepEqual(q.nodes[0].goods, []);
+  assert.deepEqual(q.nodes[1].process, { outputs: [{ good: mass, qty: 1, unit: 't' }] });
+  assert.deepEqual(q.edges[0].goods, []);
+  assert.equal(setProcess(q, b, { inputs: [], outputs: [] }).nodes[1].process, undefined, 'an empty process is removed');
+});

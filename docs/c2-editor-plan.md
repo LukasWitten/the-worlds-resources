@@ -7,7 +7,7 @@ Stand: 01.12.2026. Grundlage: [vision-assessment.md](vision-assessment.md) 1.1 (
 | # | Inhalt | Status |
 |---|---|---|
 | C2.1 | **Gerüst** unter `/editor`: Karte, Orte, Wegpunkte und Routen setzen, verschieben (ziehen), löschen; Felder bearbeiten (Name, Art, Typ, Land, Güter, Beschreibung, Verkehrsträger); Rückgängig/Wiederholen; automatisch im Browser sichern; Datei speichern und öffnen; Beispielprojekt; Prüfungen wie in CI (`projectCheck.js`, gemeinsam mit `validate:data`) | ✅ 01.12.2026 |
-| C2.2 | **Eigene Güter** (`x-…`, Stufe, `parent`) und **`process`** (Inputs → Outputs) an Verarbeitungsorten; Güterauswahl aus dem Katalog statt freier IDs | offen |
+| C2.2 | **Eigene Güter** (`x-…`, Stufe, `parent`) und **`process`** (Inputs → Outputs) an Verarbeitungsorten; Güterauswahl aus dem Katalog statt freier IDs | ✅ 01.12.2026: Abschnitt „Own goods“ im Projektfeld (Name, Stufe, Einheit, „Made from“, Farbe; Löschen entfernt alle Verweise nach Rückfrage), Güter-Chips mit Auswahlliste (eigene Güter zuerst, dann Katalog) an Orten und Routen, „What happens here“ mit Ein- und Ausgängen (Gut, Menge, Einheit) an Orten; eigene Güter färben die Routen |
 | C2.3 | **Quellen und Verlässlichkeit** je Element (`claims`: belegt / plausibel / geschätzt), Quellenliste des Projekts, Ansicht „alle Elemente ohne Beleg“ | offen |
 | C2.4 | **Story-Schritte:** „Schritt hinzufügen“ merkt sich Ausschnitt und neu gezeichnete Elemente, Titel/Text, Reihenfolge, Abspielen (Präsentationsmodus aus C1), PNG-Export | offen |
 | C2.5 | **Website-Daten übernehmen:** „In Editor öffnen“ auf der Karte (Kette, Ansicht) mit `ref`, Häfen und Korridore als Bausteine | offen |

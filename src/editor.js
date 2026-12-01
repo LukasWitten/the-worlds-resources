@@ -22,7 +22,7 @@ import {
   History, fileName, NODE_TYPES, MODES, roundCoord,
   STAGES, addGood, updateGood, deleteGood, goodUsage, setProcess, goodColor, goodLabel,
   SOURCE_TYPES, CONFIDENCE, addSource, updateSource, deleteSource, sourceUsage, setMainClaim, mainClaim, unsupported,
-  addStep, updateStep, moveStep, deleteStep, unrevealed
+  addStep, updateStep, moveStep, deleteStep, unrevealed, EDITOR_IMPORT_KEY
 } from './modules/editor/project.js';
 
 const STORAGE_KEY = 'twr-editor:project';
@@ -77,6 +77,19 @@ function autosave(project) {
 function status(text) {
   const el = $('#editor-status');
   if (el) el.textContent = text;
+}
+
+/** A project the map page left for the editor (#import), taken once. */
+function takeImport() {
+  if (location.hash !== '#import') return null;
+  history.replaceState(null, '', location.pathname);
+  try {
+    const raw = localStorage.getItem(EDITOR_IMPORT_KEY);
+    localStorage.removeItem(EDITOR_IMPORT_KEY);
+    return raw ? readProject(JSON.parse(raw)).project || null : null;
+  } catch {
+    return null;
+  }
 }
 
 // ---------------------------------------------------------------- project changes
@@ -838,7 +851,16 @@ async function start() {
   ]);
   state.countries = ref.countries || {};
   state.goodIds = new Set(goods.ids());
-  const stored = loadStored();
+  let stored = loadStored();
+  const imported = takeImport();
+  let message = stored ? 'Restored your project from this browser.' : '';
+  if (imported) {
+    const replace = !stored?.nodes.length || confirm(`Open "${imported.meta.title}" from the map? It replaces the project in this browser (save that as a file first if you want to keep it).`);
+    if (replace) {
+      stored = imported;
+      message = `Opened "${imported.meta.title}" from the map, with its sources.`;
+    }
+  }
   state.history = new History(stored || newProject());
   bindToolbar();
   // The panel works before the map has loaded (slow connections)
@@ -850,7 +872,7 @@ async function start() {
   refresh();
   if (stored) {
     fitProject();
-    status('Restored your project from this browser.');
+    status(message);
   }
 }
 

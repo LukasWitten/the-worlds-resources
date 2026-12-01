@@ -55,6 +55,8 @@ class Inspector {
     this.onFeatureChange = null;
     /** Called with the features of the shown supply chain ("Show on map"). */
     this.onShowChain = null;
+    /** Called with the chain's features and the open feature ("Open in editor", C2.5). */
+    this.onEditChain = null;
     this.currentChain = null;
   }
 
@@ -328,6 +330,10 @@ class Inspector {
       this.onShowChain?.(this.chainFeatures());
     });
 
+    document.getElementById('edit-chain-btn')?.addEventListener('click', () => {
+      this.onEditChain?.(this.chainFeatures(), this.currentFeature);
+    });
+
     document.getElementById('toggle-fullscreen-btn')?.addEventListener('click', () => {
       this.toggleFullscreen();
     });
@@ -382,7 +388,10 @@ class Inspector {
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Supply chain</h4>
             <p class="text-xs text-slate-500 mt-1">${steps} steps${countries > 1 ? ` · ${countries} countries` : ''}</p>
           </div>
-          <button id="show-chain-btn" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600/80 hover:bg-indigo-500 text-white transition cursor-pointer">🗺️ Show on map</button>
+          <div class="shrink-0 flex flex-col items-end gap-1.5">
+            <button id="show-chain-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600/80 hover:bg-indigo-500 text-white transition cursor-pointer">🗺️ Show on map</button>
+            <button id="edit-chain-btn" class="text-[11px] text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer" title="Copy this chain into the editor, with its sources">✎ Open in editor</button>
+          </div>
         </div>
         <ol class="relative space-y-3 before:absolute before:left-[4px] before:top-2 before:bottom-2 before:w-px before:bg-slate-700">
           ${chain.upstream.length ? `<li class="pl-6 text-[11px] uppercase tracking-wider text-sky-400/80 font-semibold">Where it comes from</li>` : ''}

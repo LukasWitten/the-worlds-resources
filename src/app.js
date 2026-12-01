@@ -19,6 +19,8 @@ import { mapStory, storyPagePath } from './modules/storyList.js';
 import { chainScene } from './modules/chainStory.js';
 import { SUPPLY_CHAINS } from './lib/featured.js';
 import { getEdgeColor } from './modules/colors.js';
+import { projectFromFeatures } from './modules/editor/fromWebsite.js';
+import { EDITOR_IMPORT_KEY } from './modules/editor/project.js';
 
 async function bootstrap() {
   console.log('[App] Initializing "The World\'s Resources" WebApp...');
@@ -78,6 +80,19 @@ async function bootstrap() {
     if (state.story === storyPlayer.storyId && state.step !== step) mapState.set({ step }, { history: 'replace' });
   };
   storyPlayer.onClose = () => mapState.set({ story: null, step: null });
+
+  // "Open in editor" (C2.5): a chain from the inspector, or the places and routes of the view
+  inspector.onEditChain = (features, feature) => openInEditor(features, feature?.properties?.name ? `Supply chain: ${feature.properties.name}` : 'Supply chain');
+  document.getElementById('edit-view-btn')?.addEventListener('click', () => {
+    const state = mapState.get();
+    if (state.view === 'trade') {
+      const status = document.getElementById('export-view-status');
+      if (status) status.textContent = 'The export and import view can not be opened in the editor yet. Choose a resource or the overview.';
+      return;
+    }
+    const title = document.getElementById('map-view-chip-text')?.textContent?.trim() || 'Resource map';
+    openInEditor(uiController.visibleFeatures(state), title);
+  });
 
   // Image export of the current view (sidebar, "Save view as image")
   document.querySelectorAll('[data-export-view]').forEach(btn => {
@@ -312,6 +327,17 @@ async function exportView(format) {
     console.warn('[App] Image export failed', err);
     if (status) status.textContent = 'The image could not be drawn.';
   }
+}
+
+/** Hand website features to the editor (as a project in this browser) and open it. */
+function openInEditor(features, title) {
+  const project = projectFromFeatures(features, { byId: (id) => dataService.getFeatureById(id), title });
+  try {
+    localStorage.setItem(EDITOR_IMPORT_KEY, JSON.stringify(project));
+  } catch {
+    return;
+  }
+  window.location.href = '/editor#import';
 }
 
 /** Wait until the map has its final size after a section switch, then fly to the open feature. */

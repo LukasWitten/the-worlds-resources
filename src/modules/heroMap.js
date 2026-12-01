@@ -178,10 +178,15 @@ class HeroMap {
     if (caption) {
       const steps = supplyChain.steps(chain);
       const countries = supplyChain.countries(chain);
+      // German homepage (/de): German caption; the map itself is English, so the link goes to /map directly
+      const de = document.documentElement.lang === 'de';
+      const text = de
+        ? { now: 'Gerade zu sehen', title: featured.title_de || featured.title, href: '/map#map/', meta: `${steps} Schritte · ${countries} ${countries === 1 ? 'Land' : 'Länder'}` }
+        : { now: 'Now showing', title: featured.title, href: '#map/', meta: `${steps} steps · ${countries} ${countries === 1 ? 'country' : 'countries'}` };
       caption.innerHTML = `
-        <span class="block text-[11px] uppercase tracking-wider text-slate-400">Now showing</span>
-        <a href="#map/${encodeURIComponent(featured.id)}" class="text-sm font-medium text-white hover:text-amber-200 transition">${escapeHtml(featured.title)} →</a>
-        <span class="block text-xs text-slate-400">${steps} steps · ${countries} ${countries === 1 ? 'country' : 'countries'}</span>`;
+        <span class="block text-[11px] uppercase tracking-wider text-slate-400">${text.now}</span>
+        <a href="${text.href}${encodeURIComponent(featured.id)}" class="text-sm font-medium text-white hover:text-amber-200 transition"${de ? ' hreflang="en"' : ''}>${escapeHtml(text.title)} →</a>
+        <span class="block text-xs text-slate-400">${text.meta}</span>`;
     }
     document.querySelectorAll('#hero-chain-dots [data-chain-index]').forEach((dot) => {
       const active = Number(dot.dataset.chainIndex) === this.index;

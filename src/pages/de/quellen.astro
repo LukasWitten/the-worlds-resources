@@ -1,0 +1,92 @@
+---
+/**
+ * Quellen auf Deutsch (/de/quellen, docs/b4-de-plan.md DE.5): wie /sources aus den
+ * Daten erzeugt. Namen von Orten und Quellen bleiben im Original; Abdeckung und
+ * Verwendung der Datensätze kommen aus coverage_de und used_for_de in sources.json.
+ * Entwurf von Claude, vom Eigentümer vor dem Merge freizugeben.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { featureSources, sourceRegister, siteStats } from '../../lib/data.js';
+import { goods } from '../../modules/goods.js';
+import { SITE } from '../../lib/site.js';
+
+const groups = featureSources();
+const register = sourceRegister();
+const stats = siteStats();
+const entryCount = groups.reduce((n, g) => n + g.entries.length, 0);
+const years = groups.flatMap(g => g.entries.flatMap(e => String(e.year ?? '').match(/\d{4}/g) || [])).map(Number);
+const LICENSES = {
+  'Etalab-2.0': 'Licence Ouverte / Etalab 2.0',
+  'Public-Domain': 'gemeinfrei (Public Domain)'
+};
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const citation = `The World's Resources – Mitwirkende (${new Date().getFullYear()}). The World's Resources – offene Daten zu Lieferketten. CC BY 4.0. ${SITE.url}/de/quellen`;
+---
+<BaseLayout
+  lang="de"
+  title="Datenquellen"
+  description={`Woher jeder Ort und jede Route auf der Karte stammt: ${entryCount} Einträge, jeder mit einer öffentlichen Quelle – Betreiberberichte, Behörden und Statistiken.`}
+  breadcrumbs={[{ name: 'Datenquellen', path: '/de/quellen' }]}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Datenquellen</h1>
+    <p class="lead">Jeder Ort und jede Route auf der Karte verlinkt die öffentliche Quelle, auf der sie beruht: Websites und Berichte der Betreiber, Behörden und amtliche Statistiken. Diese Seite führt alle auf. Sie wird aus den Daten selbst erzeugt und ist deshalb immer vollständig.</p>
+
+    <ul>
+      <li><strong>{stats.places} Orte und {stats.routes} Routen</strong>, davon {stats.sourcedPercent} % mit Quelle.</li>
+      <li><strong>{groups.length} Herausgeber</strong>, die am häufigsten zitierten zuerst.</li>
+      <li>Die Quellen decken die Jahre {Math.min(...years)} bis {Math.max(...years)} ab.</li>
+    </ul>
+    <p>Wie Orte und Routen recherchiert und verbunden werden, erklärt die <a href="/de/methodik">Methodik</a>. Namen von Orten und Quellen stehen hier im Original; die Karte gibt es bisher nur auf Englisch.</p>
+
+    <h2 id="orte-und-routen">Quellen der Orte und Routen</h2>
+    {groups.map(group => (
+      <section aria-labelledby={`src-${group.host}`}>
+        <h3 id={`src-${group.host}`}>{group.host} <span class="text-sm font-normal text-slate-400">· {group.entries.length} {group.entries.length === 1 ? 'Eintrag' : 'Einträge'}</span></h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr><th scope="col">Ort oder Route</th><th scope="col">Quelle</th><th scope="col">Jahr</th></tr>
+            </thead>
+            <tbody>
+              {group.entries.map(entry => (
+                <tr>
+                  <td>
+                    <a href={`/map#map/${encodeURIComponent(entry.id)}`} hreflang="en">{entry.name}</a>
+                    {entry.resource && goods.has(entry.resource) && <span class="block text-xs text-slate-400">{goods.label(entry.resource, 'de')}</span>}
+                  </td>
+                  <td><a href={entry.url} {...ext}>{entry.sourceName} ↗</a></td>
+                  <td class="whitespace-nowrap">{entry.year}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+
+    <h2 id="datensaetze">Statistische Datensätze</h2>
+    <p>Aus diesen Datensätzen entstehen die Handels-, Förder- und Länderdateien im Repository (<code>public/data/</code>). Sie liefern die Zahlen der <a href="/de/laender">Länder</a>-, <a href="/de/rohstoffe">Rohstoff</a>- und <a href="/de/routen">Routenseiten</a> und der Export- und Importansicht der Karte.</p>
+    {register.map(source => (
+      <section aria-labelledby={`datensatz-${source.id}`}>
+        <h3 id={`datensatz-${source.id}`}>{source.name}</h3>
+        <ul>
+          <li>Herausgeber: {source.publisher}{source.version && `, Version ${source.version}`}</li>
+          {(source.coverage_de || source.coverage) && <li>Abdeckung: {source.coverage_de || source.coverage}</li>}
+          <li>Verwendet für: {source.used_for_de || source.used_for}</li>
+          <li>Lizenz: <a href={source.license_url} {...ext}>{LICENSES[source.license] || source.license} ↗</a></li>
+          <li><a href={source.url} {...ext}>Website des Datensatzes ↗</a></li>
+        </ul>
+        {source.citation && <p class="text-sm text-slate-400">Zitiervorschlag der Herausgeber: {source.citation}</p>}
+      </section>
+    ))}
+
+    <h2 id="grundkarte">Grundkarte</h2>
+    <p>Die Hintergrundkarte (Land, Grenzen, Ortsnamen) stammt von <a href="https://carto.com/attributions" {...ext}>CARTO ↗</a> und beruht auf <a href="https://www.openstreetmap.org/copyright" {...ext}>© OpenStreetMap-Mitwirkende ↗</a>. Sie ist nur der Hintergrund: Die Orte und Routen darauf sind von Hand aus den oben genannten Quellen recherchiert.</p>
+
+    <h2 id="nachnutzung">Nachnutzung und Zitieren</h2>
+    <p>Die Daten sind unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" {...ext}>CC BY 4.0 ↗</a> frei nutzbar, der Code steht unter der MIT-Lizenz. Die Rohdateien (GeoJSON) liegen im <a href={SITE.github} {...ext}>GitHub-Repository ↗</a>. Bitte zitieren Sie so:</p>
+    <p class="rounded-lg border border-slate-800 bg-cardbg/60 p-4 text-sm">{citation}</p>
+    <p>Ein Eintrag ist veraltet oder falsch? <a href={`${SITE.github}/issues`} {...ext}>Issue anlegen ↗</a> oder an <a href={`mailto:${SITE.email}`}>{SITE.email}</a> schreiben.</p>
+  </article>
+</BaseLayout>

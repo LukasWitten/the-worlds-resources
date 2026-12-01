@@ -38,7 +38,8 @@ const path = pagePath(Astro.url);
 const alternates = givenAlternates || ALTERNATES[path] || [];
 const t = ui(lang);
 const canonical = absoluteUrl(path);
-const fullTitle = path === '/' ? title : `${title} – ${SITE.name}`;
+// The homepages carry the site name in their own title
+const fullTitle = path === '/' || path === '/de' ? title : `${title} – ${SITE.name}`;
 const ogImage = absoluteUrl(image);
 const home = { name: t.home, path: homePath(lang) };
 const structuredData = breadcrumbs ? [...jsonLd, breadcrumbJsonLd(breadcrumbs, home)] : jsonLd;

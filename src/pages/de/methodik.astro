@@ -1,0 +1,95 @@
+---
+/**
+ * Methodik auf Deutsch (/de/methodik, docs/b4-de-plan.md DE.5): inhaltlich wie
+ * /methodology, dazu ein Abschnitt zu den Handelsdaten der deutschen Seiten.
+ * Entwurf von Claude, vom Eigentümer vor dem Merge freizugeben.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteStats } from '../../lib/data.js';
+import { SITE } from '../../lib/site.js';
+
+const stats = siteStats();
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<BaseLayout
+  lang="de"
+  title="Methodik"
+  description="Wie die Karte entsteht: Orte und Routen, wie Lieferketten verfolgt werden, wie Quellen und Koordinaten geprüft werden und was die Karte nicht zeigt."
+  breadcrumbs={[{ name: 'Methodik', path: '/de/methodik' }]}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Methodik</h1>
+    <p class="lead">Die Karte verfolgt Rohstoffe vom Ort ihrer Gewinnung bis zum Ort ihrer Verarbeitung. Diese Seite erklärt, wie die Daten aufgebaut sind, wie eine Lieferkette verfolgt wird und wo die Grenzen liegen.</p>
+
+    <nav aria-label="Auf dieser Seite" class="mb-10 rounded-xl border border-slate-800 bg-cardbg/60 p-5 text-sm">
+      <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Auf dieser Seite</p>
+      <ol>
+        <li><a href="#datenmodell">Orte und Routen</a></li>
+        <li><a href="#lieferketten">Wie eine Lieferkette verfolgt wird</a></li>
+        <li><a href="#quellen">Quellen und Prüfungen</a></li>
+        <li><a href="#koordinaten">Koordinaten und Formen</a></li>
+        <li><a href="#datenarten">Arten von Daten</a></li>
+        <li><a href="#handelsdaten">Handelsdaten auf den Länder-, Rohstoff- und Routenseiten</a></li>
+        <li><a href="#grenzen">Was die Karte nicht zeigt</a></li>
+        <li><a href="#korrekturen">Korrekturen und Beiträge</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="datenmodell">1. Orte und Routen</h2>
+    <p>Die Karte ist ein Netz aus <strong>Orten</strong> (Knoten) und <strong>Routen</strong> (Kanten). Sie enthält derzeit {stats.places} Orte und {stats.routes} Routen für Rohöl, Erdgas, Lithium, Kupfer und Strom.</p>
+    <ul>
+      <li><strong>Orte</strong> sind Ölfelder, Bergwerke und andere Abbaustätten, Kraftwerke wie Offshore-Windparks, Häfen und Importterminals, Raffinerien, Verarbeitungsanlagen und Konverterstationen, Speicher sowie Schifffahrtswege (Punkte, an denen Seewege zusammenlaufen, etwa Meerengen und Kanäle).</li>
+      <li><strong>Routen</strong> sind Pipelines, Seewege, Bahn- und Straßenkorridore und Stromleitungen. Jede Route nennt den Ort, an dem sie beginnt, und den Ort, an dem sie endet.</li>
+    </ul>
+    <p>Zu jedem Eintrag ist festgehalten, was er ist, welchen Rohstoff er führt, wer ihn betreibt, welche Kapazität Betreiber oder Behörde angeben, welchen Status er hat (zum Beispiel in Betrieb oder im Ausbau) und auf welcher Stufe der Lieferkette er steht: Förderung, Export, Transport, Import oder Verarbeitung.</p>
+
+    <h2 id="lieferketten">2. Wie eine Lieferkette verfolgt wird</h2>
+    <p>Weil jede Route auf ihren Anfang und ihr Ende verweist, bilden alle Orte und Routen zusammen einen gerichteten Graphen. Öffnet man einen Ort, durchläuft die Karte diesen Graphen in beide Richtungen:</p>
+    <ul>
+      <li><strong>Stromaufwärts:</strong> alles, wovon der Ort seinen Rohstoff bezieht, Schritt für Schritt zurück bis zum Ölfeld oder Bergwerk.</li>
+      <li><strong>Stromabwärts:</strong> alles, was der Ort beliefert.</li>
+    </ul>
+    <p>Orte, die nur denselben Lieferanten haben, gehören nicht zur Kette. Eine zweite Raffinerie, die aus demselben Hafen versorgt wird, ist zum Beispiel ein Nachbar, kein Schritt. Die Zahl der Schritte und Länder einer Kette wird aus diesem Graphen gezählt.</p>
+
+    <h2 id="quellen">3. Quellen und Prüfungen</h2>
+    <p>Jeder Ort und jede Route verlinkt eine öffentliche Quelle mit Namen, Webadresse und Jahr: Berichte und Websites der Betreiber, Übertragungsnetzbetreiber, Behörden wie die Bundesnetzagentur und Statistikämter wie die U.S. Energy Information Administration und der U.S. Geological Survey. Die vollständige Liste steht auf der Seite <a href="/de/quellen">Datenquellen</a>.</p>
+    <p>Alle Datendateien werden bei jeder Änderung automatisch geprüft:</p>
+    <ul>
+      <li>gegen ein JSON-Schema (Pflichtfelder, erlaubte Werte),</li>
+      <li>auf eindeutige IDs,</li>
+      <li>darauf, dass jede Route wirklich an den Orten beginnt und endet, die sie nennt.</li>
+    </ul>
+
+    <h2 id="koordinaten">4. Koordinaten und Formen</h2>
+    <p>Koordinaten werden von Hand aus den genannten Quellen gesetzt und auf höchstens vier Nachkommastellen gerundet (etwa 10 Meter). Sie markieren den Standort, nicht einzelne Anlagen darauf.</p>
+    <p>Routen folgen dem Verlauf einer Pipeline oder Schifffahrtsroute in vereinfachter Form. Seewege verlaufen entlang üblicher Schifffahrtsrouten und durch die Meerengen und Kanäle, die Schiffe tatsächlich nutzen, nicht als genaue Spur eines einzelnen Schiffs. Die Umrisse von Ölfeldern sind schematisch: Sie zeigen Lage und ungefähre Ausdehnung, nicht die geologische Grenze.</p>
+
+    <h2 id="datenarten">5. Arten von Daten</h2>
+    <p>Das Projekt unterscheidet drei Arten von Daten:</p>
+    <ul>
+      <li><strong>Kuratiert:</strong> von Hand aus Berichten und Betreiberangaben recherchiert. Alle Orte und Routen auf der Karte sind heute kuratiert.</li>
+      <li><strong>Beobachtet:</strong> aus amtlichen Statistiken übernommen, zum Beispiel die bilateralen Handelsströme aus CEPII BACI (in der Export- und Importansicht der Karte und auf den Länder-, Rohstoff- und Routenseiten) und die Förderung nach Ländern von USGS und U.S. EIA.</li>
+      <li><strong>Modelliert:</strong> Schätzungen, die unter genannten Annahmen aus beobachteten Daten abgeleitet sind. Sie sind als Schätzung gekennzeichnet und verlinken ihre Methode. Schätzungen über mehrere Stufen einer Lieferkette werden als Spanne statt als einzelner Wert angegeben.</li>
+    </ul>
+
+    <h3 id="versorgungsmix">Woher ein Rohstoff kommt (Versorgungsmix)</h3>
+    <p>In der Importansicht schätzt das Seitenfeld, wie viel eines Rohstoffs ein Land selbst fördert und wie viel es von jedem Lieferland bezieht. Die Versorgung ist Förderung plus Importe in Tonnen, beides für das Handelsjahr. Der Anteil eines Lieferlands an den Importen ist sein Anteil am Wert; das setzt ähnliche Preise aller Lieferländer voraus. Die <strong>Importabhängigkeit</strong> ist der Nettoimport (Importe minus Exporte) geteilt durch Förderung plus Nettoimport; ein Land, das mehr exportiert als importiert, hängt nicht von Importen ab. Lagerbestände und die Weiterverarbeitung von Importen für den Reexport sind nicht berücksichtigt.</p>
+    <p>Die Schätzung erscheint nur, wo Förderung und Handel dasselbe zählen: Rohöl (Förderung umgerechnet mit 7,33 Barrel je Tonne), Erdgas (0,73 Millionen Tonnen je Milliarde Kubikmeter), Eisenerz, Bauxit, Primäraluminium, Siliziummetall und Naturgraphit. Bei Metallen wie Kupfer, Nickel oder Lithium wird die Förderung als Metallinhalt gezählt, der Handel aber als Bruttogewicht von Erzen, Konzentraten und Zwischenprodukten; beides lässt sich nicht addieren. Die Kohleförderung enthält Braunkohle, die in den Handelszahlen fehlt. Pipelinegas ist in den Handelsdaten unvollständig erfasst, daher können Gasimporte zu niedrig sein.</p>
+    <p>Ein Land gilt für einen Rohstoff als <strong>Handelsdrehscheibe</strong>, wenn es mehr als eine Milliarde US-Dollar davon exportiert, seine Importe mindestens ein Viertel seiner Exporte ausmachen und seine eigene Förderung weniger als ein Viertel seiner Exporte beträgt.</p>
+
+    <h2 id="handelsdaten">6. Handelsdaten auf den Länder-, Rohstoff- und Routenseiten</h2>
+    <p>Die Seiten zu <a href="/de/laender">Ländern</a>, <a href="/de/rohstoffe">Rohstoffen</a> und <a href="/de/routen">Handelsrouten</a> beruhen auf CEPII BACI, das die Angaben von Export- und Importländern abgleicht. Werte stehen in US-Dollar, Mengen in Tonnen Bruttogewicht. Waren zählen für das Land, aus dem sie verschifft wurden; Reexporte über ein Drittland zählen also für dieses Land, nicht für das Herkunftsland des Rohstoffs. Welche Warencodes zu einem Rohstoff gehören, steht auf seiner Rohstoffseite. Förderzahlen kommen vom U.S. Geological Survey (Metalle und Mineralien) und von der U.S. EIA (Rohöl, Erdgas, Kohle).</p>
+    <p>Die deutschen Seiten zeigen dieselben Zahlen wie die englischen. Ihre Sätze stammen aus eigenen deutschen Vorlagen und erscheinen nur, wenn die Daten sie tragen; jede Zahl nennt Jahr und Quelle. Hintergrundtexte erscheinen nur in einer geprüften Übersetzung, nie maschinell übersetzt.</p>
+
+    <h2 id="grenzen">7. Was die Karte nicht zeigt</h2>
+    <ul>
+      <li>Die Karte ist nicht vollständig. Sie begann mit der deutschen Infrastruktur für Rohöl, Erdgas und LNG und verfolgt inzwischen auch Lithium- und Kupferketten im Ausland, aber viele Rohstoffe und Länder fehlen noch.</li>
+      <li>Routen zeigen, wie ein Rohstoff transportiert werden kann, nicht wie viel davon an einem bestimmten Tag fließt. Mengen und Anteile stehen nur dort, wo eine Quelle sie nennt.</li>
+      <li>Kapazitäten sind so angegeben, wie Betreiber oder Behörden sie veröffentlichen, und können sich auf unterschiedliche Jahre beziehen.</li>
+      <li>Eigentumsverhältnisse, Preise und Verträge sind nicht Teil der Daten.</li>
+    </ul>
+
+    <h2 id="korrekturen">8. Korrekturen und Beiträge</h2>
+    <p>Die Daten sind offen (CC BY 4.0) und liegen im <a href={SITE.github} {...ext}>GitHub-Repository ↗</a>. Jede und jeder kann über ein Issue oder einen Pull Request einen neuen Ort, eine neue Route oder eine Korrektur vorschlagen. Die <a href={`${SITE.github}/blob/main/docs/CONTRIBUTING_DATA.md`} {...ext} hreflang="en">Datenanleitung ↗</a> (auf Englisch) beschreibt das Format. Sie können auch an <a href={`mailto:${SITE.email}`}>{SITE.email}</a> schreiben.</p>
+  </article>
+</BaseLayout>

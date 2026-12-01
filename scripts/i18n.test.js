@@ -158,3 +158,10 @@ test('German embeds follow the German page paths; ISO redirects cannot hit a pag
   const { redirects } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf-8'));
   assert.ok(redirects.some(r => r.source === '/de/laender/de' && r.destination === '/de/laender/deutschland'));
 });
+
+test('homepage, methodology, sources and about have German pages', () => {
+  for (const [en, de] of [['/', '/de'], ['/methodology', '/de/methodik'], ['/sources', '/de/quellen'], ['/about', '/de/ueber-uns']]) {
+    assert.equal(localPath(en, 'de'), de);
+    assert.deepEqual(ALTERNATES[en].map(a => a.path), [en, de]);
+  }
+});

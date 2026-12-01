@@ -64,7 +64,7 @@ const citation = `The World's Resources contributors (${new Date().getFullYear()
     ))}
 
     <h2 id="datasets">Statistical datasets</h2>
-    <p>These datasets are processed into the trade and country files in the repository (<code>public/data/</code>). They are prepared for the upcoming export and import views.</p>
+    <p>These datasets are processed into the trade and country files in the repository (<code>public/data/</code>). They feed the <a href="/countries">country</a>, <a href="/resources">resource</a> and <a href="/routes">route</a> pages and the export and import views of the map.</p>
     {register.map(source => (
       <section aria-labelledby={`dataset-${source.id}`}>
         <h3 id={`dataset-${source.id}`}>{source.name}</h3>

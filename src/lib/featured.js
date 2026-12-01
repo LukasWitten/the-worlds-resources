@@ -69,9 +69,9 @@ export const FEATURED = SUPPLY_CHAINS.filter(chain => chain.featured);
 
 /** Chains the homepage hero map cycles through, by the id of the feature they end at. */
 export const HERO_CHAINS = [
-  { id: 'refinery-rheinland', title: 'Jet fuel for Frankfurt Airport' },
-  { id: 'processing-schwarzheide', title: 'Battery materials for electric cars' },
-  { id: 'refinery-bayernoil', title: 'Diesel and petrol for Bavaria' }
+  { id: 'refinery-rheinland', title: 'Jet fuel for Frankfurt Airport', title_de: 'Kerosin für den Flughafen Frankfurt' },
+  { id: 'processing-schwarzheide', title: 'Battery materials for electric cars', title_de: 'Batteriematerial für Elektroautos' },
+  { id: 'refinery-bayernoil', title: 'Diesel and petrol for Bavaria', title_de: 'Diesel und Benzin für Bayern' }
 ];
 
 /** Link that opens the chain on the map. */

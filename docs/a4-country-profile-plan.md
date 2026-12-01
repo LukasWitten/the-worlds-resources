@@ -7,7 +7,7 @@ Stand: 01.12.2026. Grundlage: [map-extension-analysis.md](map-extension-analysis
 | # | Inhalt | Status |
 |---|---|---|
 | A4.1 | **Länderprofil** im Länderpanel der Export-/Import-Ansicht: Umschalter „Exports ⇄ Imports“ oben im Panel (Land und Gut bleiben), Tabelle „Country profile“ mit Export, Import, Saldo und eigener Förderung je Rohstoff (Einheit, Jahr, Weltrang, Quelle). Gemeinsames Modul `src/modules/production.js` für USGS und EIA (auch von den Rohstoffseiten genutzt) | ✅ 01.12.2026 |
-| A4.2 | **Versorgungsmix Tiefe 1** („Woher kommt Deutschlands Erdgas?“): eigene Förderung plus Importe nach Lieferland, nur für Güter, bei denen Förderung und Handel dasselbe zählen; **Importabhängigkeit** = Nettoimport / (Förderung + Nettoimport); Kennzeichnung „estimated“, Methodik-Abschnitt. **Re-Export-Drehscheiben** (viel Export ohne eigene Förderung) | offen |
+| A4.2 | **Versorgungsmix Tiefe 1** („Woher kommt Deutschlands Erdgas?“): eigene Förderung plus Importe nach Lieferland, nur für Güter, bei denen Förderung und Handel dasselbe zählen; **Importabhängigkeit** = Nettoimport / (Förderung + Nettoimport); Kennzeichnung „estimated“, Methodik-Abschnitt. **Re-Export-Drehscheiben** (viel Export ohne eigene Förderung) | ✅ 01.12.2026: `src/modules/supply.js` (rein, getestet, auch gegen die echten Daten: Deutschland Erdgas 93 % importabhängig, größter Lieferant Norwegen; Niederlande Rohöl als Drehscheibe). Im Importpanel „Where the … comes from“ mit Balken (eigene Förderung + Lieferländer), Importabhängigkeit und Badge „estimated“; im Exportpanel „Trading hub“. Methodik in `/methodology#supply-mix` |
 
 ## Vergleichbarkeit von Förderung und Handel (für A4.2)
 

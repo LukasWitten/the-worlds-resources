@@ -15,6 +15,21 @@
 
 export const REST_OF_WORLD = 'ZZ';
 
+/** Net balances below this are noise (same as the smallest flow kept). */
+const MIN_NET_USD = 1_000_000;
+
+/**
+ * When a good runs the other way on balance: a country that exports it but imports
+ * more (direction 'export'), or imports it but exports more ('import'). Returns the
+ * net amount in USD, or 0. row: a good of a by-country profile or a world.json marker.
+ * Gross exports alone make transit and hub countries look like suppliers.
+ */
+export function netOpposite(row, direction) {
+  const net = row?.netUsd ?? 0;
+  const opposite = direction === 'export' ? -net : net;
+  return opposite >= MIN_NET_USD ? opposite : 0;
+}
+
 class TradeData {
   constructor(base = '/data/trade') {
     this.base = base;
@@ -54,7 +69,7 @@ class TradeData {
     return index.years.includes(y) ? this.load(`${y}/meta.json`) : null;
   }
 
-  /** { CL: { export: [{ good, score, leader }], import: [...] }, … } */
+  /** { CL: { export: [{ good, score, leader, netUsd }], import: [...] }, … } */
   async world(year = null) {
     const meta = await this.meta(year);
     return meta ? (await this.load(`${meta.year}/world.json`)).countries : {};

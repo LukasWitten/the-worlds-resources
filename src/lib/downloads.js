@@ -104,7 +104,7 @@ export function countryDownload(code) {
   for (const [direction, list] of [['export', c.exports], ['import', c.imports]]) {
     for (const r of list) {
       const partners = Object.fromEntries(r.partners.flatMap((p, i) => [[`partner_${i + 1}`, p.code], [`partner_${i + 1}_share`, r4(p.share)]]));
-      rows.push({ direction, good: r.good, resource: r.label, value_usd: Math.round(r.value), share_of_country_total: r4(r.N), share_of_world: r4(r.G), world_rank: r.rank, supplier_hhi: r4(r.hhi), ...partners });
+      rows.push({ direction, good: r.good, resource: r.label, value_usd: Math.round(r.value), net_usd: r.netUsd, share_of_country_total: r4(r.N), share_of_world: r4(r.G), world_rank: r.rank, supplier_hhi: r4(r.hhi), ...partners });
     }
   }
   const partnerCols = [1, 2, 3].flatMap(i => [col(`partner_${i}`, `${i}. largest partner (ISO 3166-1 alpha-2)`), col(`partner_${i}_share`, `share of that partner (0–1)`)]);
@@ -120,6 +120,7 @@ export function countryDownload(code) {
         columns: [
           col('direction', 'export or import'), col('good', 'resource id'), col('resource', 'resource name'),
           col('value_usd', `trade value ${c.year}, US dollars`),
+          col('net_usd', `exports minus imports of the resource ${c.year}, US dollars; negative = net importer`),
           col('share_of_country_total', `share of ${c.name}'s total goods exports or imports (0–1)`),
           col('share_of_world', 'share of world trade in the resource (0–1)'),
           col('world_rank', `rank of ${c.name} among the world's exporters or importers of the resource`),

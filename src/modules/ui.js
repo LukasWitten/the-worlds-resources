@@ -396,7 +396,7 @@ class UIController {
     const e = escapeHtml;
     const isExport = direction === 'export';
     const info = this.tradeLegend?.(direction) || { goods: [], leaderShare: 0.15, year: null };
-    const dot = (color, ring = '#0b0f19', size = 12) => `<span class="inline-block rounded-full shrink-0" style="width:${size}px;height:${size}px;background:${color};box-shadow:0 0 0 ${ring === '#0b0f19' ? 1.5 : 2.5}px ${ring}"></span>`;
+    const dot = (color, ring = '#0b0f19', size = 12) => `<span class="inline-block rounded-full shrink-0" style="width:${size}px;height:${size}px;background:${color};box-shadow:0 0 0 ${ring === '#fbbf24' ? 2.5 : 1.5}px ${ring}"></span>`;
     const row = (symbol, label) => `<li class="flex items-center gap-2"><span class="w-6 flex justify-center shrink-0">${symbol}</span><span>${label}</span></li>`;
     const goodsList = info.goods.map(id => `<li class="flex items-center gap-1.5 min-w-0">${dot(goods.color(id), '#0b0f19', 9)}<span class="truncate">${e(goods.label(id))}</span></li>`).join('');
     const arc = (w, o = 0.85) => `<span class="inline-block w-6 rounded-full" style="height:${w}px;background:#94a3b8;opacity:${o}"></span>`;
@@ -405,6 +405,7 @@ class UIController {
       <div>${heading('Countries')}<ul class="space-y-1.5">
         ${row(dot('#94a3b8'), `Colour: the country's lead ${isExport ? 'export' : 'import'}`)}
         ${row(dot('#94a3b8', '#fbbf24'), `Gold ring: global leader (largest ${isExport ? 'exporter' : 'importer'} or ≥ ${Math.round(info.leaderShare * 100)}% of world ${isExport ? 'exports' : 'imports'})`)}
+        ${row(dot('#94a3b8', '#cbd5e1'), `Light ring: net ${isExport ? 'importer' : 'exporter'} of its lead ${isExport ? 'export (imports more than it exports)' : 'import (exports more than it imports)'}`)}
         ${row(dot('#94a3b8', '#0b0f19', 18), 'Selected country')}
       </ul></div>
       ${goodsList ? `<div>${heading(isExport ? 'Lead exports' : 'Lead imports')}<ul class="grid grid-cols-2 gap-x-3 gap-y-1">${goodsList}</ul></div>` : ''}

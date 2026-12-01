@@ -8,11 +8,13 @@
  */
 
 import { bundledArcs, arcWidth } from './mapStyle.js';
+import { netOpposite } from './trade.js';
 
 export const countryId = (code) => `country:${code}`;
 export const arcId = (good, from, to) => `arc:${good}:${from}:${to}`;
 
 const pct = (share) => `${Math.round(share * 1000) / 10}%`;
+const money = (usd) => (usd >= 1e9 ? `$${Math.round(usd / 1e8) / 10} billion` : `$${Math.round(usd / 1e6)} million`);
 /** "Chile's", "the United States'" */
 const poss = (name) => (name.endsWith('s') ? `${name}'` : `${name}'s`);
 
@@ -46,6 +48,10 @@ export function tradeStory(profile, { anchor, name, label, buyers = 3, goods = n
   const total = profile.totals[isExport ? 'exportUsd' : 'importUsd'];
   const verb = isExport ? 'exported' : 'imported';
   const flows = isExport ? 'exports' : 'imports';
+  const netText = (row) => {
+    const opposite = netOpposite(row, direction);
+    return opposite ? ` On balance it ${isExport ? 'imports' : 'exports'} more: ${money(opposite)} net in ${profile.meta.year}.` : '';
+  };
   const steps = [{
     id: 'country',
     title: name(code),
@@ -61,7 +67,7 @@ export function tradeStory(profile, { anchor, name, label, buyers = 3, goods = n
     steps.push({
       id: `good-${row.good}`,
       title: label(row.good),
-      text: `${label(row.good)}: ${pct(row.N)} of ${poss(name(code))} ${flows} and ${pct(row.G)} of world ${flows}${row.rank === 1 ? `, the largest ${isExport ? 'exporter' : 'importer'}` : ''}.`,
+      text: `${label(row.good)}: ${pct(row.N)} of ${poss(name(code))} ${flows} and ${pct(row.G)} of world ${flows}${row.rank === 1 ? `, the largest ${isExport ? 'exporter' : 'importer'}` : ''}.${netText(row)}`,
       camera: { center: home, zoom: 2 },
       transition: 'fly',
       reveal: [],

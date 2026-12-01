@@ -9,7 +9,7 @@
  * Arcs are trade relations, not transport routes; the panel says so.
  */
 
-import { trade, REST_OF_WORLD } from './trade.js';
+import { trade, REST_OF_WORLD, netOpposite } from './trade.js';
 import { goods } from './goods.js';
 import { escapeHtml } from './html.js';
 import { bundledArcs, arcWidth } from './mapStyle.js';
@@ -23,6 +23,7 @@ const COUNTRIES_PATH = '/data/reference/countries.json';
 const ARC_BUYERS = 10;
 const PANEL_BUYERS = 5;
 const LEADER_RING = '#fbbf24';
+export const NET_OPPOSITE_RING = '#cbd5e1';
 
 const e = escapeHtml;
 
@@ -142,6 +143,11 @@ class TradeView {
       const at = this.anchor(code);
       if (!lead || !at) continue;
       const isSelected = code === selected;
+      const opposite = netOpposite(lead, direction) > 0;
+      const notes = [
+        lead.leader ? '<span class="text-amber-300">global leader</span>' : '',
+        opposite ? `<span class="text-slate-400">net ${direction === 'export' ? 'importer' : 'exporter'}</span>` : ''
+      ].filter(Boolean).map(n => ` · ${n}`).join('');
       features.push({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: at },
@@ -150,12 +156,13 @@ class TradeView {
           kind: 'country',
           code,
           _color: goods.color(lead.good),
-          _ring: lead.leader ? LEADER_RING : '#0b0f19',
+          // Gold ring for a global leader wins over the light ring of a net importer (exporter)
+          _ring: lead.leader ? LEADER_RING : opposite ? NET_OPPOSITE_RING : '#0b0f19',
           _ringWidth: lead.leader ? 2.5 : 1.5,
           _radius: isSelected ? 9 : 6,
           _dim: Boolean(selected) && !isSelected && !partners.has(code),
           _tip: `<div class="text-xs font-sans"><strong class="text-white">${e(this.name(code))}</strong><br>`
-            + `<span class="text-slate-300">${e(goods.icon(lead.good))} ${e(goods.label(lead.good))}${lead.leader ? ' · <span class="text-amber-300">global leader</span>' : ''}</span></div>`
+            + `<span class="text-slate-300">${e(goods.icon(lead.good))} ${e(goods.label(lead.good))}${notes}</span></div>`
         }
       });
     }
@@ -337,16 +344,20 @@ class TradeView {
     const lead = leadIds.map(g => list.find(r => r.good === g)).filter(Boolean);
     const others = list.filter(r => !leadIds.includes(r.good) && r.valueUsd >= 1e8).sort((a, b) => b.valueUsd - a.valueUsd);
     const page = pageFor({ view: 'trade', country: code, direction }, this.pageIndex);
+    const year = profile.meta.year;
 
     const goodButton = (r) => {
       const active = r.good === row?.good;
+      const opposite = netOpposite(r, direction);
       return `<button type="button" data-trade-good="${e(r.good)}" class="w-full text-left rounded-xl border px-3 py-2.5 transition cursor-pointer ${active ? 'border-indigo-500/70 bg-indigo-950/50' : 'border-slate-800 hover:border-slate-600 bg-slate-900/40'}">
         <span class="flex items-center gap-2 text-sm font-semibold text-white">
           <span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${goods.color(r.good)}"></span>
           ${e(goods.label(r.good))}
           ${r.leader ? '<span class="ml-auto text-[10px] font-semibold uppercase tracking-wider text-amber-300">Global leader</span>' : ''}
+          ${opposite ? `<span class="${r.leader ? '' : 'ml-auto '}text-[10px] font-semibold uppercase tracking-wider text-slate-300">Net ${isExport ? 'importer' : 'exporter'}</span>` : ''}
         </span>
-        <span class="block text-xs text-slate-400 mt-1">${usd(r.valueUsd)} · ${pct(r.N)} of ${isExport ? 'exports' : 'imports'} · ${pct(r.G)} of world ${isExport ? 'exports' : 'imports'} · #${r.rank} worldwide</span>
+        <span class="block text-xs text-slate-400 mt-1">${usd(r.valueUsd)} · ${pct(r.N)} of ${isExport ? 'exports' : 'imports'} · ${pct(r.G)} of world ${isExport ? 'exports' : 'imports'} · #${r.rank} by ${isExport ? 'export' : 'import'} value, ${year}</span>
+        ${opposite ? `<span class="block text-xs text-slate-300 mt-1">${isExport ? 'Imports exceed exports' : 'Exports exceed imports'} by ${usd(opposite)} in ${year}.</span>` : ''}
       </button>`;
     };
 

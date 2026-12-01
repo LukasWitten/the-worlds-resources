@@ -13,6 +13,7 @@ import { allRoutes } from '../../lib/routes.js';
 import { countryName } from '../../lib/infrastructure.js';
 import { loadData } from '../../lib/data.js';
 import { countriesWithPages, countryEntry, countryPath, inText, share, money, concentration, lowerLabel as lower, shortName } from '../../lib/countries.js';
+import { netOpposite } from '../../modules/trade.js';
 import CitePage from '../../components/CitePage.astro';
 import Downloads from '../../components/Downloads.astro';
 import { countryDownload } from '../../lib/downloads.js';
@@ -41,6 +42,11 @@ const [e1, e2, e3] = c.exports;
 const named = (rows) => rows.filter(Boolean).map(r => lower(r.label));
 const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 const leaders = c.exports.filter(r => r.value >= 1e8 && (r.G >= 0.15 || r.rank === 1));
+// Net balance of a good that runs against the table's direction (transit and hub trade)
+const netNote = (r, direction) => {
+  const opposite = netOpposite(r, direction);
+  return opposite ? `Net ${direction === 'export' ? 'importer' : 'exporter'}: ${direction === 'export' ? 'imports exceed exports' : 'exports exceed imports'} by ${money(opposite)} in ${c.year}` : '';
+};
 const concentrated = c.imports.filter(r => r.value >= 1e8 && r.hhi >= 0.25 && r.partners[0]);
 
 // "<name>: … – The World's Resources" stays within about 70 characters.
@@ -87,7 +93,7 @@ const download = countryDownload(code);
       {i1 && <li>{TheS} largest resource import by value was <strong>{lower(i1.label)}</strong> ({money(i1.value)}, {share(i1.N)} of all goods imports){i2 && `, followed by ${list(named([i2, i3]))}`}.</li>}
       {concentrated[0] && <li>Supply is concentrated: {concentrated[0].partners[0].name} provided {share(concentrated[0].partners[0].share)} of {theS} {lower(concentrated[0].label)} imports.</li>}
       {e1 && <li>Its largest resource export was <strong>{lower(e1.label)}</strong> ({money(e1.value)}, {share(e1.N)} of all goods exports){e2 && `, followed by ${list(named([e2, e3]))}`}.</li>}
-      {leaders.map(r => <li>{The} is {r.rank === 1 ? 'the world’s largest exporter' : 'one of the world’s leading exporters'} of {lower(r.label)}, with {share(r.G)} of world exports.</li>)}
+      {leaders.map(r => <li>{The} is {r.rank === 1 ? 'the world’s largest exporter' : 'one of the world’s leading exporters'} of {lower(r.label)}, with {share(r.G)} of world exports{netOpposite(r, 'export') ? `, but imports more than it exports (net imports of ${money(netOpposite(r, 'export'))})` : ''}.</li>)}
     </ul>
     <p class="text-xs text-slate-400 -mt-3 mb-6">Source: {BACI}. Shares of all goods use {theS} total trade across all products.</p>
 
@@ -107,6 +113,7 @@ const download = countryDownload(code);
               {t.rows.map(r => (
                 <tr>
                   <td><span class="whitespace-nowrap"><span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>{r.path ? <a href={r.path} class="inline-block leading-6">{r.label}</a> : r.label}</span>
+                    {netNote(r, t.id === 'imports' ? 'import' : 'export') && <span class="block text-xs text-slate-400 mt-1">{netNote(r, t.id === 'imports' ? 'import' : 'export')}</span>}
                     {r.partners.length > 0 && <span class="sm:hidden block text-xs mt-1">{r.partners.map((p, i) => <Fragment>{i > 0 && ', '}{p.path ? <a href={p.path}>{p.name}</a> : p.name}{' '}<span class="tabular-nums text-slate-400">{share(p.share)}</span></Fragment>)}</span>}
                   </td>
                   <td class="text-right tabular-nums whitespace-nowrap">{money(r.value)}</td>
@@ -161,6 +168,7 @@ const download = countryDownload(code);
     <ul class="text-sm">
       <li><strong>Values</strong> are in US dollars for {c.year}, from CEPII BACI (version 202601), which reconciles what exporters and importers report. Re-exports count for the country the goods were shipped from.</li>
       <li><strong>Share of all imports/exports</strong> compares the resource with {theS} total goods trade across all products; <strong>world share</strong> with world trade in that resource.</li>
+      <li><strong>Net importer / net exporter</strong> marks a resource that {the} trades in both directions and, on balance, mostly the other way, typical of transit and trading hubs; the amount is exports minus imports in {c.year}.</li>
       <li><strong>Concentration</strong> is the Herfindahl–Hirschman index of the suppliers' shares: high from 0.25, moderate from 0.15.</li>
       <li>Which trade codes each resource covers is listed on its resource page and in the <a href="/methodology">methodology</a>.</li>
     </ul>

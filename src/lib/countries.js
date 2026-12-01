@@ -79,6 +79,7 @@ export function countryEntry(code) {
       color: goods.color(r.good),
       path: resource ? resourcePath(resource.slug) : null,
       value: r.valueUsd,
+      netUsd: r.netUsd,
       N: r.N,
       G: r.G,
       rank: r.rank,

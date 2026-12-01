@@ -20,7 +20,7 @@ import { escapeHtml } from './html.js';
 import { getEdgeColor, routeColorOrder } from './colors.js';
 import { goods, withAlpha } from './goods.js';
 import { basemap } from './basemap.js';
-import { addStoryLayers, STORY_SOURCE } from './storyLayers.js';
+import { addStoryLayers, jumpToCamera, STORY_SOURCE } from './storyLayers.js';
 import { ROUTE_STYLES, ROUTE_TYPES, shiftedDash, dashPhase, featureBounds } from './mapStyle.js';
 
 export { DEFAULT_CARTO_API_KEY } from './basemap.js';
@@ -290,18 +290,7 @@ class MapController {
    * camera: { bounds, padding } or { center, zoom }; padding: the part the story panel covers.
    */
   jumpToStoryCamera(camera, padding) {
-    const el = this.map?.getContainer();
-    if (!camera || !el?.clientWidth || !el.clientHeight) return;
-    if (camera.bounds) {
-      const view = this.map.cameraForBounds(camera.bounds, { padding });
-      if (view) this.map.jumpTo({ center: view.center, zoom: view.zoom });
-    } else if (camera.center) {
-      // Centre in the part of the map the panel leaves free
-      const dx = ((padding?.left || 0) - (padding?.right || 0)) / 2;
-      const dy = ((padding?.top || 0) - (padding?.bottom || 0)) / 2;
-      this.map.jumpTo({ center: camera.center, zoom: camera.zoom ?? 2 });
-      if (dx || dy) this.map.jumpTo({ center: this.map.unproject([el.clientWidth / 2 - dx, el.clientHeight / 2 - dy]) });
-    }
+    jumpToCamera(this.map, camera, padding);
   }
 
   /** Show the export/import view's countries and arcs (a FeatureCollection), or hide them (null). */

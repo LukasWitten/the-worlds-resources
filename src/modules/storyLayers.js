@@ -44,3 +44,22 @@ export function addStoryLayers(map, source = STORY_SOURCE) {
     }
   });
 }
+
+/**
+ * Set the camera of a story frame at once (the timeline does the interpolation, W7).
+ * camera: { bounds } or { center, zoom }; padding: the part of the map a panel covers.
+ */
+export function jumpToCamera(map, camera, padding) {
+  const el = map?.getContainer();
+  if (!camera || !el?.clientWidth || !el.clientHeight) return;
+  if (camera.bounds) {
+    const view = map.cameraForBounds(camera.bounds, { padding });
+    if (view) map.jumpTo({ center: view.center, zoom: view.zoom });
+  } else if (camera.center) {
+    // Centre in the part of the map the panel leaves free
+    const dx = ((padding?.left || 0) - (padding?.right || 0)) / 2;
+    const dy = ((padding?.top || 0) - (padding?.bottom || 0)) / 2;
+    map.jumpTo({ center: camera.center, zoom: camera.zoom ?? 2 });
+    if (dx || dy) map.jumpTo({ center: map.unproject([el.clientWidth / 2 - dx, el.clientHeight / 2 - dy]) });
+  }
+}

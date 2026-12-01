@@ -13,14 +13,16 @@ import { basemap } from './modules/basemap.js';
 import { goods } from './modules/goods.js';
 import { GOODS_PATH } from './modules/datasets.js';
 import { escapeHtml as e } from './modules/html.js';
-import { addStoryLayers, STORY_SOURCE } from './modules/storyLayers.js';
+import { addStoryLayers, jumpToCamera, STORY_SOURCE } from './modules/storyLayers.js';
+import { storyPlayer } from './modules/storyPlayer.js';
 import { projectScene, frameFeatures } from './modules/storyScene.js';
 import { checkProject } from './modules/projectCheck.js';
 import {
   newProject, readProject, addNode, addEdge, updateElement, moveNode, deleteElement,
   History, fileName, NODE_TYPES, MODES, roundCoord,
   STAGES, addGood, updateGood, deleteGood, goodUsage, setProcess, goodColor, goodLabel,
-  SOURCE_TYPES, CONFIDENCE, addSource, updateSource, deleteSource, sourceUsage, setMainClaim, mainClaim, unsupported
+  SOURCE_TYPES, CONFIDENCE, addSource, updateSource, deleteSource, sourceUsage, setMainClaim, mainClaim, unsupported,
+  addStep, updateStep, moveStep, deleteStep, unrevealed
 } from './modules/editor/project.js';
 
 const STORAGE_KEY = 'twr-editor:project';
@@ -41,7 +43,8 @@ const state = {
   selected: null,
   route: null, // { from, via: [] } while drawing a route
   countries: {},
-  goodIds: new Set()
+  goodIds: new Set(),
+  playing: false // the story player has the map
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -147,7 +150,7 @@ const empty = () => ({ type: 'FeatureCollection', features: [] });
 
 /** Everything in the project, the selected element in focus; waypoints always visible as rings. */
 function draw() {
-  if (!map?.getSource(STORY_SOURCE)) return;
+  if (!map?.getSource(STORY_SOURCE) || state.playing) return;
   const p = project();
   const scene = projectScene(p, (good) => goodColor(p, good, (g) => goods.color(g)));
   const visible = new Map([...scene.elements.keys()].filter(id => scene.elements.get(id).kind !== 'waypoint').map(id => [id, 1]));
@@ -205,7 +208,7 @@ function bindMapEvents() {
   let drag = null;
 
   map.on('mousedown', (ev) => {
-    if (state.mode !== 'select' || ev.originalEvent.button !== 0) return;
+    if (state.playing || state.mode !== 'select' || ev.originalEvent.button !== 0) return;
     const id = hit(ev.point);
     const node = id && nodeById(id);
     if (!node) return;
@@ -240,6 +243,7 @@ function bindMapEvents() {
   });
 
   map.on('click', (ev) => {
+    if (state.playing) return;
     const coord = roundCoord([ev.lngLat.lng, ev.lngLat.lat]);
     const id = hit(ev.point);
     if (state.mode === 'select') {
@@ -391,6 +395,8 @@ function bindToolbar() {
   });
 
   document.addEventListener('keydown', (ev) => {
+    // While a story plays, its own keys (← → Esc) apply
+    if (state.playing) return;
     const tag = ev.target?.tagName;
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     const mod = ev.metaKey || ev.ctrlKey;
@@ -453,6 +459,7 @@ function projectForm(p) {
     <p class="text-xs text-slate-400">${places} places · ${p.edges.length} routes · ${waypoints} waypoints</p>
     <p class="text-xs text-slate-500 mt-3 leading-relaxed">Your project is kept in this browser only. Save it as a file to keep it safe or to share it; the file format is open (<a class="underline" href="/data/schemas/project-1.schema.json">schema</a>).</p>
     ${p.meta.example ? '<p class="text-xs text-amber-300 mt-3">This is example data. It does not describe any real company or supply chain.</p>' : ''}
+    ${storyHtml(p)}
     ${ownGoodsHtml(p)}
     ${sourcesHtml(p)}`;
 }
@@ -577,6 +584,41 @@ function sourcesHtml(p) {
       : '<p class="text-xs text-emerald-300">✓ Every place and route has a source.</p>'}`;
 }
 
+/** Story steps: add from the current view, edit, reorder, play. */
+function storyHtml(p) {
+  const steps = p.story?.steps || [];
+  const fresh = unrevealed(p).length;
+  return `
+    <h3 class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mt-5 mb-2">Story</h3>
+    <p class="text-[11px] text-slate-500 mb-2">A story shows the chain step by step. Move the map to what a step should show, then add the step: it shows everything drawn since the last step.</p>
+    ${steps.map((st, i) => `
+      <div class="rounded-lg border border-slate-800 p-2 mb-2" data-step="${e(st.id)}">
+        <div class="flex items-center gap-1.5 mb-1.5">
+          <span class="text-xs text-amber-300 w-5 shrink-0">${i + 1}.</span>
+          <input data-step-field="title" value="${e(st.title)}" class="editor-input" aria-label="Title of step ${i + 1}">
+          <button type="button" data-step-play="${i + 1}" class="text-slate-300 hover:text-white px-1" title="Play from this step" aria-label="Play from step ${i + 1}">▶</button>
+        </div>
+        <textarea data-step-field="text" rows="2" class="editor-input mb-1.5" placeholder="Text of this step" aria-label="Text of step ${i + 1}">${e(st.text || '')}</textarea>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+          <span>${(st.reveal || []).length} new</span>
+          <label class="flex items-center gap-1">Seconds <input data-step-field="seconds" type="number" min="1" max="60" step="0.5" value="${(st.durationMs || 5000) / 1000}" class="editor-input !w-14 !px-1.5"></label>
+          <select data-step-field="transition" class="editor-input !w-auto !px-1.5" aria-label="Transition">
+            <option value="fly"${st.transition !== 'cut' ? ' selected' : ''}>Fly</option><option value="cut"${st.transition === 'cut' ? ' selected' : ''}>Cut</option>
+          </select>
+          <button type="button" data-step-camera class="text-indigo-300 hover:text-indigo-200" title="Use the current map view for this step">Use view</button>
+          <span class="ml-auto flex gap-1">
+            <button type="button" data-step-move="-1" class="px-1 hover:text-white disabled:opacity-30" aria-label="Move up"${i === 0 ? ' disabled' : ''}>↑</button>
+            <button type="button" data-step-move="1" class="px-1 hover:text-white disabled:opacity-30" aria-label="Move down"${i === steps.length - 1 ? ' disabled' : ''}>↓</button>
+            <button type="button" data-step-delete class="px-1 hover:text-rose-300" aria-label="Delete step ${i + 1}">✕</button>
+          </span>
+        </div>
+      </div>`).join('')}
+    <div class="flex items-center gap-3">
+      <button type="button" data-step-new class="text-xs text-indigo-300 hover:text-indigo-200">+ Add step (current view${fresh ? `, ${fresh} new` : ''})</button>
+      ${steps.length ? '<button type="button" data-step-play="1" class="ml-auto editor-btn editor-btn-primary">▶ Play story</button>' : ''}
+    </div>`;
+}
+
 /** Own goods of the project: label, stage, unit, made from (parent), colour. */
 function ownGoodsHtml(p) {
   const own = Object.entries(p.goods || {});
@@ -610,9 +652,10 @@ function bindPanel(panel, el) {
   panel.querySelector('[data-delete]')?.addEventListener('click', () => commit(deleteElement(project(), el.id), { select: null }));
   bindGoods(panel, el);
   bindSources(panel, el);
+  if (!el) bindStory(panel);
   // Fields: one undo step per change (on blur or Enter), not per key
   panel.querySelectorAll('input[name], select[name], textarea[name]').forEach(input => {
-    if (input.closest('[data-own-good], [data-process-row], [data-evidence], [data-source]')) return;
+    if (input.closest('[data-own-good], [data-process-row], [data-evidence], [data-source], [data-step]')) return;
     input.addEventListener('change', () => {
       const v = input.value.trim();
       const key = input.name;
@@ -721,6 +764,71 @@ function bindSources(panel, el) {
   });
 }
 
+/** The current map view as a step camera. */
+function currentCamera() {
+  const b = map.getBounds();
+  const r = (v) => Math.round(v * 100) / 100;
+  return { bounds: [[r(b.getWest()), r(Math.max(-85, b.getSouth()))], [r(b.getEast()), r(Math.min(85, b.getNorth()))]] };
+}
+
+function bindStory(panel) {
+  const on = (sel, type, fn) => panel.querySelectorAll(sel).forEach(x => x.addEventListener(type, () => fn(x)));
+  const stepOf = (x) => x.closest('[data-step]').dataset.step;
+  on('[data-step-new]', 'click', () => commit(addStep(project(), { camera: map ? currentCamera() : undefined }).project));
+  on('[data-step-camera]', 'click', (b) => {
+    commit(updateStep(project(), stepOf(b), { camera: currentCamera() }));
+    status('The step now uses the current map view.');
+  });
+  on('[data-step-move]', 'click', (b) => commit(moveStep(project(), stepOf(b), Number(b.dataset.stepMove))));
+  on('[data-step-delete]', 'click', (b) => commit(deleteStep(project(), stepOf(b))));
+  on('[data-step-field]', 'change', (input) => {
+    const key = input.dataset.stepField;
+    const v = input.value.trim();
+    if (key === 'title' && !v) return renderPanel();
+    const patch = key === 'seconds'
+      ? { durationMs: Math.round(Math.min(60, Math.max(1, Number(v) || 5)) * 1000) }
+      : { [key]: v || undefined };
+    commit(updateStep(project(), stepOf(input), patch));
+  });
+  on('[data-step-play]', 'click', (b) => playStory(Number(b.dataset.stepPlay)));
+}
+
+/** The story player of the map page, drawing on the editor's map (C1). */
+const playerMap = {
+  get map() { return map; },
+  setStoryMode(on) {
+    state.playing = on;
+    document.body.classList.toggle('story-playing', on);
+    $('#editor-hint').hidden = on;
+    if (!on) draw();
+  },
+  setStoryFrame(fc) {
+    if (!fc || !map?.getSource(STORY_SOURCE)) return;
+    map.getSource(STORY_SOURCE).setData(fc);
+    drawLabels(fc.features.filter(f => f.geometry.type === 'Point' && f.properties.name));
+  },
+  jumpToStoryCamera(camera, padding) {
+    jumpToCamera(map, camera, padding);
+  }
+};
+
+function playStory(step = 1) {
+  if (!map) return;
+  storyPlayer.close({ notify: false });
+  storyPlayer.open('editor', step);
+}
+
+function setupPlayer() {
+  storyPlayer.map = playerMap;
+  storyPlayer.host = $('#editor-map').closest('.relative');
+  storyPlayer.addLoader((id) => {
+    if (id !== 'editor') return null;
+    const p = project();
+    const scene = projectScene(p, (good) => goodColor(p, good, (g) => goods.color(g)));
+    return scene.story.steps.length ? scene : null;
+  });
+}
+
 // ---------------------------------------------------------------- start
 
 async function start() {
@@ -737,6 +845,7 @@ async function start() {
   renderPanel();
   syncToolbar();
   await initMap();
+  setupPlayer();
   setMode('select');
   refresh();
   if (stored) {

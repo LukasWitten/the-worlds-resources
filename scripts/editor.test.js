@@ -141,3 +141,38 @@ test('sources and the main claim of each element', () => {
   assert.equal(p.nodes[0].claims.length, 2);
   assert.equal(p.nodes[0].claims[0].confidence, 'plausible');
 });
+
+import { addStep, updateStep, moveStep, deleteStep, unrevealed } from '../src/modules/editor/project.js';
+
+test('story steps reveal what was drawn since the last step', () => {
+  let p = newProject();
+  let a, b, w, r;
+  ({ project: p, id: a } = addNode(p, [0, 0], { name: 'A' }));
+  ({ project: p, id: w } = addNode(p, [1, 1], { kind: 'waypoint' }));
+  let s1, s2, s3;
+  ({ project: p, id: s1 } = addStep(p, { camera: { bounds: [[0, 0], [1, 1]] } }));
+  assert.deepEqual(p.story.steps[0].reveal, [a], 'waypoints are not revealed');
+  assert.equal(p.story.steps[0].transition, 'cut');
+  ({ project: p, id: b } = addNode(p, [2, 2], { name: 'B' }));
+  ({ project: p, id: r } = addEdge(p, a, b, { via: [w] }));
+  ({ project: p, id: s2 } = addStep(p));
+  assert.deepEqual(p.story.steps[1].reveal, [b, r]);
+  assert.equal(p.story.steps[1].transition, 'fly');
+  ({ project: p, id: s3 } = addStep(p, { title: 'Whole chain' }));
+  assert.deepEqual(p.story.steps[2].reveal, []);
+  assert.deepEqual(unrevealed(p), []);
+  assert.deepEqual(checkProject(p, { goodIds }), []);
+
+  p = updateStep(p, s2, { text: 'Then B', durationMs: 3000 });
+  assert.equal(p.story.steps[1].text, 'Then B');
+  p = moveStep(p, s3, -1);
+  assert.deepEqual(p.story.steps.map(s => s.id), [s1, s3, s2]);
+  assert.equal(moveStep(p, s1, -1), p, 'the first step cannot move up');
+
+  // Deleting a step hands its new elements to the next one
+  p = deleteStep(p, s1);
+  assert.deepEqual(p.story.steps[0].reveal, [a]);
+  p = deleteStep(deleteStep(p, s3), s2);
+  assert.equal(p.story, undefined);
+  assert.deepEqual(unrevealed(p), [a, b, r]);
+});

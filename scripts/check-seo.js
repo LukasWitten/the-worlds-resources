@@ -9,6 +9,8 @@
  *  - sitemap lists every indexable page (and nothing else), robots.txt and llms.txt
  *  - /data/pages.json (the map's links to the pages): every state that pageFor()
  *    resolves leads to a built page
+ *  - hreflang: every alternate is built, lists the page itself, points back
+ *    (reciprocal) and has an x-default; the sitemap carries the same pairs
  *  - vercel.json redirects point to built pages; every country page has its
  *    ISO-code redirect (/countries/de → /countries/germany) and no other
  *    /countries/<xx> redirect exists (npm run data:redirects)
@@ -132,19 +134,49 @@ const pages = listHtml(DIST).map(file => {
     if (src?.startsWith('/') && !resolves(src)) error(where, `missing image ${src}`);
   }
 
-  return { where, noindex };
+  // hreflang alternates (src/lib/alternates.js)
+  const alternates = [...html.matchAll(/<link[^>]+rel="alternate"[^>]*>/gi)]
+    .map(([tag]) => ({ lang: attr(tag, 'hreflang'), href: attr(tag, 'href') }))
+    .filter(a => a.lang);
+
+  return { where, noindex, alternates };
 });
+
+// 1b. hreflang --------------------------------------------------------------
+const byPath = new Map(pages.map(p => [p.where, p]));
+for (const { where, noindex, alternates } of pages) {
+  const langs = alternates.filter(a => a.lang !== 'x-default');
+  if (langs.length === 0) continue;
+  const self = SITE + (where === '/' ? '/' : where);
+  if (!langs.some(a => a.href === self)) error(where, 'hreflang alternates do not include the page itself');
+  if (!alternates.some(a => a.lang === 'x-default')) error(where, 'hreflang alternates without x-default');
+  if (noindex) error(where, 'noindex page has hreflang alternates');
+  for (const a of langs) {
+    if (!a.href?.startsWith(SITE)) { error(where, `hreflang ${a.lang} outside the site: ${a.href}`); continue; }
+    const target = byPath.get(new URL(a.href).pathname.replace(/\/$/, '') || '/');
+    if (!target) { error(where, `hreflang ${a.lang} → ${a.href} is not built`); continue; }
+    if (target.noindex) error(where, `hreflang ${a.lang} → ${a.href} is noindex`);
+    if (!target.alternates.some(b => b.href === self)) error(where, `hreflang ${a.lang} → ${a.href} does not point back`);
+  }
+}
 
 // 2. Sitemap ----------------------------------------------------------------
 const indexFile = path.join(DIST, 'sitemap-index.xml');
 const sitemapUrls = new Set();
+// URL → hreflang pairs listed in the sitemap ("lang href", sorted)
+const sitemapAlternates = new Map();
 if (!existsSync(indexFile)) {
   error('sitemap', 'dist/sitemap-index.xml is missing');
 } else {
   for (const [, loc] of readFileSync(indexFile, 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const file = path.join(DIST, new URL(loc).pathname);
     if (!existsSync(file)) { error('sitemap', `${loc} listed in the index but not built`); continue; }
-    for (const [, url] of readFileSync(file, 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)) sitemapUrls.add(url);
+    for (const [, block] of readFileSync(file, 'utf-8').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const url = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+      if (!url) continue;
+      sitemapUrls.add(url);
+      sitemapAlternates.set(url, [...block.matchAll(/<xhtml:link[^>]*>/g)].map(([tag]) => `${attr(tag, 'hreflang')} ${attr(tag, 'href')}`).sort());
+    }
   }
 }
 for (const url of sitemapUrls) {
@@ -153,9 +185,12 @@ for (const url of sitemapUrls) {
   if (!resolves(pathname)) error('sitemap', `${url} does not resolve to a built page`);
   if (pathname.length > 1 && pathname.endsWith('/')) error('sitemap', `${url} has a trailing slash (the site has none)`);
 }
-for (const { where, noindex } of pages) {
+for (const { where, noindex, alternates } of pages) {
   const url = SITE + (where === '/' ? '/' : where);
   if (!noindex && !sitemapUrls.has(url)) error('sitemap', `${where} is missing from the sitemap`);
+  const inPage = alternates.filter(a => a.lang !== 'x-default').map(a => `${a.lang} ${a.href}`).sort().join(', ');
+  const inSitemap = (sitemapAlternates.get(url) || []).join(', ');
+  if (sitemapUrls.has(url) && inPage !== inSitemap) error('sitemap', `${where}: hreflang in the sitemap (${inSitemap || 'none'}) differs from the page (${inPage || 'none'})`);
   if (noindex && sitemapUrls.has(url)) error('sitemap', `${where} is noindex but listed in the sitemap`);
 }
 

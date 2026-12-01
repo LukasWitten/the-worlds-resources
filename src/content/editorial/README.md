@@ -26,4 +26,11 @@ Ohne sie zeigt nur der Dev-Server den Text. Eine Datei, deren Slug zu keiner Sei
 
 - Keine Zahlen aus den Tabellen wiederholen: Die stehen schon auf der Seite und ändern sich mit jedem Datenstand.
 - Jede Aussage, die nicht allgemein bekannt ist, braucht eine Quelle in `sources`.
-- Deutsche Fassungen (`germany.de.md`) kommen mit Phase 4 (`/de/`). Bis dahin nur Englisch.
+
+## Deutsche Fassung
+
+Die deutschen Seiten (`/de/laender/…`, später `/de/rohstoffe/…`) zeigen den Abschnitt **„Hintergrund“** nur, wenn eine geprüfte deutsche Fassung vorliegt (E10, keine Maschinenübersetzung).
+
+- Datei: `de/countries/<englischer-slug>.md` bzw. `de/resources/<englischer-slug>.md`, also mit dem **englischen** Slug (z. B. `de/countries/germany.md` für `/de/laender/deutschland`).
+- Gleiche Pflichtfelder wie oben; veröffentlicht wird ebenfalls erst mit `reviewed_by` und `reviewed_at`.
+- Ohne deutsche Datei fehlt der Abschnitt auf der deutschen Seite, auch wenn es den englischen Text gibt.

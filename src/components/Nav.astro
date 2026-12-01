@@ -1,36 +1,46 @@
 ---
-import { NAV, SITE, pagePath } from '../lib/site.js';
+import { navFor, SITE, pagePath } from '../lib/site.js';
+import { homePath, ui } from '../lib/i18n.js';
 
+// collapsed: the map page starts with the menu hidden (ui.js toggles these classes)
+// alternates: the page in other languages ([{ lang, path }]) for the language switch
+const { lang = 'en', collapsed = false, alternates = [] } = Astro.props;
+const t = ui(lang);
 // Index pages that only the footer lists keep the header short.
-const HEADER_NAV = NAV.filter(item => !item.footerOnly);
+const HEADER_NAV = navFor(lang).filter(item => !item.footerOnly);
+const other = alternates.find(a => a.lang !== lang);
 
 const current = pagePath(Astro.url);
-// collapsed: the map page starts with the menu hidden (ui.js toggles these classes)
-const { lang, collapsed = false } = Astro.props;
 const isActive = (href) => current === href || current.startsWith(`${href}/`);
 ---
-<nav id="top-navbar" aria-label="Main" lang={lang} class:list={['sticky top-0 z-[1050] bg-darkbg/90 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300', collapsed && '-translate-y-full -mb-16 opacity-0 pointer-events-none']}>
+<nav id="top-navbar" aria-label={t.mainNav} class:list={['sticky top-0 z-[1050] bg-darkbg/90 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300', collapsed && '-translate-y-full -mb-16 opacity-0 pointer-events-none']}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
 
-      <a href="/" class="flex items-center gap-2.5">
+      <a href={homePath(lang)} class="flex items-center gap-2.5">
         <img src="/favicon.svg" alt="" class="w-7 h-7" width="28" height="28">
         <span class="font-semibold text-base tracking-tight text-white whitespace-nowrap">{SITE.name}</span>
       </a>
 
-      <div class="hidden lg:flex items-center space-x-7">
-        {HEADER_NAV.map(({ href, label }) => (
-          <a href={href} aria-current={isActive(href) ? 'page' : undefined}
+      <div class="hidden lg:flex items-center space-x-5 xl:space-x-7">
+        {HEADER_NAV.map(({ href, label, hreflang }) => (
+          <a href={href} hreflang={hreflang} aria-current={isActive(href) ? 'page' : undefined}
             class:list={['font-medium text-sm whitespace-nowrap transition hover:text-indigo-300', isActive(href) ? 'text-indigo-400' : 'text-slate-300']}>{label}</a>
         ))}
+        {other && (
+          <a href={other.path} hreflang={other.lang} lang={other.lang} title={t.language} class="font-medium text-sm text-slate-300 hover:text-indigo-300 transition">
+            <span aria-hidden="true">{t.languageShort}</span><span class="sr-only">{t.language}</span>
+          </a>
+        )}
         <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="border border-slate-700 hover:border-slate-500 hover:bg-slate-800/80 text-slate-200 px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5">
           <span>GitHub</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <div class="lg:hidden flex items-center">
-        <button id="mobile-menu-btn" type="button" class="text-slate-400 hover:text-white p-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <div class="lg:hidden flex items-center gap-1">
+        {other && <a href={other.path} hreflang={other.lang} lang={other.lang} class="text-sm font-medium text-slate-300 hover:text-white px-2 py-2">{t.language}</a>}
+        <button id="mobile-menu-btn" type="button" class="text-slate-400 hover:text-white p-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" aria-label={t.openMenu} aria-expanded="false" aria-controls="mobile-menu">
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -41,8 +51,8 @@ const isActive = (href) => current === href || current.startsWith(`${href}/`);
   </div>
 
   <div id="mobile-menu" class="hidden lg:hidden bg-cardbg border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
-    {HEADER_NAV.map(({ href, label }) => (
-      <a href={href} aria-current={isActive(href) ? 'page' : undefined}
+    {HEADER_NAV.map(({ href, label, hreflang }) => (
+      <a href={href} hreflang={hreflang} aria-current={isActive(href) ? 'page' : undefined}
         class:list={['block py-2.5 hover:text-indigo-400', isActive(href) ? 'text-indigo-400' : 'text-slate-300']}>{label}</a>
     ))}
     <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="block text-center border border-slate-700 text-slate-200 py-2 rounded-lg mt-2 text-sm font-medium">GitHub ↗</a>

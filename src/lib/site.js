@@ -2,7 +2,7 @@
  * Site-wide constants and structured data (JSON-LD) shared by all pages.
  */
 
-import { STORIES, storyAlternates } from './stories.js';
+import { localPath } from './i18n.js';
 
 export const SITE = {
   name: "The World's Resources",
@@ -16,28 +16,27 @@ export const SITE = {
 
 /** Main navigation (header; footerOnly items only in the footer) – also used for the footer. */
 export const NAV = [
-  { href: '/map', label: 'Map' },
-  { href: '/resources', label: 'Resources' },
-  { href: '/supply-chains', label: 'Supply Chains' },
-  { href: '/stories', label: 'Stories' },
-  { href: '/countries', label: 'Countries', footerOnly: true },
-  { href: '/routes', label: 'Trade Routes', footerOnly: true },
-  { href: '/infrastructure', label: 'Infrastructure', footerOnly: true },
-  { href: '/editor', label: 'Editor (beta)', footerOnly: true },
-  { href: '/methodology', label: 'Methodology' },
-  { href: '/sources', label: 'Data Sources' },
-  { href: '/about', label: 'About' }
+  { href: '/map', label: 'Map', de: 'Karte' },
+  { href: '/resources', label: 'Resources', de: 'Rohstoffe' },
+  { href: '/supply-chains', label: 'Supply Chains', de: 'Lieferketten' },
+  { href: '/stories', label: 'Stories', de: 'Geschichten' },
+  { href: '/countries', label: 'Countries', de: 'Länder', footerOnly: true },
+  { href: '/routes', label: 'Trade Routes', de: 'Handelsrouten', footerOnly: true },
+  { href: '/infrastructure', label: 'Infrastructure', de: 'Infrastruktur', footerOnly: true },
+  { href: '/editor', label: 'Editor (beta)', de: 'Editor (Beta)', footerOnly: true },
+  { href: '/methodology', label: 'Methodology', de: 'Methodik' },
+  { href: '/sources', label: 'Data Sources', de: 'Datenquellen' },
+  { href: '/about', label: 'About', de: 'Über uns' }
 ];
 
 /**
- * Pages that exist in more than one language (hreflang). Used by the pages
- * themselves and by the sitemap. German templates for all pages follow later.
+ * Navigation in one language. German links lead to the German page where one
+ * exists, otherwise to the English page (marked with hreflang="en").
  */
-const LEGAL = [{ lang: 'en', path: '/legal' }, { lang: 'de', path: '/de/impressum' }];
-const PRIVACY = [{ lang: 'en', path: '/privacy' }, { lang: 'de', path: '/de/datenschutz' }];
-export const ALTERNATES = Object.fromEntries(
-  [LEGAL, PRIVACY, storyAlternates(null), ...STORIES.map(s => storyAlternates(s.id))].flatMap(group => group.map(({ path }) => [path, group]))
-);
+export const navFor = (lang = 'en') => NAV.map(item => {
+  const href = localPath(item.href, lang);
+  return { ...item, href, label: lang === 'de' ? item.de : item.label, hreflang: lang === 'de' && href === item.href ? 'en' : undefined };
+});
 
 export const absoluteUrl = (path) => new URL(path, SITE.url).href;
 
@@ -78,8 +77,8 @@ export function websiteJsonLd() {
 }
 
 /** crumbs: [{ name, path }] without the homepage, which is always the first item. */
-export function breadcrumbJsonLd(crumbs, homeLabel = 'Home') {
-  const items = [{ name: homeLabel, path: '/' }, ...crumbs];
+export function breadcrumbJsonLd(crumbs, home = { name: 'Home', path: '/' }) {
+  const items = [home, ...crumbs];
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

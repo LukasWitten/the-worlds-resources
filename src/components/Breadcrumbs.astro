@@ -1,9 +1,9 @@
 ---
 /** Visible breadcrumb trail; the matching BreadcrumbList JSON-LD is added by the layout. */
-const { crumbs = [], homeLabel = 'Home' } = Astro.props;
-const items = [{ name: homeLabel, path: '/' }, ...crumbs];
+const { crumbs = [], home = { name: 'Home', path: '/' }, label = 'Breadcrumb' } = Astro.props;
+const items = [home, ...crumbs];
 ---
-<nav aria-label="Breadcrumb" class="text-xs text-slate-400 mb-6">
+<nav aria-label={label} class="text-xs text-slate-400 mb-6">
   <ol class="flex flex-wrap items-center gap-1.5">
     {items.map((crumb, i) => (
       <li class="flex items-center gap-1.5">

@@ -40,8 +40,10 @@ class GoodsCatalog {
       .map(([id]) => id);
   }
 
-  label(id) {
-    return this.get(id)?.label || id || 'Unknown';
+  /** Display name; lang 'de' uses label_de (the /de/ pages), falling back to the English label. */
+  label(id, lang = 'en') {
+    const good = this.get(id);
+    return (lang === 'de' && good?.label_de) || good?.label || id || 'Unknown';
   }
 
   color(id) {

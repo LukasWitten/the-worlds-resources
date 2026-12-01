@@ -9,10 +9,11 @@
     "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
     "good": {
       "type": "object",
-      "required": ["label", "stage", "category", "unit", "style"],
+      "required": ["label", "label_de", "stage", "category", "unit", "style"],
       "additionalProperties": false,
       "properties": {
         "label": { "type": "string", "minLength": 1 },
+        "label_de": { "description": "German name for the /de/ pages (capitalised as a German noun).", "type": "string", "minLength": 1 },
         "stage": { "enum": ["raw", "intermediate", "final"] },
         "category": { "type": "string", "pattern": "^[a-z0-9_]+$" },
         "parent": {

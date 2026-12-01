@@ -25,11 +25,6 @@ export function storyAlternates(id) {
   return langs.map(lang => ({ lang, path: id ? storyPath(id, lang) : storiesIndexPath(lang) }));
 }
 
-const GOOD_LABELS_DE = {
-  honey: 'Honig', almonds: 'Mandeln', hazelnuts: 'Haselnüsse', cinnamon: 'Zimt', cloves: 'Nelken',
-  nutmeg: 'Muskatnuss & Macis', cardamom: 'Kardamom', ginger: 'Ingwer', cocoa: 'Kakaobohnen'
-};
-
 const T = {
   en: {
     stories: 'Stories', step: 'Step', sources: 'Sources', newRoutes: 'New on the map',
@@ -59,7 +54,7 @@ export function loadStory(id, lang = 'en') {
   const goodOrder = Object.keys(catalogue);
   const good = (g) => ({
     id: g,
-    label: (lang === 'de' && GOOD_LABELS_DE[g]) || catalogue[g]?.label || g,
+    label: (lang === 'de' && catalogue[g]?.label_de) || catalogue[g]?.label || g,
     color: catalogue[g]?.style?.color || '#e2e8f0',
     icon: catalogue[g]?.style?.icon || ''
   });

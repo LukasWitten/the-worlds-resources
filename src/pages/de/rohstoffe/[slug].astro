@@ -5,7 +5,7 @@
  * mit deutschen Vorlagensätzen. Länder stehen nur im Nominativ oder in den Formen aus
  * src/lib/i18n.js (vor den USA), nie im Genitiv. Jede Zahl nennt Jahr und Quelle.
  *
- * Routen, Infrastruktur und Karte verlinken vorerst auf die englischen Seiten
+ * Infrastruktur und Karte verlinken vorerst auf die englischen Seiten
  * (hreflang="en"); die Lieferketten folgen mit DE.4.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -18,7 +18,7 @@ import { MAP_SIZE } from '../../../lib/staticMap.js';
 import { TYPE_GROUPS, TYPE_GROUPS_DE } from '../../../lib/infrastructure.js';
 import { RESOURCES, resourceEntry, resourcePath, amount } from '../../../lib/resources.js';
 import { countryLink } from '../../../lib/countries.js';
-import { allRoutes } from '../../../lib/routes.js';
+import { allRoutes, routeHref } from '../../../lib/routes.js';
 import { resourceDownload } from '../../../lib/downloads.js';
 import { ogPath } from '../../../lib/ogImage.js';
 import { countryNameDe, deCountry, dePlural, money as moneyIn, share as shareIn } from '../../../lib/i18n.js';
@@ -168,10 +168,9 @@ const download = resourceDownload(slug);
       <Fragment>
         <h2 id="routen">Größte Handelsrouten</h2>
         <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
-          {routes.map(x => <li><a href={`/routes/${x.slug}`} hreflang="en">{countryNameDe(x.from)} → {countryNameDe(x.to)}</a> <span class="text-slate-400 tabular-nums whitespace-nowrap">{money(x.value)}</span></li>)}
+          {routes.map(x => <li><a href={routeHref(x, 'de')}>{`${countryNameDe(x.from)} → ${countryNameDe(x.to)}`}</a> <span class="text-slate-400 tabular-nums whitespace-nowrap">{money(x.value)}</span></li>)}
         </ul>
-        <p class="text-sm"><a href={`/routes#${r.good}`} hreflang="en">Alle Routen für {Name} →</a></p>
-        <p class="text-xs text-slate-400">Die Routenseiten gibt es bisher nur auf Englisch.</p>
+        <p class="text-sm"><a href={`/de/routen#${r.good}`}>Alle Routen für {Name} →</a></p>
       </Fragment>
     )}
 

@@ -90,13 +90,15 @@ const TABLE_LABELS_DE = {
   'Largest buyers': 'Größte Abnehmer',
   'This route': 'Diese Route'
 };
+/** Tables whose English label names a country ("Buyers from Chile"): German label by table key. */
+const TABLE_KEYS_DE = { buyers: 'Abnehmer', suppliers: 'Lieferländer' };
 
 /** Download links of a page: [{ label, href, format }]. */
 export function downloadLinks(kind, slug, download, lang = 'en') {
   const base = `/downloads/${kind}/${slug}`;
-  const label = (text) => (lang === 'de' && TABLE_LABELS_DE[text]) || text;
+  const label = (text, key) => (lang === 'de' && (TABLE_LABELS_DE[text] || TABLE_KEYS_DE[key])) || text;
   return [
-    ...Object.keys(download.tables).map(table => ({ label: `${label(download.tables[table].label)} (CSV)`, href: `${base}-${table}.csv`, format: 'CSV' })),
+    ...Object.keys(download.tables).map(table => ({ label: `${label(download.tables[table].label, table)} (CSV)`, href: `${base}-${table}.csv`, format: 'CSV' })),
     { label: lang === 'de' ? 'Alle Tabellen (JSON)' : 'All tables (JSON)', href: `${base}.json`, format: 'JSON' }
   ];
 }

@@ -5,7 +5,7 @@
  * Länder nur im Nominativ oder über die Formen aus src/lib/i18n.js (aus den USA,
  * in die Schweiz), nie im Genitiv. Jede Zahl nennt Jahr und Quelle.
  *
- * Bereiche ohne deutsche Fassung (Rohstoffe, Routen, Infrastruktur) verlinken
+ * Bereiche ohne deutsche Fassung (Infrastruktur) verlinken
  * vorerst auf die englische Seite (hreflang="en").
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -15,7 +15,7 @@ import Downloads from '../../../components/Downloads.astro';
 import { editorialFor } from '../../../lib/editorial.js';
 import { SITE, absoluteUrl } from '../../../lib/site.js';
 import { MAP_SIZE } from '../../../lib/staticMap.js';
-import { allRoutes } from '../../../lib/routes.js';
+import { allRoutes, routeHref } from '../../../lib/routes.js';
 import { loadData } from '../../../lib/data.js';
 import { countriesWithPages, countryEntry, countryPath, countrySlug } from '../../../lib/countries.js';
 import { countryDownload } from '../../../lib/downloads.js';
@@ -148,12 +148,11 @@ const download = countryDownload(code);
             <div>
               <h3>{heading.charAt(0).toUpperCase() + heading.slice(1)}</h3>
               <ul class="!list-none !pl-0 !space-y-0">
-                {routes.map(x => <li><a href={`/routes/${x.slug}`} hreflang="en">{goodLabel(x.good)} {dir === 'from' ? deFrom(x.from) : deTo(x.to)}</a> <span class="text-slate-400 tabular-nums">{money(x.value)}</span></li>)}
+                {routes.map(x => <li><a href={routeHref(x, 'de')}>{`${goodLabel(x.good)} ${dir === 'from' ? deFrom(x.from) : deTo(x.to)}`}</a> <span class="text-slate-400 tabular-nums">{money(x.value)}</span></li>)}
               </ul>
             </div>
           ))}
         </div>
-        <p class="text-xs text-slate-400">Die Routenseiten gibt es bisher nur auf Englisch.</p>
       </Fragment>
     )}
 

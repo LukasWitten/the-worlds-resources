@@ -1,0 +1,154 @@
+---
+/**
+ * Routenseite auf Deutsch (/de/routen/<slug>, docs/b4-de-plan.md DE.3): ein Gut von
+ * einem Land in ein anderes, mit denselben Zahlen wie /routes/<slug> (CEPII BACI).
+ * Länder stehen nur im Nominativ oder in den Formen aus src/lib/i18n.js
+ * (aus den USA, in die Schweiz, für den Iran), nie im Genitiv. Sätze mit mehreren
+ * Ausdrücken entstehen als fertige Zeichenketten (Astro lässt Leerzeichen zwischen
+ * zwei Ausdrücken weg).
+ *
+ * Orte und Leitungen des Korridors verlinken vorerst auf die englischen Seiten;
+ * die Lieferketten folgen mit DE.4.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CitePage from '../../../components/CitePage.astro';
+import Downloads from '../../../components/Downloads.astro';
+import { SITE, absoluteUrl } from '../../../lib/site.js';
+import { MAP_SIZE } from '../../../lib/staticMap.js';
+import { allRoutes, routeEntry, routeHref, ROUTE_YEAR } from '../../../lib/routes.js';
+import { resourceForGood } from '../../../lib/resources.js';
+import { routeDownload } from '../../../lib/downloads.js';
+import { ogPath } from '../../../lib/ogImage.js';
+import { tonnes as tonnesIn } from '../../../modules/production.js';
+import { deCountry, deFrom, deTo, dePlural, shortNameDe, money as moneyIn, share as shareIn } from '../../../lib/i18n.js';
+
+export function getStaticPaths() {
+  return allRoutes().map(r => ({ params: { slug: r.slugDe }, props: { slug: r.slug } }));
+}
+
+const { slug } = Astro.props;
+const r = routeEntry(slug, 'de');
+const path = routeHref(r, 'de');
+const BACI = `CEPII BACI ${ROUTE_YEAR}`;
+const money = (v) => moneyIn(v, 'de');
+const share = (s) => shareIn(s, 'de');
+const tonnes = (t) => tonnesIn(t, 't', 'de');
+// Kurzer Rohstoffname, wo es eine Rohstoffseite gibt (Erdgas), sonst der Name aus dem Katalog (Strom)
+const Good = resourceForGood(r.good)?.de.name || r.label;
+const From = deCountry(r.from, 'nom', true), To = deCountry(r.to, 'nom', true);
+const verb = (code, singular, plural) => (dePlural(code) ? plural : singular);
+const ORDINAL = { 1: 'der größte', 2: 'der zweitgrößte', 3: 'der drittgrößte' };
+
+const title = `${Good} ${deFrom(r.from)} ${deTo(r.to)}`;
+// "<Gut>: <von> → <nach> – The World's Resources" bleibt bei etwa 70 Zeichen.
+const core = `${Good}: ${r.fromName} → ${r.toName}`;
+const titleCore = core.length <= 46 ? core : `${Good}: ${shortNameDe(r.from)} → ${shortNameDe(r.to)}`;
+const pageTitle = titleCore.length <= 39 ? `${titleCore} (${ROUTE_YEAR})` : titleCore;
+const description = `${From} ${verb(r.from, 'exportierte', 'exportierten')} ${ROUTE_YEAR} ${Good} im Wert von ${money(r.value)} ${deTo(r.to)}: ${share(r.shareOfExports)} der Exporte ${deFrom(r.from)}, ${share(r.shareOfImports)} der Importe (${BACI}).`;
+
+const lead = [
+  `Im Jahr ${ROUTE_YEAR} ${verb(r.from, 'exportierte', 'exportierten')} ${deCountry(r.from)} ${Good} im Wert von ${money(r.value)} ${deTo(r.to)}${r.qty > 0 ? ` (${tonnes(r.qty)})` : ''}.`,
+  `Das waren ${share(r.shareOfExports)} aller Exporte von ${Good} ${deFrom(r.from)} und ${share(r.shareOfImports)} aller Importe von ${Good} ${deTo(r.to)}.`,
+  r.rankAsSupplier > 0 && r.rankAsSupplier <= 3 && `${From} ${verb(r.from, 'war', 'waren')} ${ORDINAL[r.rankAsSupplier]} Lieferant von ${Good} für ${deCountry(r.to, 'acc')}.`,
+  r.rankAsBuyer > 0 && r.rankAsBuyer <= 3 && `${To} ${verb(r.to, 'war', 'waren')} ${ORDINAL[r.rankAsBuyer]} Abnehmer von ${Good} ${deFrom(r.from)}.`
+].filter(Boolean);
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${title}, ${ROUTE_YEAR}`,
+  description,
+  inLanguage: 'de',
+  url: absoluteUrl(path),
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE.url}/#organization` },
+  temporalCoverage: String(ROUTE_YEAR),
+  isBasedOn: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37',
+  variableMeasured: ['Handelswert (USD)', 'Menge (t)', 'Anteil an den Exporten des Herkunftslands', 'Anteil an den Importen des Ziellands']
+}];
+
+const sides = [
+  { id: 'abnehmer', heading: `Abnehmer von ${Good} ${deFrom(r.from)}`, rows: r.otherBuyers, total: r.buyerCount, label: 'Abnehmern' },
+  { id: 'lieferlaender', heading: `Lieferländer von ${Good} ${deTo(r.to)}`, rows: r.otherSuppliers, total: r.supplierCount, label: 'Lieferländern' }
+];
+const download = routeDownload(r.slug);
+---
+<BaseLayout
+  lang="de"
+  image={ogPath('routes', r.slug)}
+  imageAlt={`Karte der Handelsroute: ${title}.`}
+  title={pageTitle}
+  description={description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…'}
+  breadcrumbs={[{ name: 'Handelsrouten', path: '/de/routen' }, { name: title, path }]}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">
+      <span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>Handelsroute · {r.resourcePath ? <a href={r.resourcePath} class="!text-slate-300 hover:!text-white">{Good}</a> : Good} · {ROUTE_YEAR}
+    </p>
+    <h1>{title}</h1>
+    <p class="lead !mb-6">{lead.join(' ')}</p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={`/images/routes/${r.slug}.svg`} alt={`Karte: ${title}, dazu die übrigen wichtigen Lieferländer.`} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">{`Heller Bogen: diese Route. Blasse Bögen: die übrigen wichtigen Lieferländer${r.corridor ? '. Dünne Linien: der auf der Karte erfasste Korridor' : ''}. Linienbreite nach Wert. Quelle: ${BACI}; Karte: Natural Earth.`}</p>
+
+    <h2 id="eckdaten">Eckdaten</h2>
+    <dl class="grid sm:grid-cols-[16rem_1fr] gap-x-6 gap-y-2 mb-6 text-sm">
+      <dt class="text-slate-400">Wert {ROUTE_YEAR}</dt><dd class="text-slate-100">{money(r.value)}</dd>
+      {r.qty > 0 && <Fragment><dt class="text-slate-400">Menge</dt><dd class="text-slate-100">{`${tonnes(r.qty)} (Bruttogewicht)`}</dd></Fragment>}
+      <dt class="text-slate-400">{`Anteil an allen Exporten ${deFrom(r.from)}`}</dt><dd class="text-slate-100">{`${share(r.shareOfExports)}${r.rankAsBuyer > 0 ? ` · Rang ${r.rankAsBuyer} von ${r.buyerCount} Abnehmern` : ''}`}</dd>
+      <dt class="text-slate-400">{`Anteil an allen Importen ${deTo(r.to)}`}</dt><dd class="text-slate-100">{`${share(r.shareOfImports)}${r.rankAsSupplier > 0 ? ` · Rang ${r.rankAsSupplier} von ${r.supplierCount} Lieferländern` : ''}`}</dd>
+      <dt class="text-slate-400">Anteil am Welthandel</dt><dd class="text-slate-100">{share(r.worldShare)}</dd>
+      <dt class="text-slate-400">Länder</dt><dd class="text-slate-100">{r.fromPath ? <a href={r.fromPath}>{r.fromName}</a> : r.fromName} → {r.toPath ? <a href={r.toPath}>{r.toName}</a> : r.toName}</dd>
+    </dl>
+
+    {r.corridor && (
+      <Fragment>
+        <h2 id="karte">Auf der Karte</h2>
+        <p>{`Diese Route ist auf der Karte über ${r.corridor.count} ${r.corridor.count === 1 ? 'Ort oder Leitung' : 'Orte und Leitungen'} erfasst, jeweils mit eigener Seite und Quelle.`}</p>
+        {r.corridor.groups.map(g => (
+          <Fragment>
+            <h3>{g.heading}</h3>
+            <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">{g.items.map(i => <li><a href={i.path} hreflang="en">{i.name}</a></li>)}</ul>
+          </Fragment>
+        ))}
+        <p class="text-xs text-slate-400">Die Seiten zu Orten und Leitungen gibt es bisher nur auf Englisch.</p>
+      </Fragment>
+    )}
+
+    {sides.map(s => (
+      <Fragment>
+        <h2 id={s.id}>{s.heading}</h2>
+        <div class="overflow-x-auto">
+          <table class="compact-table">
+            <thead><tr><th scope="col">Land</th><th scope="col" class="!text-right">Wert</th><th scope="col" class="!text-right">Anteil</th></tr></thead>
+            <tbody>
+              {s.rows.map(x => (
+                <tr class:list={[x.current && 'text-white font-semibold']}>
+                  <td>{x.current ? <span>{x.name} <span class="text-xs font-normal text-slate-400">(diese Route)</span></span> : x.routePath ? <a href={x.routePath}>{x.name}</a> : x.countryPath ? <a href={x.countryPath}>{x.name}</a> : x.name}</td>
+                  <td class="text-right tabular-nums whitespace-nowrap">{money(x.value)}</td>
+                  <td class="text-right tabular-nums whitespace-nowrap">{share(x.share)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400">{`Die größten ${s.rows.length} von ${s.total} ${s.label} im Jahr ${ROUTE_YEAR}. Verlinkte Namen öffnen die Routenseite, wo es eine gibt.`}</p>
+      </Fragment>
+    ))}
+
+    <h2 id="methode">Zu diesen Zahlen</h2>
+    <p class="text-sm">
+      {`Werte in US-Dollar${r.qty > 0 ? ' und Mengen in Tonnen (Bruttogewicht)' : ''} aus CEPII BACI, Version 202601. BACI gleicht die Angaben von Export- und Importländern ab. Waren zählen für das Land, aus dem sie verschifft wurden; Reexporte über ein Drittland zählen also für dieses Land, nicht für das Herkunftsland des Rohstoffs. `}
+      {r.resourcePath ? <Fragment>Welche Warencodes zu {Good} gehören, steht auf der <a href={r.resourcePath}>Rohstoffseite</a>. </Fragment> : r.hs?.codes?.length ? `${r.hs.codes.length > 1 ? 'Warencodes' : 'Warencode'} für ${Good}: HS ${r.hs.rev.replace('HS', '20')} ${r.hs.codes.join(', ')}. ` : ''}
+      Eine Route hat eine eigene Seite, wenn sie mindestens 1 Mrd. $ wert ist und mindestens 10 % des Handels einer Seite in diesem Gut ausmacht, oder wenn sie auf der Karte erfasst ist.
+    </p>
+    <p class="text-sm text-slate-400">Quelle: CEPII BACI, Version 202601, Handelsjahr {ROUTE_YEAR} (<a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" target="_blank" rel="noopener noreferrer">cepii.fr</a>, Etalab 2.0). Daten auf dieser Seite: CC BY 4.0. <a href="/de/routen">Alle Handelsrouten</a></p>
+
+    <Downloads kind="routes" slug={r.slug} download={download} lang="de" />
+
+    <CitePage title={pageTitle} path={path} data={BACI} lang="de" />
+  </article>
+</BaseLayout>

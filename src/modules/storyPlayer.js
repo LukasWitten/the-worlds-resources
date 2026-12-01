@@ -45,6 +45,8 @@ class StoryPlayer {
     this.onStepChange = null;
     /** Called when the visitor closes the story. */
     this.onClose = null;
+    /** Element the panel goes into (default: the map page's map area). */
+    this.host = null;
     this.loaders = [];
     this.scene = null;
     this.storyId = null;
@@ -264,7 +266,7 @@ class StoryPlayer {
       else if (action === 'png-step') this.exportImages([this.index]);
       else if (action === 'png-all') this.exportImages(this.steps.map((_, i) => i));
     });
-    const host = document.getElementById('map-canvas')?.parentElement || document.body;
+    const host = this.host || document.getElementById('map-canvas')?.parentElement || document.body;
     host.appendChild(panel);
     this.panel = panel;
     this.progressBar = panel.querySelector('[data-story-progress]');

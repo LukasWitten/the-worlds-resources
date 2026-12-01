@@ -351,3 +351,65 @@ export function unsupported(project) {
   return [...project.nodes.filter(n => n.kind !== 'waypoint'), ...project.edges]
     .filter(x => !(x.claims || []).some(c => (c.sourceIds || []).length));
 }
+
+// ---------------------------------------------------------------- story steps (C2.4)
+
+/** Places and routes no step reveals yet (in drawing order). */
+export function unrevealed(project) {
+  const shown = new Set((project.story?.steps || []).flatMap(s => s.reveal || []));
+  return [...project.nodes.filter(n => n.kind !== 'waypoint'), ...project.edges].map(x => x.id).filter(id => !shown.has(id));
+}
+
+/**
+ * A new story step at the end: the current view as its camera, and everything
+ * drawn since the last step (not revealed yet) appears in it. Returns { project, id }.
+ */
+export function addStep(project, { camera, title } = {}) {
+  const steps = project.story?.steps || [];
+  const taken = new Set(steps.map(s => s.id));
+  let n = steps.length + 1;
+  while (taken.has(`step-${n}`)) n++;
+  const id = `step-${n}`;
+  const step = {
+    id,
+    title: title || `Step ${steps.length + 1}`,
+    text: '',
+    ...(camera ? { camera } : {}),
+    transition: steps.length ? 'fly' : 'cut',
+    reveal: unrevealed(project)
+  };
+  return { project: touch({ ...project, story: { ...(project.story || {}), steps: [...steps, step] } }), id };
+}
+
+export function updateStep(project, id, patch) {
+  const steps = (project.story?.steps || []).map(s => {
+    if (s.id !== id) return s;
+    const next = { ...s, ...patch };
+    for (const [k, v] of Object.entries(patch)) if (v === undefined) delete next[k];
+    return next;
+  });
+  return touch({ ...project, story: { ...project.story, steps } });
+}
+
+/** Move a step up (-1) or down (+1). */
+export function moveStep(project, id, by) {
+  const steps = [...(project.story?.steps || [])];
+  const i = steps.findIndex(s => s.id === id);
+  const j = i + by;
+  if (i < 0 || j < 0 || j >= steps.length) return project;
+  [steps[i], steps[j]] = [steps[j], steps[i]];
+  return touch({ ...project, story: { ...project.story, steps } });
+}
+
+/** Delete a step; what it revealed moves to the next step (or becomes unrevealed for the last one). */
+export function deleteStep(project, id) {
+  const steps = [...(project.story?.steps || [])];
+  const i = steps.findIndex(s => s.id === id);
+  if (i < 0) return project;
+  const [gone] = steps.splice(i, 1);
+  if (steps[i] && gone.reveal?.length) steps[i] = { ...steps[i], reveal: [...gone.reveal, ...(steps[i].reveal || []).filter(x => !gone.reveal.includes(x))] };
+  const next = { ...project };
+  if (steps.length) next.story = { ...project.story, steps };
+  else delete next.story;
+  return touch(next);
+}

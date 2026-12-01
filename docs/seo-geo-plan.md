@@ -587,6 +587,17 @@ Voraussetzung erfüllt (EP Phase 0 gemergt). Läuft parallel zu A2a (MapLibre). 
 - `/de/` mit hreflang für **alle Seiten** (E10): deutsche Vorlagen für alle Datenteile (Title, Description, Key facts, Tabellen, Kennzahlen-Sätze), deutsche Pfade (`/de/laender/…`, `/de/rohstoffe/…`, `/de/produkte/…`, `/de/routen/…`, `/de/infrastruktur/…`). Redaktionelle Einordnung und Insights nur, wo eine geprüfte Übersetzung vorliegt. Rechtstexte auf Deutsch gibt es schon ab Phase 1.
 - `/products/lithium-ion-battery`, sobald EP Phase 5 (Stufe A5) Daten liefert. Rezepte nutzen dasselbe `process`-Format wie der Editor.
 
+### Später, nur bei echtem Mehrwert (Ideenspeicher)
+
+> **Kein offener Schritt.** Diese Punkte werden bei „Mache mit dem Plan weiter“ **nicht** automatisch aufgegriffen. Eingebaut wird nur, wenn der Eigentümer es ausdrücklich freigibt und die Ebene einen echten Mehrwert liefert, also bestehende Lieferketten, Güter oder Seiten erkennbar ergänzt und nicht nur mehr Punkte auf die Karte bringt. Vorher prüfen: Welche Frage beantwortet die Ebene, die die Seite heute nicht beantwortet?
+
+- **Industrie als Verbraucherebene** (Idee vom 01.12.2026). Energieintensive Werke (Stahl, Chemie, Zement, Glas, Papier, Nichteisenmetalle) als Ende der Lieferketten, z. B. Eisenerz → Stahlwerk, Erdgas → Ludwigshafen. Darstellung als Punkte, Größe nach Brennstoffeinsatz (TJ) oder CO₂-Emissionen, Jahr und Quelle im Tooltip; keine von Hand gezeichneten Flächen (Grenzen wären erfunden, vgl. E11), Flächenwirkung höchstens datengetrieben (Heatmap oder Hexagon-Raster in MapLibre). Quellenprüfung vom 01.12.2026 (Dateien noch nicht heruntergeladen, Felder ungeprüft):
+  - **EEA Industrial Reporting** (Europa, CC BY 4.0, Version 15 vom 15.12.2025, IED 2017–2024, Großfeuerungsanlagen 2016–2024, CSV und Geopackage). Für Großfeuerungsanlagen laut Metadaten Brennstoffeinsatz in TJ je Anlage und Brennstoff, damit echter Energieverbrauch statt nur CO₂ als Näherung. Erster Schritt: Deutschland.
+  - **Global Energy Monitor** (weltweit, CC BY 4.0 „unless otherwise noted“): Global Iron and Steel Tracker (1.293 Werke in 91 Ländern), Global Cement and Concrete Tracker, Global Iron Ore Mines Tracker (Kette Eisenerz → Stahl). Download über ein Formular, das der Eigentümer selbst ausfüllt.
+  - **Climate TRACE** (CC BY 4.0 mit Ausnahmen für eingebundene Fremddaten): einzige gefundene offene Quelle für Aluminiumhütten. Erst nutzen, wenn geklärt ist, ob die Aluminiumdaten unter die Ausnahmen fallen.
+  - **Nicht machbar:** Rechenzentren. Keine offene Quelle mit Standorten und Leistung (MW) gefunden; höchstens einzelne Standorte von Hand nach Betreiberangaben (E11).
+  - EU-Emissionshandel (EUTL/DEHSt) ist verzichtbar, weil die EEA-Daten dasselbe abdecken und Nutzungsbedingungen für die Anlagendaten fehlen.
+
 ---
 
 ## 11. Entscheidungen

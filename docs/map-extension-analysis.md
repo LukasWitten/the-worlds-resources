@@ -649,6 +649,8 @@ Nichts davon verzögert die ersten Phasen spürbar. Es sind Namens- und Struktur
 17. **Produktionsdaten der Rohstoffe** (USGS, EIA) → `production/<jahr>.json`. Damit werden „Global leader“ nach Produktion, die Erkennung von Re-Export-Drehscheiben und der **Versorgungsmix** möglich, nicht nur der Importmix.
 18. **Abhängigkeit, Tiefe 1**: „Woher kommt Deutschlands Erdgas?“ als Versorgungsmix mit Kennzeichnung.
 
+> ⏳ **Stand 01.12.2026:** 16 erledigt (Umschalter Exporte/Importe im Länderpanel, Tabelle „Country profile“ mit Export, Import, Saldo und Förderung). 17: Förderdaten liegen seit B2 in `public/data/production/` (USGS, EIA, je Quelle eine Datei statt `production/<jahr>.json`), gelesen über `src/modules/production.js`. 18 folgt, Plan in [a4-country-profile-plan.md](a4-country-profile-plan.md).
+
 **C2 (Rev. 3, neu): Editor-MVP (ca. 3–4 Wochen)**: ersetzt [MINI_EDITOR_PLAN.md](MINI_EDITOR_PLAN.md). Leere Karte oder „In Editor öffnen“, Knoten, Wegpunkte, Kanten, eigene Güter mit `process`, Quellen und Verlässlichkeit je Element, Story-Schritte, Datei speichern und laden, PNG- und PPTX-Export. Danach Praxistest: Schokolade, Lebkuchen, E-Bike, Fairphone/iPhone.
 
 **C3 (Rev. 3, neu): Video-Export (1–2 Wochen)**: MP4 in 16:9 und 9:16, GIF. Bild für Bild aus der Zeitleiste gerendert (WebCodecs, Mediabunny), Basemap ohne CARTO.

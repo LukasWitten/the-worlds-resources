@@ -185,24 +185,5 @@ export function usd(value) {
   return `$${Math.round(value / 1e6).toLocaleString('en-US')} million`;
 }
 
-/** Production quantity in its table unit: barrels per day (kb/d), cubic metres (bcm) or tonnes. */
-export function amount(qty, unit) {
-  if (unit === 'kb/d') {
-    if (qty >= 1000) return `${(qty / 1000).toFixed(qty >= 10000 ? 1 : 2).replace(/\.?0+$/, '')} million b/d`;
-    return `${Math.round(qty).toLocaleString('en-US')} thousand b/d`;
-  }
-  if (unit === 'bcm') {
-    if (qty >= 1) return `${qty >= 100 ? Math.round(qty).toLocaleString('en-US') : qty.toFixed(1).replace(/\.0$/, '')} billion m³`;
-    return `${Math.round(qty * 1000).toLocaleString('en-US')} million m³`;
-  }
-  return tonnes(qty, unit);
-}
-
-/** Production quantity in its table unit (t or kt) as readable tonnes. */
-export function tonnes(qty, unit) {
-  const t = unit === 'kt' ? qty * 1e3 : unit === 'Mt' ? qty * 1e6 : unit === 'kg' ? qty / 1e3 : qty;
-  if (t >= 1e9) return `${(t / 1e9).toFixed(1).replace(/\.0$/, '')} billion t`;
-  if (t >= 1e6) return `${(t / 1e6).toFixed(t >= 1e7 ? 0 : 1).replace(/\.0$/, '')} million t`;
-  if (t < 10 && !Number.isInteger(t)) return `${t.toFixed(1)} t`;
-  return `${Math.round(t).toLocaleString('en-US')} t`;
-}
+/** Production quantities in their table unit (shared with the map). */
+export { amount, tonnes } from '../modules/production.js';

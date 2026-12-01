@@ -80,6 +80,8 @@ Where things live:
 | `src/modules/storyScene.js` | Story scenes: what a story can show, and its GeoJSON at one frame (`frameFeatures`, tested) |
 | `src/modules/storyPlayer.js` | Presentation mode on the map: clock, panel, keyboard, step in the URL |
 | `src/modules/storyExport.js` | PNG export of story steps and of the current view (Natural Earth outlines, no tiles) |
+| `src/editor.js`, `src/modules/editor/project.js` | Editor (`/editor`): drawing on the map; pure project changes and undo history (tested) |
+| `src/modules/projectCheck.js` | Checks of project files, shared by `validate:data` and the editor |
 | `src/modules/tradeStory.js`, `chainStory.js` | Auto-stories of the export/import view and of the curated supply chains |
 | `src/modules/map.js` | MapLibre map: basemap, route and oil-field layers, place markers, chain highlight |
 | `src/modules/mapStyle.js` | Pure helpers: route looks, flowing dashes from the time, feature bounds (tested) |

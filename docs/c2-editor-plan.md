@@ -1,0 +1,21 @@
+# C2: Editor-MVP
+
+Stand: 01.12.2026. Grundlage: [vision-assessment.md](vision-assessment.md) 1.1 (Editor), 4 (Projektformat), 6.1 (Mindestumfang für den Praxistest); ersetzt [MINI_EDITOR_PLAN.md](MINI_EDITOR_PLAN.md), dessen Erfolgskriterium gilt weiter: zwei Orte und eine Route in 15 Minuten, ohne Hilfe.
+
+## Etappen (je ein PR)
+
+| # | Inhalt | Status |
+|---|---|---|
+| C2.1 | **Gerüst** unter `/editor`: Karte, Orte, Wegpunkte und Routen setzen, verschieben (ziehen), löschen; Felder bearbeiten (Name, Art, Typ, Land, Güter, Beschreibung, Verkehrsträger); Rückgängig/Wiederholen; automatisch im Browser sichern; Datei speichern und öffnen; Beispielprojekt; Prüfungen wie in CI (`projectCheck.js`, gemeinsam mit `validate:data`) | ✅ 01.12.2026 |
+| C2.2 | **Eigene Güter** (`x-…`, Stufe, `parent`) und **`process`** (Inputs → Outputs) an Verarbeitungsorten; Güterauswahl aus dem Katalog statt freier IDs | offen |
+| C2.3 | **Quellen und Verlässlichkeit** je Element (`claims`: belegt / plausibel / geschätzt), Quellenliste des Projekts, Ansicht „alle Elemente ohne Beleg“ | offen |
+| C2.4 | **Story-Schritte:** „Schritt hinzufügen“ merkt sich Ausschnitt und neu gezeichnete Elemente, Titel/Text, Reihenfolge, Abspielen (Präsentationsmodus aus C1), PNG-Export | offen |
+| C2.5 | **Website-Daten übernehmen:** „In Editor öffnen“ auf der Karte (Kette, Ansicht) mit `ref`, Häfen und Korridore als Bausteine | offen |
+| C2.6 | **PPTX-Export** (eine Folie je Schritt, `pptxgenjs`), Berührungsbedienung (Ziehen auf dem Handy), Feinschliff; `/editor` wird indexiert | offen |
+
+## Entscheidungen in C2.1
+
+- **Speicher im Browser:** `localStorage` statt IndexedDB. Projekte sind klein (das Beispiel hat 3 KB, Lebkuchen 40 KB), `localStorage` reicht bis etwa 5 MB und ist einfacher. Der Rückgängig-Verlauf lebt nur bis zum Neuladen der Seite. Wechsel zu IndexedDB, wenn Projekte Bilder bekommen (C4).
+- **Schema-Prüfung:** Im Browser laufen die inhaltlichen Prüfungen (`projectCheck.js`), nicht die JSON-Schema-Prüfung mit `ajv` (würde die Seite um gut 100 KB vergrößern). Der Editor erzeugt nur schemagerechte Daten; geöffnete Dateien prüft er auf Format und Version.
+- **IDs** entstehen beim Anlegen aus dem Namen und bleiben danach gleich (Umbenennen ändert die ID nicht), damit Routen und Story-Schritte nicht brechen.
+- `/editor` ist vorerst `noindex` und nicht in der Navigation verlinkt.

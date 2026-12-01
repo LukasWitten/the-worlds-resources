@@ -119,6 +119,12 @@ export function frameFeatures(scene, frame) {
         geometry: { type: 'LineString', coordinates: sliceLine(el.coords, v) },
         properties: { id, kind: 'line', _color: el.color, _width: el.width, _opacity: opacity * 0.9 }
       });
+    } else if (el.kind === 'area') {
+      lines.unshift({
+        type: 'Feature',
+        geometry: { type: 'Polygon', coordinates: el.coords },
+        properties: { id, kind: 'area', _color: el.color, _opacity: opacity * v }
+      });
     } else if (el.kind === 'node') {
       points.push({
         type: 'Feature',
@@ -126,7 +132,7 @@ export function frameFeatures(scene, frame) {
         properties: {
           id, kind: 'node', name: el.name, _color: el.color, _hub: Boolean(el.hub),
           _radius: (el.hub ? 6 : 5) * (0.4 + 0.6 * v) + (frame.focus.has(id) ? 2 : 0),
-          _opacity: opacity * v, _focus: frame.focus.has(id)
+          _opacity: opacity * v * (el.dim ? DIMMED : 1), _focus: frame.focus.has(id)
         }
       });
     }
@@ -144,9 +150,25 @@ export function frameFeatures(scene, frame) {
   return { type: 'FeatureCollection', features: [...lines, ...points] };
 }
 
+/**
+ * Scene of one picture (the current map view as an image): a single step that
+ * shows all elements, with a camera and the texts of the picture.
+ * elements: Map id → element (as above); camera: { bounds }
+ */
+export function snapshotScene({ elements, camera, title, text = '', credits = '', sources = new Map(), meta = {} }) {
+  return {
+    story: { steps: [{ id: 'view', title, text, camera, transition: 'cut', reveal: [...elements.keys()], focus: [], sourceIds: [...sources.keys()] }] },
+    elements,
+    sources,
+    credits,
+    meta: { title, language: 'en', ...meta }
+  };
+}
+
 /** [[w, s], [e, n]] around everything a story shows (fallback camera for steps without one). */
 export function sceneBounds(scene) {
-  const coords = [...scene.elements.values()].filter(el => el.kind !== 'waypoint').flatMap(el => (el.kind === 'line' ? el.coords : [el.coords]));
+  const coords = [...scene.elements.values()].filter(el => el.kind !== 'waypoint')
+    .flatMap(el => (el.kind === 'line' ? el.coords : el.kind === 'area' ? el.coords[0] : [el.coords]));
   if (!coords.length) return [[-170, -60], [180, 75]];
   const lons = coords.map(c => c[0]);
   const lats = coords.map(c => c[1]);

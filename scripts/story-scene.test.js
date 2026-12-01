@@ -124,3 +124,25 @@ test('a supply chain becomes a story from its sources to its end, then the whole
   assert.equal(steps.at(-1).title, 'Test chain');
   assert.match(steps.at(-1).text, /3 places and 2 routes/);
 });
+
+import { zipBytes, crc32 } from '../src/modules/zip.js';
+import { snapshotScene } from '../src/modules/storyScene.js';
+
+test('crc32 and a stored ZIP archive', () => {
+  assert.equal(crc32(new TextEncoder().encode('123456789')), 0xcbf43926);
+  const zip = zipBytes([{ name: 'a.txt', bytes: new TextEncoder().encode('hello') }], new Date(2026, 11, 1));
+  const view = new DataView(zip.buffer);
+  assert.equal(view.getUint32(0, true), 0x04034b50, 'local header');
+  assert.equal(view.getUint32(zip.length - 22, true), 0x06054b50, 'end of central directory');
+  assert.equal(view.getUint16(zip.length - 22 + 10, true), 1, 'one file');
+  assert.equal(new TextDecoder().decode(zip.slice(35, 40)), 'hello');
+});
+
+test('a snapshot is a one-step story that shows everything at once', () => {
+  const elements = new Map([['p', { kind: 'node', coords: [1, 2], color: '#fff', name: 'P' }], ['o', { kind: 'area', coords: [[[0, 0], [1, 0], [1, 1], [0, 0]]], color: '#f59e0b' }]]);
+  const scene = snapshotScene({ elements, camera: { bounds: [[0, 0], [2, 2]] }, title: 'View', credits: 'Data: X' });
+  const fc = frameFeatures(scene, frameAt(scene.story, 3000));
+  assert.deepEqual(fc.features.map(f => f.properties.kind), ['area', 'node']);
+  assert.equal(fc.features[1].properties._opacity, 1);
+  assert.equal(scene.credits, 'Data: X');
+});

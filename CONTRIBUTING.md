@@ -77,6 +77,10 @@ Where things live:
 | `src/modules/mapState.js` | Map state in the URL (`#map/<id>?view=…&story=…&step=…`) |
 | `src/modules/pages.js` | Map state → static page (`pageFor`), used by the map and the build |
 | `src/modules/story.js` | Story timeline: `frameAt(story, t)` for playback and exports |
+| `src/modules/storyScene.js` | Story scenes: what a story can show, and its GeoJSON at one frame (`frameFeatures`, tested) |
+| `src/modules/storyPlayer.js` | Presentation mode on the map: clock, panel, keyboard, step in the URL |
+| `src/modules/storyExport.js` | PNG export of story steps and of the current view (Natural Earth outlines, no tiles) |
+| `src/modules/tradeStory.js`, `chainStory.js` | Auto-stories of the export/import view and of the curated supply chains |
 | `src/modules/map.js` | MapLibre map: basemap, route and oil-field layers, place markers, chain highlight |
 | `src/modules/mapStyle.js` | Pure helpers: route looks, flowing dashes from the time, feature bounds (tested) |
 | `src/modules/basemap.js` | Basemap provider, CARTO key, tile URLs, attribution |

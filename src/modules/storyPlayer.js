@@ -19,16 +19,21 @@ import { frameAt, timeline, stepStart, stepIndexAt, stepDuration, TRANSITION_SHA
 import { frameFeatures } from './storyScene.js';
 import { escapeHtml as e } from './html.js';
 
+/** Image formats (storyExport.js FORMATS; repeated here so the panel doesn't load the exporter). */
+const FORMAT_LABELS = { '16x9': 'Slide 16:9', '4x5': 'Post 4:5', '9x16': 'Story 9:16' };
+
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const T = {
   en: {
     story: 'Story', of: 'of', prev: 'Previous step', next: 'Next step', play: 'Play', pause: 'Pause',
-    replay: 'Play again', close: 'Close the story', sources: 'Sources', page: 'Read as a page', keys: '← → step through, Esc closes'
+    replay: 'Play again', close: 'Close the story', sources: 'Sources', page: 'Read as a page', keys: '← → step through, Esc closes',
+    image: 'Save as image', thisStep: 'This step', allSteps: 'All steps (ZIP)', rendering: 'Drawing', failed: 'The image could not be drawn.'
   },
   de: {
     story: 'Geschichte', of: 'von', prev: 'Vorheriger Schritt', next: 'Nächster Schritt', play: 'Abspielen', pause: 'Anhalten',
-    replay: 'Noch einmal', close: 'Geschichte schließen', sources: 'Quellen', page: 'Als Seite lesen', keys: '← → blättern, Esc schließt'
+    replay: 'Noch einmal', close: 'Geschichte schließen', sources: 'Quellen', page: 'Als Seite lesen', keys: '← → blättern, Esc schließt',
+    image: 'Als Bild speichern', thisStep: 'Dieser Schritt', allSteps: 'Alle Schritte (ZIP)', rendering: 'Zeichne', failed: 'Das Bild konnte nicht gezeichnet werden.'
   }
 };
 
@@ -237,6 +242,18 @@ class StoryPlayer {
         <button type="button" data-story="next" class="story-btn w-9 h-9" title="${e(t.next)}" aria-label="${e(t.next)}">▶</button>
         <a data-story-page class="ml-auto text-[11px] text-indigo-300 hover:text-indigo-200 underline underline-offset-2 hidden"></a>
       </div>
+      <details class="story-export mt-3">
+        <summary class="text-[11px] text-slate-300 hover:text-white cursor-pointer select-none">⤓ ${e(t.image)}</summary>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
+          <label class="sr-only" for="story-export-format">Format</label>
+          <select id="story-export-format" data-story-format class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white">
+            ${Object.entries(FORMAT_LABELS).map(([id, label]) => `<option value="${id}">${e(label)}</option>`).join('')}
+          </select>
+          <button type="button" data-story="png-step" class="story-btn h-8 px-3 text-[11px]">${e(t.thisStep)}</button>
+          <button type="button" data-story="png-all" class="story-btn h-8 px-3 text-[11px]">${e(t.allSteps)}</button>
+        </div>
+        <p data-story-export-status class="text-[10px] text-slate-400 mt-1.5" role="status"></p>
+      </details>
       <p class="hidden sm:block text-[10px] text-slate-500 mt-2">${e(t.keys)}</p>`;
     panel.addEventListener('click', (ev) => {
       const action = ev.target.closest('[data-story]')?.dataset.story;
@@ -244,6 +261,8 @@ class StoryPlayer {
       else if (action === 'prev') this.prev();
       else if (action === 'next') this.next();
       else if (action === 'play') (this.playing ? this.pause() : this.play());
+      else if (action === 'png-step') this.exportImages([this.index]);
+      else if (action === 'png-all') this.exportImages(this.steps.map((_, i) => i));
     });
     const host = document.getElementById('map-canvas')?.parentElement || document.body;
     host.appendChild(panel);
@@ -274,6 +293,32 @@ class StoryPlayer {
       page.textContent = `${t.page} →`;
     }
     this.updateControls();
+  }
+
+  /** Draw steps as PNG (one step) or a ZIP of PNGs (several) and save it. */
+  async exportImages(steps) {
+    if (this.exporting || !this.panel) return;
+    const t = T[this.lang];
+    const status = this.panel.querySelector('[data-story-export-status]');
+    const format = this.panel.querySelector('[data-story-format]').value;
+    this.exporting = true;
+    this.panel.querySelectorAll('[data-story^="png"]').forEach(b => { b.disabled = true; });
+    try {
+      const { exportStory, saveBlob } = await import('./storyExport.js');
+      const file = await exportStory(this.scene, {
+        steps,
+        format,
+        onProgress: (n, total) => { status.textContent = `${t.rendering} ${n + 1} / ${total} …`; }
+      });
+      saveBlob(file);
+      status.textContent = file.filename;
+    } catch (err) {
+      console.warn('[Story] Export failed', err);
+      status.textContent = t.failed;
+    } finally {
+      this.exporting = false;
+      this.panel?.querySelectorAll('[data-story^="png"]').forEach(b => { b.disabled = false; });
+    }
   }
 
   updateControls() {

@@ -271,3 +271,83 @@ export function goodColor(project, id, catalogueColor) {
 export function goodLabel(project, id, catalogueLabel) {
   return project.goods?.[id]?.label || catalogueLabel(id);
 }
+
+// ---------------------------------------------------------------- sources and evidence (C2.3)
+
+/** Kinds of sources (project-1.schema.json). */
+export const SOURCE_TYPES = { primary: 'Primary (operator, authority)', secondary: 'Secondary (press, study)', self_reported: 'Self-reported (company)', dataset: 'Dataset' };
+/** How sure a claim is (W5): documented needs a source. */
+export const CONFIDENCE = { documented: 'Documented (with a source)', plausible: 'Plausible', estimated: 'Estimated' };
+
+/** A new source s1, s2 … Returns { project, id }. */
+export function addSource(project, { title = 'New source', url, publisher, type = 'secondary' } = {}) {
+  const taken = new Set(project.sources.map(s => s.id));
+  let n = project.sources.length + 1;
+  while (taken.has(`s${n}`)) n++;
+  const id = `s${n}`;
+  const source = { id, title, ...(url ? { url } : {}), ...(publisher ? { publisher } : {}), type, accessed: today() };
+  return { project: touch({ ...project, sources: [...project.sources, source] }), id };
+}
+
+export function updateSource(project, id, patch) {
+  const sources = project.sources.map(s => {
+    if (s.id !== id) return s;
+    const next = { ...s, ...patch };
+    for (const [k, v] of Object.entries(patch)) if (v === undefined) delete next[k];
+    return next;
+  });
+  return touch({ ...project, sources });
+}
+
+/** Elements and story steps that cite a source. */
+export function sourceUsage(project, id) {
+  const cites = (x) => (x.claims || []).some(c => (c.sourceIds || []).includes(id)) || (x.sourceIds || []).includes(id);
+  return [...project.nodes, ...project.edges, ...(project.story?.steps || [])].filter(cites).map(x => x.id);
+}
+
+/** Delete a source and take it out of every claim; a "documented" claim left without sources becomes "plausible". */
+export function deleteSource(project, id) {
+  const fixClaims = (claims) => claims?.map(c => {
+    if (!(c.sourceIds || []).includes(id)) return c;
+    const sourceIds = c.sourceIds.filter(s => s !== id);
+    return { ...c, sourceIds, ...(c.confidence === 'documented' && !sourceIds.length ? { confidence: 'plausible' } : {}) };
+  });
+  const fix = (x) => (x.claims ? { ...x, claims: fixClaims(x.claims) } : x);
+  const steps = project.story?.steps?.map(s => (s.sourceIds ? { ...s, sourceIds: s.sourceIds.filter(x => x !== id) } : s));
+  return touch({
+    ...project,
+    sources: project.sources.filter(s => s.id !== id),
+    nodes: project.nodes.map(fix),
+    edges: project.edges.map(fix),
+    ...(steps ? { story: { ...project.story, steps } } : {})
+  });
+}
+
+/**
+ * Set the main claim of an element (that it exists, as drawn): the first claim
+ * without "about". Other claims (about a quantity, a share …) stay.
+ */
+export function setMainClaim(project, id, { confidence, sourceIds, note }) {
+  const el = [...project.nodes, ...project.edges].find(x => x.id === id);
+  if (!el) return project;
+  const claims = [...(el.claims || [])];
+  const i = claims.findIndex(c => !c.about);
+  const old = i >= 0 ? claims[i] : { confidence: 'estimated', sourceIds: [] };
+  const next = { ...old, ...(confidence ? { confidence } : {}), ...(sourceIds ? { sourceIds } : {}) };
+  if (note !== undefined) {
+    if (note) next.note = note;
+    else delete next.note;
+  }
+  if (i >= 0) claims[i] = next;
+  else claims.unshift(next);
+  return updateElement(project, id, { claims });
+}
+
+/** The main claim of an element (or an "estimated" one without sources). */
+export const mainClaim = (el) => (el.claims || []).find(c => !c.about) || el.claims?.[0] || { confidence: 'estimated', sourceIds: [] };
+
+/** Places and routes without any source in any claim (waypoints need none). */
+export function unsupported(project) {
+  return [...project.nodes.filter(n => n.kind !== 'waypoint'), ...project.edges]
+    .filter(x => !(x.claims || []).some(c => (c.sourceIds || []).length));
+}

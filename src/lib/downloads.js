@@ -82,12 +82,22 @@ export function toJson(download) {
   }, null, 1) + '\n';
 }
 
+/** German button labels for the /de/ pages (the files themselves stay in English). */
+const TABLE_LABELS_DE = {
+  'Imports and exports': 'Importe und Exporte',
+  Production: 'Förderung',
+  'Largest exporters': 'Größte Exporteure',
+  'Largest buyers': 'Größte Abnehmer',
+  'This route': 'Diese Route'
+};
+
 /** Download links of a page: [{ label, href, format }]. */
-export function downloadLinks(kind, slug, download) {
+export function downloadLinks(kind, slug, download, lang = 'en') {
   const base = `/downloads/${kind}/${slug}`;
+  const label = (text) => (lang === 'de' && TABLE_LABELS_DE[text]) || text;
   return [
-    ...Object.keys(download.tables).map(table => ({ label: `${download.tables[table].label} (CSV)`, href: `${base}-${table}.csv`, format: 'CSV' })),
-    { label: 'All tables (JSON)', href: `${base}.json`, format: 'JSON' }
+    ...Object.keys(download.tables).map(table => ({ label: `${label(download.tables[table].label)} (CSV)`, href: `${base}-${table}.csv`, format: 'CSV' })),
+    { label: lang === 'de' ? 'Alle Tabellen (JSON)' : 'All tables (JSON)', href: `${base}.json`, format: 'JSON' }
   ];
 }
 

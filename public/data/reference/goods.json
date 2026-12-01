@@ -13,6 +13,7 @@
   "goods": {
     "crude_oil": {
       "label": "Crude Oil",
+      "label_de": "Rohöl",
       "stage": "raw",
       "category": "energy",
       "hs": { "rev": "HS17", "codes": ["2709"], "precision": "exact" },
@@ -26,6 +27,7 @@
     },
     "natural_gas": {
       "label": "Natural Gas & LNG",
+      "label_de": "Erdgas & LNG",
       "stage": "raw",
       "category": "energy",
       "hs": { "rev": "HS17", "codes": ["271111", "271121"], "precision": "exact" },
@@ -38,6 +40,7 @@
     },
     "lithium": {
       "label": "Lithium",
+      "label_de": "Lithium",
       "stage": "raw",
       "category": "critical_mineral",
       "hs": {
@@ -54,6 +57,7 @@
     },
     "copper": {
       "label": "Copper",
+      "label_de": "Kupfer",
       "stage": "raw",
       "category": "base_metal",
       "hs": {
@@ -70,6 +74,7 @@
     },
     "electricity": {
       "label": "Electricity",
+      "label_de": "Strom",
       "stage": "final",
       "category": "energy",
       "hs": {
@@ -87,6 +92,7 @@
     },
     "iron_ore": {
       "label": "Iron Ore",
+      "label_de": "Eisenerz",
       "stage": "raw",
       "category": "base_metal",
       "hs": {
@@ -103,6 +109,7 @@
     },
     "coal": {
       "label": "Coal",
+      "label_de": "Kohle",
       "stage": "raw",
       "category": "energy",
       "hs": {
@@ -119,6 +126,7 @@
     },
     "nickel": {
       "label": "Nickel",
+      "label_de": "Nickel",
       "stage": "raw",
       "category": "critical_mineral",
       "hs": {
@@ -135,6 +143,7 @@
     },
     "cocoa": {
       "label": "Cocoa Beans",
+      "label_de": "Kakaobohnen",
       "stage": "raw",
       "category": "food",
       "hs": {
@@ -151,6 +160,7 @@
     },
     "honey": {
       "label": "Honey",
+      "label_de": "Honig",
       "stage": "raw",
       "category": "food",
       "hs": {
@@ -167,6 +177,7 @@
     },
     "almonds": {
       "label": "Almonds",
+      "label_de": "Mandeln",
       "stage": "raw",
       "category": "food",
       "hs": {
@@ -183,6 +194,7 @@
     },
     "hazelnuts": {
       "label": "Hazelnuts",
+      "label_de": "Haselnüsse",
       "stage": "raw",
       "category": "food",
       "hs": {
@@ -199,6 +211,7 @@
     },
     "cinnamon": {
       "label": "Cinnamon",
+      "label_de": "Zimt",
       "stage": "raw",
       "category": "spice",
       "hs": {
@@ -215,6 +228,7 @@
     },
     "cloves": {
       "label": "Cloves",
+      "label_de": "Nelken",
       "stage": "raw",
       "category": "spice",
       "hs": {
@@ -231,6 +245,7 @@
     },
     "nutmeg": {
       "label": "Nutmeg & Mace",
+      "label_de": "Muskatnuss & Macis",
       "stage": "raw",
       "category": "spice",
       "hs": {
@@ -247,6 +262,7 @@
     },
     "cardamom": {
       "label": "Cardamom",
+      "label_de": "Kardamom",
       "stage": "raw",
       "category": "spice",
       "hs": {
@@ -263,6 +279,7 @@
     },
     "ginger": {
       "label": "Ginger",
+      "label_de": "Ingwer",
       "stage": "raw",
       "category": "spice",
       "hs": {
@@ -279,6 +296,7 @@
     },
     "cobalt": {
       "label": "Cobalt",
+      "label_de": "Kobalt",
       "stage": "raw",
       "category": "critical_mineral",
       "hs": {
@@ -295,6 +313,7 @@
     },
     "graphite": {
       "label": "Graphite",
+      "label_de": "Graphit",
       "stage": "raw",
       "category": "critical_mineral",
       "hs": {
@@ -311,6 +330,7 @@
     },
     "manganese": {
       "label": "Manganese ore",
+      "label_de": "Manganerz",
       "stage": "raw",
       "category": "critical_mineral",
       "hs": {
@@ -327,6 +347,7 @@
     },
     "rare_earths": {
       "label": "Rare earths",
+      "label_de": "Seltene Erden",
       "stage": "raw",
       "category": "critical_mineral",
       "hs": {
@@ -343,6 +364,7 @@
     },
     "bauxite": {
       "label": "Bauxite",
+      "label_de": "Bauxit",
       "stage": "raw",
       "category": "base_metal",
       "parent": "aluminium",
@@ -360,6 +382,7 @@
     },
     "aluminium": {
       "label": "Aluminium",
+      "label_de": "Aluminium",
       "stage": "raw",
       "category": "base_metal",
       "hs": {
@@ -376,6 +399,7 @@
     },
     "uranium": {
       "label": "Uranium",
+      "label_de": "Uran",
       "stage": "raw",
       "category": "energy",
       "hs": {
@@ -392,6 +416,7 @@
     },
     "gold": {
       "label": "Gold",
+      "label_de": "Gold",
       "stage": "raw",
       "category": "precious_metal",
       "hs": {
@@ -408,6 +433,7 @@
     },
     "silicon": {
       "label": "Silicon",
+      "label_de": "Silizium",
       "stage": "raw",
       "category": "critical_mineral",
       "hs": {
@@ -424,6 +450,7 @@
     },
     "platinum": {
       "label": "Platinum",
+      "label_de": "Platin",
       "stage": "raw",
       "category": "precious_metal",
       "hs": {
@@ -440,6 +467,7 @@
     },
     "tin": {
       "label": "Tin",
+      "label_de": "Zinn",
       "stage": "raw",
       "category": "base_metal",
       "hs": {
@@ -456,6 +484,7 @@
     },
     "zinc": {
       "label": "Zinc",
+      "label_de": "Zink",
       "stage": "raw",
       "category": "base_metal",
       "hs": {

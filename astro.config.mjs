@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { ALTERNATES } from './src/lib/site.js';
+import { ALTERNATES } from './src/lib/alternates.js';
 import { DATASETS } from './src/modules/datasets.js';
 import { STORIES, storyPath } from './src/lib/stories.js';
 import { noindexInfrastructurePaths } from './src/lib/infrastructure.js';

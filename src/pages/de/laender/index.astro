@@ -1,0 +1,44 @@
+---
+/** Übersicht aller Länder mit Seite, nach Region (deutsche Fassung von /countries). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { readPublicJson, loadData } from '../../../lib/data.js';
+import { countriesWithPages, countryPath, TRADE_YEAR } from '../../../lib/countries.js';
+import { countryNameDe, REGIONS_DE } from '../../../lib/i18n.js';
+
+const { goods } = loadData();
+const meta = readPublicJson('/data/reference/countries.json').countries;
+const all = countriesWithPages()
+  .map(c => ({ ...c, name: countryNameDe(c.code), region: REGIONS_DE[meta[c.code]?.region] || REGIONS_DE.Other }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'de'));
+const top = (list) => [...(list || [])].sort((a, b) => b.valueUsd - a.valueUsd)[0];
+const regions = [...new Set(all.map(c => c.region))].sort((a, b) => a.localeCompare(b, 'de'));
+const regionId = (region) => `region-${region.toLowerCase()}`;
+---
+<BaseLayout
+  lang="de"
+  title="Länder"
+  description={`Rohstoffimporte und -exporte von ${all.length} Ländern: Rohöl, Erdgas, Metalle und mehr, nach Wert, Anteil und Partnerland (CEPII BACI ${TRADE_YEAR}).`}
+  breadcrumbs={[{ name: 'Länder', path: '/de/laender' }]}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <h1>Länder</h1>
+    <p class="lead">Welche Rohstoffe kauft ein Land im Ausland, und welche verkauft es? {all.length} Länder haben eine Seite mit ihren Rohstoffimporten und -exporten im Jahr {TRADE_YEAR}: Wert, Anteil am Handel des Landes, Anteil am Welthandel und die wichtigsten Partnerländer.</p>
+    <p class="text-sm text-slate-400">Ein Land steht hier, wenn mindestens ein Rohstoff 100 Mio. $ erreicht und dazu entweder 2 % des gesamten Warenhandels des Landes oder 5 % des Welthandels in diesem Rohstoff. Quelle: CEPII BACI {TRADE_YEAR}.</p>
+    {regions.map(region => (
+      <section aria-labelledby={regionId(region)}>
+        <h2 id={regionId(region)}>{region}</h2>
+        <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+          {all.filter(c => c.region === region).map(c => {
+            const imp = top(c.profile.imports), exp = top(c.profile.exports);
+            return (
+              <li>
+                <a href={countryPath(c.code, 'de')}>{c.name}</a>
+                <span class="text-slate-400 ml-1.5">{[exp && exp.valueUsd >= 1e8 && `exportiert ${goods.label(exp.good, 'de')}`, imp && imp.valueUsd >= 1e8 && `importiert ${goods.label(imp.good, 'de')}`].filter(Boolean).join(' · ')}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

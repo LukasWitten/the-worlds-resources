@@ -11,9 +11,10 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadData, readPublicJson } from './data.js';
-import { countryName, infrastructurePath, TYPE_LABELS } from './infrastructure.js';
+import { countryName, infrastructurePath, TYPE_LABELS, TYPE_LABELS_DE } from './infrastructure.js';
 import { resourceForGood, resourcePath } from './resources.js';
 import { SUPPLY_CHAINS, supplyChainPath } from './featured.js';
+import { countryNameDe, slugDe } from './i18n.js';
 
 export const TRADE_YEAR = 2024;
 const PROFILE_DIR = `/data/trade/${TRADE_YEAR}/by-country`;
@@ -35,8 +36,9 @@ const WITH_ARTICLE = new Set(['US', 'GB', 'NL', 'AE', 'CD', 'CG', 'DO', 'PH', 'C
 const slugify = (name) => name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const countrySlug = (code) => SLUG_OVERRIDES[code] || slugify(countryName(code));
-export const countryPath = (code) => `/countries/${countrySlug(code)}`;
+/** German slugs come from the German name (/de/laender/oesterreich, /de/laender/usa). */
+export const countrySlug = (code, lang = 'en') => (lang === 'de' ? slugDe(countryNameDe(code)) : SLUG_OVERRIDES[code] || slugify(countryName(code)));
+export const countryPath = (code, lang = 'en') => (lang === 'de' ? `/de/laender/${countrySlug(code, 'de')}` : `/countries/${countrySlug(code)}`);
 
 /** "the United States" / "Germany"; capitalised at the start of a sentence. */
 export const inText = (code, start = false) => {
@@ -62,20 +64,22 @@ export function countriesWithPages() {
 
 export const hasCountryPage = (code) => countriesWithPages().some(c => c.code === code);
 /** Link target for a country, or null if it has no page. */
-export const countryLink = (code) => (code && hasCountryPage(code) ? countryPath(code) : null);
+export const countryLink = (code, lang = 'en') => (code && hasCountryPage(code) ? countryPath(code, lang) : null);
 
-/** Everything one country page prints. */
-export function countryEntry(code) {
+/** Everything one country page prints; lang 'de' gives German names, labels and links. */
+export function countryEntry(code, lang = 'en') {
   const entry = countriesWithPages().find(c => c.code === code);
   if (!entry) throw new Error(`No country page for ${code}`);
   const { profile } = entry;
   const { goods, dataService, supplyChain } = loadData();
+  const de = lang === 'de';
+  const nameOf = (c) => (de ? countryNameDe(c) : countryName(c));
 
   const row = (r) => {
     const resource = resourceForGood(r.good);
     return {
       good: r.good,
-      label: goods.label(r.good),
+      label: goods.label(r.good, lang),
       color: goods.color(r.good),
       path: resource ? resourcePath(resource.slug) : null,
       value: r.valueUsd,
@@ -87,7 +91,7 @@ export function countryEntry(code) {
       hhi: r.hhi,
       passes: passes(r),
       partners: r.partners.filter(([c]) => c !== 'ZZ').slice(0, 3)
-        .map(([c, value, share]) => ({ code: c, name: countryName(c), path: countryLink(c), value, share })),
+        .map(([c, value, share]) => ({ code: c, name: nameOf(c), path: countryLink(c, lang), value, share })),
       partnerCount: r.partnerCount
     };
   };
@@ -97,7 +101,7 @@ export function countryEntry(code) {
     .map(f => f.properties)
     .filter(p => p.country === code)
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map(p => ({ name: p.name, path: infrastructurePath(p.id), type: TYPE_LABELS[p.type] || p.type, good: goods.label(p.resource) }));
+    .map(p => ({ name: p.name, path: infrastructurePath(p.id), type: (de ? TYPE_LABELS_DE : TYPE_LABELS)[p.type] || p.type, good: goods.label(p.resource, lang) }));
 
   const chains = SUPPLY_CHAINS.filter(c => {
     const chain = supplyChain.getChain(c.id);
@@ -107,7 +111,8 @@ export function countryEntry(code) {
   return {
     code,
     slug: entry.slug,
-    name: countryName(code),
+    slugDe: countrySlug(code, 'de'),
+    name: nameOf(code),
     year: profile.meta.year,
     totals: profile.totals,
     imports: table(profile.imports),

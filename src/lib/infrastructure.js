@@ -32,6 +32,22 @@ export const TYPE_LABELS = {
   power_line: 'Power line'
 };
 
+/** German type labels for the /de/ pages. */
+export const TYPE_LABELS_DE = {
+  oil_field: 'Ölfeld',
+  extraction_site: 'Abbaustätte',
+  power_plant: 'Kraftwerk',
+  import_hub: 'Hafen und Importterminal',
+  processing_hub: 'Verarbeitungsanlage',
+  storage_hub: 'Speicher',
+  transit_point: 'Schifffahrtsweg',
+  pipeline: 'Pipeline',
+  shipping_route: 'Seeweg',
+  rail_corridor: 'Bahnkorridor',
+  road_corridor: 'Straßenkorridor',
+  power_line: 'Stromleitung'
+};
+
 /** Plural headings for the index page, in this order. */
 export const TYPE_GROUPS = [
   ['oil_field', 'Oil fields'],

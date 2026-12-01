@@ -18,20 +18,26 @@ menuButton?.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(open));
 });
 
+// Feedback of the copy buttons in the page language (/de/ pages: German)
+const COPY_TEXT = document.documentElement.lang === 'de'
+  ? { done: 'Kopiert', failed: 'Bitte markieren und kopieren' }
+  : { done: 'Copied', failed: 'Select and copy' };
+
 // Copy buttons (e.g. "Cite this page"): hidden until JavaScript can use the clipboard
 document.querySelectorAll('[data-copy]').forEach(button => {
   if (!navigator.clipboard) return;
   button.classList.remove('hidden');
+  const label = button.textContent;
   button.addEventListener('click', async () => {
     const text = document.getElementById(button.dataset.copy)?.textContent.trim();
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
-      button.textContent = 'Copied';
+      button.textContent = COPY_TEXT.done;
     } catch {
-      button.textContent = 'Select and copy';
+      button.textContent = COPY_TEXT.failed;
     }
-    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    setTimeout(() => { button.textContent = label; }, 2000);
   });
 });
 
@@ -43,9 +49,9 @@ document.querySelectorAll('[data-copy-text]').forEach(button => {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copyText);
-      button.textContent = 'Copied';
+      button.textContent = COPY_TEXT.done;
     } catch {
-      button.textContent = 'Select and copy';
+      button.textContent = COPY_TEXT.failed;
     }
     setTimeout(() => { button.textContent = label; }, 2000);
   });

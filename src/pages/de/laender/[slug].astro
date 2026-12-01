@@ -1,0 +1,186 @@
+---
+/**
+ * Länderseite auf Deutsch (/de/laender/<slug>, docs/b4-de-plan.md DE.1): dieselben
+ * Zahlen wie /countries/<slug>, mit deutschen Vorlagensätzen. Die Sätze nennen
+ * Länder nur im Nominativ oder über die Formen aus src/lib/i18n.js (aus den USA,
+ * in die Schweiz), nie im Genitiv. Jede Zahl nennt Jahr und Quelle.
+ *
+ * Bereiche ohne deutsche Fassung (Rohstoffe, Routen, Infrastruktur) verlinken
+ * vorerst auf die englische Seite (hreflang="en").
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Editorial from '../../../components/Editorial.astro';
+import CitePage from '../../../components/CitePage.astro';
+import Downloads from '../../../components/Downloads.astro';
+import { editorialFor } from '../../../lib/editorial.js';
+import { SITE, absoluteUrl } from '../../../lib/site.js';
+import { MAP_SIZE } from '../../../lib/staticMap.js';
+import { allRoutes } from '../../../lib/routes.js';
+import { loadData } from '../../../lib/data.js';
+import { countriesWithPages, countryEntry, countryPath, countrySlug } from '../../../lib/countries.js';
+import { countryDownload } from '../../../lib/downloads.js';
+import { ogPath } from '../../../lib/ogImage.js';
+import { netOpposite } from '../../../modules/trade.js';
+import { deCountry, deFrom, deTo, dePlural, money as moneyIn, share as shareIn, localPath, shortNameDe } from '../../../lib/i18n.js';
+
+export function getStaticPaths() {
+  return countriesWithPages().map(c => ({ params: { slug: countrySlug(c.code, 'de') }, props: { code: c.code } }));
+}
+
+const { code } = Astro.props;
+const c = countryEntry(code, 'de');
+const path = countryPath(code, 'de');
+const money = (v) => moneyIn(v, 'de');
+const share = (s) => shareIn(s, 'de');
+const BACI = `CEPII BACI ${c.year}`;
+const Name = deCountry(code, 'nom', true);
+const verb = (singular, plural) => (dePlural(code) ? plural : singular);
+
+const routesOut = allRoutes().filter(x => x.from === code);
+const routesIn = allRoutes().filter(x => x.to === code);
+const goodLabel = (g) => loadData().goods.label(g, 'de');
+const [i1, i2, i3] = c.imports;
+const [e1, e2, e3] = c.exports;
+const named = (rows) => rows.filter(Boolean).map(r => r.label);
+const list = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} und ${items.at(-1)}`;
+const leaders = c.exports.filter(r => r.value >= 1e8 && (r.G >= 0.15 || r.rank === 1));
+const concentrated = c.imports.filter(r => r.value >= 1e8 && r.hhi >= 0.25 && r.partners[0]);
+// Saldo eines Guts, das per Saldo gegen die Richtung der Tabelle läuft (Transit- und Drehscheibenhandel)
+const netNote = (r, direction) => {
+  const opposite = netOpposite(r, direction);
+  if (!opposite) return '';
+  return direction === 'export'
+    ? `Nettoimporteur: Die Importe übersteigen die Exporte ${c.year} um ${money(opposite)}`
+    : `Nettoexporteur: Die Exporte übersteigen die Importe ${c.year} um ${money(opposite)}`;
+};
+const CONCENTRATION = { high: 'hoch', moderate: 'mittel', low: 'gering' };
+const concentration = (hhi) => CONCENTRATION[hhi >= 0.25 ? 'high' : hhi >= 0.15 ? 'moderate' : 'low'];
+
+// "<Name>: … – The World's Resources" bleibt bei etwa 60 Zeichen (wie auf den englischen Seiten).
+const titleName = c.name.length > 16 ? shortNameDe(code) : c.name;
+const title = titleName.length > 9 ? `${titleName}: Rohstoffhandel ${c.year}` : `${titleName}: Rohstoffimporte und -exporte ${c.year}`;
+const description = `Rohstoffimporte und -exporte von ${deCountry(code, 'dat')}: ${list(named([i1, e1]).filter((v, i, a) => a.indexOf(v) === i))} und mehr, nach Wert, Anteil und Partnerland (${BACI}).`;
+
+const tables = [
+  { id: 'importe', heading: 'Importe', rows: c.imports, partner: 'Wichtigste Lieferländer', total: c.totals.importUsd, totalLabel: 'Importe', direction: 'import' },
+  { id: 'exporte', heading: 'Exporte', rows: c.exports, partner: 'Wichtigste Abnehmer', total: c.totals.exportUsd, totalLabel: 'Exporte', direction: 'export' }
+];
+// Links in Bereiche ohne deutsche Fassung führen auf die englische Seite
+const enLink = (href) => (localPath(href, 'de') === href && !href.startsWith('/de/') ? 'en' : undefined);
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${c.name}: Rohstoffimporte und -exporte nach Wert, ${c.year}`,
+  description: `Importe und Exporte von Rohstoffen von ${deCountry(code, 'dat')} nach Gut und Partnerland, berechnet aus CEPII BACI.`,
+  inLanguage: 'de',
+  url: absoluteUrl(path),
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE.url}/#organization` },
+  temporalCoverage: String(c.year),
+  spatialCoverage: { '@type': 'Country', name: c.name },
+  isBasedOn: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37',
+  variableMeasured: ['Importwert (USD)', 'Exportwert (USD)', 'Anteil am gesamten Warenhandel', 'Anteil am Welthandel', 'Konzentration der Lieferländer (HHI)']
+}];
+// Geprüfte deutsche Fassung des Hintergrundtexts (src/content/editorial/de/countries/<englischer-slug>.md)
+const editorial = await editorialFor('countries', c.slug, 'de');
+const download = countryDownload(code);
+---
+<BaseLayout
+  lang="de"
+  image={ogPath('countries', c.slug)}
+  imageAlt={`Karte der größten Rohstofflieferanten und -abnehmer: ${c.name}.`}
+  title={title}
+  description={description.length <= 155 ? description : description.slice(0, 154).replace(/\s+\S*$/, '') + '…'}
+  breadcrumbs={[{ name: 'Länder', path: '/de/laender' }, { name: c.name, path }]}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose-page">
+    <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">Land · Handelsdaten {c.year}</p>
+    <h1>{c.name}: Rohstoffimporte und -exporte</h1>
+
+    <ul class="lead !text-base !mb-6">
+      {i1 && <li>Wichtigster Rohstoffimport nach Wert: <strong>{i1.label}</strong> ({money(i1.value)}, {share(i1.N)} aller Warenimporte){i2 && `, danach ${list(named([i2, i3]))}`}.</li>}
+      {concentrated[0] && <li>Konzentrierte Versorgung: {share(concentrated[0].partners[0].share)} der Importe von {concentrated[0].label} kamen {deFrom(concentrated[0].partners[0].code)}.</li>}
+      {e1 && <li>Wichtigster Rohstoffexport nach Wert: <strong>{e1.label}</strong> ({money(e1.value)}, {share(e1.N)} aller Warenexporte){e2 && `, danach ${list(named([e2, e3]))}`}.</li>}
+      {leaders.map(r => <li>{Name} {verb('ist', 'sind')} {r.rank === 1 ? 'der weltweit größte Exporteur' : 'einer der führenden Exporteure'} von {r.label}, mit {share(r.G)} der Weltexporte{netOpposite(r, 'export') ? `; die Importe übersteigen die Exporte jedoch um ${money(netOpposite(r, 'export'))}` : ''}.</li>)}
+    </ul>
+    <p class="text-xs text-slate-400 -mt-3 mb-6">Quelle: {BACI}. Anteile an allen Waren beziehen sich auf den gesamten Warenhandel über alle Produkte.</p>
+
+    <figure class="mb-3 overflow-hidden rounded-xl border border-slate-800 bg-[#0f172a]">
+      <img src={`/images/countries/${c.slug}.svg`} alt={`Weltkarte: größte Rohstofflieferanten und -abnehmer von ${deCountry(code, 'dat')} im Jahr ${c.year}.`} width={MAP_SIZE.w} height={MAP_SIZE.h} class="block w-full h-auto" fetchpriority="high" decoding="async">
+    </figure>
+    <p class="text-xs text-slate-400 mb-8">Größte Lieferländer und Abnehmer je Rohstoff im Jahr {c.year}; Linienbreite nach Wert, Farbe nach Rohstoff. Quelle: {BACI}; Karte: Natural Earth.</p>
+
+    {tables.map(t => t.rows.length > 0 && (
+      <Fragment>
+        <h2 id={t.id}>{t.heading}</h2>
+        <p>Rohstoff-{t.totalLabel} ab 1 Mio. $ im Jahr {c.year}. {t.totalLabel} aller Waren: {money(t.total)}.</p>
+        <div class="overflow-x-auto">
+          <table class="compact-table">
+            <thead><tr><th scope="col">Rohstoff</th><th scope="col" class="!text-right">Wert</th><th scope="col" class="!text-right"><span class="sm:hidden">Anteil</span><span class="hidden sm:inline">Anteil an allen {t.totalLabel}n</span></th><th scope="col" class="!text-right"><span class="sm:hidden">Welt</span><span class="hidden sm:inline">Weltanteil</span></th><th scope="col" class="hidden sm:table-cell">{t.partner}</th></tr></thead>
+            <tbody>
+              {t.rows.map(r => (
+                <tr>
+                  <td><span class="whitespace-nowrap"><span class="story-dot" style={`background:${r.color}`} aria-hidden="true"></span>{r.path ? <a href={r.path} hreflang={enLink(r.path)} class="inline-block leading-6">{r.label}</a> : r.label}</span>
+                    {netNote(r, t.direction) && <span class="block text-xs text-slate-400 mt-1">{netNote(r, t.direction)}</span>}
+                    {r.partners.length > 0 && <span class="sm:hidden block text-xs mt-1">{r.partners.map((p, i) => <Fragment>{i > 0 && ', '}{p.path ? <a href={p.path}>{p.name}</a> : p.name}{' '}<span class="tabular-nums text-slate-400">{share(p.share)}</span></Fragment>)}</span>}
+                  </td>
+                  <td class="text-right tabular-nums whitespace-nowrap">{money(r.value)}</td>
+                  <td class="text-right tabular-nums whitespace-nowrap">{share(r.N)}</td>
+                  <td class="text-right tabular-nums whitespace-nowrap">{share(r.G)}</td>
+                  <td class="text-sm hidden sm:table-cell">{r.partners.map((p, i) => <Fragment>{i > 0 && ', '}{p.path ? <a href={p.path}>{p.name}</a> : p.name}{' '}<span class="tabular-nums text-slate-400 whitespace-nowrap">{share(p.share)}</span></Fragment>)}
+                    {t.direction === 'import' && r.partners.length > 0 && <span class="block text-xs text-slate-400">Konzentration: {concentration(r.hhi)}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Fragment>
+    ))}
+
+    {(routesOut.length > 0 || routesIn.length > 0) && (
+      <Fragment>
+        <h2 id="routen">Wichtige Handelsrouten</h2>
+        <div class="grid sm:grid-cols-2 gap-x-8 text-sm">
+          {[[routesIn, deTo(code), 'from'], [routesOut, deFrom(code), 'to']].map(([routes, heading, dir]) => routes.length > 0 && (
+            <div>
+              <h3>{heading.charAt(0).toUpperCase() + heading.slice(1)}</h3>
+              <ul class="!list-none !pl-0 !space-y-0">
+                {routes.map(x => <li><a href={`/routes/${x.slug}`} hreflang="en">{goodLabel(x.good)} {dir === 'from' ? deFrom(x.from) : deTo(x.to)}</a> <span class="text-slate-400 tabular-nums">{money(x.value)}</span></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="text-xs text-slate-400">Die Routenseiten gibt es bisher nur auf Englisch.</p>
+      </Fragment>
+    )}
+
+    {c.infrastructure.length > 0 && (
+      <Fragment>
+        <h2 id="infrastruktur">Infrastruktur auf der Karte</h2>
+        <ul class="!list-none !pl-0 !space-y-0 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+          {c.infrastructure.map(i => <li><a href={i.path} hreflang="en">{i.name}</a> <span class="text-slate-400">{i.type}, {i.good}</span></li>)}
+        </ul>
+        <p class="text-xs text-slate-400">Die Seiten zu Orten und Leitungen gibt es bisher nur auf Englisch.</p>
+      </Fragment>
+    )}
+
+    {editorial && <Editorial entry={editorial} lang="de" />}
+
+    <h2 id="methode">Zu diesen Zahlen</h2>
+    <ul class="text-sm">
+      <li><strong>Werte</strong> in US-Dollar für {c.year}, aus CEPII BACI (Version 202601). BACI gleicht die Angaben von Export- und Importländern ab. Reexporte zählen für das Land, aus dem die Ware verschifft wurde.</li>
+      <li><strong>Anteil an allen Importen/Exporten</strong> vergleicht den Rohstoff mit dem gesamten Warenhandel des Landes über alle Produkte, der <strong>Weltanteil</strong> mit dem Welthandel in diesem Rohstoff.</li>
+      <li><strong>Nettoimporteur / Nettoexporteur</strong> markiert einen Rohstoff, der in beide Richtungen gehandelt wird und per Saldo überwiegend in die andere Richtung läuft, typisch für Transit- und Handelsdrehscheiben. Der Betrag ist Exporte minus Importe {c.year}.</li>
+      <li><strong>Konzentration</strong> ist der Herfindahl-Hirschman-Index der Anteile der Lieferländer: hoch ab 0,25, mittel ab 0,15.</li>
+      <li>Welche Warencodes zu einem Rohstoff gehören, steht auf seiner Rohstoffseite und in der <a href="/methodology" hreflang="en">Methodik</a> (auf Englisch).</li>
+    </ul>
+    <p class="text-sm text-slate-400">Quelle: CEPII BACI, Version 202601, Handelsjahr {c.year} (<a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" target="_blank" rel="noopener noreferrer">cepii.fr</a>, Etalab 2.0). Daten auf dieser Seite: CC BY 4.0. <a href="/de/laender">Alle Länder</a></p>
+
+    <Downloads kind="countries" slug={c.slug} download={download} lang="de" />
+
+    <CitePage title={title} path={path} data={BACI} lang="de" />
+  </article>
+</BaseLayout>

@@ -1,0 +1,79 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {
+  newProject, readProject, addNode, addEdge, updateElement, moveNode, deleteElement,
+  uniqueId, edgeCoords, History, fileName
+} from '../src/modules/editor/project.js';
+import { checkProject } from '../src/modules/projectCheck.js';
+
+const goodIds = new Set(Object.keys(JSON.parse(fs.readFileSync('public/data/reference/goods.json', 'utf8')).goods));
+
+test('a new project is a valid, empty project file', () => {
+  const p = newProject('My chain');
+  assert.equal(p.format, 'twr-project');
+  assert.equal(p.meta.title, 'My chain');
+  assert.deepEqual(checkProject(p, { goodIds }), []);
+  assert.equal(fileName(p), 'my-chain.twr.json');
+});
+
+test('places, waypoints and routes can be added, changed and deleted', () => {
+  let p = newProject();
+  let a, b, w, r;
+  ({ project: p, id: a } = addNode(p, [10.123456, 50.987654], { name: 'Mine A' }));
+  ({ project: p, id: b } = addNode(p, [12, 52], { name: 'Mine A' }));
+  ({ project: p, id: w } = addNode(p, [11, 51], { kind: 'waypoint' }));
+  assert.deepEqual([a, b, w], ['mine-a', 'mine-a-2', 'wp']);
+  assert.deepEqual(p.nodes[0].coord, [10.1235, 50.9877], 'coordinates rounded to 4 decimals');
+  ({ project: p, id: r } = addEdge(p, a, b, { via: [w, [11.5, 51.5]], goods: ['lithium'] }));
+  assert.deepEqual(edgeCoords(p, p.edges[0]), [[10.1235, 50.9877], [11, 51], [11.5, 51.5], [12, 52]]);
+  assert.deepEqual(checkProject(p, { goodIds }), []);
+
+  p = updateElement(p, a, { country: 'DE', text: undefined });
+  assert.equal(p.nodes[0].country, 'DE');
+  assert.equal('text' in p.nodes[0], false);
+  p = moveNode(p, b, [13, 53]);
+  assert.deepEqual(p.nodes[1].coord, [13, 53]);
+
+  // Deleting a waypoint takes it out of the route; deleting a place takes its routes along
+  p.story = { steps: [{ id: 's', title: 'S', reveal: [a, r] }] };
+  let q = deleteElement(p, w);
+  assert.deepEqual(q.edges[0].via, [[11.5, 51.5]]);
+  q = deleteElement(q, a);
+  assert.equal(q.edges.length, 0);
+  assert.deepEqual(q.story.steps[0].reveal, [], 'the story forgets deleted elements');
+  assert.deepEqual(checkProject(q, { goodIds }), []);
+});
+
+test('a route needs two different places', () => {
+  let p = newProject();
+  let a;
+  ({ project: p, id: a } = addNode(p, [0, 0]));
+  assert.equal(addEdge(p, a, a).id, null);
+});
+
+test('the checks find a route to a missing place and an unknown good', () => {
+  const p = { ...newProject(), nodes: [{ id: 'a', kind: 'site', type: 'retail', name: 'A', coord: [0, 0], claims: [], goods: ['unobtainium'] }], edges: [{ id: 'e', from: 'a', to: 'b', mode: 'road', goods: [], claims: [] }] };
+  const msgs = checkProject(p, { goodIds }).map(x => x.msg);
+  assert.ok(msgs.some(m => m.includes('unknown good "unobtainium"')));
+  assert.ok(msgs.some(m => m.includes('to "b" is not a node')));
+});
+
+test('undo and redo walk through the snapshots', () => {
+  const h = new History(newProject());
+  const first = h.present;
+  const { project: second } = addNode(first, [1, 1]);
+  h.push(second);
+  assert.equal(h.undo(), first);
+  assert.equal(h.redo(), second);
+  h.undo();
+  h.push(addNode(first, [2, 2]).project);
+  assert.equal(h.canRedo, false, 'a new change drops the redo steps');
+});
+
+test('only project files of format version 1 are opened', () => {
+  assert.ok(readProject(JSON.parse(fs.readFileSync('public/data/templates/project.example.twr.json', 'utf8'))).project);
+  assert.match(readProject({ format: 'twr-project', formatVersion: '2.0.0' }).error, /not supported/);
+  assert.match(readProject({ type: 'FeatureCollection' }).error, /not a project file/);
+  assert.equal(uniqueId({ nodes: [], edges: [] }, 'Hafen Köln'), 'hafen-koln');
+});

@@ -22,7 +22,7 @@ const dataUpdated = DATASETS
   .at(-1);
 const DATA_PAGES = new Set(['/', '/map', '/sources', '/infrastructure']);
 // Entity pages below the minimum content are built but not indexed
-const NOINDEX = noindexInfrastructurePaths();
+const NOINDEX = new Set([...noindexInfrastructurePaths(), '/editor']);
 // Story pages: last change of their project file (meta.modified)
 const STORY_MODIFIED = Object.fromEntries(STORIES.flatMap(({ id, files }) => Object.entries(files).map(([lang, file]) => [
   storyPath(id, lang),

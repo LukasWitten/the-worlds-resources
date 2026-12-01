@@ -1,0 +1,59 @@
+---
+/**
+ * Editor (stage C2, docs/c2-editor-plan.md): draw your own supply chain on the
+ * map and save it as a project file (*.twr.json). Everything runs in the
+ * browser; the project stays on this device until it is saved as a file.
+ * Not indexed while it is an early version.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Supply Chain Editor';
+const description = 'Draw your own supply chain: places, routes and waypoints on a map, saved as an open project file.';
+const btn = 'editor-btn';
+---
+<BaseLayout title={title} description={description} bodyClass="map-mode" slimFooter noindex mainClass="flex-grow flex flex-col">
+  <h1 class="sr-only">Supply chain editor</h1>
+  <noscript>
+    <div class="max-w-3xl mx-auto px-4 py-10 text-slate-300">
+      <p>The editor runs in your browser and needs JavaScript. Project files follow an open format: <a class="text-indigo-300 underline" href="/data/schemas/project-1.schema.json">project-1.schema.json</a>.</p>
+    </div>
+  </noscript>
+
+  <section id="editor" class="flex-grow min-h-0 flex flex-col">
+    <!-- Toolbar -->
+    <div class="flex flex-wrap items-center gap-1.5 px-3 py-2 border-b border-slate-800 bg-cardbg/95 text-xs">
+      <div class="flex items-center gap-1.5" role="group" aria-label="File">
+        <button type="button" class={btn} data-action="new">New</button>
+        <button type="button" class={btn} data-action="open">Open…</button>
+        <button type="button" class={btn} data-action="example">Example</button>
+        <button type="button" class={`${btn} editor-btn-primary`} data-action="save">Save file</button>
+        <input type="file" id="editor-file" accept=".json,application/json" class="hidden">
+      </div>
+      <span class="w-px h-6 bg-slate-700 mx-1" aria-hidden="true"></span>
+      <div class="flex items-center gap-1.5" role="group" aria-label="Tool">
+        <button type="button" class={btn} data-mode="select" title="Select and move (V)">↖ Select</button>
+        <button type="button" class={btn} data-mode="place" title="Add a place (P)">📍 Place</button>
+        <button type="button" class={btn} data-mode="route" title="Draw a route from place to place (R)">〰 Route</button>
+        <button type="button" class={btn} data-mode="waypoint" title="Add a waypoint routes can share (W)">◦ Waypoint</button>
+      </div>
+      <span class="w-px h-6 bg-slate-700 mx-1" aria-hidden="true"></span>
+      <button type="button" class={btn} data-action="undo" title="Undo (Ctrl/Cmd + Z)">↶ Undo</button>
+      <button type="button" class={btn} data-action="redo" title="Redo (Ctrl/Cmd + Shift + Z)">↷ Redo</button>
+      <span id="editor-status" class="ml-auto text-slate-400" role="status"></span>
+    </div>
+
+    <div class="flex-grow min-h-0 flex flex-col md:flex-row">
+      <div class="relative flex-grow min-h-[50%]">
+        <!-- Wrapper: the MapLibre CSS sets position: relative on the map container itself -->
+        <div class="absolute inset-0"><div id="editor-map" class="w-full h-full"></div></div>
+        <p id="editor-hint" class="absolute top-3 left-1/2 -translate-x-1/2 z-10 max-w-[90%] px-3 py-1.5 rounded-full bg-cardbg/95 border border-slate-700 text-xs text-slate-200 shadow-xl pointer-events-none"></p>
+        <div id="editor-attribution" class="absolute bottom-0 left-0 z-10 px-1.5 py-0.5 rounded-tr bg-[rgba(11,15,25,0.7)] text-[11px] text-slate-400 [&_a]:text-slate-400"></div>
+      </div>
+      <aside id="editor-panel" class="md:w-96 shrink-0 overflow-y-auto border-t md:border-t-0 md:border-l border-slate-800 bg-cardbg/95 p-4 text-sm text-slate-200 max-h-[50%] md:max-h-none" aria-label="Project and selection"></aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../editor.js';
+</script>

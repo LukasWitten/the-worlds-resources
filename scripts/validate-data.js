@@ -35,6 +35,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
+import { checkProject as projectRules } from '../src/modules/projectCheck.js';
 
 const DATA_ROOT = 'public/data';
 const GEOJSON_DIR = path.join(DATA_ROOT, 'geojson');
@@ -344,65 +345,7 @@ function checkProject(file) {
     for (const msg of formatAjvErrors(validateProject.errors).slice(0, 15)) fail(file, msg);
     return;
   }
-  const sourceSet = new Set();
-  for (const src of project.sources) {
-    if (sourceSet.has(src.id)) fail(file, `duplicate source id "${src.id}"`);
-    sourceSet.add(src.id);
-    if (src.registryId && !sourceIds.has(src.registryId)) fail(file, `source "${src.id}": registryId "${src.registryId}" is not in ${SOURCES_PATH}`);
-  }
-  const projectGoods = new Set(Object.keys(project.goods || {}));
-  const knownGood = (g) => goodIds.has(g) || projectGoods.has(g);
-  for (const [id, good] of Object.entries(project.goods || {})) {
-    if (good.parent && !knownGood(good.parent)) fail(file, `good "${id}": unknown parent "${good.parent}"`);
-  }
-
-  const nodes = new Map();
-  const elementIds = new Set();
-  const addId = (id) => {
-    if (elementIds.has(id)) fail(file, `duplicate id "${id}"`);
-    elementIds.add(id);
-  };
-  const checkClaims = (label, claims = []) => {
-    for (const claim of claims) {
-      for (const sid of claim.sourceIds) if (!sourceSet.has(sid)) fail(file, `${label}: unknown source "${sid}"`);
-      if (claim.confidence === 'documented' && !claim.sourceIds.length) fail(file, `${label}: a "documented" claim needs at least one source`);
-    }
-  };
-  for (const node of project.nodes) {
-    addId(node.id);
-    nodes.set(node.id, node);
-    const label = `node "${node.id}"`;
-    if (node.country && countryCodes.size && !countryCodes.has(node.country)) fail(file, `${label}: country "${node.country}" is not in ${COUNTRIES_PATH}`);
-    for (const g of node.goods || []) if (!knownGood(g)) fail(file, `${label}: unknown good "${g}"`);
-    for (const a of [...(node.process?.inputs || []), ...(node.process?.outputs || [])]) {
-      if (!knownGood(a.good)) fail(file, `${label}: process uses unknown good "${a.good}"`);
-    }
-    checkClaims(label, node.claims);
-  }
-  for (const edge of project.edges) {
-    addId(edge.id);
-    const label = `edge "${edge.id}"`;
-    for (const end of ['from', 'to']) {
-      const node = nodes.get(edge[end]);
-      if (!node) fail(file, `${label}: ${end} "${edge[end]}" is not a node`);
-    }
-    if (edge.from === edge.to) fail(file, `${label}: starts and ends at the same node`);
-    for (const via of edge.via || []) {
-      if (typeof via !== 'string') continue;
-      const node = nodes.get(via);
-      if (!node) fail(file, `${label}: via "${via}" is not a node`);
-      else if (node.kind !== 'waypoint') fail(file, `${label}: via "${via}" is a ${node.kind}, not a waypoint (split the route at that place instead)`);
-    }
-    for (const g of edge.goods) if (!knownGood(g)) fail(file, `${label}: unknown good "${g}"`);
-    checkClaims(label, edge.claims);
-  }
-  for (const step of project.story?.steps || []) {
-    const label = `story step "${step.id}"`;
-    for (const key of ['reveal', 'hide', 'focus']) {
-      for (const id of step[key] || []) if (!elementIds.has(id)) fail(file, `${label}: ${key} names unknown element "${id}"`);
-    }
-    for (const sid of step.sourceIds || []) if (!sourceSet.has(sid)) fail(file, `${label}: unknown source "${sid}"`);
-  }
+  for (const { msg } of projectRules(project, { goodIds, countryCodes, registryIds: sourceIds })) fail(file, msg);
   console.log(`[checked] ${file} (${project.nodes.length} nodes, ${project.edges.length} edges, ${project.story?.steps?.length || 0} steps)`);
 }
 

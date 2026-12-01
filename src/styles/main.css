@@ -394,3 +394,57 @@ body.inspector-fullscreen #map-legend {
   color: #fde68a;
   font-size: 12.5px;
 }
+
+/* Editor (src/editor.js) */
+.editor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.6rem;
+  border: 1px solid #334155;
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.editor-btn:hover:not(:disabled) {
+  background: #334155;
+}
+
+.editor-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.editor-btn.is-active {
+  background: #312e81;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.editor-btn-primary {
+  background: #4f46e5;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.editor-btn-primary:hover:not(:disabled) {
+  background: #6366f1;
+}
+
+.editor-input {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.8125rem;
+}
+
+.editor-input:focus {
+  outline: none;
+  border-color: #6366f1;
+}

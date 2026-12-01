@@ -77,7 +77,7 @@ async function offscreenMap(width, height) {
     },
     interactive: false,
     attributionControl: false,
-    preserveDrawingBuffer: true,
+    canvasContextAttributes: { preserveDrawingBuffer: true },
     pixelRatio: 1,
     fadeDuration: 0,
     renderWorldCopies: true

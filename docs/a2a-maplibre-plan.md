@@ -63,3 +63,12 @@ Empfehlung: **A** im ersten Schritt, **B** danach als eigener kleiner PR nach ei
 - Gemeinsames Setup in `src/modules/maplibre.js` (CSP-Build, Worker-Datei, CSS).
 - Gefunden: Das MapLibre-CSS setzt `position: relative` auf den Kartencontainer und hob das `lg:absolute` der Startseite auf (Karte 0 px hoch). Der Container steckt jetzt in einem Wrapper mit den Layout-Klassen.
 - Leaflet und sein CSS entfernt; Container der Kartenseite heißt `#map-canvas`. Das Leaflet-CSS lud vorher auf jeder Seite mit, das MapLibre-CSS lädt nur auf Start- und Kartenseite (10 KB gzip).
+
+## 9. Update auf MapLibre GL 6 (01.12.2026)
+
+Anlass: `npm audit` meldete GHSA-jrc7-96c5-q579 (kritisch, XSS im Sanitizer `DOM.sanitize()`, betrifft `maplibre-gl` ≤ 6.4.0). Update von 5.24 auf 6.20.
+
+- Version 6 liefert nur noch ein ES-Modul (`maplibre-gl.mjs`) und einen eigenständigen Modul-Worker (`dist/maplibre-gl-worker.mjs`). Den CSP-Build und den Default-Export gibt es nicht mehr. `src/modules/maplibre.js` importiert jetzt `* as maplibregl` und setzt den Worker per `setWorkerUrl()` als eigene Datei aus unserem Origin. Die anderen Module importieren weiter von dort und blieben unverändert.
+- CSP: `worker-src 'self'` statt `'self' blob:`. Der Worker kommt aus dem eigenen Origin, `blob:` braucht MapLibre 6 nur für Worker von fremden Hosts.
+- PNG-Export (`storyExport.js`): `preserveDrawingBuffer` steht seit MapLibre 5 unter `canvasContextAttributes`. Die Option auf oberster Ebene wurde ignoriert. Der Export lief trotzdem, weil er direkt nach `idle` zeichnet. Jetzt steht sie an der richtigen Stelle.
+- Geprüft, unverändert: `setTransformConstrain` (Handy-Modus mit Sheet), `feature-state`, HTML-Marker, `Popup.setHTML`, `queryRenderedFeatures`, `pixelRatio`, `renderWorldCopies`. Die übrigen Breaking Changes von 6.0 (Events als Klassen, `styleimagemissing`, `map.transform`, zweiter Parameter von `GeoJSONSource.setData`, WebGL 2 nötig) betreffen den Code nicht.

@@ -264,10 +264,10 @@ body.inspector-fullscreen #map-legend {
   body.inspector-fullscreen #inspector-drawer { height: 100%; border-radius: 0; }
 }
 
-/* Map on phones: the zoom control sits top right (map.js); keep it below the legend pill */
+/* Map on phones: the zoom control sits top right (map.js); keep it below the legend pill and the start bar */
 @media (max-width: 639px) {
   #map-canvas .maplibregl-ctrl-top-right {
-    top: 3.25rem;
+    top: 6.75rem;
   }
   #map-canvas .maplibregl-ctrl-top-right .maplibregl-ctrl {
     margin-right: 1rem; /* same right edge as the legend (right-4) */
@@ -447,4 +447,58 @@ body.inspector-fullscreen #map-legend {
 .editor-input:focus {
   outline: none;
   border-color: #6366f1;
+}
+
+/* Start bar of the map (startBar.js): curated chains and stories as one row of choices */
+.start-bar-row {
+  scrollbar-width: none;
+}
+.start-bar-row::-webkit-scrollbar {
+  display: none;
+}
+.start-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.start-chip:hover {
+  background: rgba(51, 65, 85, 0.7);
+  color: #fff;
+}
+.start-chip[aria-pressed="true"] {
+  background: rgba(49, 46, 129, 0.85);
+  border-color: rgba(99, 102, 241, 0.7);
+  color: #fff;
+}
+.start-chip:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 1px;
+}
+/* The story panel takes the chain card's place; the reader and the pulled-up sheet cover the map */
+.story-playing #chain-card,
+body.inspector-fullscreen #map-start-bar,
+body.inspector-fullscreen #chain-card {
+  display: none !important;
+}
+@media (max-width: 639px) {
+  body.inspector-open #chain-card,
+  body.inspector-sheet-expanded #map-start-bar {
+    display: none !important;
+  }
+  #chain-card {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 1.5rem;
+    width: auto;
+  }
 }

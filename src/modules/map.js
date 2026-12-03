@@ -554,12 +554,21 @@ class MapController {
     }
   }
 
-  /** Fit a set of features (e.g. a whole supply chain) into view. */
-  fitFeatures(features, rightInset = 0) {
+  /**
+   * Fit a set of features (e.g. a whole supply chain) into view.
+   * extra: { top, left, bottom } px more padding for panels floating over the map.
+   */
+  fitFeatures(features, rightInset = 0, extra = {}) {
     if (!this.hasSize() || !features?.length) return;
     const bounds = featureBounds(features);
     if (!bounds) return;
-    this.map.fitBounds(bounds, { padding: this.padding(rightInset), maxZoom: 6, duration: 1400 });
+    const padding = this.padding(rightInset);
+    for (const side of ['top', 'left', 'bottom']) padding[side] += extra[side] || 0;
+    // Leave at least 120 px of map in each direction for the features themselves
+    const { clientWidth: w, clientHeight: h } = this.map.getContainer();
+    padding.bottom = Math.max(16, Math.min(padding.bottom, h - 120 - padding.top));
+    padding.left = Math.max(16, Math.min(padding.left, w - 120 - padding.right));
+    this.map.fitBounds(bounds, { padding, maxZoom: 6, duration: 1400 });
   }
 
   focusOilFields() {

@@ -2,7 +2,8 @@
  * Central map state, mirrored in the URL so every view can be linked.
  *
  * The state is a set of dimensions; the view only decides how they are shown:
- *   view       'overview' | 'oil_fields' | 'good'   (later: 'trade', 'product', 'profile')
+ *   view       'chain' | 'overview' | 'oil_fields' | 'good' | 'trade'   (later: 'product', 'profile')
+ *   chain      slug of a curated supply chain (view 'chain', the default: a plain /map starts with one)
  *   good       good id from the goods catalogue (view 'good')
  *   country    ISO 3166-1 alpha-2 code, e.g. 'CL'
  *   direction  'export' | 'import' | 'upstream' | 'downstream'   (reserved for later views)
@@ -13,11 +14,16 @@
  *   step       step number of that story, from 1                  (reserved, with story)
  *
  * URL: /map#map[/<feature-id>][?view=good&good=lithium&country=CL][&story=lebkuchen&step=3]
+ *      /map (no hash) is the start chain, /map#map?view=overview the full map.
  * Old links (/#map, /#map/<feature-id>) are sent to /map by public/legacy-hash.js.
  */
 
+import { START_CHAIN } from '../lib/featured.js';
+
 export const DEFAULT_STATE = Object.freeze({
-  view: 'overview',
+  // A plain /map shows one curated supply chain (featured.js); view=overview shows everything
+  view: 'chain',
+  chain: START_CHAIN,
   good: null,
   country: null,
   direction: null,
@@ -29,7 +35,7 @@ export const DEFAULT_STATE = Object.freeze({
 });
 
 /** Query parameters in the order they appear in the URL. */
-const PARAMS = ['view', 'good', 'country', 'direction', 'depth', 'year', 'story', 'step'];
+const PARAMS = ['view', 'chain', 'good', 'country', 'direction', 'depth', 'year', 'story', 'step'];
 const NUMERIC = new Set(['depth', 'year', 'step']);
 
 /** Parse "#map/<id>?a=b" → state, or null if the hash is not a map URL. */
@@ -130,7 +136,7 @@ class MapState {
   writeUrl(mode) {
     const current = window.location.hash;
     const desired = buildMapHash(this.state);
-    // A plain /map stays plain while the default overview is shown
+    // A plain /map stays plain while the default view (the start chain) is shown
     if (current === desired || (desired === '#map' && current === '')) return;
     if (mode === 'push') history.pushState(null, '', desired);
     else history.replaceState(null, '', desired);

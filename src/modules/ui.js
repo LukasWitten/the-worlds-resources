@@ -10,6 +10,7 @@ import { mapState } from './mapState.js';
 import { supplyChain } from './supplyChain.js';
 import { RAIL_COLOR, ROAD_COLOR } from './colors.js';
 import { pageFor, routePageFor } from './pages.js';
+import { chainBySlug } from '../lib/featured.js';
 
 /** Goods with places or routes on the map, in catalogue order (filters, resource view, legend). */
 export function mappedGoods() {
@@ -182,6 +183,8 @@ class UIController {
       clearTimeout(timeout);
       timeout = setTimeout(() => {
         dataService.setSearchQuery(e.target.value);
+        // Searching means looking beyond the start chain: open the full map
+        if (e.target.value.trim() && mapState.get().view === 'chain') mapState.set({ view: 'overview' });
         this.refreshMap();
       }, 250);
     });
@@ -286,6 +289,7 @@ class UIController {
     if (hint) {
       const where = state.country ? ` touching ${countryName(state.country)}` : '';
       hint.textContent = {
+        chain: `One curated supply chain: ${chainBySlug(state.chain)?.title || ''}. Pick another above the map, or Overview for every place.`,
         oil_fields: 'Isolated view: major oil deposits (lakes) + crude oil routes and hubs only.',
         good: `All sources, routes and destinations of ${goods.label(state.good)}${where}.`,
         trade: state.direction === 'import'
@@ -560,10 +564,30 @@ class UIController {
     });
   }
 
+  /**
+   * Ids of the places and routes of a curated chain (featured.js), from its sources
+   * to the place it ends at. Empty if the chain or its end is unknown.
+   */
+  chainIds(slug) {
+    this.chainCache ??= new Map();
+    if (this.chainCache.has(slug)) return this.chainCache.get(slug);
+    const entry = chainBySlug(slug);
+    // Only cached once the data is loaded (before that the end place is unknown)
+    if (!entry || !dataService.getFeatureById(entry.id)) return new Set();
+    const ids = supplyChain.getChain(entry.id)?.ids || new Set();
+    this.chainCache.set(slug, ids);
+    return ids;
+  }
+
   /** Features the current map state + sidebar filters show. */
   visibleFeatures(state = mapState.get()) {
     // The export view shows countries and arcs (tradeView.js), no infrastructure
     if (state.view === 'trade') return [];
+    // One curated chain and nothing else (the layer toggles belong to the full map)
+    if (state.view === 'chain') {
+      const ids = this.chainIds(state.chain);
+      return dataService.getAllFeatures().filter(f => ids.has(f.properties?.id));
+    }
     const scopeIds = state.country ? supplyChain.countryScope(state.country) : null;
     return dataService.getFilteredFeatures({ view: state.view, good: state.good, scopeIds });
   }

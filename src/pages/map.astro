@@ -4,6 +4,15 @@
  * /map#map/<feature-id>?view=good&good=lithium&country=CL
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SUPPLY_CHAINS } from '../lib/featured.js';
+import { STORIES, mapStoryId } from '../modules/storyList.js';
+import { readPublicJson } from '../lib/data.js';
+
+// Start bar: curated chains first (the first one is open on a plain /map), then the stories
+const stories = STORIES.filter(s => s.files.en).map(s => ({
+  id: mapStoryId(s.id, 'en'),
+  title: readPublicJson(`/data/stories/${s.files.en}`).meta?.title || s.id
+}));
 
 const title = 'Supply Chain Map: Oil, Gas, Metals, Power';
 const description = 'Explore oil fields, mines, wind farms, ports, pipelines and power lines on an open map. Click any place to see its whole supply chain, with sources.';
@@ -267,6 +276,46 @@ const description = 'Explore oil fields, mines, wind farms, ports, pipelines and
         <div id="map-canvas" class="w-full h-full"></div>
         <!-- Basemap attribution as plain HTML, so it shows with the first paint (map.js keeps the text in line with the provider) -->
         <div id="map-attribution" class="absolute bottom-0 left-0 z-[1000] px-1.5 py-0.5 rounded-tr bg-[rgba(11,15,25,0.7)] text-[11px] leading-4 text-slate-400 [&_a]:text-slate-400 [&_a:hover]:underline">&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+
+        <!-- Start bar: one curated chain or story at a time instead of every place at once (startBar.js) -->
+        <nav id="map-start-bar" aria-label="Start with a supply chain or a story"
+          class="absolute top-16 inset-x-0 z-[1030] flex justify-center px-3 pointer-events-none">
+          <div class="start-bar-row pointer-events-auto flex items-center gap-1.5 max-w-full overflow-x-auto rounded-full bg-cardbg/90 backdrop-blur-md border border-slate-700/80 shadow-2xl p-1">
+            {SUPPLY_CHAINS.map(chain => (
+              <button type="button" data-start-chain={chain.slug} aria-pressed="false" class="start-chip" title={chain.question}>
+                <span class={`inline-block w-2 h-2 rounded-full shrink-0 ${chain.dotClass}`} aria-hidden="true"></span>
+                <span>{chain.title}</span>
+              </button>
+            ))}
+            {stories.map(story => (
+              <button type="button" data-start-story={story.id} aria-pressed="false" class="start-chip" title="Story: play it step by step">
+                <span aria-hidden="true">📖</span>
+                <span>{story.title}</span>
+              </button>
+            ))}
+            <span class="w-px h-5 bg-slate-700 shrink-0" aria-hidden="true"></span>
+            <button type="button" data-start-overview aria-pressed="false" class="start-chip" title="Every place and route on the map">
+              <span aria-hidden="true">🌍</span>
+              <span>Show everything</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- The chosen chain in a sentence, with the way on (startBar.js) -->
+        <div id="chain-card" class="hidden absolute left-4 bottom-8 z-[1045] w-[min(24rem,calc(100%-2rem))] rounded-2xl bg-cardbg/95 backdrop-blur-md border border-slate-700/80 shadow-2xl p-4 text-slate-200">
+          <p class="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-400">
+            <span id="chain-card-dot" class="inline-block w-2 h-2 rounded-full" aria-hidden="true"></span>
+            <span><span id="chain-card-resource"></span> · Supply chain</span>
+          </p>
+          <p id="chain-card-title" class="mt-1 text-base font-semibold text-white"></p>
+          <p id="chain-card-question" class="mt-1 text-xs text-slate-300 leading-relaxed"></p>
+          <p id="chain-card-route" class="mt-2 text-[11px] text-slate-400"></p>
+          <p class="hidden sm:block mt-1 text-[11px] text-slate-400">Click a place on the chain for its figures and sources.</p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" id="chain-card-play" class="story-btn story-btn-primary h-8 px-3.5 text-xs font-semibold">▶ Play as a story</button>
+            <a id="chain-card-page" href="/supply-chains" class="text-xs text-indigo-300 hover:text-indigo-200 underline underline-offset-2">Read the page →</a>
+          </div>
+        </div>
 
         <!-- Map legend (body filled from the goods catalogue by ui.js) -->
         <div id="map-legend" class="absolute top-4 right-4 z-[1040] w-auto max-w-[calc(100%-2rem)] rounded-xl bg-cardbg/95 backdrop-blur-md border border-slate-700/80 shadow-2xl text-xs text-slate-200">

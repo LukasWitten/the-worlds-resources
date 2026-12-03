@@ -67,6 +67,15 @@ export const SUPPLY_CHAINS = [
 
 export const FEATURED = SUPPLY_CHAINS.filter(chain => chain.featured);
 
+/**
+ * The chain a plain /map opens with (the first one on the homepage), so the map
+ * starts with one readable story instead of every place at once.
+ */
+export const START_CHAIN = 'jet-fuel-frankfurt-airport';
+
+/** Curated chain by its slug, or null. */
+export const chainBySlug = (slug) => SUPPLY_CHAINS.find(chain => chain.slug === slug) || null;
+
 /** Chains the homepage hero map cycles through, by the id of the feature they end at. */
 export const HERO_CHAINS = [
   { id: 'refinery-rheinland', title: 'Jet fuel for Frankfurt Airport' },

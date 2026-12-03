@@ -17,7 +17,8 @@ import { storyPlayer } from './modules/storyPlayer.js';
 import { projectScene, snapshotScene, sceneBounds } from './modules/storyScene.js';
 import { mapStory, storyPagePath } from './modules/storyList.js';
 import { chainScene } from './modules/chainStory.js';
-import { SUPPLY_CHAINS } from './lib/featured.js';
+import { SUPPLY_CHAINS, chainBySlug } from './lib/featured.js';
+import { startBar, normalizeChain } from './modules/startBar.js';
 import { getEdgeColor } from './modules/colors.js';
 import { projectFromFeatures } from './modules/editor/fromWebsite.js';
 import { EDITOR_IMPORT_KEY } from './modules/editor/project.js';
@@ -111,6 +112,8 @@ async function bootstrap() {
   inspector.onFeatureChange = (feature) => {
     mapController.highlightChain(feature ? inspector.currentChain?.ids : null, feature?.properties?.id);
     mapState.set({ feature: feature?.properties?.id || null }, { history: 'replace' });
+    // Closed in the chain view: the chain itself is highlighted again
+    if (!feature) syncChainHighlight(mapState.get());
   };
 
   inspector.onShowChain = (features) => {
@@ -125,8 +128,17 @@ async function bootstrap() {
     }, wasFullscreen ? 400 : 0);
   };
 
-  // 6. Handle deep links: #map, #map/<feature-id>?view=…
-  route(window.location.hash);
+  // 6. Start bar above the map: curated chains, stories and "Show everything" (startBar.js)
+  startBar.init({
+    chooseChain: (chain) => mapState.set({ view: 'chain', chain, country: null, feature: null, story: null, step: null }),
+    chooseStory: (story) => mapState.set({ story, step: 1 }),
+    chooseOverview: () => mapState.set({ view: 'overview', feature: null, story: null, step: null })
+  });
+
+  // 7. Handle deep links: #map, #map/<feature-id>?view=…; a plain /map is the start chain
+  const changed = route(window.location.hash);
+  // A link to another view or chain has set it up already; the default view needs its first look here
+  if (!changed.includes('view') && !changed.includes('chain')) startView(mapState.get());
   window.addEventListener('hashchange', () => route(window.location.hash));
   // Back/forward between entries created by mapState (pushState)
   window.addEventListener('popstate', () => route(window.location.hash));
@@ -134,20 +146,24 @@ async function bootstrap() {
   console.log('[App] All datasets loaded and rendered successfully.');
 }
 
-const MAP_VIEWS = ['overview', 'oil_fields', 'good', 'trade'];
+const MAP_VIEWS = ['chain', 'overview', 'oil_fields', 'good', 'trade'];
 
 /**
  * Take over the map state from the URL; onMapStateChange() then updates map,
- * sidebar and inspector. A plain /map (no hash) is the default overview.
+ * sidebar and inspector. A plain /map (no hash) is the start chain (featured.js).
  */
 function route(hash) {
-  mapState.applyHash(hash.startsWith('#map') ? hash : '#map');
+  return mapState.applyHash(hash.startsWith('#map') ? hash : '#map');
 }
 
 /** Drop what the loaded data doesn't know (unknown view, good, country or feature). */
 function normalizeMapState(state) {
   const next = { ...state };
   if (!MAP_VIEWS.includes(next.view)) next.view = 'overview';
+  normalizeChain(next, {
+    chainIds: (slug) => uiController.chainIds(slug),
+    hasFeature: (id) => Boolean(dataService.getFeatureById(id))
+  });
   if (next.view === 'trade' && !tradeView.meta) next.view = 'overview';
   if (next.view === 'good' && !mappedGoods().includes(next.good)) next.view = 'overview';
 
@@ -180,9 +196,25 @@ function normalizeMapState(state) {
   return next;
 }
 
+/** Map, camera and start bar for the state the page opens with (it causes no state change). */
+function startView(state) {
+  startBar.sync(state);
+  if (state.view !== 'chain' || state.story) return;
+  syncChainHighlight(state);
+  if (!state.feature) focusView(state);
+}
+
+/** In the chain view without an open place the whole chain is highlighted, else nothing. */
+function syncChainHighlight(state) {
+  if (state.feature || state.story) return;
+  const entry = state.view === 'chain' ? chainBySlug(state.chain) : null;
+  mapController.highlightChain(entry ? uiController.chainIds(entry.slug) : null, entry?.id);
+}
+
 /** Single place where a change of the map state reaches map, sidebar and inspector. */
 function onMapStateChange(state, changed) {
-  const filterChanged = changed.some(key => key === 'view' || key === 'good' || key === 'country' || key === 'direction');
+  const filterChanged = changed.some(key => key === 'view' || key === 'chain' || key === 'good' || key === 'country' || key === 'direction');
+  startBar.sync(state);
 
   // Story playback: open, step or close; choosing another view ends the story
   if (changed.includes('story')) {
@@ -197,6 +229,8 @@ function onMapStateChange(state, changed) {
       storyPlayer.close({ notify: false });
       // Back to the view the story was started from (the export/import panel was hidden)
       if (state.view === 'trade' && state.country) tradeView.render(state);
+      syncChainHighlight(state);
+      if (state.view === 'chain' && !filterChanged) focusView(state);
     }
   } else if (state.story && filterChanged) {
     mapState.set({ story: null, step: null }, { history: 'replace' });
@@ -211,6 +245,7 @@ function onMapStateChange(state, changed) {
     uiController.syncMapControls(state);
     uiController.renderLegend(state);
     uiController.refreshMap();
+    syncChainHighlight(state);
     // An open place that the new view doesn't show is closed
     if (state.feature && !uiController.visibleFeatures(state).some(f => f.properties.id === state.feature)) {
       mapState.set({ feature: null }, { history: 'replace' });
@@ -348,13 +383,31 @@ function focusOpenFeature() {
   setTimeout(() => mapController.focusFeature(feature, inspectorInset()), 400);
 }
 
-/** Camera for a new view: oil fields → world view; one resource or country → fit its features. */
+/** Camera for a new view: oil fields → world view; a chain, one resource or a country → fit its features. */
 function focusView(state) {
   if (state.view === 'oil_fields') {
     mapController.focusOilFields();
-  } else if (state.view === 'good' || state.country) {
-    setTimeout(() => mapController.fitFeatures(uiController.visibleFeatures(state), inspectorInset()), 50);
+  } else if (state.view === 'chain' || state.view === 'good' || state.country) {
+    setTimeout(() => mapController.fitFeatures(uiController.visibleFeatures(state), inspectorInset(), overlayInset()), 50);
   }
+}
+
+/**
+ * Room the start bar (top) and the chain card take on the map, so a chain is fitted
+ * between them: the card beside the chain on wide maps, below it on narrow ones.
+ */
+function overlayInset() {
+  const map = document.getElementById('map-canvas');
+  const bar = document.getElementById('map-start-bar');
+  const card = document.getElementById('chain-card');
+  if (!map) return {};
+  const top = map.getBoundingClientRect().top;
+  const extra = { top: bar ? Math.max(0, bar.getBoundingClientRect().bottom - top - 24) : 0 };
+  if (card && !card.classList.contains('hidden') && card.offsetWidth) {
+    if (map.clientWidth >= 1000) extra.left = card.offsetWidth + 8;
+    else extra.bottom = card.offsetHeight + 16;
+  }
+  return extra;
 }
 
 /** Width in px the open inspector covers on the right side of the map (0 on phones). */

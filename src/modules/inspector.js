@@ -23,6 +23,13 @@ const TYPE_ICONS = {
   shipping_route: '🚢'
 };
 
+const STATUS_STYLES = new Map([
+  ['operational', { label: 'Operational', color: 'text-emerald-400' }],
+  ['planned', { label: 'Planned', color: 'text-amber-400' }],
+  ['under_expansion', { label: 'Under expansion', color: 'text-amber-400' }],
+  ['decommissioned', { label: 'Decommissioned', color: 'text-slate-400' }]
+]);
+
 const ROUTE_TYPES = new Set(['pipeline', 'rail_corridor', 'road_corridor', 'shipping_route', 'power_line']);
 
 /** Icon for a node; for routes a short line in the route's map color (plus 🚢/🚂/🚚). */
@@ -160,6 +167,7 @@ class Inspector {
     this.panelOnClose = null;
 
     const p = feature.properties || {};
+    const status = STATUS_STYLES.get(p.status ?? 'operational') ?? { label: 'Unknown', color: 'text-slate-400' };
     const aha = p.aha_moment || {};
     const products = p.consumer_products || [];
     const source = p.source || {};
@@ -247,7 +255,7 @@ class Inspector {
             </div>
             <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
               <span class="text-slate-500 block mb-1">Status</span>
-              <span class="font-semibold text-emerald-400 text-sm capitalize">${p.status === 'operational' ? 'Operational' : p.status === 'planned' ? 'Planned / under construction' : 'Under development / Active'}</span>
+              <span class="font-semibold ${status.color} text-sm">${status.label}</span>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
               <span class="text-slate-500 block mb-1">Supply-chain stage</span>
